@@ -1,0 +1,9 @@
+1796312860.0637858 [INFO] [launch]: All log files can be found below /home/jelly/workspace/robot/output/runs/migration/ros_log/2026-12-04-00-47-40-062404-polra-28
+1796312860.0640426 [INFO] [launch]: Default logging verbosity is set to INFO
+1796312860.1118865 [INFO] [center_node-1]: process started with pid [29]
+1796312860.1120691 [INFO] [yolo_node-2]: process started with pid [31]
+1796312863.8235657 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796312863.8247938 [INFO] [yolo_node-2]: sending signal 'SIGINT' to process[yolo_node-2]
+1796312863.8251984 [INFO] [center_node-1]: sending signal 'SIGINT' to process[center_node-1]
+1796312863.9714470 [INFO] [yolo_node-2]: process has finished cleanly [pid 31]
+1796312863.9721153 [INFO] [center_node-1]: process has finished cleanly [pid 29]

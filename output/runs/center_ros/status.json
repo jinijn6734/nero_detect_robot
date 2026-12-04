@@ -1,0 +1,17 @@
+{
+  "ros_distro": "humble",
+  "python": "3.10.12",
+  "interfaces_built": true,
+  "perception_built": true,
+  "build_root": "/tmp/pbl-center-colcon",
+  "node_startup_and_sigint_cleanup": "passed; timeout exit 124 expected",
+  "actual_message_cases_passed": 20,
+  "separate_process_network_tested": false,
+  "physical_validation": false,
+  "source_sha256": {
+    "ros2_ws/src/pbl_perception/pbl_perception/node.py": "090e7e73914e3dc953416bfd1a15c47c1cddbfc7ea0d5ac3e05bbb67ba7cccce",
+    "ros2_ws/src/pbl_perception/pbl_perception/profiles.py": "ff446e6b7ec2ae5cecacdfd858984cad5a1474f3a8d3de7f02f2e548c26bac2b",
+    "robot1/center.py": "1ccd0bc0293bc3b7afb2a3eb9190c3f417d10fb7a08f28197acc9117c04b3ab5",
+    "robot1/score_centers.py": "eb6eb55599ae56889146ac71d2341aaa2b45c808bf48749da01ea4db326f2c66"
+  }
+}

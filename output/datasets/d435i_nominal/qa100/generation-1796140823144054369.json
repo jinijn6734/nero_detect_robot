@@ -1,0 +1,32 @@
+{
+  "archive_bytes": 28527573,
+  "archive_bytes_per_new_sample": null,
+  "committed_images": 100,
+  "generated_this_run": 0,
+  "images_per_second": null,
+  "manifest_compatibility": {
+    "current_render_py_sha256": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d",
+    "kind": "cpu_float32_scalar_fix_v1",
+    "previous_render_py_sha256": "f8179dfd1bbe8e8624f22d3f9c2f52f70da902eac10814e923273cd746a687b9",
+    "runtime": {
+      "numpy": "1.21.5",
+      "opencv": "4.5.4"
+    }
+  },
+  "manifest_sha256": "4b737ca982abc76c86b7374c7b93a27fc4a4c7b41a8fc0d1cc6066058b0ac1fb",
+  "max_worker_peak_rss_kib": null,
+  "renderer_runtime": {
+    "numpy": "1.21.5",
+    "opencv": "4.5.4"
+  },
+  "renderer_sha256": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+  },
+  "seconds": 6.829999620094895e-06,
+  "shards": 4,
+  "target": 100,
+  "unique_scenes": 100,
+  "workers": 3
+}

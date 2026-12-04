@@ -1,0 +1,223 @@
+Traceback (most recent call last):
+  File "<stdin>", line 83, in <module>
+AssertionError
+Retry: compare ROS numeric sequences with numpy; initial plain sequence equality assertion failed.
+Traceback (most recent call last):
+  File "<stdin>", line 85, in reject
+  File "<stdin>", line 121, in <lambda>
+  File "/home/jelly/workspace/robot/src/robot1/robot1/camera_adapter.py", line 71, in adapt_messages
+    _check_native_depth_info(depth, depth_info, profile)
+  File "/home/jelly/workspace/robot/src/robot1/robot1/camera_adapter.py", line 54, in _check_native_depth_info
+    raise ValueError("Native depth CameraInfo differs from captured native K/D/convention")
+ValueError: Native depth CameraInfo differs from captured native K/D/convention
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 121, in <module>
+  File "<stdin>", line 88, in reject
+AssertionError: ('nonzero_distortion_missing_sdk', 'Native depth CameraInfo differs from captured native K/D/convention')
+Final retry: SDK-absence case supplies matching nonzero depth CameraInfo.
+Traceback (most recent call last):
+  File "<stdin>", line 104, in <module>
+  File "<stdin>", line 21, in info
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/sensor_msgs/msg/_camera_info.py", line 276, in d
+    assert \
+AssertionError: The 'd' field must be a set or sequence and each value of type 'float' and each double in [-179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368.000000, 179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368.000000]
+Final retry: SDK-absence case supplies matching nonzero depth CameraInfo.
+{
+  "executed_kst": "2026-12-04T00:01:39.100811+09:00",
+  "evidence": "Synthetic numbers through actual adapt_messages and real cv_bridge/sensor_msgs; no hardware",
+  "initial_probe_failures": [
+    "CameraInfo.d array compared to list using ==; corrected to numpy equality",
+    "SDK-absence fixture CameraInfo coefficients initially disagreed with changed profile; corrected fixture; adapter correctly rejected mismatch",
+    "Nonzero coefficient probe used integer zero values in CameraInfo.d; converted synthetic coefficients to ROS float64 values"
+  ],
+  "nonidentity_rotation_vector_rad": [
+    0.03,
+    0.08,
+    -0.02
+  ],
+  "translation_m": [
+    0.002,
+    -0.003,
+    0.05
+  ],
+  "native_shape": [
+    8,
+    12
+  ],
+  "canonical_shape": [
+    7,
+    9
+  ],
+  "counts": {
+    "collision_pixels": 30,
+    "invalid": 5,
+    "outside": 0,
+    "behind": 0
+  },
+  "valid_output_pixels": 37,
+  "max_abs_z_error_m": 0.0,
+  "reject_cases": [
+    "raw_depth",
+    "depth_scale_m",
+    "depth_to_color_rotation",
+    "depth_to_color_translation_m",
+    "missing_depth_info",
+    "missing_integer_unit",
+    "aligned_native_z_input",
+    "mismatched_depth_k",
+    "mismatched_depth_d",
+    "mismatched_depth_r",
+    "mismatched_depth_roi",
+    "nonzero_distortion_missing_sdk"
+  ],
+  "ros_integer_unit_m": 0.001,
+  "sdk_scale_m": 0.0005,
+  "sdk_available": false,
+  "nonzero_distortion_path": "NOT_READY_missing_sdk_verified",
+  "synthetic_rgb_z_unchanged": true,
+  "output_stamps_preserved": true,
+  "output_frame_transformed": true,
+  "official_sources": [
+    "https://github.com/realsenseai/librealsense/blob/v2.56.5/src/proc/align.cpp",
+    "https://github.com/realsenseai/librealsense/blob/v2.56.5/src/rs.cpp"
+  ],
+  "file_sha256": {
+    "src/robot1/robot1/camera.py": "6c168859e4076cdb8f02ad455ee707eb2043a29f97d2ff1ba7ada64feaa53792",
+    "src/robot1/robot1/camera_adapter.py": "594e69c94f09fa35a4a903cdda095ea408c7117c2669fed108f150c462696b23",
+    "src/robot1/robot1/import_camera_info.py": "68e64aef8b2c2c428c7ae1e74da398ad8e98764631f367b3e65a045f4b715b75",
+    "src/robot1/test/test_camera.py": "09290f9b0c33fe7c2d22015828817c45f7933f0b1e892e2aa5272c1485e403fe",
+    "src/robot1/test/test_import_camera_info.py": "e3960eaaeea22c8c3f417f766a7f11086dfd9d943cd08c035ba4b07394a87e0f",
+    "output/docs/camera.md": "1089214e634f2e7a70117bbbc0dbad91224a13c3d4a70fe44991a479e837d186"
+  },
+  "not_executed": [
+    "physical_camera_capture",
+    "nonzero_distortion_official_sdk_deprojection",
+    "actual_DDS_driver_stream",
+    "physical_center_precision"
+  ]
+}
+Final retry: SDK-absence case supplies matching nonzero depth CameraInfo.
+{
+  "executed_kst": "2026-12-04T00:02:09.222187+09:00",
+  "evidence": "Synthetic numbers through actual adapt_messages and real cv_bridge/sensor_msgs; no hardware",
+  "initial_probe_failures": [
+    "CameraInfo.d array compared to list using ==; corrected to numpy equality",
+    "SDK-absence fixture CameraInfo coefficients initially disagreed with changed profile; corrected fixture; adapter correctly rejected mismatch",
+    "Nonzero coefficient probe used integer zero values in CameraInfo.d; converted synthetic coefficients to ROS float64 values"
+  ],
+  "nonidentity_rotation_vector_rad": [
+    0.03,
+    0.08,
+    -0.02
+  ],
+  "translation_m": [
+    0.002,
+    -0.003,
+    0.05
+  ],
+  "native_shape": [
+    8,
+    12
+  ],
+  "canonical_shape": [
+    7,
+    9
+  ],
+  "counts": {
+    "collision_pixels": 30,
+    "invalid": 5,
+    "outside": 0,
+    "behind": 0
+  },
+  "boundary_cases": [
+    {
+      "axis": 0,
+      "pixel_coordinate": -0.500001,
+      "accepted": false
+    },
+    {
+      "axis": 0,
+      "pixel_coordinate": -0.499999,
+      "accepted": true
+    },
+    {
+      "axis": 0,
+      "pixel_coordinate": 8.499999,
+      "accepted": true
+    },
+    {
+      "axis": 0,
+      "pixel_coordinate": 8.500001,
+      "accepted": false
+    },
+    {
+      "axis": 1,
+      "pixel_coordinate": -0.500001,
+      "accepted": false
+    },
+    {
+      "axis": 1,
+      "pixel_coordinate": -0.499999,
+      "accepted": true
+    },
+    {
+      "axis": 1,
+      "pixel_coordinate": 6.499999,
+      "accepted": true
+    },
+    {
+      "axis": 1,
+      "pixel_coordinate": 6.500001,
+      "accepted": false
+    }
+  ],
+  "allzero_preserves_holes": true,
+  "valid_output_pixels": 37,
+  "max_abs_z_error_m": 0.0,
+  "reject_cases": [
+    "raw_depth",
+    "depth_scale_m",
+    "depth_to_color_rotation",
+    "depth_to_color_translation_m",
+    "missing_depth_info",
+    "missing_integer_unit",
+    "aligned_native_z_input",
+    "mismatched_depth_k",
+    "mismatched_depth_d",
+    "mismatched_depth_r",
+    "mismatched_depth_roi",
+    "nonzero_distortion_missing_sdk"
+  ],
+  "ros_integer_unit_m": 0.001,
+  "sdk_scale_m": 0.0005,
+  "sdk_available": false,
+  "nonzero_distortion_path": "NOT_READY_missing_sdk_verified",
+  "synthetic_rgb_z_unchanged": true,
+  "output_stamps_preserved": true,
+  "output_frame_transformed": true,
+  "official_sources": [
+    "https://github.com/realsenseai/librealsense/blob/v2.56.5/src/proc/align.cpp",
+    "https://github.com/realsenseai/librealsense/blob/v2.56.5/src/rs.cpp"
+  ],
+  "file_sha256": {
+    "src/robot1/robot1/camera.py": "6c168859e4076cdb8f02ad455ee707eb2043a29f97d2ff1ba7ada64feaa53792",
+    "src/robot1/robot1/camera_adapter.py": "594e69c94f09fa35a4a903cdda095ea408c7117c2669fed108f150c462696b23",
+    "src/robot1/robot1/import_camera_info.py": "68e64aef8b2c2c428c7ae1e74da398ad8e98764631f367b3e65a045f4b715b75",
+    "src/robot1/test/test_camera.py": "09290f9b0c33fe7c2d22015828817c45f7933f0b1e892e2aa5272c1485e403fe",
+    "src/robot1/test/test_import_camera_info.py": "e3960eaaeea22c8c3f417f766a7f11086dfd9d943cd08c035ba4b07394a87e0f",
+    "output/docs/camera.md": "1089214e634f2e7a70117bbbc0dbad91224a13c3d4a70fe44991a479e837d186"
+  },
+  "not_executed": [
+    "physical_camera_capture",
+    "nonzero_distortion_official_sdk_deprojection",
+    "actual_DDS_driver_stream",
+    "physical_center_precision"
+  ]
+}
+
+Actual adapter CLI RGB-only profile rejection:
+Camera adapter NOT_READY: native depth K/D, scale and depth-to-color extrinsics are required
+realsense2_camera lookup: Package not found

@@ -1,0 +1,129 @@
+{
+  "scope": "fixed source sample ids 0..1999 matching static train_bw export; active appends excluded",
+  "manifest_sha256": "d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc",
+  "images": {
+    "test": 250,
+    "train": 1550,
+    "val": 200
+  },
+  "instances_by_split_class": {
+    "test": {
+      "B3": 90,
+      "C2": 120,
+      "C1": 110,
+      "H2": 80,
+      "H1": 80,
+      "B5": 150,
+      "H3": 100,
+      "B1": 110,
+      "B6": 90,
+      "C3": 90,
+      "C4": 40,
+      "B2": 90,
+      "B4": 60
+    },
+    "train": {
+      "C2": 650,
+      "B3": 680,
+      "B1": 560,
+      "B4": 540,
+      "B2": 470,
+      "C3": 710,
+      "C4": 690,
+      "H3": 550,
+      "H1": 610,
+      "B6": 600,
+      "H2": 640,
+      "B5": 650,
+      "C1": 620
+    },
+    "val": {
+      "B3": 80,
+      "B6": 90,
+      "C1": 90,
+      "C4": 100,
+      "B5": 100,
+      "H2": 80,
+      "B4": 90,
+      "C2": 90,
+      "B1": 90,
+      "C3": 60,
+      "H1": 40,
+      "B2": 50,
+      "H3": 70
+    }
+  },
+  "physical_scenes_by_split": {
+    "test": 25,
+    "train": 155,
+    "val": 20
+  },
+  "unique_physical_scenes": 200,
+  "class_scene_counts": {
+    "test": {
+      "B3": 9,
+      "C2": 12,
+      "C1": 11,
+      "H2": 8,
+      "H1": 8,
+      "B5": 15,
+      "H3": 10,
+      "B1": 11,
+      "B6": 9,
+      "C3": 9,
+      "C4": 4,
+      "B2": 9,
+      "B4": 6
+    },
+    "train": {
+      "C2": 65,
+      "B3": 68,
+      "B1": 56,
+      "B4": 54,
+      "B2": 47,
+      "C3": 71,
+      "C4": 69,
+      "H3": 55,
+      "H1": 61,
+      "B6": 60,
+      "H2": 64,
+      "B5": 65,
+      "C1": 62
+    },
+    "val": {
+      "B3": 8,
+      "B6": 9,
+      "C1": 9,
+      "C4": 10,
+      "B5": 10,
+      "H2": 8,
+      "B4": 9,
+      "C2": 9,
+      "B1": 9,
+      "C3": 6,
+      "H1": 4,
+      "B2": 5,
+      "H3": 7
+    }
+  },
+  "source_png_bytes_identical": 2000,
+  "source_label_checks": 10210,
+  "failures": [],
+  "split_leak_scene_ids": [],
+  "split_leak_mask_hashes": [],
+  "mask_holes": {
+    "instances": 10210,
+    "interior_holes": 0
+  },
+  "unique_segment_label_sets": 200,
+  "own_roundtrip_polygon_iou": {
+    "min": 1.0,
+    "mean": 1.0
+  },
+  "naive_direct_polygon_float64_scale_then_int_truncation_iou_not_training_pipeline": {
+    "min": 0.9415584415584416,
+    "mean": 0.9715387996916972,
+    "p01": 0.9553571428571429
+  },
+  "training_pipeline_evidence": "learning_preprocess.json uses installed float32/resampling/640pipeline, preferred over naive directpolygonprobe"
+}

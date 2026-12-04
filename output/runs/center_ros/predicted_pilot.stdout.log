@@ -1,0 +1,56 @@
+{
+  "manifest_sha256": "19c6b85ee319dd01d964020855cf471c355baa67466142616b86bcfd80bbc12d",
+  "receipts_sha256": "02ca192cb5040bccf98ebedcc0c97eca0275a127ddba2dccbd1d124e230191f3",
+  "replay_sample_receipt_sha256": "fa13498bde299530b612b7a216395c2c24bf0afd29f9f47183cafb70a709892e",
+  "bag_file_sha256": {
+    "replay_smoke_0.db3": "32b6c9978a11e0347413dfbf10c20f0a37f0d8e94af4a4aafa3d02ca1419a0ac"
+  },
+  "dimensions_profile_sha256": "dc5fbb24d3133d42039cfacab3a5eb18ed9ce7ad97465fda0d0ede39c5fe3c58",
+  "dimensions_profile_type": "source_stl",
+  "dimensions_source": "reference/objects/*.stl; source coordinates assumed mm; physical dimensions unverified",
+  "camera_source": "example",
+  "masks": "predicted_C++_yolo_ros_DetectionArray_polygons",
+  "ids": "predicted_13_geometry_classes",
+  "depth": "replay_bag_32FC1_axial_m_ideal_synthetic",
+  "calibration": "replay_CameraInfo_and_timestamped_TF",
+  "matching": "one_to_one_same_class_polygon_mask_IoU>=0.5; applied_after_center_fitting",
+  "counts": {
+    "frames": 3,
+    "ground_truth_instances": 12,
+    "predictions": 3,
+    "predicted_valid_centers": 0,
+    "matched_same_class_mask_iou50": 0,
+    "matched_valid_centers": 0,
+    "unmatched_predictions": 3,
+    "missed_ground_truth_instances": 12
+  },
+  "rejected_all_predictions": {
+    "height_disagrees_with_profile": 3
+  },
+  "rejected_matched_predictions": {},
+  "matched_center_error_mm": {
+    "count": 0,
+    "mean": null,
+    "median": null,
+    "p95": null,
+    "maximum": null
+  },
+  "matched_mask_iou": {
+    "count": 0,
+    "mean": null,
+    "median": null,
+    "p95": null,
+    "maximum": null
+  },
+  "detection_coverage_fraction": 0.0,
+  "valid_center_coverage_fraction": 0.0,
+  "physical_validation": false,
+  "provided_inference_config": {
+    "path": "runs/replay_pilot.yaml",
+    "sha256": "eb0610a1edc0cffe4cb4ab955ade90ee46adf99f11f165ebd0b2084122aae9ea",
+    "onnx_path": "/home/jelly/workspace/robot/runs/train_pilot/weights/best.onnx",
+    "onnx_sha256": "0b2ae5960efd40777e39ca690ebdfb581baa16c27e7b891064d8fb5793fe5e57",
+    "confidence": 0.25,
+    "iou_nms": 0.45
+  }
+}

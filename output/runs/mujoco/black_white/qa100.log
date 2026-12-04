@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "camera_source": "example",
+  "manifest_sha256": "706f6f285b4b15a6bfadad83f182cf970fc31f0f5488680ab189505e7a011516",
+  "renderer_sha256": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "232f928dea1b3a022c5b9375f35de7facda9e3841453f5ebff0dd7f4e386de60",
+    "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522",
+    "mj_backend.py": "8bcd86a9f30da47c9f5dcc6e7a1daa16356e84470669f2d505fd0af2c6961871"
+  },
+  "renderer_runtime": {
+    "numpy": "2.5.5",
+    "opencv": "4.14.0"
+  },
+  "manifest_compatibility": null,
+  "image_size": [
+    1280,
+    720
+  ],
+  "images": 100,
+  "physical_scenes": 50,
+  "appearance_variants_per_scene": 2,
+  "instances": 506,
+  "instances_by_class": {
+    "B3": 40,
+    "C2": 40,
+    "C1": 42,
+    "H2": 42,
+    "H1": 36,
+    "B1": 36,
+    "B4": 36,
+    "B2": 22,
+    "C3": 44,
+    "C4": 44,
+    "H3": 36,
+    "B6": 48,
+    "B5": 40
+  },
+  "images_by_split": {
+    "test": 10,
+    "train": 80,
+    "val": 10
+  },
+  "instances_by_label_design": {
+    "F4": 31,
+    "H5": 33,
+    "F1": 34,
+    "F5": 40,
+    "H1": 34,
+    "N2": 37,
+    "N4": 28,
+    "H4": 40,
+    "N1": 25,
+    "H2": 34,
+    "N3": 26,
+    "N5": 40,
+    "F2": 41,
+    "H3": 24,
+    "F3": 39
+  },
+  "camera_height_observed_m": [
+    0.8645064090120836,
+    1.2438797746903507
+  ],
+  "minimum_polygon_iou": 1.0,
+  "mean_polygon_iou": 1.0,
+  "reproduced_sample_ids": [
+    0,
+    50,
+    99
+  ],
+  "minimum_visible_fraction": 0.9974126778783958,
+  "partially_occluded_instances": 2,
+  "exposure_gain_observed": [
+    0.8635154324348391,
+    1.098492173285771
+  ],
+  "grid_checks": 100,
+  "depth_backprojection_and_pose_checks": 506,
+  "shard_sha256_checks": 5,
+  "contact_sheet_images": 100,
+  "body_material_contract": {
+    "assignment": "independent_per_instance_equal_probability",
+    "illumination": "neutral_base_reflectance_before_lighting_and_exposure",
+    "palette_rgb": {
+      "black": [
+        24,
+        24,
+        24
+      ],
+      "white": [
+        230,
+        230,
+        230
+      ]
+    },
+    "policy": "black_white_v1"
+  },
+  "instances_by_body_color": {
+    "black": 245,
+    "white": 261
+  }
+}

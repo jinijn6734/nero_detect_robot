@@ -1,0 +1,14 @@
+assets:
+- B1
+- B4
+- B6
+- H2
+classes:
+- B
+- C
+- H
+contact_sheet_qa: true
+images: 2
+instances: 8
+passed: true
+support_plane_rejections: 3

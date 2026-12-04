@@ -1,0 +1,8 @@
+names:
+- B
+- C
+- H
+path: /home/jelly/workspace/robot/output/datasets/prepared/live_bw-7f287adb009d587a9d0a/detect
+test: images/test
+train: images/train
+val: images/val

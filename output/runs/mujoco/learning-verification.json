@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "smoke": "runs/mujoco/smoke-verification.json",
+  "selection": "runs/mujoco/weights-selected-16e640.json",
+  "final": "runs/mujoco/final_eval_seed20261203/verification.json",
+  "final_weights_sha256": "fd1ac0312331895a31b5b2cca824d66348addc2cf449ab718c6c9cead0a81bb4",
+  "final_onnx_sha256": "912c0d2830629d0da4f177dd892457715cf053bf89aed979c31b9bf3e295ef61",
+  "independent_test_instances": 43,
+  "independent_test_classes": 13,
+  "independent_test_box_map50": 0.16129266761656422,
+  "independent_test_mask_map50": 0.16599658030511277,
+  "production_confidence": 0.25,
+  "production_nms_iou": 0.45,
+  "gt_valid_center_coverage": 0.09302325581395349,
+  "matched_valid_centers": 4,
+  "conditional_center_error_mm": {
+    "count": 4,
+    "maximum": 0.25500199671264134,
+    "mean": 0.12724930588550065,
+    "median": 0.1131066024179044,
+    "p95": 0.23471798894398124
+  },
+  "protected_prior_artifacts_unchanged": true
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "same-process actual rclpy action exchange; no main server or robot",
+  "requests": 3,
+  "not_ready": 13,
+  "duplicate_object_id_preserved": true,
+  "changed_content_code": 14,
+  "motion_calls": 0,
+  "main_readiness_service_calls": 0,
+  "reason": "main_snapshot_missing_or_expired"
+}

@@ -1,0 +1,17 @@
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:46:54.600 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:46:54.600 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:46:54.601 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312814.830948410] [nero_handoff]: NERO preflight active; motion/gripper/TCP integration NOT_READY; boot=2d2faab072784b4ebd44507d9cb81aab
+[WARN] [1796312815.191597207] [nero_handoff]: same_main_stamp_different_snapshot
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:46:55.195 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:46:55.195 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:46:55.195 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312815.310458301] [nero_handoff]: NERO preflight active; motion/gripper/TCP integration NOT_READY; boot=fcf1276386d741c1af7b4949598bad37
+[ERROR] [1796312815.372517694] [nero_handoff]: durable_state_failed:durable_state_failed_restart_and_reconcile_required:first-submit-storage-error
+{"passed": true, "checks": ["failed_terminal_write_holds_only_changed_terminal", "commit_failure_never_publishes_success", "same_stamp_conflict_clears_cached_stop_and_holds_task", "actual_action_first_save_failure_recheck_and_hold_record"], "scope": "installed runtime storage failure injection and generated snapshot; last case actual same-process action, no main server or actuators"}

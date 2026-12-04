@@ -1,0 +1,5 @@
+[INFO] [1796221071.843423366] [yolo.yolo_node]: Configured 2 plugin(s)
+[INFO] [1796221072.072662743] [yolo.yolo_node]: Activated
+[INFO] [1796221072.110521131] [rosbag2_storage]: Opened database 'output/runs/mujoco/final_eval_seed20261203/replay_test8/replay_test8_0.db3' for READ_ONLY.
+[INFO] [1796221072.998234452] [yolo.yolo_node]: Deactivated
+[INFO] [1796221072.999604017] [yolo.yolo_node]: Cleaned up

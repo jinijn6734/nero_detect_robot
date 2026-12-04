@@ -1,0 +1,439 @@
+scope: ros
+project_root: /home/jelly/workspace/robot
+avsim_root: /home/jelly/workspace/avsim-assignment
+diagnostic_interpreter: /usr/bin/python3
+status_meaning: required software checks only
+ros:
+  interpreter:
+    executable: /usr/bin/python3
+    version: 3.10.12
+    prefix: /usr
+    base_prefix: /usr
+    soabi: cpython-310-x86_64-linux-gnu
+    user_site_enabled: false
+  environment:
+    ROS_DISTRO: humble
+    ROS_VERSION: '2'
+    PYTHONPATH: /home/jelly/workspace/robot/output/colcon/install/pbl_perception/lib/python3.10/site-packages:/home/jelly/workspace/robot/output/colcon/install/pbl_handoff/lib/python3.10/site-packages:/home/jelly/workspace/robot/output/colcon/install/robot1/lib/python3.10/site-packages:/home/jelly/workspace/robot/output/colcon/install/pbl_interfaces/local/lib/python3.10/dist-packages:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_bringup/local/lib/python3.10/dist-packages:/home/jelly/workspace/avsim-assignment/ros2_ws/build/team_07:/home/jelly/workspace/avsim-assignment/ros2_ws/install/team_07/lib/python3.10/site-packages:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_msgs/local/lib/python3.10/dist-packages:/home/jelly/workspace/avsim-assignment/ros2_ws/build/av_sim_bringup:/home/jelly/workspace/avsim-assignment/ros2_ws/install/av_sim_bringup/lib/python3.10/site-packages:/home/jelly/workspace/avsim-assignment/ros2_ws/build/ros_tcp_endpoint:/home/jelly/workspace/avsim-assignment/ros2_ws/install/ros_tcp_endpoint/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages
+    PYTHONHOME: null
+    PYTHONNOUSERSITE: '1'
+    VIRTUAL_ENV: null
+    CONDA_PREFIX: null
+    AMENT_PREFIX_PATH: /home/jelly/workspace/robot/output/colcon/install/pbl_perception:/home/jelly/workspace/robot/output/colcon/install/pbl_handoff:/home/jelly/workspace/robot/output/colcon/install/robot1:/home/jelly/workspace/robot/output/colcon/install/pbl_replay:/home/jelly/workspace/robot/output/colcon/install/pbl_interfaces:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_bringup:/home/jelly/workspace/avsim-assignment/ros2_ws/install/team_07:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_ros:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_onnxruntime_vendor:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_msgs:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_hfhub_vendor:/home/jelly/workspace/avsim-assignment/ros2_ws/install/av_sim_bringup:/home/jelly/workspace/avsim-assignment/ros2_ws/install/ros_tcp_endpoint:/opt/ros/humble
+    LD_LIBRARY_PATH: /home/jelly/workspace/robot/output/colcon/install/pbl_interfaces/lib:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_ros/lib:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_onnxruntime_vendor/lib:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_msgs/lib:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_hfhub_vendor/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib
+  sys_path:
+  - ''
+  - /usr/local/lib/python3.10/dist-packages/cv2
+  - /home/jelly/workspace/robot/output/colcon/install/pbl_perception/lib/python3.10/site-packages
+  - /home/jelly/workspace/robot/output/colcon/install/pbl_handoff/lib/python3.10/site-packages
+  - /home/jelly/workspace/robot/output/colcon/install/robot1/lib/python3.10/site-packages
+  - /home/jelly/workspace/robot/output/colcon/install/pbl_interfaces/local/lib/python3.10/dist-packages
+  - /home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_bringup/local/lib/python3.10/dist-packages
+  - /home/jelly/workspace/avsim-assignment/ros2_ws/build/team_07
+  - /home/jelly/workspace/avsim-assignment/ros2_ws/install/team_07/lib/python3.10/site-packages
+  - /home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_msgs/local/lib/python3.10/dist-packages
+  - /home/jelly/workspace/avsim-assignment/ros2_ws/build/av_sim_bringup
+  - /home/jelly/workspace/avsim-assignment/ros2_ws/install/av_sim_bringup/lib/python3.10/site-packages
+  - /home/jelly/workspace/avsim-assignment/ros2_ws/build/ros_tcp_endpoint
+  - /home/jelly/workspace/avsim-assignment/ros2_ws/install/ros_tcp_endpoint/lib/python3.10/site-packages
+  - /opt/ros/humble/lib/python3.10/site-packages
+  - /opt/ros/humble/local/lib/python3.10/dist-packages
+  - /usr/lib/python310.zip
+  - /usr/lib/python3.10
+  - /usr/lib/python3.10/lib-dynload
+  - /usr/local/lib/python3.10/dist-packages
+  - /usr/lib/python3/dist-packages
+  modules:
+    numpy:
+      ok: true
+      file: /usr/local/lib/python3.10/dist-packages/numpy/__init__.py
+      version: 1.26.4
+    cv2:
+      ok: true
+      file: /usr/local/lib/python3.10/dist-packages/cv2/__init__.py
+      version: 4.11.0
+    scipy:
+      ok: true
+      file: /usr/local/lib/python3.10/dist-packages/scipy/__init__.py
+      version: 1.15.3
+    yaml:
+      ok: true
+      file: /usr/local/lib/python3.10/dist-packages/yaml/__init__.py
+      version: 6.0.4
+    rclpy:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py
+      version: unknown
+    rosbag2_py:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/rosbag2_py/__init__.py
+      version: unknown
+    sensor_msgs.msg:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/sensor_msgs/msg/__init__.py
+      version: unknown
+    geometry_msgs.msg:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/geometry_msgs/msg/__init__.py
+      version: unknown
+    std_msgs.msg:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/std_msgs/msg/__init__.py
+      version: unknown
+    builtin_interfaces.msg:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/builtin_interfaces/msg/__init__.py
+      version: unknown
+    action_msgs.msg:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/action_msgs/msg/__init__.py
+      version: unknown
+    tf2_msgs.msg:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/tf2_msgs/msg/__init__.py
+      version: unknown
+    tf2_ros:
+      ok: true
+      file: /opt/ros/humble/lib/python3.10/site-packages/tf2_ros/__init__.py
+      version: unknown
+    message_filters:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/message_filters/__init__.py
+      version: unknown
+    cv_bridge:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/cv_bridge/__init__.py
+      version: unknown
+    rosidl_runtime_py:
+      ok: true
+      file: /opt/ros/humble/lib/python3.10/site-packages/rosidl_runtime_py/__init__.py
+      version: unknown
+    launch:
+      ok: true
+      file: /opt/ros/humble/lib/python3.10/site-packages/launch/__init__.py
+      version: unknown
+    launch_ros:
+      ok: true
+      file: /opt/ros/humble/lib/python3.10/site-packages/launch_ros/__init__.py
+      version: unknown
+    ament_index_python:
+      ok: true
+      file: /opt/ros/humble/lib/python3.10/site-packages/ament_index_python/__init__.py
+      version: unknown
+    yolo_msgs.msg:
+      ok: true
+      file: /home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_msgs/local/lib/python3.10/dist-packages/yolo_msgs/msg/__init__.py
+      version: unknown
+    pbl_interfaces.msg:
+      ok: true
+      file: /home/jelly/workspace/robot/output/colcon/install/pbl_interfaces/local/lib/python3.10/dist-packages/pbl_interfaces/msg/__init__.py
+      version: unknown
+      expected_prefix: /home/jelly/workspace/robot/output/colcon/install/pbl_interfaces
+      module_in_selected_prefix: true
+    pbl_interfaces.srv:
+      ok: true
+      file: /home/jelly/workspace/robot/output/colcon/install/pbl_interfaces/local/lib/python3.10/dist-packages/pbl_interfaces/srv/__init__.py
+      version: unknown
+      expected_prefix: /home/jelly/workspace/robot/output/colcon/install/pbl_interfaces
+      module_in_selected_prefix: true
+    pbl_interfaces.action:
+      ok: true
+      file: /home/jelly/workspace/robot/output/colcon/install/pbl_interfaces/local/lib/python3.10/dist-packages/pbl_interfaces/action/__init__.py
+      version: unknown
+      expected_prefix: /home/jelly/workspace/robot/output/colcon/install/pbl_interfaces
+      module_in_selected_prefix: true
+    robot1.center:
+      ok: true
+      file: /home/jelly/workspace/robot/output/colcon/install/robot1/lib/python3.10/site-packages/robot1/center.py
+      version: unknown
+      expected_prefix: /home/jelly/workspace/robot/output/colcon/install/robot1
+      module_in_selected_prefix: true
+    robot1.camera_adapter:
+      ok: true
+      file: /home/jelly/workspace/robot/output/colcon/install/robot1/lib/python3.10/site-packages/robot1/camera_adapter.py
+      version: unknown
+      expected_prefix: /home/jelly/workspace/robot/output/colcon/install/robot1
+      module_in_selected_prefix: true
+    robot1.score_centers:
+      ok: true
+      file: /home/jelly/workspace/robot/output/colcon/install/robot1/lib/python3.10/site-packages/robot1/score_centers.py
+      version: unknown
+      expected_prefix: /home/jelly/workspace/robot/output/colcon/install/robot1
+      module_in_selected_prefix: true
+    pbl_perception.node:
+      ok: true
+      file: /home/jelly/workspace/robot/output/colcon/install/pbl_perception/lib/python3.10/site-packages/pbl_perception/node.py
+      version: unknown
+      expected_prefix: /home/jelly/workspace/robot/output/colcon/install/pbl_perception
+      module_in_selected_prefix: true
+    pbl_handoff.node:
+      ok: true
+      file: /home/jelly/workspace/robot/output/colcon/install/pbl_handoff/lib/python3.10/site-packages/pbl_handoff/node.py
+      version: unknown
+      expected_prefix: /home/jelly/workspace/robot/output/colcon/install/pbl_handoff
+      module_in_selected_prefix: true
+    team_07.driver:
+      ok: true
+      file: /home/jelly/workspace/avsim-assignment/ros2_ws/build/team_07/team_07/driver.py
+      version: unknown
+    team_07.record_yolo:
+      ok: true
+      file: /home/jelly/workspace/avsim-assignment/ros2_ws/build/team_07/team_07/record_yolo.py
+      version: unknown
+    team_07.yolo_launch:
+      ok: true
+      file: /home/jelly/workspace/avsim-assignment/ros2_ws/build/team_07/team_07/yolo_launch.py
+      version: unknown
+    av_sim_bringup:
+      ok: true
+      file: /home/jelly/workspace/avsim-assignment/ros2_ws/build/av_sim_bringup/av_sim_bringup/__init__.py
+      version: unknown
+    ros_tcp_endpoint:
+      ok: true
+      file: /home/jelly/workspace/avsim-assignment/ros2_ws/build/ros_tcp_endpoint/ros_tcp_endpoint/__init__.py
+      version: unknown
+    ackermann_msgs.msg:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/ackermann_msgs/msg/__init__.py
+      version: unknown
+    nav_msgs.msg:
+      ok: true
+      file: /opt/ros/humble/local/lib/python3.10/dist-packages/nav_msgs/msg/__init__.py
+      version: unknown
+  packages:
+    robot1:
+      ok: true
+      prefix: /home/jelly/workspace/robot/output/colcon/install/robot1
+      version: 0.1.0
+      expected_source_version: 0.1.0
+      expected_avsim_install: null
+    pbl_interfaces:
+      ok: true
+      prefix: /home/jelly/workspace/robot/output/colcon/install/pbl_interfaces
+      version: 0.4.0
+      expected_source_version: 0.4.0
+      expected_avsim_install: null
+    pbl_perception:
+      ok: true
+      prefix: /home/jelly/workspace/robot/output/colcon/install/pbl_perception
+      version: 0.4.0
+      expected_source_version: 0.4.0
+      expected_avsim_install: null
+    pbl_handoff:
+      ok: true
+      prefix: /home/jelly/workspace/robot/output/colcon/install/pbl_handoff
+      version: 0.4.0
+      expected_source_version: 0.4.0
+      expected_avsim_install: null
+    pbl_replay:
+      ok: true
+      prefix: /home/jelly/workspace/robot/output/colcon/install/pbl_replay
+      version: 0.1.0
+      expected_source_version: 0.1.0
+      expected_avsim_install: null
+    yolo_ros:
+      ok: true
+      prefix: /home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_ros
+      version: 5.0.0
+      expected_source_version: null
+      expected_avsim_install: true
+    yolo_msgs:
+      ok: true
+      prefix: /home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_msgs
+      version: 5.0.0
+      expected_source_version: null
+      expected_avsim_install: true
+    yolo_onnxruntime_vendor:
+      ok: true
+      prefix: /home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_onnxruntime_vendor
+      version: 5.0.0
+      expected_source_version: null
+      expected_avsim_install: true
+    team_07:
+      ok: true
+      prefix: /home/jelly/workspace/avsim-assignment/ros2_ws/install/team_07
+      version: 0.1.0
+      expected_source_version: null
+      expected_avsim_install: true
+    av_sim_bringup:
+      ok: true
+      prefix: /home/jelly/workspace/avsim-assignment/ros2_ws/install/av_sim_bringup
+      version: 0.1.0
+      expected_source_version: null
+      expected_avsim_install: true
+    ros_tcp_endpoint:
+      ok: true
+      prefix: /home/jelly/workspace/avsim-assignment/ros2_ws/install/ros_tcp_endpoint
+      version: 0.7.0
+      expected_source_version: null
+      expected_avsim_install: true
+    rosbag2_storage_default_plugins:
+      ok: true
+      prefix: /opt/ros/humble
+      version: 0.15.17
+      expected_source_version: null
+      expected_avsim_install: null
+  functions:
+    sqlite3_storage:
+      ok: true
+      readers:
+      - my_read_only_test_plugin
+      - my_test_plugin
+      - sqlite3
+      writers:
+      - my_test_plugin
+      - sqlite3
+    generated_cdr:
+      ok: true
+      messages:
+      - Image
+      - ObjectEstimate
+      - ObjectEstimateArray
+      - PickToInspection_Goal
+    cv_bridge_numpy:
+      ok: true
+      shape:
+      - 3
+      - 4
+      - 3
+  native_libraries:
+    rclpy._rclpy_pybind11:
+      path: /opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/_rclpy_pybind11.cpython-310-x86_64-linux-gnu.so
+      ok: true
+      missing: []
+      resolved_libraries: 29
+    cv_bridge.boost.cv_bridge_boost:
+      path: /opt/ros/humble/local/lib/python3.10/dist-packages/cv_bridge/boost/cv_bridge_boost.so
+      ok: true
+      missing: []
+      resolved_libraries: 135
+    check_replay:
+      path: /home/jelly/workspace/robot/output/colcon/install/pbl_replay/lib/pbl_replay/check_replay
+      ok: true
+      missing: []
+      resolved_libraries: 187
+  optional_native_libraries:
+    cuda_provider:
+      path: /home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_onnxruntime_vendor/lib/libonnxruntime_providers_cuda.so
+      inference: NOT_TESTED
+      required: false
+      ok: true
+      missing: []
+      resolved_libraries: 12
+  warnings: []
+  runtime_contract:
+    global_interpreter: true
+    python_3_10: true
+    humble: true
+    ros_2: true
+    no_loaded_virtualenv_modules: true
+  loaded_virtualenv_modules: []
+  optional_physical_camera:
+    required: false
+    hardware: NOT_TESTED
+    pyrealsense2:
+      status: NOT_READY
+      file: null
+      method: module_spec_only
+    realsense2_camera:
+      status: NOT_READY
+      error: '"package ''realsense2_camera'' not found, searching: [''/home/jelly/workspace/robot/output/colcon/install/pbl_perception'',
+        ''/home/jelly/workspace/robot/output/colcon/install/pbl_handoff'', ''/home/jelly/workspace/robot/output/colcon/install/robot1'',
+        ''/home/jelly/workspace/robot/output/colcon/install/pbl_replay'', ''/home/jelly/workspace/robot/output/colcon/install/pbl_interfaces'',
+        ''/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_bringup'', ''/home/jelly/workspace/avsim-assignment/ros2_ws/install/team_07'',
+        ''/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_ros'', ''/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_onnxruntime_vendor'',
+        ''/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_msgs'', ''/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_hfhub_vendor'',
+        ''/home/jelly/workspace/avsim-assignment/ros2_ws/install/av_sim_bringup'',
+        ''/home/jelly/workspace/avsim-assignment/ros2_ws/install/ros_tcp_endpoint'',
+        ''/opt/ros/humble'']"'
+  status: PASS
+  isolated_python_flags: []
+not_tested:
+- DDS between processes/PCs
+- Unity simulation or driving
+- physical camera/robot
+- training
+- CPU/CUDA/TensorRT model inference
+learning:
+  interpreter:
+    executable: /usr/bin/python3
+    version: 3.10.12
+    prefix: /usr
+    base_prefix: /usr
+    soabi: cpython-310-x86_64-linux-gnu
+    user_site_enabled: true
+  environment:
+    ROS_DISTRO: humble
+    ROS_VERSION: '2'
+    PYTHONPATH: null
+    PYTHONHOME: null
+    PYTHONNOUSERSITE: null
+    VIRTUAL_ENV: null
+    CONDA_PREFIX: null
+    AMENT_PREFIX_PATH: /home/jelly/workspace/robot/output/colcon/install/pbl_perception:/home/jelly/workspace/robot/output/colcon/install/pbl_handoff:/home/jelly/workspace/robot/output/colcon/install/robot1:/home/jelly/workspace/robot/output/colcon/install/pbl_replay:/home/jelly/workspace/robot/output/colcon/install/pbl_interfaces:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_bringup:/home/jelly/workspace/avsim-assignment/ros2_ws/install/team_07:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_ros:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_onnxruntime_vendor:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_msgs:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_hfhub_vendor:/home/jelly/workspace/avsim-assignment/ros2_ws/install/av_sim_bringup:/home/jelly/workspace/avsim-assignment/ros2_ws/install/ros_tcp_endpoint:/opt/ros/humble
+    LD_LIBRARY_PATH: /home/jelly/workspace/robot/output/colcon/install/pbl_interfaces/lib:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_ros/lib:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_onnxruntime_vendor/lib:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_msgs/lib:/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_hfhub_vendor/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib
+  sys_path:
+  - ''
+  - /home/jelly/.local/lib/python3.10/site-packages/cv2
+  - /usr/lib/python310.zip
+  - /usr/lib/python3.10
+  - /usr/lib/python3.10/lib-dynload
+  - /home/jelly/.local/lib/python3.10/site-packages
+  - /usr/local/lib/python3.10/dist-packages
+  - /usr/lib/python3/dist-packages
+  modules:
+    ultralytics:
+      ok: true
+      version: 8.4.226
+      file: /home/jelly/.local/lib/python3.10/site-packages
+      method: metadata_only_no_import
+    torch:
+      ok: true
+      file: /home/jelly/.local/lib/python3.10/site-packages/torch/__init__.py
+      version: 2.14.1+cu130
+    torchvision:
+      ok: true
+      file: /home/jelly/.local/lib/python3.10/site-packages/torchvision/__init__.py
+      version: 0.29.2+cu132
+    onnx:
+      ok: true
+      file: /usr/local/lib/python3.10/dist-packages/onnx/__init__.py
+      version: 1.20.1
+    onnxruntime:
+      ok: true
+      file: /usr/local/lib/python3.10/dist-packages/onnxruntime/__init__.py
+      version: 1.23.2
+    cv2:
+      ok: true
+      file: /home/jelly/.local/lib/python3.10/site-packages/cv2/__init__.py
+      version: 5.1.0
+    PIL:
+      ok: true
+      file: /usr/local/lib/python3.10/dist-packages/PIL/__init__.py
+      version: 12.3.0
+    yaml:
+      ok: true
+      file: /usr/local/lib/python3.10/dist-packages/yaml/__init__.py
+      version: 6.0.4
+    scipy:
+      ok: true
+      file: /usr/local/lib/python3.10/dist-packages/scipy/__init__.py
+      version: 1.15.3
+  packages: {}
+  functions: {}
+  native_libraries: {}
+  optional_native_libraries: {}
+  warnings: []
+  status: PASS
+  stderr: "\e[0;93m2026-12-04 17:09:20.755266412 [W:onnxruntime:Default, device_discovery.cc:164\
+    \ DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89\
+    \ ReadFileContents Failed to open file: \"/sys/class/drm/card0/device/vendor\"\
+    \e[m"
+  isolated_python_flags: []
+mujoco:
+  status: NOT_TESTED
+  reason: use --scope all or --require-mujoco
+required_status:
+  ros: PASS
+  learning: PASS
+status: PASS

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "launches": [
+    {
+      "launch": "perception",
+      "started": true,
+      "early_exit": false,
+      "returncode": 0,
+      "traceback": false,
+      "process_died": false,
+      "log": "output/runs/migration/current-perception-launch-final.log"
+    },
+    {
+      "launch": "handoff",
+      "started": true,
+      "early_exit": false,
+      "returncode": 0,
+      "traceback": false,
+      "process_died": false,
+      "log": "output/runs/migration/current-handoff-launch-final.log"
+    }
+  ],
+  "scope": "startup from unrelated CWD; SIGINT sent once to launch parent; no input replay, external server or hardware"
+}

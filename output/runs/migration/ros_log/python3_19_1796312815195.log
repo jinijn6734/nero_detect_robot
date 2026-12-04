@@ -1,0 +1,2 @@
+[INFO] [1796312815.310458301] [nero_handoff]: NERO preflight active; motion/gripper/TCP integration NOT_READY; boot=fcf1276386d741c1af7b4949598bad37
+[ERROR] [1796312815.372517694] [nero_handoff]: durable_state_failed:durable_state_failed_restart_and_reconcile_required:first-submit-storage-error

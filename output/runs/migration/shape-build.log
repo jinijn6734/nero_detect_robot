@@ -1,0 +1,12 @@
+Starting >>> pbl_interfaces
+Starting >>> robot1
+Starting >>> pbl_replay
+Finished <<< pbl_interfaces [0.55s]
+Finished <<< robot1 [1.11s]
+Starting >>> pbl_handoff
+Starting >>> pbl_perception
+Finished <<< pbl_handoff [1.35s]
+Finished <<< pbl_perception [1.43s]
+Finished <<< pbl_replay [19.5s]
+
+Summary: 5 packages finished [19.7s]

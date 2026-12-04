@@ -1,0 +1,93 @@
+{
+  "B1": {
+    "ground_truth": 1,
+    "predictions": 3,
+    "valid_fits": 0,
+    "matched_mask_iou50": 0,
+    "matched_valid_centers": 0
+  },
+  "B2": {
+    "ground_truth": 4,
+    "predictions": 0,
+    "valid_fits": 0,
+    "matched_mask_iou50": 0,
+    "matched_valid_centers": 0
+  },
+  "B3": {
+    "ground_truth": 3,
+    "predictions": 2,
+    "valid_fits": 0,
+    "matched_mask_iou50": 0,
+    "matched_valid_centers": 0
+  },
+  "B4": {
+    "ground_truth": 3,
+    "predictions": 4,
+    "valid_fits": 1,
+    "matched_mask_iou50": 1,
+    "matched_valid_centers": 1
+  },
+  "B5": {
+    "ground_truth": 2,
+    "predictions": 3,
+    "valid_fits": 0,
+    "matched_mask_iou50": 0,
+    "matched_valid_centers": 0
+  },
+  "B6": {
+    "ground_truth": 3,
+    "predictions": 10,
+    "valid_fits": 2,
+    "matched_mask_iou50": 2,
+    "matched_valid_centers": 2
+  },
+  "C1": {
+    "ground_truth": 6,
+    "predictions": 1,
+    "valid_fits": 0,
+    "matched_mask_iou50": 0,
+    "matched_valid_centers": 0
+  },
+  "C2": {
+    "ground_truth": 4,
+    "predictions": 0,
+    "valid_fits": 0,
+    "matched_mask_iou50": 0,
+    "matched_valid_centers": 0
+  },
+  "C3": {
+    "ground_truth": 3,
+    "predictions": 8,
+    "valid_fits": 2,
+    "matched_mask_iou50": 1,
+    "matched_valid_centers": 1
+  },
+  "C4": {
+    "ground_truth": 2,
+    "predictions": 4,
+    "valid_fits": 0,
+    "matched_mask_iou50": 0,
+    "matched_valid_centers": 0
+  },
+  "H1": {
+    "ground_truth": 4,
+    "predictions": 1,
+    "valid_fits": 0,
+    "matched_mask_iou50": 0,
+    "matched_valid_centers": 0
+  },
+  "H2": {
+    "ground_truth": 3,
+    "predictions": 0,
+    "valid_fits": 0,
+    "matched_mask_iou50": 0,
+    "matched_valid_centers": 0
+  },
+  "H3": {
+    "ground_truth": 5,
+    "predictions": 0,
+    "valid_fits": 0,
+    "matched_mask_iou50": 0,
+    "matched_valid_centers": 0
+  }
+}

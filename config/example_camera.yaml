@@ -1,0 +1,43 @@
+schema: 1
+source: example
+model: D435i
+description: Illustrative pinhole camera for the 100-image smoke run. No unit has
+  been measured.
+width: 640
+height: 480
+fps: 30
+fx: 615.0
+fy: 615.0
+cx: 319.5
+cy: 239.5
+K_rect:
+- 615
+- 0
+- 319.5
+- 0
+- 615
+- 239.5
+- 0
+- 0
+- 1
+distortion_model: none
+coeffs:
+- 0
+- 0
+- 0
+- 0
+- 0
+raw_color:
+  width: 640
+  height: 480
+  fx: 615.0
+  fy: 615.0
+  cx: 319.5
+  cy: 239.5
+  distortion_model: none
+  coeffs:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0

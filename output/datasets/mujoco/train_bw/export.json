@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "test": 250,
+    "train": 1550,
+    "val": 200
+  },
+  "instances": 10210,
+  "manifest_sha256": "d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc",
+  "mean_polygon_iou": 1.0,
+  "minimum_polygon_iou": 1.0
+}

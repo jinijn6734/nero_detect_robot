@@ -1,0 +1,9 @@
+checks_passed: 6
+default_action: configured-train
+workspace: /home/jelly/workspace/robot
+spawn_bootstrap_only: true
+sys_path_unchanged: true
+explicit_root_and_export_preserved: true
+foreign_package_rejected: true
+actual_training: false
+

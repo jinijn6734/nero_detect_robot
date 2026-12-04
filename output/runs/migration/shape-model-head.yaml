@@ -1,0 +1,9 @@
+checkpoint_saved: false
+completed_best_exists: false
+initial_asset_classes: 13
+mask_coefficients: 32
+method: actual SegmentationModel constructor and weight transfer used by installed
+  SegmentationTrainer
+optimizer: false
+target_shape_classes: 3
+training: false

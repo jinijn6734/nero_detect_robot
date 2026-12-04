@@ -1,0 +1,15 @@
+$ ros2 launch pbl_handoff handoff.launch.py config:=/home/jelly/workspace/robot/config/handoff.yaml state_path:=/tmp/robot1-ros-integration-6lcczz1v/launch-nero-state.json
+[INFO] [launch]: All log files can be found below /home/jelly/workspace/robot/output/runs/migration/ros_log/2026-12-04-00-47-44-246740-polra-81
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [nero_handoff-1]: process started with pid [82]
+[nero_handoff-1] getifaddrs: Operation not permitted
+[nero_handoff-1] getifaddrs: Operation not permitted
+[nero_handoff-1] getifaddrs: Operation not permitted
+[nero_handoff-1] getifaddrs: Operation not permitted
+[nero_handoff-1] [37;1m2026-12-04 00:47:44.486 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[nero_handoff-1] [37;1m2026-12-04 00:47:44.487 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[nero_handoff-1] [37;1m2026-12-04 00:47:44.487 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[nero_handoff-1] [INFO] [1796312864.727436361] [nero_handoff]: NERO preflight active; motion/gripper/TCP integration NOT_READY; boot=5f7812b1947f494db672c5cf1fbf000b
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [nero_handoff-1]: sending signal 'SIGINT' to process[nero_handoff-1]
+[INFO] [nero_handoff-1]: process has finished cleanly [pid 82]

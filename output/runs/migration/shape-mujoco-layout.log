@@ -1,0 +1,27 @@
+asset_files_loaded: 13
+assets_observed:
+- B1
+- B2
+- B3
+- B4
+- C1
+- C2
+- C3
+- H1
+- H2
+legacy_physical_scenes: 3
+matching_fields:
+- instance_id
+- asset_id
+- class_id
+- class_name
+- T_work_from_object
+- center_world_m
+- center_camera_m
+- center_uv
+- dimensions_m
+- footprint_work_m
+- yaw_rad
+- label_design_id
+- material_rgb
+passed: true

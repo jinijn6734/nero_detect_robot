@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "installed_commands": 4,
+  "source_install_equal": {
+    "render": true,
+    "mj_backend": true,
+    "dataset": true,
+    "qa": true,
+    "export": true,
+    "mount": true,
+    "score_centers": true
+  },
+  "empty_images": 2,
+  "empty_label_bytes": [
+    0,
+    0
+  ],
+  "mount_status": "NOT_READY",
+  "without_limits_acceptance": {
+    "evaluated": false,
+    "passed": null,
+    "limits": null
+  },
+  "first_check_failure": "probe expected passed=true although documented synthetic input intentionally omits acceptance limits; all four installed commands had exited 0",
+  "scope": "installed CLI from unrelated cwd, private synthetic inputs; no hardware or training"
+}

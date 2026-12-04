@@ -1,0 +1,21 @@
+new_or_changed_output_json:
+- output/colcon/build/pbl_interfaces/rosidl_typesupport_introspection_cpp__arguments.json
+- output/colcon/build/pbl_interfaces/rosidl_typesupport_c__arguments.json
+- output/colcon/build/pbl_interfaces/rosidl_typesupport_fastrtps_cpp__arguments.json
+- output/colcon/build/pbl_interfaces/rosidl_generator_py__arguments.json
+- output/colcon/build/pbl_interfaces/rosidl_typesupport_fastrtps_c__arguments.json
+- output/colcon/build/pbl_interfaces/rosidl_adapter__arguments__pbl_interfaces.json
+- output/colcon/build/pbl_interfaces/rosidl_generator_c__arguments.json
+- output/colcon/build/pbl_interfaces/rosidl_typesupport_cpp__arguments.json
+- output/colcon/build/pbl_interfaces/rosidl_generator_cpp__arguments.json
+- output/colcon/build/pbl_interfaces/rosidl_typesupport_introspection_c__arguments.json
+- output/colcon/build/pbl_interfaces/rosidl_generator_rs__arguments.json
+- output/colcon/build/pbl_interfaces/.cmake/api/v1/reply/codemodel-v2-20497aca9bd0fc704d98.json
+- output/colcon/build/pbl_interfaces/.cmake/api/v1/reply/index-2026-12-03T16-56-13-0544.json
+- output/colcon/build/pbl_interfaces/.cmake/api/v1/reply/directory-.-7933119fd3e31fe560ee.json
+- output/colcon/build/pbl_replay/.cmake/api/v1/reply/target-check_replay-ea8baeddbb502c2f718e.json
+- output/colcon/build/pbl_replay/.cmake/api/v1/reply/index-2026-12-03T17-00-03-0248.json
+- output/colcon/build/pbl_replay/.cmake/api/v1/reply/directory-.-f67e2c6bf2554f8234a1.json
+- output/colcon/build/pbl_replay/.cmake/api/v1/reply/codemodel-v2-ff713debe6a4518482f6.json
+protected_hashes_unchanged: 88
+source_json_writer_calls: []

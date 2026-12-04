@@ -1,0 +1,50 @@
+{
+  "appended_only_to_temporary_root": true,
+  "comparison_file": "user-data-legacy-gl-comparison.json",
+  "empty_layout_identity": "camera_transform_and_ideal_depth_mask",
+  "final_empty_mujoco_qa_images": 2,
+  "new_receipt_compatibility": {
+    "current_renderer_sha256": {
+      "mj_backend.py": "5b149765391a1accb5cd5914c6bf2e3cfb5266e965a694e8a3899de76d385f72",
+      "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522",
+      "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+      "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+      "render.py": "3f9bac84ff6639d8b1125bab2a556f656e2330e07506e9fe662c2e065fa76fdd"
+    },
+    "generation_policy_compatibility": {
+      "generation_policy": {
+        "scene_policy": "upright_xy_yaw_unique_classes_v1",
+        "source_sha256": {
+          "sample_keys": "d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb",
+          "seed_for": "ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06"
+        },
+        "version": "robot1-generation-v1"
+      },
+      "kind": "legacy_generation_policy_v1",
+      "stored_manifest_preserved": true
+    },
+    "kind": "supply_scene_boundaries_v1",
+    "legacy_body_material_preserved": true,
+    "legacy_cpu_float32_scalar_fix": false,
+    "positive_unique_scene_bytes_preserved": true,
+    "previous_renderer_sha256": {
+      "mj_backend.py": "8bcd86a9f30da47c9f5dcc6e7a1daa16356e84470669f2d505fd0af2c6961871",
+      "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522",
+      "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+      "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+      "render.py": "232f928dea1b3a022c5b9375f35de7facda9e3841453f5ebff0dd7f4e386de60"
+    },
+    "runtime": {
+      "numpy": "2.5.5",
+      "opencv": "4.14.0"
+    }
+  },
+  "original_archive_difference_cause": "unconfirmed; also observed with before-change renderer",
+  "original_archive_pixel_reproduction": false,
+  "original_images": 3731,
+  "original_manifest_preserved": true,
+  "original_mask_and_metadata_match": true,
+  "original_root_read_only": true,
+  "referenced_old_archives": 2,
+  "source_transition_same_runtime_byte_equality": true
+}

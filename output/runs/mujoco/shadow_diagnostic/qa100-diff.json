@@ -1,0 +1,7 @@
+{
+  "frames": 100,
+  "objects_across_frames": 506,
+  "rgb_changed_images": 90,
+  "depth_and_masks_exact": true,
+  "all_scene_and_object_metadata_except_backend_exact": true
+}

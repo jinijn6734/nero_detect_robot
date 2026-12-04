@@ -1,0 +1,52 @@
+{
+  "model": "runs/d435i_nominal/train_24e640/weights/best.onnx",
+  "weights_sha256": "ef9a795921aedf5cb4c290893dd5c95d17137314252b13a05970ce817d9f186b",
+  "onnx_sha256": "7f3b455799f09d12a7d2c52b54616765c7da878c3bca18a8a5a6a6377b132d89",
+  "sample": "runs/d435i_nominal/yolo/segment/images/val/000000005.png",
+  "sample_sha256": "a620aafb811b04c10411b1152333cc0dec070ea7e5602ffe74c2dca888631240",
+  "classes": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "input_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "output_shapes": [
+    [
+      1,
+      49,
+      8400
+    ],
+    [
+      1,
+      32,
+      160,
+      160
+    ]
+  ],
+  "opset": 12,
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "max_abs_error": [
+    0.0009765625,
+    1.2874603271484375e-05
+  ],
+  "atol": 0.0005,
+  "rtol": 0.0002,
+  "onnxruntime": "1.23.2"
+}

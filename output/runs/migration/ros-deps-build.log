@@ -1,0 +1,22 @@
+Starting >>> pbl_interfaces
+Starting >>> robot1
+Starting >>> pbl_replay
+Finished <<< robot1 [0.93s]
+Finished <<< pbl_interfaces [4.73s]
+Starting >>> pbl_handoff
+Starting >>> pbl_perception
+Finished <<< pbl_handoff [1.25s]
+Finished <<< pbl_perception [1.36s]
+--- stderr: pbl_replay
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+---
+[Processing: pbl_replay]
+Finished <<< pbl_replay [36.1s]
+
+Summary: 5 packages finished [36.4s]
+  1 package had stderr output: pbl_replay

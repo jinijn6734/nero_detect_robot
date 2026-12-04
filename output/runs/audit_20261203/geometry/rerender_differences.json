@@ -1,0 +1,84 @@
+{
+  "samples": [
+    {
+      "id": 0,
+      "same_runtime_repeat_rgb_equal": true,
+      "same_runtime_repeat_depth_equal": true,
+      "same_runtime_repeat_mask_equal": true,
+      "rgb_pixel_changed_count": 49232,
+      "rgb_total_pixels": 921600,
+      "rgb_mae": 0.019182581018518517,
+      "rgb_max_channel_delta": 142.0,
+      "rgb_delta_percentiles": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "depth_different_count": 664152,
+      "depth_max_abs_m": 9.948015213012695e-05,
+      "depth_masked_max_abs_m": 9.948015213012695e-05,
+      "depth_delta_percentiles_m": [
+        1.1920928955078125e-07,
+        1.1920928955078125e-07,
+        4.76837158203125e-07,
+        3.993511199951172e-06
+      ]
+    },
+    {
+      "id": 1000,
+      "same_runtime_repeat_rgb_equal": true,
+      "same_runtime_repeat_depth_equal": true,
+      "same_runtime_repeat_mask_equal": true,
+      "rgb_pixel_changed_count": 48379,
+      "rgb_total_pixels": 921600,
+      "rgb_mae": 0.019719690393518518,
+      "rgb_max_channel_delta": 159.0,
+      "rgb_delta_percentiles": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "depth_different_count": 43583,
+      "depth_max_abs_m": 0.00015616416931152344,
+      "depth_masked_max_abs_m": 0.00015616416931152344,
+      "depth_delta_percentiles_m": [
+        0.0,
+        0.0,
+        3.5762786865234375e-07,
+        2.5033950805664062e-06
+      ]
+    },
+    {
+      "id": 1999,
+      "same_runtime_repeat_rgb_equal": true,
+      "same_runtime_repeat_depth_equal": true,
+      "same_runtime_repeat_mask_equal": true,
+      "rgb_pixel_changed_count": 74638,
+      "rgb_total_pixels": 921600,
+      "rgb_mae": 0.02996780960648148,
+      "rgb_max_channel_delta": 210.0,
+      "rgb_delta_percentiles": [
+        0.0,
+        0.0,
+        1.0,
+        2.0
+      ],
+      "depth_different_count": 69810,
+      "depth_max_abs_m": 0.00014352798461914062,
+      "depth_masked_max_abs_m": 0.00014352798461914062,
+      "depth_delta_percentiles_m": [
+        0.0,
+        1.1920928955078125e-07,
+        3.5762786865234375e-07,
+        3.6954879760742188e-06
+      ]
+    }
+  ],
+  "gl": {
+    "vendor": "Mesa",
+    "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+    "version": "4.5 (Compatibility Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4"
+  }
+}

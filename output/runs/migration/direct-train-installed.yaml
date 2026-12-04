@@ -1,0 +1,7 @@
+source_install_equal: true
+installed_module: /home/jelly/workspace/robot/output/colcon/install/robot1/lib/python3.10/site-packages/robot1/learning.py
+installed_explicit_root_required: true
+workers: 0
+mask_ratio: 1
+training: false
+

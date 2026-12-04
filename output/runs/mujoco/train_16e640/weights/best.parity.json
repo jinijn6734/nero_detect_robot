@@ -1,0 +1,52 @@
+{
+  "model": "runs/mujoco/train_16e640/weights/best.onnx",
+  "weights_sha256": "fd1ac0312331895a31b5b2cca824d66348addc2cf449ab718c6c9cead0a81bb4",
+  "onnx_sha256": "912c0d2830629d0da4f177dd892457715cf053bf89aed979c31b9bf3e295ef61",
+  "sample": "runs/mujoco/yolo/segment/images/val/000000010.png",
+  "sample_sha256": "708d6f2144d2fc8ad5523c278922711f6839621125d27cdc92970149d45607a0",
+  "classes": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "input_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "output_shapes": [
+    [
+      1,
+      49,
+      8400
+    ],
+    [
+      1,
+      32,
+      160,
+      160
+    ]
+  ],
+  "opset": 12,
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "max_abs_error": [
+    0.000335693359375,
+    9.5367431640625e-06
+  ],
+  "atol": 0.0005,
+  "rtol": 0.0002,
+  "onnxruntime": "1.23.2"
+}

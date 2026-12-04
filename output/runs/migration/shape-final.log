@@ -1,0 +1,16 @@
+assets_missing:
+- B5
+- C4
+- H1
+assets_observed: 10
+full_three_shape_qa: true
+legacy_rejection_before_pending_cleanup: true
+passed: true
+source_sha256:
+  src/robot1/robot1/assets.py: eee12be8b03564f944fef165544a852b14823aa379af94930f687b4b8e539c69
+  src/robot1/robot1/dataset.py: c6f2cd36926f83d562fa2f1de2b8ce4995a0e53ad4436951dde28705287f7abb
+  src/robot1/robot1/export.py: 54b5ff60e544de16a56f8d3b63fcea1c9212d00bdd505dfc1ab34f2e41aa5db8
+  src/robot1/robot1/mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+  src/robot1/robot1/qa.py: e658fc9910c26500fd2e866e694e040e767add4e32997fdba627a45fec18de4d
+  src/robot1/robot1/render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+syntax_modules: 6

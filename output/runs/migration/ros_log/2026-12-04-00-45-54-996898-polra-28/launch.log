@@ -1,0 +1,9 @@
+1796312754.9982336 [INFO] [launch]: All log files can be found below /home/jelly/workspace/robot/output/runs/migration/ros_log/2026-12-04-00-45-54-996898-polra-28
+1796312754.9984055 [INFO] [launch]: Default logging verbosity is set to INFO
+1796312755.0640216 [INFO] [center_node-1]: process started with pid [29]
+1796312755.0643921 [INFO] [yolo_node-2]: process started with pid [31]
+1796312760.7793803 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796312760.7808020 [INFO] [yolo_node-2]: sending signal 'SIGINT' to process[yolo_node-2]
+1796312760.7812283 [INFO] [center_node-1]: sending signal 'SIGINT' to process[center_node-1]
+1796312760.9095156 [ERROR] [center_node-1]: process has died [pid 29, exit code -2, cmd '/home/jelly/workspace/robot/output/colcon/install/pbl_perception/lib/pbl_perception/center_node --ros-args --params-file /home/jelly/workspace/robot/output/colcon/install/pbl_perception/share/pbl_perception/config/center.yaml --params-file /tmp/robot1-ros-integration-6lcczz1v/launch_params_ch31gghr'].
+1796312760.9101145 [INFO] [yolo_node-2]: process has finished cleanly [pid 31]

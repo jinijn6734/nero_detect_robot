@@ -1,0 +1,219 @@
+---
+header:
+  stamp:
+    sec: 1
+    nanosec: 0
+  frame_id: "camera_color_optical_frame"
+detections: []
+
+---
+header:
+  stamp:
+    sec: 1
+    nanosec: 500000000
+  frame_id: "camera_color_optical_frame"
+detections: []
+
+---
+header:
+  stamp:
+    sec: 2
+    nanosec: 0
+  frame_id: "camera_color_optical_frame"
+detections:
+-
+  class_id: 3
+  class_name: "B4"
+  score: 0.918415
+  id: "0"
+  bbox:
+    center:
+      position:
+        x: 309.917
+        y: 265.763
+      theta: 0.00000
+    size:
+      x: 22.9393
+      y: 20.5516
+  bbox3d:
+    center:
+      position:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+      orientation:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+        w: 1.00000
+    size:
+      x: 0.00000
+      y: 0.00000
+      z: 0.00000
+    frame_id: ""
+  mask:
+    height: 480
+    width: 640
+    data:
+    -
+      x: 298.000
+      y: 255.000
+    -
+      x: 298.000
+      y: 274.000
+    -
+      x: 316.000
+      y: 274.000
+    -
+      x: 319.000
+      y: 271.000
+    -
+      x: 319.000
+      y: 255.000
+  keypoints:
+    data: []
+  keypoints3d:
+    data: []
+    frame_id: ""
+-
+  class_id: 3
+  class_name: "B4"
+  score: 0.375676
+  id: "0"
+  bbox:
+    center:
+      position:
+        x: 247.449
+        y: 297.921
+      theta: 0.00000
+    size:
+      x: 25.2034
+      y: 21.5195
+  bbox3d:
+    center:
+      position:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+      orientation:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+        w: 1.00000
+    size:
+      x: 0.00000
+      y: 0.00000
+      z: 0.00000
+    frame_id: ""
+  mask:
+    height: 480
+    width: 640
+    data:
+    -
+      x: 234.000
+      y: 287.000
+    -
+      x: 234.000
+      y: 307.000
+    -
+      x: 235.000
+      y: 307.000
+    -
+      x: 235.000
+      y: 305.000
+    -
+      x: 236.000
+      y: 304.000
+    -
+      x: 238.000
+      y: 304.000
+    -
+      x: 239.000
+      y: 305.000
+    -
+      x: 239.000
+      y: 306.000
+    -
+      x: 240.000
+      y: 307.000
+    -
+      x: 254.000
+      y: 307.000
+    -
+      x: 258.000
+      y: 303.000
+    -
+      x: 258.000
+      y: 294.000
+    -
+      x: 257.000
+      y: 293.000
+    -
+      x: 257.000
+      y: 291.000
+    -
+      x: 255.000
+      y: 289.000
+    -
+      x: 254.000
+      y: 289.000
+    -
+      x: 252.000
+      y: 287.000
+  keypoints:
+    data: []
+  keypoints3d:
+    data: []
+    frame_id: ""
+-
+  class_id: 1
+  class_name: "B2"
+  score: 0.342918
+  id: "0"
+  bbox:
+    center:
+      position:
+        x: 308.962
+        y: 264.255
+      theta: 0.00000
+    size:
+      x: 19.8133
+      y: 24.8658
+  bbox3d:
+    center:
+      position:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+      orientation:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+        w: 1.00000
+    size:
+      x: 0.00000
+      y: 0.00000
+      z: 0.00000
+    frame_id: ""
+  mask:
+    height: 480
+    width: 640
+    data:
+    -
+      x: 299.000
+      y: 251.000
+    -
+      x: 299.000
+      y: 274.000
+    -
+      x: 317.000
+      y: 274.000
+    -
+      x: 317.000
+      y: 251.000
+  keypoints:
+    data: []
+  keypoints3d:
+    data: []
+    frame_id: ""
+

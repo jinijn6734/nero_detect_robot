@@ -1,0 +1,10 @@
+test_cpu_manifest_compatibility_and_optional_backend_fingerprint (test_mj_backend.MuJoCoSceneTest) ... ok
+test_optical_signs_offcenter_intrinsics_and_half_pixel (test_mj_backend.MuJoCoSceneTest) ... ok
+test_preparation_preserves_cpu_layout_and_appearance_rng (test_mj_backend.MuJoCoSceneTest) ... ok
+test_segmentation_maps_only_geometry_ids (test_mj_backend.MuJoCoSceneTest) ... ok
+test_xml_static_original_meshes_once_scaled_in_metres (test_mj_backend.MuJoCoSceneTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.414s
+
+OK

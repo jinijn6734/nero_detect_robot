@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<stdin>", line 31, in <module>
+  File "/home/jelly/workspace/robot/src/robot1/robot1/dataset.py", line 615, in generate
+    camera = load_camera(args.camera, allow_example=args.allow_example)
+  File "/home/jelly/workspace/robot/src/robot1/robot1/camera.py", line 192, in load_camera
+    return validate_camera(json.loads(Path(path).read_text()), allow_example)
+  File "/usr/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/usr/lib/python3.10/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

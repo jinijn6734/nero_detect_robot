@@ -1,0 +1,7 @@
+fatal: unable to access 'https://github.com/jinijn6734/robot-sha1.git/': Could not resolve host: github.com
+
+2026-12-04 20:16:43 KST resumed check
+Command: GIT_TERMINAL_PROMPT=0 GIT_TRACE_PACKET=1 git -c credential.interactive=false -c http.connectTimeout=10 -c http.lowSpeedLimit=1 -c http.lowSpeedTime=15 ls-remote --symref origin
+Sandbox: exit128 Could not resolve host: github.com
+Approved elevated run: exit0
+Protocol evidence excerpt: object-format=sha256; unborn HEAD symref-target:refs/heads/main

@@ -1,0 +1,132 @@
+{
+  "GL_RENDERER": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "GL_VENDOR": "Mesa",
+  "all_arrays_and_metadata_exactly_equal": true,
+  "caller_gl_initialized": true,
+  "checked_utc": "2026-12-01T16:26:33.717550+00:00",
+  "count_per_run": 6,
+  "dataset_sha256": "04636fa2a821daa80b60bd4734af076fd99d5b9ac02fce6cff971b1e8fce4459",
+  "no_parent_fd_growth_after_subsequent_pool": true,
+  "parent_fd_counts": {
+    "after_gl_warmup": 4,
+    "after_workers_1": 5,
+    "after_workers_3": 5
+  },
+  "passed": true,
+  "pending_archives": {
+    "1": [],
+    "3": []
+  },
+  "progress": [
+    "caller_gl_initialized",
+    "workers_1_completed",
+    "workers_3_completed"
+  ],
+  "renderer_sha256": {
+    "mj_backend.py": "0d504c2013f60623597bff6161d5e21cc020594a59f3a6ad90803031c3fc3b87",
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+  },
+  "resolution": [
+    320,
+    180
+  ],
+  "returncode": 0,
+  "runs": [
+    {
+      "archive_bytes": 1192839,
+      "archive_bytes_per_new_sample": 198806.5,
+      "committed_images": 6,
+      "estimates": {
+        "100000": {
+          "archive_bytes": 19880650000,
+          "seconds": 106038.63459982676
+        },
+        "1000000": {
+          "archive_bytes": 198806500000,
+          "seconds": 1060386.3459982676
+        },
+        "500000": {
+          "archive_bytes": 99403250000,
+          "seconds": 530193.1729991338
+        }
+      },
+      "generated_this_run": 6,
+      "images_per_second": 0.9430525051306476,
+      "manifest_compatibility": null,
+      "manifest_sha256": "acb0bd93c966dae227d50118bebee42ec634db3635137f5cd4223d91f3ddc243",
+      "max_worker_peak_rss_kib": 445468,
+      "renderer_runtime": {
+        "numpy": "2.5.5",
+        "opencv": "4.14.0"
+      },
+      "renderer_sha256": {
+        "mj_backend.py": "0d504c2013f60623597bff6161d5e21cc020594a59f3a6ad90803031c3fc3b87",
+        "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+        "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+        "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+      },
+      "seconds": 6.362318075989606,
+      "shards": 3,
+      "target": 6,
+      "unique_scenes": 3,
+      "workers": 1
+    },
+    {
+      "archive_bytes": 1192839,
+      "archive_bytes_per_new_sample": 198806.5,
+      "committed_images": 6,
+      "estimates": {
+        "100000": {
+          "archive_bytes": 19880650000,
+          "seconds": 52925.13763318615
+        },
+        "1000000": {
+          "archive_bytes": 198806500000,
+          "seconds": 529251.3763318615
+        },
+        "500000": {
+          "archive_bytes": 99403250000,
+          "seconds": 264625.68816593074
+        }
+      },
+      "generated_this_run": 6,
+      "images_per_second": 1.8894613121855364,
+      "manifest_compatibility": null,
+      "manifest_sha256": "acb0bd93c966dae227d50118bebee42ec634db3635137f5cd4223d91f3ddc243",
+      "max_worker_peak_rss_kib": 380576,
+      "renderer_runtime": {
+        "numpy": "2.5.5",
+        "opencv": "4.14.0"
+      },
+      "renderer_sha256": {
+        "mj_backend.py": "0d504c2013f60623597bff6161d5e21cc020594a59f3a6ad90803031c3fc3b87",
+        "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+        "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+        "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+      },
+      "seconds": 3.1755082579911686,
+      "shards": 3,
+      "target": 6,
+      "unique_scenes": 3,
+      "workers": 3
+    }
+  ],
+  "seconds": 11.715595276007662,
+  "shard_size": 2,
+  "subprocess_command": [
+    "/home/jelly/workspace/robot/.venv-mujoco/bin/python",
+    "-m",
+    "scripts.check_mujoco_processes",
+    "--fixture-root",
+    "/tmp/robot1-mujoco-processes-aid8ognp"
+  ],
+  "timed_out": false,
+  "timeout_seconds": 40.0,
+  "variants": 2,
+  "workers": [
+    1,
+    3
+  ]
+}

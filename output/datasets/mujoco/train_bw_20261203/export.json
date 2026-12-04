@@ -1,0 +1,73 @@
+{
+  "complete_class_coverage_by_split": true,
+  "counts": {
+    "test": 410,
+    "train": 2951,
+    "val": 370
+  },
+  "instances": 18935,
+  "instances_by_class_by_split": {
+    "test": {
+      "B1": 220,
+      "B2": 140,
+      "B3": 150,
+      "B4": 110,
+      "B5": 190,
+      "B6": 110,
+      "C1": 170,
+      "C2": 170,
+      "C3": 180,
+      "C4": 120,
+      "H1": 170,
+      "H2": 140,
+      "H3": 150
+    },
+    "train": {
+      "B1": 1140,
+      "B2": 1091,
+      "B3": 1101,
+      "B4": 1160,
+      "B5": 1190,
+      "B6": 1091,
+      "C1": 1100,
+      "C2": 1241,
+      "C3": 1270,
+      "C4": 1300,
+      "H1": 1070,
+      "H2": 1150,
+      "H3": 1131
+    },
+    "val": {
+      "B1": 180,
+      "B2": 130,
+      "B3": 110,
+      "B4": 140,
+      "B5": 150,
+      "B6": 130,
+      "C1": 160,
+      "C2": 170,
+      "C3": 130,
+      "C4": 150,
+      "H1": 120,
+      "H2": 170,
+      "H3": 140
+    }
+  },
+  "manifest_sha256": "d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc",
+  "mean_polygon_iou": 1.0,
+  "minimum_polygon_iou": 1.0,
+  "missing_classes_by_split": {
+    "test": [],
+    "train": [],
+    "val": []
+  },
+  "require_complete": true,
+  "sample_validation_checks": 3731,
+  "source_sample_range": [
+    0,
+    3731
+  ],
+  "source_shard_sha256_checks": 3731,
+  "source_snapshot_file": "source_snapshot.json",
+  "source_snapshot_sha256": "289fd53e545a82ecf17491a5c770703bf4c882a567139895dcba1e913cc9f050"
+}

@@ -1,0 +1,18 @@
+wrong_workspace_rejected: true
+current_workspace_pass: true
+user_site_disabled: true
+current_prefixes:
+  robot1: /home/jelly/workspace/robot/output/colcon/install/robot1
+  pbl_interfaces: /home/jelly/workspace/robot/output/colcon/install/pbl_interfaces
+  pbl_perception: /home/jelly/workspace/robot/output/colcon/install/pbl_perception
+  pbl_handoff: /home/jelly/workspace/robot/output/colcon/install/pbl_handoff
+  pbl_replay: /home/jelly/workspace/robot/output/colcon/install/pbl_replay
+  yolo_ros: /home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_ros
+  yolo_msgs: /home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_msgs
+  yolo_onnxruntime_vendor: /home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_onnxruntime_vendor
+  team_07: /home/jelly/workspace/avsim-assignment/ros2_ws/install/team_07
+  av_sim_bringup: /home/jelly/workspace/avsim-assignment/ros2_ws/install/av_sim_bringup
+  ros_tcp_endpoint: /home/jelly/workspace/avsim-assignment/ros2_ws/install/ros_tcp_endpoint
+  rosbag2_storage_default_plugins: /opt/ros/humble
+nodes_started: false
+

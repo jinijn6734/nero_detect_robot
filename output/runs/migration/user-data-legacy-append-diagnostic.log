@@ -1,0 +1,20 @@
+{
+  "arrays": {
+    "rgb": {
+      "equal": false,
+      "differing_elements": 85986,
+      "maximum_absolute_difference": 179.0
+    },
+    "depth": {
+      "equal": false,
+      "differing_elements": 664152,
+      "maximum_absolute_difference": 9.948015213012695e-05
+    },
+    "mask": {
+      "equal": true,
+      "differing_elements": 0,
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "metadata_differences": {}
+}

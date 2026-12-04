@@ -1,0 +1,23 @@
+completed_at: 2026-12-04 17:24:30 KST
+default_python: /usr/bin/python3
+direct_file_supported: true
+ros_required_for_training: false
+default_action: configured-train
+workers: 0
+mask_ratio: 1
+actual_training_executed: false
+GUI_F5_executed: false
+CUDA_training_executed: false
+direct_dry_runs: 4
+routing_checks: 6
+source_install_equal: true
+ROS_and_learning_dependency_status:
+  ros: PASS
+  learning: PASS
+initial_build_error: global setuptools80.9 + packaging21.3 canonicalize_version mismatch
+final_build_seconds: 30.3
+new_source_files: 0
+new_test_files: 0
+new_vscode_json: 0
+data_weights_unchanged: true
+temporary_directory_removed: true

@@ -1,0 +1,431 @@
+{
+  "scope": "Read-only audit of current source/config/exports and legacy learning artifacts. No training, no production changes, no new testfiles. Fixed0..1999 currentexport audit plus20scene109objectpreprocessingprobe; parent separately audits fixed0..2332source snapshot.",
+  "findings": [
+    {
+      "id": "L1",
+      "severity": "P1 verification gap",
+      "title": "Current black/white source/export has no matching complete QA-to-model-to-ROS evidence",
+      "evidence": [
+        "config/train.yaml:4-7 selects legacy-color train_16e640 checkpoint and current train_bw2000 export",
+        "output/datasets/mujoco/qa100_bw/qa/report.json covers100images/50scenes with manifest706f6f..., not live_bw d4924cd...",
+        "No output/runs/mujoco/train_bw checkpoint/results/ONNX/parity/replay artifacts exist at audit time",
+        "Legacy fixed model independent synthetic maskmAP50=.16599658 and validcentercoverage4/43=.09302326; this is previous color dataset evidence, not black/white performance"
+      ],
+      "action": "After geometry/data corrections, freeze an explicit shard snapshot; run its QA, then small black/white train, heldout per-class evaluation, ONNX parity and ROS replay. Keep large training separately authorized/executed."
+    },
+    {
+      "id": "L2",
+      "severity": "P2 data coverage",
+      "title": "2000images provide only200physicalscenes; evaluation minimum is4independent scenes for someclasses",
+      "evidence": [
+        "10appearancevariants per scene;155train/20val/25test physicalscenes",
+        "valH1=40labels from4scenes; testC4=40labels from4scenes",
+        "all2000frames have4..6objects; no emptyframe, singleobject, sameclassduplicate, >6object examples; all10210objects stickered"
+      ],
+      "action": "Prioritize new physical scenes over more appearances. Report/evaluate by physical scene, and add negative/variablecount/sameclassduplicate/stickerfree conditions if those can occur in the intended robot task. Existing validate() enforces4..6 so broaden that contract deliberately with the sampler.",
+      "references": [
+        "src/robot1/robot1/dataset.py:132-140",
+        "src/robot1/robot1/dataset.py:282",
+        "src/robot1/robot1/render.py:158-160",
+        "config/scene_mujoco.json"
+      ]
+    },
+    {
+      "id": "L3",
+      "severity": "P2 representation limit",
+      "title": "Default training supervision reduces smallobjects to about6..15maskcells across",
+      "evidence": [
+        "Actual installed RandomPerspective+Format(mask_ratio4,overlap_mask=True) probe retains109/109objects on20uniformlyspacedphysicalscenes;29..125foregroundcells perobject",
+        "Objectbbox in160x160maskgrid min5.625x5.625cells, median9.25x8.875cells",
+        "Reconstructed annotation IoU proxy mean.87597360,min.80885781 at mask_ratio4; mean.91842589 at ratio2,mean.95585609 at ratio1"
+      ],
+      "interpretation": "This is a reconstructed raster-annotation fidelity proxy, not a model accuracy metric or an upper bound on achievable IoU. Export own roundtripIoU1 checks original-grid contours only.",
+      "action": "Try explicit mask_ratio1 or2 during the small black/white learning run and compare heldout segmentation/center coverage. Consider calibrated table-ROI cropping or largerinput if finegeometry is important; update image-to-source-grid mapping/ONNX/ROS contract together.",
+      "references": [
+        "config/train.yaml:9",
+        "config/train.yaml:21-24",
+        "src/robot1/robot1/export.py:17-36",
+        "installed ultralytics8.4.208 default.yaml:45-46",
+        "installed ultralytics8.4.208 data/augment.py:2548-2557"
+      ]
+    },
+    {
+      "id": "L4",
+      "severity": "P2 export provenance/concurrency",
+      "title": "Export rescans live source and records no exact source shard content snapshot",
+      "evidence": [
+        "export() scans at export.py:51 but iter_samples() independently scans at dataset.py:398",
+        "export.json only records manifesthash/counts/instances/polygonIoU at export.py:86-87, no shardrange/receiptlist/hash/QA report",
+        "Static train_bw2000 can stay unchanged while live_bw grows under the same manifesthash"
+      ],
+      "action": "Pass one frozen committed shard list into export iteration; store range, receipt/archivehashes and QA report hash. Check exact source snapshot match before training.",
+      "references": [
+        "src/robot1/robot1/export.py:50-68",
+        "src/robot1/robot1/export.py:86-87",
+        "src/robot1/robot1/dataset.py:392-413"
+      ]
+    },
+    {
+      "id": "L5",
+      "severity": "P2 verification scope",
+      "title": "Existing replay checks C++ YOLO inference; center scoring is offline and no semantic acceptance threshold is enforced",
+      "evidence": [
+        "check_replay.cpp:69-84 instantiatesYoloNode and replay node only; CenterNode is not part of that executable",
+        "check_replay.cpp:143-148 succeeds when framesexist, even when prediction/maskcountsarezero",
+        "score_centers.py:142-143 callsestimate offline; result coverage/rejectionstats are reported at193-207 without acceptancegate",
+        "Current legacy operatingpoint36predictions/43GT gives4sameclassmatches,30heightprofile rejections,4/43validcenters"
+      ],
+      "action": "Keep protocol parity separate from task acceptance. Add a replay through pbl_center_node and verify ObjectEstimateArray timestamps/TF/validreasons/coverage; declare perclassrecall/validcentercoverage/error acceptance criteria before calling a model ready.",
+      "references": [
+        "src/pbl_replay/src/check_replay.cpp:66-84",
+        "src/pbl_replay/src/check_replay.cpp:143-148",
+        "src/robot1/robot1/score_centers.py:142-143",
+        "src/robot1/robot1/score_centers.py:193-207"
+      ]
+    }
+  ],
+  "positive_checks": {
+    "class_order": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "H1",
+      "H2",
+      "H3"
+    ],
+    "export_failures": [],
+    "png_bytes_identical_to_source": 2000,
+    "labels_checked": 10210,
+    "original_polygon_iou": {
+      "min": 1.0,
+      "mean": 1.0
+    },
+    "split_leak_scene_ids": [],
+    "split_leak_mask_hashes": [],
+    "source_mask_holes": {
+      "instances": 10210,
+      "interior_holes": 0
+    },
+    "semantics": "Object class comes from geometry; N/H/F stickerdesign is independentappearance. No evidence of classorder/labeltext/colorspace/exportcorruption. Warmstart source20261202 uses same scene-keyed split; earlier pilot source20261201 is independently seeded, as recorded in legacy learning-experiment.json.",
+    "augmentation": "Effective installedUltralytics8.4.208 geometryaugmentation allzero; HSVh=.015,s=.7,v=.4 remains; neutral zero saturation is preserved by RandomHSV lut_sat[0]=0. Albumentations absent. HSV itself does not violate neutral black/white material policy."
+  },
+  "evidence_files": [
+    "export_learning.json",
+    "learning_coverage.json",
+    "learning_preprocess.json"
+  ],
+  "coverage": {
+    "scope": "fixed exported2000 images ids0..1999",
+    "instances_per_split_class": {
+      "train": {
+        "B1": 560,
+        "B2": 470,
+        "B3": 680,
+        "B4": 540,
+        "B5": 650,
+        "B6": 600,
+        "C1": 620,
+        "C2": 650,
+        "C3": 710,
+        "C4": 690,
+        "H1": 610,
+        "H2": 640,
+        "H3": 550
+      },
+      "val": {
+        "B1": 90,
+        "B2": 50,
+        "B3": 80,
+        "B4": 90,
+        "B5": 100,
+        "B6": 90,
+        "C1": 90,
+        "C2": 90,
+        "C3": 60,
+        "C4": 100,
+        "H1": 40,
+        "H2": 80,
+        "H3": 70
+      },
+      "test": {
+        "B1": 110,
+        "B2": 90,
+        "B3": 90,
+        "B4": 60,
+        "B5": 150,
+        "B6": 90,
+        "C1": 110,
+        "C2": 120,
+        "C3": 90,
+        "C4": 40,
+        "H1": 80,
+        "H2": 80,
+        "H3": 100
+      }
+    },
+    "unique_scenes_per_split_class": {
+      "train": {
+        "B1": 56,
+        "B2": 47,
+        "B3": 68,
+        "B4": 54,
+        "B5": 65,
+        "B6": 60,
+        "C1": 62,
+        "C2": 65,
+        "C3": 71,
+        "C4": 69,
+        "H1": 61,
+        "H2": 64,
+        "H3": 55
+      },
+      "val": {
+        "B1": 9,
+        "B2": 5,
+        "B3": 8,
+        "B4": 9,
+        "B5": 10,
+        "B6": 9,
+        "C1": 9,
+        "C2": 9,
+        "C3": 6,
+        "C4": 10,
+        "H1": 4,
+        "H2": 8,
+        "H3": 7
+      },
+      "test": {
+        "B1": 11,
+        "B2": 9,
+        "B3": 9,
+        "B4": 6,
+        "B5": 15,
+        "B6": 9,
+        "C1": 11,
+        "C2": 12,
+        "C3": 9,
+        "C4": 4,
+        "H1": 8,
+        "H2": 8,
+        "H3": 10
+      }
+    },
+    "same_class_multiple_instances_images": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "empty_images": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "objects_per_image": {
+      "5": 550,
+      "4": 620,
+      "6": 830
+    },
+    "sticker_design_counts": {
+      "F4": 683,
+      "H5": 656,
+      "F1": 705,
+      "F5": 705,
+      "H1": 700,
+      "N2": 686,
+      "N4": 685,
+      "H4": 697,
+      "N1": 655,
+      "F2": 679,
+      "N3": 632,
+      "H2": 694,
+      "N5": 671,
+      "F3": 679,
+      "H3": 683
+    },
+    "body_colors": {
+      "black": 5101,
+      "white": 5109
+    }
+  },
+  "preprocessing": {
+    "scope": "20uniformlyspacedphysicalscenes(sample_id0,100,...1900);10210labelinstancescontain10appearancecopies",
+    "method": "Ultralytics8.4.208 resample_segments n1000 + polygon2mask size640x640 downsample_ratio4; NEAREST expansion to original grid for IoU comparison to exact exported polygon; no training/no dataset mutation",
+    "samples": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900,
+      1000,
+      1100,
+      1200,
+      1300,
+      1400,
+      1500,
+      1600,
+      1700,
+      1800,
+      1900
+    ],
+    "instances": 109,
+    "zero_supervision_masks": [],
+    "reconstructed_training_supervision_iou": {
+      "count": 109,
+      "min": 0.8088578088578089,
+      "p05": 0.8339602417747631,
+      "median": 0.8782511210762332,
+      "mean": 0.8759736015385403
+    },
+    "by_class_id": {
+      "2": {
+        "count": 7,
+        "min": 0.844253770150806,
+        "p05": 0.8505254462425841,
+        "median": 0.8737735348713869,
+        "mean": 0.8734091472772593
+      },
+      "7": {
+        "count": 10,
+        "min": 0.8426782798040283,
+        "p05": 0.8522250732783222,
+        "median": 0.885651591410028,
+        "mean": 0.881355775512757
+      },
+      "6": {
+        "count": 11,
+        "min": 0.8088578088578089,
+        "p05": 0.8151606117459775,
+        "median": 0.8466424682395645,
+        "mean": 0.8507046655734303
+      },
+      "11": {
+        "count": 6,
+        "min": 0.8505530078230374,
+        "p05": 0.8532077674623894,
+        "median": 0.8770218773545491,
+        "mean": 0.8746065489170777
+      },
+      "10": {
+        "count": 9,
+        "min": 0.8241206030150754,
+        "p05": 0.8246033661758575,
+        "median": 0.8691494715651736,
+        "mean": 0.8609947295872041
+      },
+      "12": {
+        "count": 7,
+        "min": 0.8652128218602207,
+        "p05": 0.8670665231729747,
+        "median": 0.8766899766899767,
+        "mean": 0.8807676278718974
+      },
+      "4": {
+        "count": 13,
+        "min": 0.8493150684931506,
+        "p05": 0.8510672751871061,
+        "median": 0.8782511210762332,
+        "mean": 0.8780221147763666
+      },
+      "5": {
+        "count": 10,
+        "min": 0.8572166279369997,
+        "p05": 0.8616135588439412,
+        "median": 0.8812275853256992,
+        "mean": 0.8834706570594492
+      },
+      "0": {
+        "count": 8,
+        "min": 0.8423280423280424,
+        "p05": 0.8437585105320955,
+        "median": 0.8559090118615806,
+        "mean": 0.8634429963855016
+      },
+      "3": {
+        "count": 9,
+        "min": 0.8376455368693402,
+        "p05": 0.8484795251566642,
+        "median": 0.8735709482178884,
+        "mean": 0.8769684781334813
+      },
+      "9": {
+        "count": 8,
+        "min": 0.8576262992506647,
+        "p05": 0.8655582297038505,
+        "median": 0.8916679475443732,
+        "mean": 0.8897233313145818
+      },
+      "8": {
+        "count": 10,
+        "min": 0.8772348033373063,
+        "p05": 0.8832107854205721,
+        "median": 0.9017634042752849,
+        "mean": 0.9027738474310475
+      },
+      "1": {
+        "count": 1,
+        "min": 0.8392047436344611,
+        "p05": 0.8392047436344611,
+        "median": 0.8392047436344611,
+        "mean": 0.8392047436344611
+      }
+    },
+    "bbox_extent_in160_supervision_grid": {
+      "min_xy": [
+        5.625,
+        5.625
+      ],
+      "median_xy": [
+        9.25,
+        8.875
+      ],
+      "max_xy": [
+        14.875,
+        14.625
+      ]
+    },
+    "mask_ratio_comparison_same109_objects": {
+      "1": {
+        "count": 109,
+        "mean": 0.9558560860182842,
+        "median": 0.9570167286245354,
+        "min": 0.9359391965255157
+      },
+      "2": {
+        "count": 109,
+        "mean": 0.9184258930029241,
+        "median": 0.9207358619123325,
+        "min": 0.8736627610799796
+      },
+      "4": {
+        "count": 109,
+        "mean": 0.8759736015385404,
+        "median": 0.8782511210762332,
+        "min": 0.8088578088578089
+      }
+    },
+    "actual_affine_and_overlap_format_probe": {
+      "pipeline": "installedUltralytics8.4.208 RandomPerspective(allgeometricargs0,size640)+Format(return_mask=True,mask_ratio4,mask_overlap=True); datasetcoordinatepreparationmirroredwithoutdatasetcaches",
+      "images": 20,
+      "objects_retained": 109,
+      "iou": {
+        "min": 0.8088578088578089,
+        "mean": 0.8759736015385404,
+        "median": 0.8782511210762332
+      },
+      "mask_cell_area_min": 29,
+      "mask_cell_area_max": 125
+    }
+  }
+}

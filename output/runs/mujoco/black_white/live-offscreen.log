@@ -1,0 +1,60 @@
+live PNGs: /home/jelly/workspace/robot/output/datasets/mujoco/live_bw_verified/images (0 already committed)
+MuJoCo 4.0.1 viewer: offscreen
+committed [0, 1)
+saved output/datasets/mujoco/live_bw_verified/images/000000000.png
+displayed sample 0: 193 MuJoCo simulation steps (0.386 s)
+committed [1, 2)
+saved output/datasets/mujoco/live_bw_verified/images/000000001.png
+displayed sample 1: 181 MuJoCo simulation steps (0.362 s)
+committed [2, 3)
+saved output/datasets/mujoco/live_bw_verified/images/000000002.png
+displayed sample 2: 169 MuJoCo simulation steps (0.338 s)
+committed [3, 4)
+saved output/datasets/mujoco/live_bw_verified/images/000000003.png
+displayed sample 3: 164 MuJoCo simulation steps (0.328 s)
+committed [4, 5)
+saved output/datasets/mujoco/live_bw_verified/images/000000004.png
+displayed sample 4: 159 MuJoCo simulation steps (0.318 s)
+committed [5, 6)
+saved output/datasets/mujoco/live_bw_verified/images/000000005.png
+displayed sample 5: 159 MuJoCo simulation steps (0.318 s)
+{
+  "target": 6,
+  "generated_this_run": 6,
+  "committed_images": 6,
+  "manifest_sha256": "3c92c4887e0fdb5c2530fa96fe0bb38b5a89143f62a096ece5d19c9e763f30e9",
+  "renderer_sha256": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "232f928dea1b3a022c5b9375f35de7facda9e3841453f5ebff0dd7f4e386de60",
+    "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522",
+    "mj_backend.py": "8bcd86a9f30da47c9f5dcc6e7a1daa16356e84470669f2d505fd0af2c6961871"
+  },
+  "renderer_runtime": {
+    "numpy": "2.5.5",
+    "opencv": "4.14.0"
+  },
+  "manifest_compatibility": null,
+  "unique_scenes": 3,
+  "workers": 1,
+  "seconds": 11.220945848966949,
+  "images_per_second": 0.5347142817334233,
+  "archive_bytes_per_new_sample": 309505.0,
+  "max_worker_peak_rss_kib": 437700,
+  "shards": 6,
+  "archive_bytes": 1857030,
+  "estimates": {
+    "100000": {
+      "seconds": 187015.76414944915,
+      "archive_bytes": 30950500000
+    },
+    "500000": {
+      "seconds": 935078.8207472457,
+      "archive_bytes": 154752500000
+    },
+    "1000000": {
+      "seconds": 1870157.6414944914,
+      "archive_bytes": 309505000000
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "bytes": 6168355,
+  "instances_by_class": {
+    "B1": 4,
+    "B2": 2,
+    "B3": 8,
+    "B4": 8,
+    "B5": 12,
+    "B6": 10,
+    "C1": 8,
+    "C2": 8,
+    "C3": 8,
+    "C4": 12,
+    "H1": 6,
+    "H2": 12,
+    "H3": 10
+  },
+  "manifest_sha256": "56a03dc44366fa722c54a66421706182ed66649ddd20d1ded1ba501533bf3bf9",
+  "renderer_runtime": {
+    "numpy": "2.5.5",
+    "opencv": "4.14.0"
+  },
+  "renderer_sha256": {
+    "mj_backend.py": "fced9b371a6aef22ce4c141e9dcc7db022e13b2cf00087a4ec3275ce6c7ca8e9",
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+  },
+  "sha256": "fd3cad1a398e5f5fd57c2bbd261bfaffc87b7376a43aee24747ed7d98f54ce69",
+  "start": 20,
+  "stop": 40,
+  "worker_peak_rss_kib": 586760,
+  "worker_seconds": 13.705466562998481
+}

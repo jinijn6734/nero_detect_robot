@@ -1,0 +1,52 @@
+{
+  "model": "runs/train_smoke/weights/best.onnx",
+  "weights_sha256": "3a600e3e34fcb342761af405416535211b0839192064c196a0faff23cf9496bc",
+  "onnx_sha256": "da59a4ead82f1210698b54b072d0e8a46f661f2d85104a74645614651c8497e4",
+  "sample": "runs/yolo/segment/images/val/000000000.png",
+  "sample_sha256": "fed63a0fc2a17142a95889d75b6c5c6d2aa4b709326d58acebea759b4cd56074",
+  "classes": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "input_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "output_shapes": [
+    [
+      1,
+      49,
+      8400
+    ],
+    [
+      1,
+      32,
+      160,
+      160
+    ]
+  ],
+  "opset": 12,
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "max_abs_error": [
+    0.000152587890625,
+    5.21540641784668e-08
+  ],
+  "atol": 0.0005,
+  "rtol": 0.0002,
+  "onnxruntime": "1.23.2"
+}

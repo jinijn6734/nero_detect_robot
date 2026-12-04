@@ -1,0 +1,18 @@
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:43:23.042 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:43:23.043 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:43:23.043 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312603.225066292] [nero_handoff]: NERO preflight active; motion/gripper/TCP integration NOT_READY; boot=547dce3e64ae42d8bc1da11a931816d2
+[WARN] [1796312603.579204900] [nero_handoff]: same_main_stamp_different_snapshot
+Traceback (most recent call last):
+  File "<stdin>", line 57, in <module>
+  File "/home/jelly/workspace/robot/output/colcon/install/pbl_perception/share/pbl_perception/launch/source_perception.launch.py", line 40, in _setup
+    "use_sim_time": ParameterValue(value("use_sim_time"), value_type=bool),
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch_ros/parameter_descriptions.py", line 67, in __init__
+    self.__value = normalize_typed_substitution(value, value_type)
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/utilities/type_utils.py", line 419, in normalize_typed_substitution
+    raise TypeError(f"value='{value}' is not an instance of {data_type}")
+TypeError: value='true' is not an instance of <class 'bool'>

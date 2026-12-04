@@ -1,0 +1,22 @@
+test_all_13_geometries_and_independent_labels (__main__.ContractChecks) ... ok
+test_commit_stays_occupied_and_cannot_be_canceled (__main__.ContractChecks) ... ok
+test_generated_types_and_cdr (__main__.ContractChecks) ... ok
+test_grasp_failure_requires_recheck (__main__.ContractChecks) ... ok
+test_identity_mismatch_is_rejected (__main__.ContractChecks) ... ok
+test_invalid_source_center_and_timeout (__main__.ContractChecks) ... ok
+test_recheck_requires_location_and_all_clearances (__main__.ContractChecks) ... ok
+test_release_requires_both_confirmations_and_fresh_valid_pose (__main__.ContractChecks) ... ok
+test_reservation_rejections (__main__.ContractChecks) ... ok
+test_returned_snapshots_cannot_mutate_machine (__main__.ContractChecks) ... ok
+test_robot_clear_is_separate_from_release (__main__.ContractChecks) ... ok
+test_shortest_deadline_wins_at_boundary (__main__.ContractChecks) ... ok
+test_stop_cancel_in_each_active_stage (__main__.ContractChecks) ... ok
+test_success_identity_evidence_and_unknown_label (__main__.ContractChecks) ... ok
+test_time_cannot_go_backwards_or_be_nonfinite (__main__.ContractChecks) ... ok
+test_timeout_in_each_stage_preserves_evidence_and_lock (__main__.ContractChecks) ... ok
+test_uncertain_id_depth_and_tf_explicit_results (__main__.ContractChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.088s
+
+OK

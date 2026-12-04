@@ -1,0 +1,138 @@
+{
+  "scope": {
+    "dataset": "output/datasets/mujoco/live_bw",
+    "geometry_samples_reproduced": [
+      0,
+      1000,
+      1999
+    ],
+    "coverage_physical_scenes": 200,
+    "coverage_sample_range": [
+      0,
+      1999
+    ],
+    "production_or_dataset_mutations": false,
+    "training_performed": false,
+    "new_test_files_created": false
+  },
+  "confirmed_passes": [
+    "All 13 STL meshes have z_min=0, positive closed-solid signed volume and centered XY volume centroid; geometric centers agree with z_max/2.",
+    "Source work surface is 500x350mm; source full table bounds 500x1200x720mm.",
+    "Archived IDs 0/1000/1999 have exact same mask and metadata on rerender; all 15 objects pass interior backprojection geometry checks.",
+    "Black/white base palette is explicit; 15 sticker images visually match reference PDF IDs and remain separately randomized.",
+    "Static x/y/yaw only and top-down camera are intentional initial-scope conditions."
+  ],
+  "findings": [
+    {
+      "id": "G1",
+      "priority": "P1 readiness",
+      "title": "Physical geometry remains unconfirmed for 11/13 classes",
+      "fact": "STL and assignment dimensions differ in 11 classes; design PDF p2 explicitly documents and authorizes source_stl for small QA. B4 source footprint66x66 versus assignment160x95mm; B5 source76x56 versus210x100mm.",
+      "source": [
+        "config/assignment_dimensions_mm.json",
+        "src/robot1/robot1/render.py:81",
+        "src/robot1/robot1/render.py:128",
+        "assets/reference/IC_PBL_Robot1_Design_20261201.pdf p2"
+      ],
+      "fix": "Measure all actual printed objects and jointly freeze mesh and dimensions profile before large-scale physical-target generation; preserve source originals. Do not blindly scale to assignment table."
+    },
+    {
+      "id": "G2",
+      "priority": "P1 readiness",
+      "title": "Camera and mount are nominal simulation assumptions",
+      "fact": "Current manifest source=example, nominal_rgb_fov, simulation_only_unmeasured; mount_status=simulation_assumption.",
+      "source": [
+        "output/datasets/mujoco/live_bw/manifest.json:53",
+        "config/d435i_nominal_1280x720.json",
+        "config/scene_mujoco.json"
+      ],
+      "fix": "Capture/import actual active RGB calibration plus measured tabletop camera transform, freeze a device-specific new dataset root, then re-run100 QA."
+    },
+    {
+      "id": "G3",
+      "priority": "P2 QA portability",
+      "title": "Saved RGB/depth fail exact rerender equality in current environment",
+      "fact": "All three tested IDs fail RGB/depth equality while masks/metadata match exactly; repeated current-runtime rerenders are exact. Underlying runtime cause is not established.",
+      "evidence": "rerender_differences.json",
+      "source": [
+        "src/robot1/robot1/qa.py:195",
+        "src/robot1/robot1/dataset.py:153",
+        "output/datasets/mujoco/live_bw/manifest.json:134"
+      ],
+      "fix": "Bind GL vendor/renderer/version and full engine build provenance to each dataset; preserve exact same-runtime gate and use explicitly separate bounded cross-runtime geometry/RGB comparison."
+    },
+    {
+      "id": "G4",
+      "priority": "P2 coverage",
+      "title": "Duplicate same-class objects are impossible in a scene",
+      "fact": "Choice uses replace=False;200 checked physical scenes have0 same-class duplicates. Assignment p9 basic set repeats B1,B2,C1,C4,H1; challenge also repeats B3,B4,C3,H3.",
+      "evidence": "coverage_and_depth_axis.json",
+      "source": [
+        "src/robot1/robot1/render.py:159",
+        "src/robot1/robot1/mj_backend.py:164",
+        "assets/reference/IC-PBL_기말팀프로젝트 (1).pdf p9"
+      ],
+      "fix": "Sample instance inventory/batches allowing same geometry multiple times, retain per-instance IDs, and deduplicate mesh asset definitions in MJCF."
+    },
+    {
+      "id": "G5",
+      "priority": "P2 coverage",
+      "title": "Very weak contact/occlusion coverage",
+      "fact": "Circle-based placement rejection causes median minimum per-scene physical edge gap24.31mm for first200 scenes despite configured4mm. Existing100QA has minimum visibility0.99741 and just2/506 tiny partial occlusions.",
+      "evidence": "coverage_and_depth_axis.json",
+      "source": [
+        "src/robot1/robot1/render.py:174",
+        "output/runs/mujoco/black_white/qa100.log"
+      ],
+      "fix": "Keep nonpenetration/stable poses, replace circle final rejection with precise convex footprint distance, add controlled near-contact and image-space occlusion bins on a separate dataset revision."
+    },
+    {
+      "id": "G6",
+      "priority": "P2 domain gap",
+      "title": "Ideal sensor and narrow surface appearance",
+      "fact": "Live manifest has no noisy_depth; RGB has ideal raster edges/no camera blur/no real textures. Lighting is one neutral directional source with exposure gain; sticker always centered and quarter-turn relative yaw.",
+      "source": [
+        "src/robot1/robot1/mj_backend.py:156",
+        "src/robot1/robot1/mj_backend.py:170",
+        "src/robot1/robot1/render.py:194",
+        "src/robot1/robot1/mj_backend.py:128",
+        "src/robot1/robot1/dataset.py:333"
+      ],
+      "fix": "Use a small real RGB-D validation capture to choose bounded RGB blur/noise/material/sticker placement augmentation; keep ideal depth immutable and any sensor-like depth separate."
+    },
+    {
+      "id": "G7",
+      "priority": "P1 before real-camera integration; no synthetic corruption",
+      "title": "Native aligned depth Z is treated as RGB optical Z",
+      "fact": "Official librealsense spatially aligns but copies original native depth samples; adapter only rescales/remaps and downstream fitting deprojects as RGB Z. Captured depth-to-color extrinsics are not consumed by adapter. Actual hardware error is unknown because device extrinsics are not supplied.",
+      "source": [
+        "src/robot1/robot1/camera.py:183",
+        "src/robot1/robot1/camera.py:198",
+        "src/robot1/robot1/camera.py:214",
+        "src/robot1/robot1/camera_adapter.py:55",
+        "src/robot1/robot1/center.py:90"
+      ],
+      "external_primary_source": "https://github.com/realsenseai/librealsense/blob/v2.56.5/src/proc/align.cpp#L84-L105",
+      "external_primary_source_second": "https://github.com/realsenseai/librealsense/blob/v2.56.5/src/proc/sse/sse-align.cpp#L232-L257",
+      "evidence": "coverage_and_depth_axis.json depth_axis_sensitivity_hypothetical",
+      "fix": "Before real integration, deproject native depth, transform to RGB optical coordinates, z-buffer RGB Z on canonical grid, or demonstrate measured bound for an explicit approximate aligned-depth contract. Color-only CameraInfo lacks required native extrinsics."
+    }
+  ],
+  "artifacts": [
+    "geometry_probe.json",
+    "rerender_differences.json",
+    "coverage_and_depth_axis.json",
+    "sticker-contact.png",
+    "sample-000000000.png",
+    "sample-000001000.png",
+    "sample-000001999.png"
+  ],
+  "measurement_method": [
+    "Read and extract all supplied PDFs using libpoppler-glib; render relevant source pages with cairo, originals unchanged.",
+    "Inspect production source with nl -ba and rg; use existing .venv-mujoco and PYTHONPATH=src/robot1 for inline read-only renderer probes.",
+    "Read ZIP archived RGB/depth/mask/JSON directly; invoke make_renderer and render_sample on same manifest/seed; run geometry_check on archived arrays.",
+    "Compute exact disjoint convex footprint vertex-edge distance on variant0 of scene IDs0..199; calculate640-wide object bbox sizes by0.5 scale.",
+    "Query current GL strings from a separate MuJoCo EGL context.",
+    "Inspect pinned official librealsense alignment source; compute analytic hypothetical extrusion/rotation sensitivity without claiming actual device measurement."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "manifest_sha256": "05b30060243a0aa35ecbecf057f9554d838eb7b4ff23832b2caa05f68bd62d9e",
+  "split": "test",
+  "sample_ids": [
+    2,
+    5,
+    12,
+    52,
+    83,
+    86,
+    94,
+    99
+  ],
+  "fps": 2.0,
+  "messages": 32
+}

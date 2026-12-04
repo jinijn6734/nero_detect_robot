@@ -1,0 +1,83 @@
+{
+  "appearance_seed": 1,
+  "backend": {
+    "depth": "Renderer_metric_optical_axial_Z",
+    "engine_version_required": "4.0.1",
+    "gl_backend": "egl",
+    "image_origin": "top_left_pixel_center",
+    "implementation_version": 1,
+    "name": "mujoco",
+    "stickers": "existing_mask_clipped_top_plane_RGB_composite"
+  },
+  "camera_source": "example",
+  "engine_version": "4.0.1",
+  "geometry_checks": [
+    {
+      "checked_interior_pixels": 3462,
+      "fraction_inside_source_body_aabb": 1.0,
+      "geometry_id": "H3",
+      "top_height_error_p95_m": 1.415749431021851e-07,
+      "top_plane_pixels": 3317
+    },
+    {
+      "checked_interior_pixels": 2415,
+      "fraction_inside_source_body_aabb": 1.0,
+      "geometry_id": "B1",
+      "top_height_error_p95_m": 2.606312032860103e-08,
+      "top_plane_pixels": 2294
+    },
+    {
+      "checked_interior_pixels": 3871,
+      "fraction_inside_source_body_aabb": 1.0,
+      "geometry_id": "B4",
+      "top_height_error_p95_m": 2.3843249086219487e-07,
+      "top_plane_pixels": 3389
+    },
+    {
+      "checked_interior_pixels": 2566,
+      "fraction_inside_source_body_aabb": 1.0,
+      "geometry_id": "H2",
+      "top_height_error_p95_m": 2.198060393698853e-07,
+      "top_plane_pixels": 2453
+    },
+    {
+      "checked_interior_pixels": 3264,
+      "fraction_inside_source_body_aabb": 1.0,
+      "geometry_id": "B3",
+      "top_height_error_p95_m": 1.1161959134753374e-08,
+      "top_plane_pixels": 3101
+    }
+  ],
+  "geometry_checks_passed": true,
+  "physical_validation": false,
+  "runtime_rendered": true,
+  "same_engine_silhouette_checks": [
+    {
+      "instance_id": 1,
+      "unoccluded_pixels": 3747,
+      "visible_pixels": 3747
+    },
+    {
+      "instance_id": 2,
+      "unoccluded_pixels": 2686,
+      "visible_pixels": 2686
+    },
+    {
+      "instance_id": 3,
+      "unoccluded_pixels": 4217,
+      "visible_pixels": 4217
+    },
+    {
+      "instance_id": 4,
+      "unoccluded_pixels": 2811,
+      "visible_pixels": 2811
+    },
+    {
+      "instance_id": 5,
+      "unoccluded_pixels": 3591,
+      "visible_pixels": 3591
+    }
+  ],
+  "seed": 0,
+  "xml_written": true
+}

@@ -1,0 +1,4 @@
+usage: - configured-train [-h] --project-root PROJECT_ROOT [--config CONFIG]
+                          [--prepare PREPARE] [--prepare-only] [--dry-run]
+                          [overrides ...]
+- configured-train: error: the following arguments are required: --project-root

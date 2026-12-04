@@ -1,0 +1,95 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/jelly/workspace/robot/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+/home/jelly/workspace/avsim-assignment/.venv-yolo/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+Ultralytics 8.4.208 🚀 Python-3.10.12 torch-2.14.1+cu130 CPU (AMD Ryzen 5 5600 6-Core Processor)
+[34m[1mengine/trainer: [0magnostic_nms=False, amp=False, angle=1.0, augment=False, auto_augment=randaugment, batch=8, bgr=0.0, box=7.5, cache=False, cfg=None, channels_last=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/home/jelly/workspace/robot/runs/mujoco/yolo/segment/data.yaml, degrees=0.0, deterministic=True, device=cpu, dfl=1.5, dgrad=0.5, dis=6.0, distill_model=None, dlam=1.0, dlog=1.0, dnn=False, dropout=0.0, dynamic=False, embed=None, epochs=4, erasing=0.4, exist_ok=False, fliplr=0, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=640, iou=None, kobj=1.0, line_width=None, lr0=0.01, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=runs/train_pilot/weights/best.pt, momentum=0.937, mosaic=0, multi_scale=0.0, name=train_smoke_4e640, nbs=64, nms=None, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=100, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=/home/jelly/workspace/robot/runs/mujoco, quantize=None, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/home/jelly/workspace/robot/runs/mujoco/train_smoke_4e640, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0, seed=20261202, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=segment, tile=False, time=None, tracker=tracktrack.yaml, translate=0, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.0005, workers=0, workspace=None
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+  2                  -1  1      6640  ultralytics.nn.modules.block.C3k2            [32, 64, 1, False, 0.25]      
+  3                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+  4                  -1  1     26080  ultralytics.nn.modules.block.C3k2            [64, 128, 1, False, 0.25]     
+  5                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+  6                  -1  1     87040  ultralytics.nn.modules.block.C3k2            [128, 128, 1, True]           
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+  8                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]           
+  9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5]                 
+ 10                  -1  1    249728  ultralytics.nn.modules.block.C2PSA           [256, 256, 1]                 
+ 11                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 12             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 13                  -1  1    111296  ultralytics.nn.modules.block.C3k2            [384, 128, 1, False]          
+ 14                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 15             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 16                  -1  1     32096  ultralytics.nn.modules.block.C3k2            [256, 64, 1, False]           
+ 17                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+ 18            [-1, 13]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 19                  -1  1     86720  ultralytics.nn.modules.block.C3k2            [192, 128, 1, False]          
+ 20                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+ 21            [-1, 10]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 22                  -1  1    378880  ultralytics.nn.modules.block.C3k2            [384, 256, 1, True]           
+ 23        [16, 19, 22]  1    685975  ultralytics.nn.modules.head.Segment          [13, 32, 64, 16, None, [64, 128, 256]]
+YOLO11n-seg summary: 203 layers, 2,845,143 parameters, 2,845,127 gradients, 9.8 GFLOPs
+
+Transferred 561/561 items from pretrained weights
+Freezing layer 'model.23.dfl.conv.weight'
+[34m[1mtrain: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 3789.3±552.0 MB/s, size: 193.5 KB)
+[K[34m[1mtrain: [0mScanning /home/jelly/workspace/robot/runs/mujoco/yolo/segment/labels/train... 20 images, 0 backgrounds, 0 corrupt: 25% ━━━───────── 20/80 57.9it/s 0.1s<1.0s[K[34m[1mtrain: [0mScanning /home/jelly/workspace/robot/runs/mujoco/yolo/segment/labels/train... 51 images, 0 backgrounds, 0 corrupt: 63% ━━━━━━━╸──── 51/80 120.7it/s 0.2s<0.2s[K[34m[1mtrain: [0mScanning /home/jelly/workspace/robot/runs/mujoco/yolo/segment/labels/train... 80 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 80/80 258.6it/s 0.3s
+[34m[1mtrain: [0mNew cache created: /home/jelly/workspace/robot/runs/mujoco/yolo/segment/labels/train.cache
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 3836.0±301.8 MB/s, size: 182.1 KB)
+[K[34m[1mval: [0mScanning /home/jelly/workspace/robot/runs/mujoco/yolo/segment/labels/val... 10 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 10/10 293.8it/s 0.0s
+[34m[1mval: [0mNew cache created: /home/jelly/workspace/robot/runs/mujoco/yolo/segment/labels/val.cache
+[34m[1moptimizer:[0m 'optimizer=auto' found, ignoring 'lr0=0.01' and determining best 'optimizer' and 'lr0' automatically... 
+[34m[1moptimizer:[0m AdamW(lr=0.000588, momentum=0.9) with parameter groups 90 weight(decay=0.0), 101 weight(decay=0.0005), 100 bias(decay=0.0)
+Using 80 train, 10 val images for fraction=1.0 at imgsz=640
+Using 0 dataloader workers
+Logging results to [1m/home/jelly/workspace/robot/runs/mujoco/train_smoke_4e640[0m
+Starting training for 4 epochs...
+Closing dataloader mosaic
+
+      Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+[K        1/4         0G      2.984       4.64      4.788      2.619          0         39        640: 0% ──────────── 0/10  6.0s[K        1/4         0G      2.789      4.428      4.796      2.777          0         43        640: 10% ━─────────── 1/10 11.4s/it 9.4s<1:43[K        1/4         0G      2.744      4.269      4.793      2.818          0         40        640: 20% ━━────────── 2/10 6.2s/it 12.4s<49.3s[K        1/4         0G      2.755      4.229       4.76      2.835          0         43        640: 30% ━━━╸──────── 3/10 4.6s/it 15.2s<32.0s[K        1/4         0G      2.811        4.2      4.827       2.81          0         35        640: 40% ━━━━╸─────── 4/10 3.5s/it 17.5s<21.0s[K        1/4         0G      2.797      4.111      4.851      2.809          0         37        640: 50% ━━━━━━────── 5/10 3.1s/it 19.9s<15.4s[K        1/4         0G       2.77      4.077      4.825      2.812          0         37        640: 60% ━━━━━━━───── 6/10 2.9s/it 22.5s<11.6s[K        1/4         0G      2.776          4      4.801      2.799          0         42        640: 70% ━━━━━━━━──── 7/10 2.7s/it 24.8s<8.1s[K        1/4         0G      2.767      3.989        4.8      2.789          0         45        640: 80% ━━━━━━━━━╸── 8/10 2.5s/it 27.0s<5.0s[K        1/4         0G      2.737      3.927      4.766      2.771          0         43        640: 90% ━━━━━━━━━━╸─ 9/10 2.4s/it 29.3s<2.4s[K        1/4         0G      2.737      3.927      4.766      2.771          0         43        640: 100% ━━━━━━━━━━━━ 10/10 2.9s/it 29.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 1.3it/s 0.8s
+                   all         10         48    0.00729      0.345      0.057     0.0208    0.00699      0.333     0.0502     0.0238
+
+      Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+[K        2/4         0G      2.627      3.472      4.555      2.788          0         37        640: 0% ──────────── 0/10  2.3s[K        2/4         0G      2.509      3.321       4.49      2.637          0         41        640: 10% ━─────────── 1/10 7.6s/it 4.6s<1:08[K        2/4         0G      2.636      3.508      4.579       2.76          0         41        640: 20% ━━────────── 2/10 4.3s/it 6.7s<34.5s[K        2/4         0G      2.588      3.446      4.591      2.631          0         40        640: 30% ━━━╸──────── 3/10 3.5s/it 9.2s<24.8s[K        2/4         0G      2.567      3.455      4.571       2.63          0         41        640: 40% ━━━━╸─────── 4/10 3.1s/it 11.6s<18.7s[K        2/4         0G       2.59      3.455      4.602      2.603          0         40        640: 50% ━━━━━━────── 5/10 2.8s/it 14.0s<14.2s[K        2/4         0G      2.566      3.414      4.585      2.531          0         40        640: 60% ━━━━━━━───── 6/10 2.5s/it 16.0s<10.1s[K        2/4         0G      2.564      3.397      4.588      2.552          0         43        640: 70% ━━━━━━━━──── 7/10 2.4s/it 18.2s<7.2s[K        2/4         0G      2.554      3.419      4.583      2.583          0         40        640: 80% ━━━━━━━━━╸── 8/10 2.3s/it 20.3s<4.6s[K        2/4         0G      2.544        3.4      4.555      2.531          0         41        640: 90% ━━━━━━━━━━╸─ 9/10 2.3s/it 22.7s<2.3s[K        2/4         0G      2.544        3.4      4.555      2.531          0         41        640: 100% ━━━━━━━━━━━━ 10/10 2.3s/it 22.7s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 1.2it/s 0.8s
+                   all         10         48     0.0108      0.636     0.0729     0.0286       0.01      0.636     0.0729     0.0256
+
+      Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+[K        3/4         0G      2.693      3.549      4.629      2.458          0         40        640: 0% ──────────── 0/10  2.2s[K        3/4         0G       2.63      3.514      4.492      2.446          0         43        640: 10% ━─────────── 1/10 7.0s/it 4.3s<1:03[K        3/4         0G       2.61      3.482      4.474       2.51          0         38        640: 20% ━━────────── 2/10 4.3s/it 6.6s<34.8s[K        3/4         0G      2.582      3.383      4.486      2.453          0         41        640: 30% ━━━╸──────── 3/10 3.5s/it 9.0s<24.7s[K        3/4         0G      2.546      3.346      4.484      2.409          0         42        640: 40% ━━━━╸─────── 4/10 3.1s/it 11.5s<18.6s[K        3/4         0G      2.504      3.369      4.458      2.423          0         38        640: 50% ━━━━━━────── 5/10 2.9s/it 14.0s<14.5s[K        3/4         0G      2.495       3.37      4.463      2.462          0         40        640: 60% ━━━━━━━───── 6/10 2.7s/it 16.4s<11.0s[K        3/4         0G      2.515       3.38       4.47      2.465          0         39        640: 70% ━━━━━━━━──── 7/10 2.7s/it 18.9s<8.0s[K        3/4         0G      2.539      3.394      4.461      2.452          0         41        640: 80% ━━━━━━━━━╸── 8/10 2.6s/it 21.3s<5.1s[K        3/4         0G      2.544      3.393      4.467      2.415          0         42        640: 90% ━━━━━━━━━━╸─ 9/10 2.4s/it 23.4s<2.4s[K        3/4         0G      2.544      3.393      4.467      2.415          0         42        640: 100% ━━━━━━━━━━━━ 10/10 2.3s/it 23.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 1.3it/s 0.8s
+                   all         10         48       0.32      0.267     0.0788     0.0308      0.325      0.278     0.0829     0.0317
+
+      Epoch    GPU_mem   box_loss   seg_loss   cls_loss   dfl_loss   sem_loss  Instances       Size
+[K        4/4         0G      2.404      3.201      4.271      2.243          0         42        640: 0% ──────────── 0/10  2.1s[K        4/4         0G        2.4      3.384      4.293      2.156          0         42        640: 10% ━─────────── 1/10 7.6s/it 4.4s<1:08[K        4/4         0G      2.439      3.356      4.351      2.202          0         41        640: 20% ━━────────── 2/10 4.3s/it 6.5s<34.5s[K        4/4         0G      2.467      3.358      4.346      2.224          0         41        640: 30% ━━━╸──────── 3/10 3.4s/it 8.9s<24.0s[K        4/4         0G      2.528      3.372      4.386      2.231          0         40        640: 40% ━━━━╸─────── 4/10 3.0s/it 11.1s<17.8s[K        4/4         0G      2.528      3.327      4.382      2.264          0         38        640: 50% ━━━━━━────── 5/10 2.8s/it 13.5s<13.9s[K        4/4         0G      2.544      3.333      4.412      2.288          0         36        640: 60% ━━━━━━━───── 6/10 2.7s/it 15.9s<10.6s[K        4/4         0G       2.51      3.298      4.396      2.321          0         39        640: 70% ━━━━━━━━──── 7/10 2.6s/it 18.3s<7.7s[K        4/4         0G      2.501      3.327       4.38      2.336          0         42        640: 80% ━━━━━━━━━╸── 8/10 2.5s/it 20.7s<5.0s[K        4/4         0G      2.474      3.326      4.367      2.313          0         43        640: 90% ━━━━━━━━━━╸─ 9/10 2.5s/it 23.1s<2.5s[K        4/4         0G      2.474      3.326      4.367      2.313          0         43        640: 100% ━━━━━━━━━━━━ 10/10 2.3s/it 23.1s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 1.0it/s 1.0s
+                   all         10         48      0.392     0.0487     0.0827     0.0305      0.492     0.0682     0.0969     0.0342
+
+4 epochs completed in 0.029 hours.
+Optimizer stripped from /home/jelly/workspace/robot/runs/mujoco/train_smoke_4e640/weights/last.pt, 6.0MB
+Optimizer stripped from /home/jelly/workspace/robot/runs/mujoco/train_smoke_4e640/weights/best.pt, 6.0MB
+
+Validating /home/jelly/workspace/robot/runs/mujoco/train_smoke_4e640/weights/best.pt...
+/home/jelly/workspace/avsim-assignment/.venv-yolo/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+Ultralytics 8.4.208 🚀 Python-3.10.12 torch-2.14.1+cu130 CPU (AMD Ryzen 5 5600 6-Core Processor)
+YOLO11n-seg summary (fused): 113 layers, 2,837,103 parameters, 0 gradients, 9.6 GFLOPs
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 1.7it/s 0.6s
+                   all         10         48      0.393      0.049     0.0825     0.0305      0.492     0.0682     0.0966      0.034
+                    B1          2          2          0          0     0.0781     0.0357          0          0     0.0781     0.0244
+                    B3          2          2          0          0     0.0402     0.0186          0          0     0.0402     0.0114
+                    B4          4          4      0.148       0.25      0.117     0.0491       0.17       0.25      0.117     0.0418
+                    B5          6          6          1          0    0.00516    0.00206          1          0     0.0149    0.00304
+                    B6          8          8          0          0     0.0383    0.00878          0          0     0.0578     0.0199
+                    C1          4          4          0          0     0.0495     0.0148          0          0     0.0408    0.00817
+                    C2          4          4          1          0      0.216     0.0748          1          0      0.216      0.141
+                    C3          4          4     0.0969       0.25      0.117     0.0327       0.24        0.5      0.252     0.0556
+                    C4          8          8     0.0776     0.0388     0.0526     0.0305          1          0     0.0526     0.0256
+                    H1          2          2          1          0      0.111     0.0442          1          0      0.111     0.0271
+                    H2          4          4          1          0     0.0817     0.0245          1          0     0.0817     0.0163
+Speed: 0.6ms preprocess, 35.4ms inference, 0.0ms loss, 6.4ms postprocess per image
+Checkpoint: /home/jelly/workspace/robot/runs/mujoco/train_smoke_4e640/weights/best.pt

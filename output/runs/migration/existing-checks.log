@@ -1,0 +1,35 @@
+test_cpu_preserves_device_label_and_never_probes_nvidia (test_benchmark.BenchmarkReportingTest) ... ok
+test_missing_nvidia_tool_is_explicit_for_each_run (test_benchmark.BenchmarkReportingTest) ... ok
+test_mujoco_gl_setting_does_not_claim_a_cpu_or_gpu (test_benchmark.BenchmarkReportingTest) ... ok
+test_query_timeout_preserves_valid_observations_as_partial (test_benchmark.BenchmarkReportingTest) ... ok
+test_sampled_peak_tracks_each_device_without_process_attribution (test_benchmark.BenchmarkReportingTest) ... ok
+test_sampler_process_reports_and_exits_with_a_fixture_command (test_benchmark.BenchmarkReportingTest) ... ok
+test_unsupported_memory_is_unavailable_instead_of_zero (test_benchmark.BenchmarkReportingTest) ... ok
+test_above_table_mount_from_rectified_pixels (test_camera.Calibration) ... ok
+test_modified_brown_map_is_distinct (test_camera.Calibration) ... ok
+test_nonzero_distortion_two_modalities (test_camera.Calibration) ... ok
+test_rectified_grid_uses_valid_raw_pixels (test_camera.Calibration) ... ok
+test_source_and_raw_calibration (test_camera.Calibration) ... ok
+test_ros_pair (test_camera.CameraAdapter) ... ok
+test_partial_top_and_missing_depth (test_center.CenterFitTest) ... ok
+test_projected_rectangle (test_center.CenterFitTest) ... ok
+test_mid_shard_kill_and_resume_with_different_worker_count (test_dataset_recovery.DatasetRecovery) ... ok
+test_exact_rectified_p_and_original_arrays_with_unknown_depth (test_import_camera_info.OfflineCameraInfo) ... ok
+test_json_ros1_and_calibration_yaml_forms (test_import_camera_info.OfflineCameraInfo) ... ok
+test_reject_incompatible_geometry_and_distortion (test_import_camera_info.OfflineCameraInfo) ... ok
+test_reject_missing_identity_attestation_and_ambiguous_sources (test_import_camera_info.OfflineCameraInfo) ... ok
+test_unchanged_zero_distortion_native_k (test_import_camera_info.OfflineCameraInfo) ... ok
+test_imported_metadata_and_ros_unit (test_import_camera_info.OfflineCameraInfoRosAdapter) ... ok
+test_fresh_manifest_fingerprints_source_and_runtime (test_manifest_compatibility.RendererManifestCompatibility) ... ok
+test_only_one_source_pair_and_evidenced_runtime_are_accepted (test_manifest_compatibility.RendererManifestCompatibility) ... ok
+test_real_legacy_append_preserves_manifest_and_records_actual_source (test_manifest_compatibility.RendererManifestCompatibility) ... ok
+test_cpu_manifest_compatibility_and_optional_backend_fingerprint (test_mj_backend.MuJoCoSceneTest) ... ok
+test_optical_signs_offcenter_intrinsics_and_half_pixel (test_mj_backend.MuJoCoSceneTest) ... ok
+test_preparation_preserves_cpu_layout_and_appearance_rng (test_mj_backend.MuJoCoSceneTest) ... ok
+test_segmentation_maps_only_geometry_ids (test_mj_backend.MuJoCoSceneTest) ... ok
+test_xml_static_original_meshes_once_scaled_in_metres (test_mj_backend.MuJoCoSceneTest) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 8.673s
+
+OK

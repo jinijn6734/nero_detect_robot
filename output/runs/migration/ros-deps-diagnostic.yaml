@@ -1,0 +1,64 @@
+missing_ros_python:
+  exit_code: 1
+  status: NOT_READY
+  ros_status: NOT_READY
+  learning_status: NOT_TESTED
+  ros_error: 'FileNotFoundError: [Errno 2] No such file or directory: ''/nonexistent/robot1-python'''
+  output_error: null
+  stderr_traceback: false
+timeout:
+  exit_code: 1
+  status: NOT_READY
+  ros_status: NOT_READY
+  learning_status: NOT_TESTED
+  ros_error: interpreter probe timed out
+  output_error: null
+  stderr_traceback: false
+missing_optional_learning:
+  exit_code: 0
+  status: PASS
+  ros_status: PASS
+  learning_status: NOT_READY
+  ros_error: null
+  output_error: null
+  stderr_traceback: false
+missing_required_learning:
+  exit_code: 1
+  status: NOT_READY
+  ros_status: PASS
+  learning_status: NOT_READY
+  ros_error: null
+  output_error: null
+  stderr_traceback: false
+unsourced_ros:
+  exit_code: 1
+  status: NOT_READY
+  ros_status: NOT_READY
+  learning_status: NOT_TESTED
+  ros_error: null
+  output_error: null
+  stderr_traceback: false
+json_output:
+  exit_code: 1
+  status: NOT_READY
+  ros_status: PASS
+  learning_status: NOT_TESTED
+  ros_error: null
+  output_error: 'ValueError: dependency report output must use .yaml or .yml'
+  stderr_traceback: false
+json_created: false
+global_python_alias:
+  status: PASS
+  runtime_contract:
+    global_interpreter: true
+    python_3_10: true
+    humble: true
+    ros_2: true
+    no_loaded_virtualenv_modules: true
+optional_camera_absent:
+  required: false
+  core_status: PASS
+  sdk_status: NOT_READY
+  ros_driver_status: NOT_READY
+environments_evidence: ros-deps-environments.yaml was executed before the final optional-camera
+  and sqlite3 diagnostic additions; isolated-environment probe logic is unchanged

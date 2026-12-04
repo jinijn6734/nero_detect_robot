@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "images": 11,
+  "empty_images": 3,
+  "instances": 15,
+  "batches": [
+    {
+      "images": [
+        4,
+        3,
+        640,
+        640
+      ],
+      "masks": [
+        4,
+        320,
+        320
+      ],
+      "instances": 5
+    },
+    {
+      "images": [
+        4,
+        3,
+        640,
+        640
+      ],
+      "masks": [
+        4,
+        320,
+        320
+      ],
+      "instances": 8
+    },
+    {
+      "images": [
+        3,
+        3,
+        640,
+        640
+      ],
+      "masks": [
+        3,
+        320,
+        320
+      ],
+      "instances": 2
+    }
+  ],
+  "scope": "actual Ultralytics segmentation dataset and DataLoader only; no model forward, optimizer, training or weight changes"
+}

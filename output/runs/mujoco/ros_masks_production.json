@@ -1,0 +1,97 @@
+{
+  "confidence": 0.25,
+  "frames": 10,
+  "predicted_instances": 4,
+  "nonempty_rasterized_masks": 4,
+  "minimum_score": 0.304155,
+  "per_frame": [
+    {
+      "sample_id": 0,
+      "predictions": [
+        {
+          "class_id": 2,
+          "class_name": "B3",
+          "score": 0.633263,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 7,
+          "rasterized_mask_pixels": 3648
+        }
+      ]
+    },
+    {
+      "sample_id": 1,
+      "predictions": []
+    },
+    {
+      "sample_id": 14,
+      "predictions": [
+        {
+          "class_id": 6,
+          "class_name": "C1",
+          "score": 0.304155,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 6,
+          "rasterized_mask_pixels": 3129
+        }
+      ]
+    },
+    {
+      "sample_id": 15,
+      "predictions": [
+        {
+          "class_id": 2,
+          "class_name": "B3",
+          "score": 0.430281,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 5,
+          "rasterized_mask_pixels": 3479
+        }
+      ]
+    },
+    {
+      "sample_id": 20,
+      "predictions": []
+    },
+    {
+      "sample_id": 21,
+      "predictions": []
+    },
+    {
+      "sample_id": 54,
+      "predictions": []
+    },
+    {
+      "sample_id": 55,
+      "predictions": [
+        {
+          "class_id": 1,
+          "class_name": "B2",
+          "score": 0.485342,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 4,
+          "rasterized_mask_pixels": 3024
+        }
+      ]
+    },
+    {
+      "sample_id": 82,
+      "predictions": []
+    },
+    {
+      "sample_id": 83,
+      "predictions": []
+    }
+  ]
+}

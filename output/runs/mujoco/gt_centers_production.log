@@ -1,0 +1,59 @@
+[INFO] [1796141939.448148700] [rosbag2_storage]: Opened database 'runs/mujoco/replay_test10/replay_test10_0.db3' for READ_ONLY.
+{
+  "manifest_sha256": "19e269f2d4f1374f7cbeee5f76a72b7e99f8023bd89a41dc48b5e5a1410ec675",
+  "receipts_sha256": "294b10b884996814fb64b154bb15704e53a2f65a987047283a4b92e8d18c7ce1",
+  "replay_sample_receipt_sha256": "b746deffe893541f07397b3a01270a05750f7a833fc6ae70d3aff94319894e73",
+  "bag_file_sha256": {
+    "replay_test10_0.db3": "ea5a53dffcecbb14c878b5b6a0b7b3ad1d02ad3da1958ee340201c14821465c8"
+  },
+  "dimensions_profile_sha256": "dc5fbb24d3133d42039cfacab3a5eb18ed9ce7ad97465fda0d0ede39c5fe3c58",
+  "dimensions_profile_type": "source_stl",
+  "dimensions_source": "reference/objects/*.stl; source coordinates assumed mm; physical dimensions unverified",
+  "camera_source": "example",
+  "masks": "predicted_C++_yolo_ros_DetectionArray_polygons",
+  "ids": "predicted_13_geometry_classes",
+  "depth": "replay_bag_32FC1_axial_m_ideal_synthetic",
+  "calibration": "replay_CameraInfo_and_timestamped_TF",
+  "matching": "one_to_one_same_class_polygon_mask_IoU>=0.5; applied_after_center_fitting",
+  "counts": {
+    "frames": 10,
+    "ground_truth_instances": 54,
+    "predictions": 4,
+    "predicted_valid_centers": 0,
+    "matched_same_class_mask_iou50": 0,
+    "matched_valid_centers": 0,
+    "unmatched_predictions": 4,
+    "missed_ground_truth_instances": 54
+  },
+  "rejected_all_predictions": {
+    "height_disagrees_with_profile": 2,
+    "incomplete_or_inconsistent_outline": 1,
+    "outline_disagrees_with_profile": 1
+  },
+  "rejected_matched_predictions": {},
+  "matched_center_error_mm": {
+    "count": 0,
+    "mean": null,
+    "median": null,
+    "p95": null,
+    "maximum": null
+  },
+  "matched_mask_iou": {
+    "count": 0,
+    "mean": null,
+    "median": null,
+    "p95": null,
+    "maximum": null
+  },
+  "detection_coverage_fraction": 0.0,
+  "valid_center_coverage_fraction": 0.0,
+  "physical_validation": false,
+  "provided_inference_config": {
+    "path": "runs/mujoco/replay_production.yaml",
+    "sha256": "5ef9a658f62614df1daafe4448c971933d5fc69edbbbeeedff6bcd55480b6226",
+    "onnx_path": "/home/jelly/workspace/robot/runs/mujoco/train_smoke_4e640/weights/best.onnx",
+    "onnx_sha256": "5b8df3fd6eaad961820277b3bef6932d0c99bf67910b74d48c3716eb5814de1b",
+    "confidence": 0.25,
+    "iou_nms": 0.45
+  }
+}

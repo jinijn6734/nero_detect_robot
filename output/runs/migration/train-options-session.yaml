@@ -1,0 +1,24 @@
+completed_at: 2026-12-04 02:31:56 KST
+settings_source: src/robot1/robot1/learning.py
+settings_line: 8
+settings_count: 87
+upstream_training_validation_options: 86
+initialization_path_options: 1
+classes:
+- B
+- C
+- H
+removed:
+- config/train.yaml
+- output/colcon/install/robot1/share/robot1/config/train.yaml
+checks_passed: 14
+build_seconds: 1.09
+source_install_equal: true
+new_source_files: 0
+new_test_files: 0
+training_executed: false
+original_data_and_weights_unchanged: true
+reviews:
+- 'cooperative_manager: installed duplicate removal adopted'
+- 'critical_manager: no additional required changes'
+temporary_directory_removed: true

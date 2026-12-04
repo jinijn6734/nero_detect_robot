@@ -1,0 +1,131 @@
+# Proposed action: /pbl/robot1/pick_to_inspection
+# A prior accepted reservation is mandatory; every identity must match it.
+string task_id
+string object_instance_id
+string geometry_id
+string geometry_profile
+string input_slot_id
+string reservation_token
+string handling_label "unknown"
+# Upstream observed geometric center in metres, not a grasp/TCP target.
+geometry_msgs/PointStamped object_center
+	std_msgs/Header header
+		builtin_interfaces/Time stamp
+			int32 sec
+			uint32 nanosec
+		string frame_id
+	Point point
+		float64 x
+		float64 y
+		float64 z
+bool identity_confirmed
+bool depth_valid
+bool transform_valid
+float64 timeout_sec
+---
+uint8 SUCCESS=0
+uint8 REJECTED=1
+uint8 ID_UNCERTAIN=2
+uint8 DEPTH_INSUFFICIENT=3
+uint8 TF_MISSING=4
+uint8 GRASP_FAILED=5
+uint8 RESERVATION_DENIED=6
+uint8 INPUT_OCCUPIED=7
+uint8 STOPPED=8
+uint8 CANCELED=9
+uint8 TIMED_OUT=10
+uint8 RECHECK_REQUIRED=11
+uint8 INVALID_CONFIRMATION=12
+uint8 code
+string detail
+pbl_interfaces/HandoffRecord handoff
+	uint8 RESERVED=1
+	uint8 PICKING=2
+	uint8 HELD=3
+	uint8 RELEASED=4
+	uint8 ROBOT_CLEAR=5
+	uint8 COMMITTED=6
+	uint8 NEEDS_RECHECK=7
+	uint8 RECHECKED=8
+	std_msgs/Header header
+		builtin_interfaces/Time stamp
+			int32 sec
+			uint32 nanosec
+		string frame_id
+	string task_id
+	string object_instance_id
+	string geometry_id
+	string geometry_profile
+	string input_slot_id
+	string reservation_token
+	string handling_label "unknown"
+	uint8 state
+	bool object_held
+	bool placed_pose_valid
+	geometry_msgs/PoseStamped placed_pose
+		std_msgs/Header header
+			builtin_interfaces/Time stamp
+				int32 sec
+				uint32 nanosec
+			string frame_id
+		Pose pose
+			Point position
+				float64 x
+				float64 y
+				float64 z
+			Quaternion orientation
+				float64 x 0
+				float64 y 0
+				float64 z 0
+				float64 w 1
+	bool released
+	bool robot_clear
+	bool recheck_required
+	string recheck_evidence
+---
+# Only COMMITTED with released && robot_clear permits downstream work.
+pbl_interfaces/HandoffRecord handoff
+	uint8 RESERVED=1
+	uint8 PICKING=2
+	uint8 HELD=3
+	uint8 RELEASED=4
+	uint8 ROBOT_CLEAR=5
+	uint8 COMMITTED=6
+	uint8 NEEDS_RECHECK=7
+	uint8 RECHECKED=8
+	std_msgs/Header header
+		builtin_interfaces/Time stamp
+			int32 sec
+			uint32 nanosec
+		string frame_id
+	string task_id
+	string object_instance_id
+	string geometry_id
+	string geometry_profile
+	string input_slot_id
+	string reservation_token
+	string handling_label "unknown"
+	uint8 state
+	bool object_held
+	bool placed_pose_valid
+	geometry_msgs/PoseStamped placed_pose
+		std_msgs/Header header
+			builtin_interfaces/Time stamp
+				int32 sec
+				uint32 nanosec
+			string frame_id
+		Pose pose
+			Point position
+				float64 x
+				float64 y
+				float64 z
+			Quaternion orientation
+				float64 x 0
+				float64 y 0
+				float64 z 0
+				float64 w 1
+	bool released
+	bool robot_clear
+	bool recheck_required
+	string recheck_evidence
+string detail

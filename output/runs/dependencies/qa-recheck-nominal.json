@@ -1,0 +1,89 @@
+{
+  "appearance_variants_per_scene": 1,
+  "camera_height_observed_m": [
+    0.8645064090120836,
+    1.2438797746903507
+  ],
+  "camera_source": "example",
+  "contact_sheet_images": 100,
+  "depth_backprojection_and_pose_checks": 515,
+  "exposure_gain_observed": [
+    0.8635154324348391,
+    1.098492173285771
+  ],
+  "grid_checks": 100,
+  "image_size": [
+    1280,
+    720
+  ],
+  "images": 100,
+  "images_by_split": {
+    "test": 10,
+    "train": 81,
+    "val": 9
+  },
+  "instances": 515,
+  "instances_by_class": {
+    "B1": 36,
+    "B2": 31,
+    "B3": 45,
+    "B4": 35,
+    "B5": 38,
+    "B6": 42,
+    "C1": 41,
+    "C2": 44,
+    "C3": 42,
+    "C4": 49,
+    "H1": 36,
+    "H2": 43,
+    "H3": 33
+  },
+  "instances_by_label_design": {
+    "F1": 32,
+    "F2": 42,
+    "F3": 36,
+    "F4": 31,
+    "F5": 36,
+    "H1": 35,
+    "H2": 31,
+    "H3": 25,
+    "H4": 38,
+    "H5": 41,
+    "N1": 34,
+    "N2": 31,
+    "N3": 26,
+    "N4": 44,
+    "N5": 33
+  },
+  "manifest_compatibility": {
+    "current_render_py_sha256": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d",
+    "kind": "cpu_float32_scalar_fix_v1",
+    "previous_render_py_sha256": "f8179dfd1bbe8e8624f22d3f9c2f52f70da902eac10814e923273cd746a687b9",
+    "runtime": {
+      "numpy": "1.21.5",
+      "opencv": "4.5.4"
+    }
+  },
+  "manifest_sha256": "4b737ca982abc76c86b7374c7b93a27fc4a4c7b41a8fc0d1cc6066058b0ac1fb",
+  "mean_polygon_iou": 1.0,
+  "minimum_polygon_iou": 1.0,
+  "minimum_visible_fraction": 0.9974126778783958,
+  "partially_occluded_instances": 1,
+  "passed": true,
+  "physical_scenes": 100,
+  "renderer_runtime": {
+    "numpy": "1.21.5",
+    "opencv": "4.5.4"
+  },
+  "renderer_sha256": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+  },
+  "reproduced_sample_ids": [
+    0,
+    50,
+    99
+  ],
+  "shard_sha256_checks": 4
+}

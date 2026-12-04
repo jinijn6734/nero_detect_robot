@@ -1,0 +1,108 @@
+robot1 robot1-assets
+robot1 robot1-benchmark
+robot1 robot1-camera
+robot1 robot1-camera-adapter
+robot1 robot1-center
+robot1 robot1-compare-ros
+robot1 robot1-dataset
+robot1 robot1-export
+robot1 robot1-import-camera-info
+robot1 robot1-learning
+robot1 robot1-live
+robot1 robot1-mj-backend
+robot1 robot1-mount
+robot1 robot1-qa
+robot1 robot1-replay
+robot1 robot1-score-centers
+pbl_perception center_node
+pbl_perception make_dimensions_profile
+pbl_handoff nero_handoff
+pbl_replay check_replay
+# Contract 0.4: class_id=0/1/2 and geometry_id=B/C/H are shape classes.
+# B1..H3 are simulation asset IDs, never these prediction classes.
+uint32 detection_index
+int32 class_id
+string geometry_id
+string tracking_id
+float64 confidence
+bool valid
+string invalid_reason
+# Coordinates are NaN when invalid. Work surface: z=0, upward +Z.
+geometry_msgs/Point center_work_m
+	float64 x
+	float64 y
+	float64 z
+geometry_msgs/Point center_camera_m
+	float64 x
+	float64 y
+	float64 z
+# RGB-D fitted dimensions above an explicitly verified support plane.
+# B: x is the longer horizontal side. H: x across flats, y across corners.
+# C: x/y are diameter. No size-specific STL prior is selected by class_id.
+geometry_msgs/Vector3 dimensions_m
+	float64 x
+	float64 y
+	float64 z
+string dimensions_source
+# Cylinders have no observable yaw; NaN when unobservable or invalid.
+float64 yaw_rad
+bool yaw_observable
+float64 yaw_period_rad
+float64 outline_resolution_m
+float64 top_height_m
+float64[] support_widths_m
+# Deprecated legacy field; always NaN for the prior-free shape fitter.
+float64 observed_to_prior_area
+float64 observed_to_fit_area
+uint32 top_plane_points
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'dimensions_profile':
+        Retired; nonempty CAD profiles are rejected for B/C/H shape estimation
+        (default: '')
+
+    'calibration_source':
+        Calibration ID/provenance; explicitly label simulation
+
+    'support_plane_verified':
+        Attest the horizontal support plane is verified in work_frame
+        (default: 'false')
+
+    'support_plane_z_m':
+        Verified support Z in metres; never inferred from shape class
+        (default: '0.0')
+
+    'support_plane_source':
+        Support-plane measurement/calibration ID; synthetic_work_surface only for simulation
+        (default: '')
+
+    'center_config':
+        no description given
+        (default: '/home/jelly/workspace/robot/output/colcon/install/pbl_perception/share/pbl_perception/config/center.yaml')
+
+    'camera_profile':
+        Optional measured native RGB/depth profile; starts adapter only
+        (default: '')
+
+    'input_prefix':
+        no description given
+        (default: '/camera/camera')
+
+    'depth_unit_m':
+        Verified native ROS 16UC1 meters/count; required for 16UC1, no guessed default
+        (default: '')
+
+    'yolo_config':
+        Optional existing yolo_node YAML with local ONNX path
+        (default: '')
+
+    'use_sim_time':
+        no description given
+        (default: 'false')
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'config':
+        Absolute path to config/handoff.yaml
+
+    'state_path':
+        Absolute stable NERO state YAML path; same-stem legacy JSON is preserved and imported

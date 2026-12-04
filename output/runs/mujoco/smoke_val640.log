@@ -1,0 +1,31 @@
+/home/jelly/workspace/avsim-assignment/.venv-yolo/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+Ultralytics 8.4.208 🚀 Python-3.10.12 torch-2.14.1+cu130 CPU (AMD Ryzen 5 5600 6-Core Processor)
+YOLO11n-seg summary (fused): 113 layers, 2,837,103 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 2407.1±1527.2 MB/s, size: 188.3 KB)
+[K[34m[1mval: [0mScanning /home/jelly/workspace/robot/runs/mujoco/yolo/segment/labels/val.cache... 10 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 10/10 3.0Mit/s 0.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 10% ━─────────── 1/10 2.3it/s 0.1s<3.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 30% ━━━╸──────── 3/10 5.3it/s 0.3s<1.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 5/10 7.4it/s 0.5s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 70% ━━━━━━━━──── 7/10 8.4it/s 0.6s<0.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 90% ━━━━━━━━━━╸─ 9/10 9.2it/s 0.8s<0.1s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 10/10 10.6it/s 0.9s
+                   all         10         48      0.308     0.0682     0.0855     0.0299      0.308     0.0682     0.0899     0.0283
+                    B1          2          2          0          0      0.051     0.0185          0          0      0.051     0.0117
+                    B3          2          2          0          0     0.0397     0.0172          0          0     0.0397     0.0165
+                    B4          4          4       0.12       0.25       0.21     0.0919      0.118       0.25       0.21     0.0394
+                    B5          6          6          1          0          0          0          1          0          0          0
+                    B6          8          8          0          0     0.0412     0.0111          0          0     0.0899     0.0256
+                    C1          4          4          0          0     0.0817     0.0245          0          0     0.0817     0.0163
+                    C2          4          4          1          0      0.124     0.0441          1          0      0.124     0.0773
+                    C3          4          4      0.269        0.5      0.238     0.0484      0.266        0.5      0.238     0.0742
+                    C4          8          8          0          0     0.0559     0.0334          0          0     0.0559     0.0277
+                    H1          2          2          0          0     0.0995     0.0398          0          0     0.0995     0.0224
+                    H2          4          4          1          0          0          0          1          0          0          0
+Speed: 0.7ms preprocess, 59.5ms inference, 0.0ms loss, 15.4ms postprocess per image
+{
+  "metrics/precision(B)": 0.3081307906992059,
+  "metrics/recall(B)": 0.06818181818181818,
+  "metrics/mAP50(B)": 0.08552035250834408,
+  "metrics/mAP50-95(B)": 0.02990360129908754,
+  "metrics/precision(M)": 0.30760193447839845,
+  "metrics/recall(M)": 0.06818181818181818,
+  "metrics/mAP50(M)": 0.08994902160058542,
+  "metrics/mAP50-95(M)": 0.028287892246524032,
+  "fitness": 0.058191493545611574
+}

@@ -1,0 +1,129 @@
+test_cpu_preserves_device_label_and_never_probes_nvidia (test_benchmark.BenchmarkReportingTest) ... ok
+test_missing_nvidia_tool_is_explicit_for_each_run (test_benchmark.BenchmarkReportingTest) ... ok
+test_mujoco_gl_setting_does_not_claim_a_cpu_or_gpu (test_benchmark.BenchmarkReportingTest) ... ok
+test_query_timeout_preserves_valid_observations_as_partial (test_benchmark.BenchmarkReportingTest) ... ok
+test_sampled_peak_tracks_each_device_without_process_attribution (test_benchmark.BenchmarkReportingTest) ... ok
+test_sampler_process_reports_and_exits_with_a_fixture_command (test_benchmark.BenchmarkReportingTest) ... ok
+test_unsupported_memory_is_unavailable_instead_of_zero (test_benchmark.BenchmarkReportingTest) ... ok
+test_above_table_mount_from_rectified_pixels (test_camera.Calibration) ... ok
+test_modified_brown_map_is_distinct (test_camera.Calibration) ... ok
+test_nonzero_distortion_two_modalities (test_camera.Calibration) ... ok
+test_rectified_grid_uses_valid_raw_pixels (test_camera.Calibration) ... ok
+test_source_and_raw_calibration (test_camera.Calibration) ... ok
+test_ros_pair (test_camera.CameraAdapter) ... ok
+test_partial_top_and_missing_depth (test_center.CenterFitTest) ... ok
+test_projected_rectangle (test_center.CenterFitTest) ... ok
+test_mid_shard_kill_and_resume_with_different_worker_count (test_dataset_recovery.DatasetRecovery) ... ok
+test_exact_rectified_p_and_original_arrays_with_unknown_depth (test_import_camera_info.OfflineCameraInfo) ... ok
+test_json_ros1_and_calibration_yaml_forms (test_import_camera_info.OfflineCameraInfo) ... ok
+test_reject_incompatible_geometry_and_distortion (test_import_camera_info.OfflineCameraInfo) ... ok
+test_reject_missing_identity_attestation_and_ambiguous_sources (test_import_camera_info.OfflineCameraInfo) ... ok
+test_unchanged_zero_distortion_native_k (test_import_camera_info.OfflineCameraInfo) ... ok
+test_imported_metadata_and_ros_unit (test_import_camera_info.OfflineCameraInfoRosAdapter) ... ok
+test_fresh_manifest_fingerprints_source_and_runtime (test_manifest_compatibility.RendererManifestCompatibility) ... ok
+test_only_one_source_pair_and_evidenced_runtime_are_accepted (test_manifest_compatibility.RendererManifestCompatibility) ... ok
+test_real_legacy_append_preserves_manifest_and_records_actual_source (test_manifest_compatibility.RendererManifestCompatibility) ... committed [0, 1)
+{
+  "target": 1,
+  "generated_this_run": 1,
+  "committed_images": 1,
+  "manifest_sha256": "f2bf610257a90a95a382129a95498f20ec3563734a069776f72302284b8f7e54",
+  "renderer_sha256": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+  },
+  "renderer_runtime": {
+    "numpy": "1.21.5",
+    "opencv": "4.5.4"
+  },
+  "manifest_compatibility": {
+    "kind": "cpu_float32_scalar_fix_v1",
+    "previous_render_py_sha256": "f8179dfd1bbe8e8624f22d3f9c2f52f70da902eac10814e923273cd746a687b9",
+    "current_render_py_sha256": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d",
+    "runtime": {
+      "numpy": "1.21.5",
+      "opencv": "4.5.4"
+    }
+  },
+  "unique_scenes": 1,
+  "workers": 1,
+  "seconds": 0.6312414829735644,
+  "images_per_second": 1.5841797901008332,
+  "archive_bytes_per_new_sample": 132091.0,
+  "max_worker_peak_rss_kib": 174660,
+  "shards": 1,
+  "archive_bytes": 132091,
+  "estimates": {
+    "100000": {
+      "seconds": 63124.14829735644,
+      "archive_bytes": 13209100000
+    },
+    "500000": {
+      "seconds": 315620.7414867822,
+      "archive_bytes": 66045500000
+    },
+    "1000000": {
+      "seconds": 631241.4829735644,
+      "archive_bytes": 132091000000
+    }
+  }
+}
+committed [1, 2)
+ok
+test_cpu_manifest_compatibility_and_optional_backend_fingerprint (test_mj_backend.MuJoCoSceneTest) ... ok
+test_optical_signs_offcenter_intrinsics_and_half_pixel (test_mj_backend.MuJoCoSceneTest) ... ok
+test_preparation_preserves_cpu_layout_and_appearance_rng (test_mj_backend.MuJoCoSceneTest) ... ok
+test_segmentation_maps_only_geometry_ids (test_mj_backend.MuJoCoSceneTest) ... ok
+test_xml_static_original_meshes_once_scaled_in_metres (test_mj_backend.MuJoCoSceneTest) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 10.754s
+
+OK
+{
+  "target": 2,
+  "generated_this_run": 1,
+  "committed_images": 2,
+  "manifest_sha256": "f2bf610257a90a95a382129a95498f20ec3563734a069776f72302284b8f7e54",
+  "renderer_sha256": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+  },
+  "renderer_runtime": {
+    "numpy": "1.21.5",
+    "opencv": "4.5.4"
+  },
+  "manifest_compatibility": {
+    "kind": "cpu_float32_scalar_fix_v1",
+    "previous_render_py_sha256": "f8179dfd1bbe8e8624f22d3f9c2f52f70da902eac10814e923273cd746a687b9",
+    "current_render_py_sha256": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d",
+    "runtime": {
+      "numpy": "1.21.5",
+      "opencv": "4.5.4"
+    }
+  },
+  "unique_scenes": 1,
+  "workers": 1,
+  "seconds": 0.4635136830038391,
+  "images_per_second": 2.1574336134359973,
+  "archive_bytes_per_new_sample": 131378.0,
+  "max_worker_peak_rss_kib": 178736,
+  "shards": 2,
+  "archive_bytes": 263469,
+  "estimates": {
+    "100000": {
+      "seconds": 46351.36830038391,
+      "archive_bytes": 13137800000
+    },
+    "500000": {
+      "seconds": 231756.84150191955,
+      "archive_bytes": 65689000000
+    },
+    "1000000": {
+      "seconds": 463513.6830038391,
+      "archive_bytes": 131378000000
+    }
+  }
+}

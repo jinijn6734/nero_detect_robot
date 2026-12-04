@@ -1,0 +1,27 @@
+completed_at: 2026-12-04 02:59:53 KST
+python: /usr/bin/python3
+version: 3.10.12
+ROS: humble
+status: PASS
+python_imports: 35
+ros_package_prefixes: 12
+generated_message_roundtrips: 4
+cv_bridge: true
+sqlite3_plugin: true
+missing_required_native_libraries: 0
+full_build_seconds: 36.4
+final_python_build_seconds: 2.53
+new_source_files: 0
+new_test_files: 0
+global_packages_installed: 0
+avsim_modified: false
+training_modified: false
+data_weights_preserved: true
+hardware_executed: false
+rosdep_check: DB not initialized; existing runtime checked directly
+gpu_inference: NOT_TESTED; NVML probe blocked by OS
+reviews:
+- 'cooperative_manager: stale report keys fixed'
+- 'critical_manager: Python import provenance tied to selected prefix; setuptools
+  declaration reviewed'
+temporary_directory_removed: true

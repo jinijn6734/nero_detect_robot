@@ -1,0 +1,6 @@
+{
+  "NaN": "rejected",
+  "infinity": "rejected",
+  "negative": "rejected",
+  "zero_invalid_background": "accepted"
+}

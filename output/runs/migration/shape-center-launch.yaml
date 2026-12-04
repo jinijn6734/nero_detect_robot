@@ -1,0 +1,15 @@
+checks_passed: 6
+checks:
+- launch typed verified bool, support Z float, sim time bool; no size prior parameter
+- launch rejects dimensions_profile is retired
+- launch rejects verified support plane requires
+- launch rejects finite metres
+- launch rejects must be true or false
+- verified nonzero support shifts center and preserves measured dimensions
+scope: launch parameter resolution without process start; ideal source sample translated
+  in work Z
+previous_check_failure:
+  error: OSError errno30 read-only /home/jelly/.ros/log
+  cause: LaunchContext default ROS log path is outside writable roots
+  correction: Set ROS_LOG_DIR to the single shared task /tmp directory; no permission
+    or global setting change

@@ -1,0 +1,49 @@
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-02 00:17:49.755 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:17:49.755 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:17:49.755 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796138269.771977734] [yolo.yolo_node]: Configured 2 plugin(s)
+[0;93m2026-12-02 00:17:49.788736463 [W:onnxruntime:yolo, device_discovery.cc:285 GetGpuDevices] Failed to detect devices under "/sys/class/drm/card0": device_discovery.cc:94 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+[INFO] [model.cpp:Model:137] Loading model: /home/jelly/workspace/robot/runs/train_pilot/weights/best.onnx (task=segment, requested provider='cpu', device='cpu')
+[INFO] [model.cpp:Model:146] Using 4 threads for the ONNX Runtime session.
+[INFO] [model.cpp:Model:165] Execution provider chain: cpu
+[INFO] [model.cpp:Model:197] Initializing ONNX Runtime session
+[INFO] [model.cpp:Model:241] Creating cpu session for /home/jelly/workspace/robot/runs/train_pilot/weights/best.onnx...
+[INFO] [model.cpp:Model:260] cpu session ready in 0.06 s.
+[INFO] [model.cpp:Model:283] Using execution provider: cpu
+[INFO] [model.cpp:load_class_names:564] Loaded 13 class names from the ONNX metadata.
+[INFO] [model.cpp:Model:458] Model loaded: /home/jelly/workspace/robot/runs/train_pilot/weights/best.onnx (total 0.06 s)
+[INFO] [model.cpp:Model:460]   task=segment  model.type='segment'  provider=cpu  device='cpu' (id=0)  n_threads=4
+[INFO] [model.cpp:Model:465]   provider chain (requested 'cpu'): cpu
+[INFO] [model.cpp:Model:467]   tensorrt: fp16=on  engine_cache=on (built on first inference)
+[INFO] [model.cpp:Model:472]   qnn: htp_performance_mode='burst'  context_cache=on
+[INFO] [model.cpp:Model:475]   cuda_graph=off
+[INFO] [model.cpp:Model:476]   input: name='images' shape=[1, 3, 640, 640] dtype=float32  channel_order=rgb  batch=1  image=640x640
+[INFO] [model.cpp:Model:498]   output[0]: name='output0' shape=[1, 49, 8400] dtype=float32
+[INFO] [model.cpp:Model:498]   output[1]: name='output1' shape=[1, 32, 160, 160] dtype=float32
+[INFO] [model.cpp:Model:504]   onnxruntime=1.28.0  classes=13 (ONNX metadata)
+[INFO] [model.cpp:Model:521]   metadata: end2end=False
+[INFO] [model.cpp:Model:521]   metadata: description=Ultralytics YOLO11n-seg model trained on /home/jelly/workspace/robot/runs/yolo/segment/data.yaml
+[INFO] [model.cpp:Model:521]   metadata: channels=3
+[INFO] [model.cpp:Model:521]   metadata: author=Ultralytics
+[INFO] [model.cpp:Model:521]   metadata: docs=https://docs.ultralytics.com
+[INFO] [model.cpp:Model:521]   metadata: head=Segment
+[INFO] [model.cpp:Model:521]   metadata: version=8.4.208
+[INFO] [model.cpp:Model:521]   metadata: batch=1
+[INFO] [model.cpp:Model:521]   metadata: license=AGPL-3.0 License (https://ultralytics.com/license)
+[INFO] [model.cpp:Model:521]   metadata: stride=32
+[INFO] [model.cpp:Model:521]   metadata: task=segment
+[INFO] [model.cpp:Model:521]   metadata: date=2026-12-02T00:17:47.926167+09:00
+[INFO] [model.cpp:Model:521]   metadata: imgsz=[640, 640]
+[INFO] [model.cpp:Model:513]   metadata: names=<13 classes>
+[INFO] [model.cpp:Model:521]   metadata: args={'data': None, 'batch': 1, 'fraction': 1.0, 'quantize': None, 'nms': False, 'dynamic': False, 'simplify': False, 'opset': 12}
+[INFO] [1796138269.849774550] [yolo.yolo_node]: Activated
+[INFO] [1796138269.855068040] [rosbag2_storage]: Opened database 'runs/replay_smoke/replay_smoke_0.db3' for READ_ONLY.
+[INFO] [model.cpp:inference:784] Running the first inference...
+[INFO] [model.cpp:inference:808] First inference completed in 0.04 s.
+[INFO] [1796138270.051246666] [yolo.yolo_node]: Deactivated
+[INFO] [1796138270.051711711] [yolo.yolo_node]: Cleaned up
+{"ros_detection_arrays":3,"predicted_instances":3,"nonempty_masks":3}

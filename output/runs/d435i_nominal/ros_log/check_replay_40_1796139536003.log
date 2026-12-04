@@ -1,0 +1,5 @@
+[INFO] [1796139536.041196626] [yolo.yolo_node]: Configured 2 plugin(s)
+[INFO] [1796139536.176052952] [yolo.yolo_node]: Activated
+[INFO] [1796139536.184007350] [rosbag2_storage]: Opened database 'runs/d435i_nominal/replay_val9/replay_val9_0.db3' for READ_ONLY.
+[INFO] [1796139536.900361532] [yolo.yolo_node]: Deactivated
+[INFO] [1796139536.900958235] [yolo.yolo_node]: Cleaned up

@@ -1,0 +1,123 @@
+WARNING: The directory '/home/jelly/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Looking in links: /home/jelly/workspace/robot/downloads/mujoco-cp312
+Processing ./downloads/mujoco-cp312/mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from mujoco-core[rendering]==4.0.1->-r requirements/mujoco.txt (line 2))
+  File was already downloaded /home/jelly/workspace/robot/downloads/mujoco-cp312/mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Processing ./downloads/mujoco-cp312/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r requirements/mujoco.txt (line 3))
+  File was already downloaded /home/jelly/workspace/robot/downloads/mujoco-cp312/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Processing ./downloads/mujoco-cp312/opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl (from -r requirements/mujoco.txt (line 4))
+  File was already downloaded /home/jelly/workspace/robot/downloads/mujoco-cp312/opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl
+Processing ./downloads/mujoco-cp312/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r requirements/mujoco.txt (line 5))
+  File was already downloaded /home/jelly/workspace/robot/downloads/mujoco-cp312/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Processing ./downloads/mujoco-cp312/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r requirements/mujoco.txt (line 6))
+  File was already downloaded /home/jelly/workspace/robot/downloads/mujoco-cp312/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Processing ./downloads/mujoco-cp312/glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl (from mujoco-core[rendering]==4.0.1->-r requirements/mujoco.txt (line 2))
+  File was already downloaded /home/jelly/workspace/robot/downloads/mujoco-cp312/glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl
+Processing ./downloads/mujoco-cp312/pyopengl-3.1.10-py3-none-any.whl (from mujoco-core[rendering]==4.0.1->-r requirements/mujoco.txt (line 2))
+  File was already downloaded /home/jelly/workspace/robot/downloads/mujoco-cp312/pyopengl-3.1.10-py3-none-any.whl
+Successfully downloaded mujoco-core numpy opencv-python-headless scipy PyYAML glfw pyopengl
+All required wheels are available locally.
+/home/jelly/workspace/robot/downloads/mujoco-cp312/mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: OK
+/home/jelly/workspace/robot/.venv-mujoco/bin/python3.12
+/home/jelly/workspace/robot/downloads/mujoco-cp312/mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: OK
+glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl: OK
+mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: OK
+numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: OK
+opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl: OK
+pyopengl-3.1.10-py3-none-any.whl: OK
+pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl: OK
+scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: OK
+WARNING: The directory '/home/jelly/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Looking in links: /home/jelly/workspace/robot/downloads/mujoco-cp312
+Requirement already satisfied: mujoco-core==4.0.1 in ./.venv-mujoco/lib/python3.12/site-packages (from mujoco-core[rendering]==4.0.1->-r requirements/mujoco.txt (line 2)) (4.0.1)
+Requirement already satisfied: numpy<3,>=1.26 in ./.venv-mujoco/lib/python3.12/site-packages (from -r requirements/mujoco.txt (line 3)) (2.5.5)
+Requirement already satisfied: opencv-python-headless<5,>=4.8 in ./.venv-mujoco/lib/python3.12/site-packages (from -r requirements/mujoco.txt (line 4)) (4.14.0.94)
+Requirement already satisfied: scipy<2,>=1.11 in ./.venv-mujoco/lib/python3.12/site-packages (from -r requirements/mujoco.txt (line 5)) (1.18.1)
+Requirement already satisfied: PyYAML<7,>=6 in ./.venv-mujoco/lib/python3.12/site-packages (from -r requirements/mujoco.txt (line 6)) (6.0.4)
+Requirement already satisfied: glfw in ./.venv-mujoco/lib/python3.12/site-packages (from mujoco-core[rendering]==4.0.1->-r requirements/mujoco.txt (line 2)) (2.11.0)
+Requirement already satisfied: pyopengl in ./.venv-mujoco/lib/python3.12/site-packages (from mujoco-core[rendering]==4.0.1->-r requirements/mujoco.txt (line 2)) (3.1.10)
+WARNING: The directory '/home/jelly/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
+MuJoCo 4.0.1 RGB/depth/geom-ID smoke passed: 0.8999999 m
+{
+  "backend": {
+    "name": "mujoco",
+    "implementation_version": 2,
+    "engine_version_required": "4.0.1",
+    "gl_backend": "egl",
+    "depth": "Renderer_metric_optical_axial_Z",
+    "image_origin": "top_left_pixel_center",
+    "stickers": "existing_mask_clipped_top_plane_RGB_composite"
+  },
+  "camera_source": "example",
+  "xml_written": true,
+  "runtime_rendered": true,
+  "seed": 0,
+  "appearance_seed": 1,
+  "physical_validation": false,
+  "engine_version": "4.0.1",
+  "geometry_checks_passed": true,
+  "geometry_checks": [
+    {
+      "geometry_id": "H3",
+      "checked_interior_pixels": 3462,
+      "fraction_inside_source_body_aabb": 1.0,
+      "top_plane_pixels": 3317,
+      "top_height_error_p95_m": 1.415749431021851e-07
+    },
+    {
+      "geometry_id": "B1",
+      "checked_interior_pixels": 2415,
+      "fraction_inside_source_body_aabb": 1.0,
+      "top_plane_pixels": 2294,
+      "top_height_error_p95_m": 2.606312032860103e-08
+    },
+    {
+      "geometry_id": "B4",
+      "checked_interior_pixels": 3871,
+      "fraction_inside_source_body_aabb": 1.0,
+      "top_plane_pixels": 3389,
+      "top_height_error_p95_m": 2.3843249086219487e-07
+    },
+    {
+      "geometry_id": "H2",
+      "checked_interior_pixels": 2566,
+      "fraction_inside_source_body_aabb": 1.0,
+      "top_plane_pixels": 2453,
+      "top_height_error_p95_m": 2.198060393698853e-07
+    },
+    {
+      "geometry_id": "B3",
+      "checked_interior_pixels": 3264,
+      "fraction_inside_source_body_aabb": 1.0,
+      "top_plane_pixels": 3101,
+      "top_height_error_p95_m": 1.1161959134753374e-08
+    }
+  ],
+  "same_engine_silhouette_checks": [
+    {
+      "instance_id": 1,
+      "visible_pixels": 3747,
+      "unoccluded_pixels": 3747
+    },
+    {
+      "instance_id": 2,
+      "visible_pixels": 2686,
+      "unoccluded_pixels": 2686
+    },
+    {
+      "instance_id": 3,
+      "visible_pixels": 4217,
+      "unoccluded_pixels": 4217
+    },
+    {
+      "instance_id": 4,
+      "visible_pixels": 2811,
+      "unoccluded_pixels": 2811
+    },
+    {
+      "instance_id": 5,
+      "visible_pixels": 3591,
+      "unoccluded_pixels": 3591
+    }
+  ]
+}

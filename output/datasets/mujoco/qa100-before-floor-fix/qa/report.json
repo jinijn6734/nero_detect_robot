@@ -1,0 +1,82 @@
+{
+  "appearance_variants_per_scene": 2,
+  "camera_height_observed_m": [
+    0.8645064090120836,
+    1.2438797746903507
+  ],
+  "camera_source": "example",
+  "contact_sheet_images": 100,
+  "depth_backprojection_and_pose_checks": 506,
+  "exposure_gain_observed": [
+    0.8635154324348391,
+    1.098492173285771
+  ],
+  "grid_checks": 100,
+  "image_size": [
+    1280,
+    720
+  ],
+  "images": 100,
+  "images_by_split": {
+    "test": 10,
+    "train": 80,
+    "val": 10
+  },
+  "instances": 506,
+  "instances_by_class": {
+    "B1": 36,
+    "B2": 22,
+    "B3": 40,
+    "B4": 36,
+    "B5": 40,
+    "B6": 48,
+    "C1": 42,
+    "C2": 40,
+    "C3": 44,
+    "C4": 44,
+    "H1": 36,
+    "H2": 42,
+    "H3": 36
+  },
+  "instances_by_label_design": {
+    "F1": 34,
+    "F2": 41,
+    "F3": 39,
+    "F4": 31,
+    "F5": 40,
+    "H1": 34,
+    "H2": 34,
+    "H3": 24,
+    "H4": 40,
+    "H5": 33,
+    "N1": 25,
+    "N2": 37,
+    "N3": 26,
+    "N4": 28,
+    "N5": 40
+  },
+  "manifest_compatibility": null,
+  "manifest_sha256": "56a03dc44366fa722c54a66421706182ed66649ddd20d1ded1ba501533bf3bf9",
+  "mean_polygon_iou": 1.0,
+  "minimum_polygon_iou": 1.0,
+  "minimum_visible_fraction": 0.9974126778783958,
+  "partially_occluded_instances": 2,
+  "passed": true,
+  "physical_scenes": 50,
+  "renderer_runtime": {
+    "numpy": "2.5.5",
+    "opencv": "4.14.0"
+  },
+  "renderer_sha256": {
+    "mj_backend.py": "fced9b371a6aef22ce4c141e9dcc7db022e13b2cf00087a4ec3275ce6c7ca8e9",
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+  },
+  "reproduced_sample_ids": [
+    0,
+    50,
+    99
+  ],
+  "shard_sha256_checks": 5
+}

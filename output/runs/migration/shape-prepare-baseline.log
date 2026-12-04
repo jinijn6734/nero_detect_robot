@@ -1,0 +1,9 @@
+promoted: true
+data: /home/jelly/workspace/robot/output/datasets/prepared/live_bw-7f287adb009d587a9d0a/segment/data.yaml
+counts:
+  train:
+    images: 2951
+    instances: 15035
+  val:
+    images: 370
+    instances: 1880

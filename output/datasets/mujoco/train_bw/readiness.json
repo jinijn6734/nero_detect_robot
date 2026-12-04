@@ -1,0 +1,206 @@
+{
+  "checked_at_utc": "2026-12-03T00:05:13.925549+00:00",
+  "command": "bash src/robot1/scripts/train.sh",
+  "config": "/home/jelly/workspace/robot/config/train.yaml",
+  "datasets": {
+    "detect": {
+      "test": {
+        "images": 250,
+        "instances": 1210,
+        "instances_per_class": {
+          "B1": 110,
+          "B2": 90,
+          "B3": 90,
+          "B4": 60,
+          "B5": 150,
+          "B6": 90,
+          "C1": 110,
+          "C2": 120,
+          "C3": 90,
+          "C4": 40,
+          "H1": 80,
+          "H2": 80,
+          "H3": 100
+        },
+        "physical_scenes": 25,
+        "sample_tensor_shape": [
+          3,
+          640,
+          640
+        ]
+      },
+      "train": {
+        "images": 1550,
+        "instances": 7970,
+        "instances_per_class": {
+          "B1": 560,
+          "B2": 470,
+          "B3": 680,
+          "B4": 540,
+          "B5": 650,
+          "B6": 600,
+          "C1": 620,
+          "C2": 650,
+          "C3": 710,
+          "C4": 690,
+          "H1": 610,
+          "H2": 640,
+          "H3": 550
+        },
+        "physical_scenes": 155,
+        "sample_tensor_shape": [
+          3,
+          640,
+          640
+        ]
+      },
+      "val": {
+        "images": 200,
+        "instances": 1030,
+        "instances_per_class": {
+          "B1": 90,
+          "B2": 50,
+          "B3": 80,
+          "B4": 90,
+          "B5": 100,
+          "B6": 90,
+          "C1": 90,
+          "C2": 90,
+          "C3": 60,
+          "C4": 100,
+          "H1": 40,
+          "H2": 80,
+          "H3": 70
+        },
+        "physical_scenes": 20,
+        "sample_tensor_shape": [
+          3,
+          640,
+          640
+        ]
+      }
+    },
+    "segment": {
+      "test": {
+        "images": 250,
+        "instances": 1210,
+        "instances_per_class": {
+          "B1": 110,
+          "B2": 90,
+          "B3": 90,
+          "B4": 60,
+          "B5": 150,
+          "B6": 90,
+          "C1": 110,
+          "C2": 120,
+          "C3": 90,
+          "C4": 40,
+          "H1": 80,
+          "H2": 80,
+          "H3": 100
+        },
+        "physical_scenes": 25,
+        "sample_tensor_shape": [
+          3,
+          640,
+          640
+        ]
+      },
+      "train": {
+        "images": 1550,
+        "instances": 7970,
+        "instances_per_class": {
+          "B1": 560,
+          "B2": 470,
+          "B3": 680,
+          "B4": 540,
+          "B5": 650,
+          "B6": 600,
+          "C1": 620,
+          "C2": 650,
+          "C3": 710,
+          "C4": 690,
+          "H1": 610,
+          "H2": 640,
+          "H3": 550
+        },
+        "physical_scenes": 155,
+        "sample_tensor_shape": [
+          3,
+          640,
+          640
+        ]
+      },
+      "val": {
+        "images": 200,
+        "instances": 1030,
+        "instances_per_class": {
+          "B1": 90,
+          "B2": 50,
+          "B3": 80,
+          "B4": 90,
+          "B5": 100,
+          "B6": 90,
+          "C1": 90,
+          "C2": 90,
+          "C3": 60,
+          "C4": 100,
+          "H1": 40,
+          "H2": 80,
+          "H3": 70
+        },
+        "physical_scenes": 20,
+        "sample_tensor_shape": [
+          3,
+          640,
+          640
+        ]
+      }
+    }
+  },
+  "instances": 10210,
+  "minimum_polygon_iou": 1.0,
+  "scene_split_overlap": 0,
+  "simulation_rgb_matches_exported_bytes": 2000,
+  "software": {
+    "numpy": "2.2.6",
+    "python": "3.10.12",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.208"
+  },
+  "source": "/home/jelly/workspace/robot/output/datasets/mujoco/live_bw",
+  "source_manifest_sha256": "d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc",
+  "source_shards_verified": 2000,
+  "status": "ready_for_user_training",
+  "training_defaults": {
+    "amp": false,
+    "batch": 8,
+    "cache": false,
+    "data": "/home/jelly/workspace/robot/output/datasets/mujoco/train_bw/segment/data.yaml",
+    "device": null,
+    "epochs": 100,
+    "exist_ok": false,
+    "fliplr": 0.0,
+    "imgsz": 640,
+    "mode": "train",
+    "model": "/home/jelly/workspace/robot/output/runs/mujoco/train_16e640/weights/best.pt",
+    "mosaic": 0.0,
+    "name": "train_bw",
+    "plots": true,
+    "pretrained": true,
+    "project": "/home/jelly/workspace/robot/output/runs/mujoco",
+    "rect": false,
+    "resume": false,
+    "scale": 0.0,
+    "seed": 20261203,
+    "task": "segment",
+    "translate": 0.0,
+    "workers": 0
+  },
+  "training_executed": false,
+  "warm_start_training_scene_seed_overlap": {
+    "test": 0,
+    "val": 0
+  },
+  "warm_start_weights_sha256": "fd1ac0312331895a31b5b2cca824d66348addc2cf449ab718c6c9cead0a81bb4"
+}

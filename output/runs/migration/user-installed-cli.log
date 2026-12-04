@@ -1,0 +1,70 @@
+usage: robot1-dataset [-h] --camera CAMERA [--allow-example]
+                      [--verify-existing] [--noisy-depth] [--scene SCENE]
+                      [--min-objects MIN_OBJECTS] [--max-objects MAX_OBJECTS]
+                      [--class-sampling {unique,with_replacement}]
+                      [--reference REFERENCE] --out OUT
+                      [--run-config RUN_CONFIG]
+                      [--trials TRIALS | --count COUNT] [--seed SEED]
+                      [--variants VARIANTS] [--shard-size SHARD_SIZE]
+                      [--workers WORKERS]
+
+Generate and stream immutable RGB-D shards. Sample ids start at zero.
+
+options:
+  -h, --help            show this help message and exit
+  --camera CAMERA
+  --allow-example
+  --verify-existing     rehash committed archives before resume
+  --noisy-depth         also preserve illustrative, uncalibrated noisy depth
+  --scene SCENE
+  --min-objects MIN_OBJECTS
+                        override scene minimum (0..13); changed policies
+                        require a new output root
+  --max-objects MAX_OBJECTS
+                        override scene maximum (0..13)
+  --class-sampling {unique,with_replacement}
+                        override scene class sampling; with_replacement
+                        permits repeated classes
+  --reference REFERENCE
+  --out OUT
+  --run-config RUN_CONFIG
+                        YAML run target with trials and optional variants;
+                        explicit CLI values override it
+  --trials TRIALS       cumulative physical layouts; generates trials times
+                        variants images
+  --count COUNT         cumulative exact image count; the final layout may
+                        have fewer variants
+  --seed SEED
+  --variants VARIANTS   images per physical layout (default: run config value,
+                        otherwise 1)
+  --shard-size SHARD_SIZE
+  --workers WORKERS
+usage: robot1-mount [-h] --camera CAMERA --points POINTS
+                    [--max-rms-px MAX_RMS_PX] [--allow-example]
+
+Estimate an overhead mount from measured tabletop points in a rectified RGB
+image.
+
+options:
+  -h, --help            show this help message and exit
+  --camera CAMERA
+  --points POINTS       JSON with xy_m/pixel_uv and optional independent
+                        validation observations
+  --max-rms-px MAX_RMS_PX
+  --allow-example       Allow a simulation-only camera profile
+usage: robot1-qa [-h] --data DATA --out OUT [--count COUNT]
+                 [--reference REFERENCE] [--minimum-iou MINIMUM_IOU]
+                 [--boundary-only]
+
+Audit committed samples, reproduce selected seeds, and save RGB/depth/mask
+contact sheets.
+
+options:
+  -h, --help            show this help message and exit
+  --data DATA
+  --out OUT
+  --count COUNT
+  --reference REFERENCE
+  --minimum-iou MINIMUM_IOU
+  --boundary-only       validate a scoped boundary set; does not grant full-
+                        dataset QA or require 13 classes/3 splits

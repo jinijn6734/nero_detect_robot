@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "black_pixels_lower_left": 9267,
+    "black_pixels_upper_frame": 3350
+  },
+  "lightpos_1": {
+    "black_pixels_lower_left": 9215,
+    "black_pixels_upper_frame": 3345
+  },
+  "lightpos_3": {
+    "black_pixels_lower_left": 9173,
+    "black_pixels_upper_frame": 3351
+  },
+  "near_0.05": {
+    "black_pixels_lower_left": 9340,
+    "black_pixels_upper_frame": 3354
+  },
+  "near_0.1": {
+    "black_pixels_lower_left": 9198,
+    "black_pixels_upper_frame": 3345
+  },
+  "near_0.3": {
+    "black_pixels_lower_left": 9156,
+    "black_pixels_upper_frame": 3344
+  },
+  "near_0.5": {
+    "black_pixels_lower_left": 9117,
+    "black_pixels_upper_frame": 3355
+  },
+  "shadowsize_8192": {
+    "black_pixels_lower_left": 7732,
+    "black_pixels_upper_frame": 3142
+  },
+  "spot": {
+    "black_pixels_lower_left": 0,
+    "black_pixels_upper_frame": 3495
+  }
+}

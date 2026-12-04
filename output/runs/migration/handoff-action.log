@@ -1,0 +1,32 @@
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:06:44.029 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:06:44.029 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:06:44.029 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796310404.293723047] [nero_handoff]: NERO preflight active; motion/gripper/TCP integration NOT_READY; boot=0dc1bdc83f0c4229b1cb63d833d6e8a8
+[ERROR] [1796310404.432526981] [nero_handoff]: Error raised in execute callback: 'Context' object is not callable
+Traceback (most recent call last):
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/action/server.py", line 337, in _execute_goal
+    execute_result = await await_or_execute(execute_callback, goal_handle)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 107, in await_or_execute
+    return await callback(*args)
+  File "/home/jelly/workspace/robot/src/pbl_handoff/pbl_handoff/node.py", line 226, in _execute
+    detail = await self._check_main(task, goal_handle, deadline)
+  File "/home/jelly/workspace/robot/src/pbl_handoff/pbl_handoff/node.py", line 151, in _check_main
+    self._context(task)
+TypeError: 'Context' object is not callable
+[WARN] [1796310404.433592939] [nero_handoff]: Goal state not set, assuming aborted. Goal ID: [187 136 125 142 103 216  73  77 134  59 192 138 241 145  16  72]
+Traceback (most recent call last):
+  File "<stdin>", line 38, in <module>
+AssertionError: pbl_interfaces.action.PickToInspection_GetResult_Response(status=6, result=pbl_interfaces.action.PickToInspection_Result(code=0, detail='', handoff=pbl_interfaces.msg.HandoffRecord(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=0, nanosec=0), frame_id=''), task_id='', object_instance_id='', geometry_id='', geometry_profile='', input_slot_id='', reservation_token='', handling_label='unknown', state=0, object_held=False, placed_pose_valid=False, placed_pose=geometry_msgs.msg.PoseStamped(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=0, nanosec=0), frame_id=''), pose=geometry_msgs.msg.Pose(position=geometry_msgs.msg.Point(x=0.0, y=0.0, z=0.0), orientation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=0.0, w=1.0))), released=False, robot_clear=False, recheck_required=False, recheck_evidence='', station_id='', coordinator_epoch='', coordinator_boot_id='', participant_boot_id='', publisher_boot_id='', index_seq=0, view_seq=0, observation_id='', calibration_id='', phase='', custody='', intent_in_progress=False, occupancy_confirmed=False, placed_at=builtin_interfaces.msg.Time(sec=0, nanosec=0), arm_clear_at=builtin_interfaces.msg.Time(sec=0, nanosec=0), occupancy_at=builtin_interfaces.msg.Time(sec=0, nanosec=0), capture_request_id='', attempt_seq=0, detail='')))
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:07:29.950 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:07:29.950 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:07:29.950 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796310450.152826055] [nero_handoff]: NERO preflight active; motion/gripper/TCP integration NOT_READY; boot=4e3b816b43744e00a006c5ab4a4b6a10
+{"scope": "same-process actual rclpy action exchange; no main server or robot", "requests": 3, "not_ready": 13, "duplicate_object_id_preserved": true, "changed_content_code": 14, "motion_calls": 0, "main_readiness_service_calls": 0, "reason": "main_snapshot_missing_or_expired"}

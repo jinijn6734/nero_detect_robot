@@ -1,0 +1,331 @@
+
+===== PAGE 1 =====
+IC-PBL / ROBOT 1
+01 목표와 작업 범위
+13종을 식별하고 중심을 잡아
+검사대에 인계합니다
+정지한 물체의 영상 학습부터 로봇 1의 인계까지 연결하는 설계 요약
+13클래스
+정지 배치
+RGB-D 중심
+분할 모델
+물체 공급 작업대로봇 1검사대 input
+500 × 350 mm 영역
+4~6개 무작위 위치·yaw식별 → 중심·방향 추정
+접근 → 파지 → 이송배치 확인 → 후퇴
+인계 완료 신호
+첫 모델: 13종 instance segmentation
+B1~B6, C1~C4, H1~H3를 직접 식별합니다. 형상 3분류는 보조 정보이며, N/H/F 취급 라벨 판독은 인계 이후 단계로 둡니다.
+배치 조건을 데이터 생성에 그대로 반영
+위치는 무작위지만 관측 시 물체는 정지합니다. 안정된 자세에서 x·y·yaw를 바꾸고 전체 바닥 윤곽이 상판 안에 들어가도록
+배치합니다. 낙하·굴림·전복 증강은 초기 범위에 넣지 않습니다.
+현재 산출물의 상태 첨부자료·원본 코드 검토에 근거한 설계입니다. 사용자 WSL에서 설치, 렌더링, GPU 학습, ROS 빌드 또는 로봇
+동작을 실행해 검증한 결과는 아닙니다.
+도식의 색상은 역할·영역을 구분하기 위한 것이며 실제 출력물 색상을 뜻하지 않습니다.
+근거: 최신 사용자 운영 조건 · S3 p3~9 · S5. 로봇 그림은 역할을 설명하는 개념도입니다.
+20261201
+1 / 10
+===== PAGE 2 =====
+IC-PBL / ROBOT 1
+02 자산과 클래스
+13종 중 11종의 평면 치수가 다릅니다
+제공 STL과 과제표를 모두 보존하고, 실제 출력물 치수로 최종 프로필을 확정합니다.
+IDSTL 실측 (mm 가정)과제 p6 규격 (mm)비교
+B170 × 45 × 4070 × 45 × 40일치
+B280 × 42 × 45110 × 65 × 45차이
+B372 × 58 × 55130 × 90 × 55차이
+B466 × 66 × 70160 × 95 × 70차이
+B576 × 56 × 45210 × 100 × 45차이
+B660 × 60 × 11085 × 85 × 110차이
+C1Ø50 × 높이80Ø50 × 높이80일치
+C2Ø64 × 높이60Ø75 × 높이60차이
+C3Ø72 × 높이110Ø90 × 높이110차이
+C4Ø80 × 높이45Ø100 × 높이45차이
+H1대변52 × 높이70대변60 × 높이70차이
+H2대변62 × 높이50대변85 × 높이50차이
+H3대변69 × 높이90대변100 × 높이90차이
+높이는 모두 같습니다. 단일 축척으로 고칠 수 없으며, 임의 비등방 확대나 원본 덮어쓰기를 하지 않습니다. 육각형의 대변거리
+와 꼭짓점 간 거리도 구분합니다.
+source_stlassignment_specmeasured
+제공 mesh 그대로
+상태: unverified
+소규모 QA 생성용과제표 규격 보존
+현재 실물 규격으로
+확정됐다는 뜻은 아님실제 출력물을 측정
+중심·파지폭·충돌의
+최종 검증 기준
+근거: S3 p6 · S6 vertex bounds 직접 계산. STL은 단위를 명시하지 않으며 mm는 정합성에 근거한 가정입니다.
+20261201
+2 / 10
+===== PAGE 3 =====
+IC-PBL / ROBOT 1
+03 작업대와 좌표계
+물체를 뿌릴 곳은 500 × 350 상판입니다
+STL 전체 구조와 팀 설계도의 전체 작업셀을 서로 다른 자산으로 취급합니다.
+대상확인 치수설계에서의 의미
+작업대 STL 전체500 × 1200 × 720프레임을 포함한 시각 자산
+STL 속 상판500 × 350 × 20물체 배치 ROI와 box 충돌면
+팀 전체 셀 도면1200 × 1050Robot1·검사대·Robot2의 배치안
+work_surface: 상판 윗면 중심을 원점, +Z를 위로 둡니다.
+p_work = (p_source - [254.600005, 245.30436, 724.51398]) × 0.001
+제안 ROI: x ±0.250 m, y ±0.175 m. 회전한 물체의 전체 footprint와 여유거리를 검사합니다.
+원본 mesh는 배경으로 유지하고 상판·필요 프레임은 별도 충돌 box로 구성합니다. 위 변환은 소스 좌표 정리용이며 카메라↔로봇 실
+측 보정을 대신하지 않습니다.
+근거: S5 · S7 직접 측정 · W5. 그림은 원본 STL에서 렌더링한 감사 결과입니다.
+20261201
+3 / 10
+===== PAGE 4 =====
+IC-PBL / ROBOT 1
+04 종속성 설계
+실행 환경 3개를 파일과 메시지로 연결합니다
+Humble의 시스템 Python을 유지하면서, MuJoCo와 학습 환경을 독립적으로 구성합니다.
+ENV 1
+합성 데이터 환경
+Python 3.12 별도 환경
+mujoco-core[rendering] 4.0.1 후보
+NumPy · 이미지/mesh 처리
+RGB · Depth · mask · metadata
+ENV 2
+학습·export 환경
+Python 3.12 별도 환경
+GPU에 맞는 PyTorch · Ultralytics
+YOLO11n/s-seg, 13클래스
+best.pt → FP32 ONNX
+ENV 3
+ROS 실행 환경
+Ubuntu 22.04 · ROS 2 Humble
+시스템 Python 3.10 유지
+C++ yolo_ros · camera_adapter
+D435i → 보정 영상·깊이 · CameraInfo · TF
+공유하는 것은 환경이 아니라 계약
+생성기와 trainer는 ROS를 import하지 않습니다. 학습용 PyTorch·Ultralytics를 ROS에 설치하지 않아도 됩니다. ONNX
+파일의 입출력 shape, 13개 class names, 전처리·mask 후처리를 맞추어 연결합니다.
+먼저 검증할 경로검증 내용
+ONNX CPU / FP32static batch 1, 640×640, opset12부터 시험. 실제 vendor ORT에서 load/infer하고 .pt와 같
+은 영상 비교
+GPU 경로 3개PyTorch CUDA / MuJoCo OpenGL / C++ ORT CUDA를 각각 확인. 한 경로의 성공으로 다른 경
+로를 보장하지 않음
+버전 고정·USB3yolo_ros SHA 3fa2c094… · 검증한 SDK/ROS driver·모델 해시 고정. D435i USB3
+passthrough와 실제 스트림 확인
+근거: S1 p2~24 · S2 p14~21 · W1~4 · W10 · W13. SDK/ROS driver 버전과 WSL 연결은 현장 검증 후 고정합니다.
+20261201
+4 / 10
+===== PAGE 5 =====
+IC-PBL / ROBOT 1
+05 합성 데이터
+정지한 한 장면에서 영상과 정답을 함께 만듭니다
+D435i 실측 카메라를 모사합니다. smoke 640×480, 본생성 RGB 1280×720을 별도로 설정합니다.
+1
+split · scene · seed
+물리 배치별 split을 먼저 고정합니다. scene_id에서
+seed를 결정하고, 같은 배치의 외관 variant는 같은 split
+에 둡니다.
+3
+정지 상태 확정
+속도 0과 mj_forward로 상태를 갱신합니다. 낙하·굴림·
+전복을 장면 다양화에 사용하지 않습니다.
+5
+동일 상태 렌더링
+RGB·ideal_depth·geom ID를 생성합니다. 스티커를
+instance에 합치고, 센서를 모사한 noisy_depth는 원본
+GT와 따로 저장합니다.
+2
+4~6개 선택·배치
+안정된 윗면 자세에서 x·y·yaw를 뽑습니다. 전체
+footprint가 ROI 안에 있고 물체끼리 관통하지 않아야 합
+니다.
+4
+카메라·외관 설정
+실측 D435i K·D에서 얻은 K_rect와 외부보정을 복제합
+니다. 임의 fovy를 쓰지 않으며 ID와 색·스티커는 독립 배
+정합니다.
+6
+검증 후 샘플 커밋
+RGB·depth·mask·중심 GT·metadata를 함께 검증
+한 뒤 원자적으로 완료 처리합니다. manifest와 shard 상
+태로 중단 후 재개합니다.
+정답 원본 → 두 가지 YOLO export
+원본: RGB + ideal_depth(float32,m) + instance mask/RLE + pose·center·K_rect·TF metadata
+detect/: class xc yc w h segment/: class x1 y1 x2 y2 …
+주 모델은 segmentation이며 한 모델에서 bbox와 mask를 함께 얻습니다.
+35 mm 스티커는 윗면의 외관 요소
+S4의 N/H/F별 5개, 총 15개 디자인을 물체 ID와 독립 배정합니다. 원통도 평평한 윗면에 붙입니다. geometry_id와
+label_design_id를 다른 필드로 둡니다.
+대량 생성은 headless worker와 shard로 확장합니다. 원본 mask를 보존하고 polygon 복원 IoU를 검사하며, 고유 물리 배치 수와 외
+관 variant 이미지 수를 별도로 집계합니다.
+근거: 최신 사용자 조건 · S3 p5~9 · S4 p1~3 · W5~8 · W13. 실측 원본 K/D와 보정된 K_rect의 관계를 기록합니다.
+20261201
+5 / 10
+===== PAGE 6 =====
+IC-PBL / ROBOT 1
+06 식별 → 중심 → TCP
+영상 중심과 실제 파지 목표를 구분합니다
+13종 ID를 먼저 얻고, RGB-D·형상·실물 치수로 물체 좌표계와 그리퍼 목표를 계산합니다.
+값의미와 사용 범위
+bbox_center_px사각형 중앙. 깊이·방향·로봇 좌표가 없어 바로 제어기에 전달하지 않음
+visible_centroid_px보이는 mask의 평균. 가림이나 원근으로 기하 중심에서 이동할 수 있음
+object_center_m형상 fitting으로 얻은 3D 기하 중심. 내부 추를 포함한 질량중심과 구분
+grasp / pregrasp실제 TCP 정의·손가락·접근 여유·충돌 조건을 반영한 목표 자세
+윗면 평면 + 바닥 윤곽 fitting
+기하 중심
+윗면 중심
+h/2
+기하 중심
+보이는 부분만 평균내면
+중심이 한쪽으로 이동
+TCP 목표는 별도 변환으로 계산
+평면만 맞추면 x·y 중심은 정해지지 않습니다
+D435i의 depth hole과 잘못된 경계 깊이(flying pixels)를 제외한 유효점으로 윗면을 맞춥니다. 평면은 높이·법선만 정하므
+로 사각형·원·육각형 footprint fitting을 추가해 중심을 구합니다. 경계가 부족하면 재관측합니다.
+object_center = top_center - (h / 2) × table_normal
+T_base_tcp = T_base_object × T_object_tcp_grasp
+유효 depth → 윗면·형상 fitting → 기하 중심 → TF → 파지폭·yaw·TCP → 충돌/접근 검증
+근거: 설계 제안 · S3 p6 · W11 · W13. 식은 윗면이 테이블과 평행하고 높이 h와 보정값이 올바른 조건을 전제합니다.
+20261201
+6 / 10
+===== PAGE 7 =====
+IC-PBL / ROBOT 1
+07 ROS 인터페이스
+영상·깊이·K·TF와 ONNX 규격을 맞춥니다
+D435i 원본 RGB·aligned depth를 pbl_camera_adapter가 함께 보정해 canonical 입력으로 전달합니다.
+토픽 / 제안 인터페이스타입·핵심 계약
+source_camera/color/image_rectsensor_msgs/Image · D435i RGB 1280×720@30 시작값 ·
+rgb8 또는 명시된 bgr8
+source_camera/aligned_depth_to_color/image_raw실물·replay 공통 32FC1,m · 보정 RGB와 동일 격자. 원시 Z16
+848×480@30은 입력 측 프로필
+source_camera/color/camera_infosensor_msgs/CameraInfo · 보정 영상의 K_rect, D=0 · 실제
+보정 후 설정
+/tf, /tf_staticcamera optical ↔ work_surface ↔ robot1_base ↔
+inspection_input
+/yolo/cam0/detectionsyolo_msgs/DetectionArray · 13종 ID, score, bbox/mask
+/pbl/perception/objects자체 ObjectEstimateArray · 중심·치수·파지 후보·품질
+/pbl/robot1/pick_to_inspection프로젝트 action · 목표·피드백·결과·취소
+/pbl/inspection/reserve_input프로젝트 service · 예약/거절/토큰, 인계 상태와 연계
+source_camera 항목은 /pbl/ prefix를 사용합니다. 권장 시작 프로필은 실제 장치 열거·WSL USB3 대역을 검증한 뒤 확정하며, pbl 인터페이
+스는 새로 구현할 계약입니다.
+현재 C++ yolo_ros YAML에서 고정할 항목
+/yolo/yolo_node → ros__parameters
+detection.model.path: 실제 절대경로 / best-seg.onnx
+detection.model.type: segment
+detection.model.repo: "" · filename: ""
+detection.provider: cpu · input: 640 × 640 · plugins: [detection, debug]
+RGB와 aligned depth를 같은 격자로 보정
+adapter는 두 영상을 함께 왜곡 보정하고 K_rect, D=0을 게시합니다. D를 강제로 지우지 않으며, 원본 D=0을 확인했을 때만
+pass-through합니다. 시간·depth 유효값·m 단위를 유지하고, MuJoCo가 이 K_rect를 복제합니다.
+근거: S2 p14~21 · W3/SHA 3fa2c094… · W10~13. D435i 모델은 확정, 실제 프로필·K/D·외부보정은 검증 입력입니다.
+20261201
+7 / 10
+===== PAGE 8 =====
+IC-PBL / ROBOT 1
+08 대량 생성과 검증
+대량 생성을 단계적으로 확장합니다
+100장은 QA 게이트입니다. 10만 → 50만 → 100만 장은 설정 가능한 단계별 생성 목표입니다.
+단계출발 규모·방법완료 기준
+1. 품질 게이트100장 · 13종 포함영상·depth·mask·중심 GT 정합, seed 재현, split 검사. 본생성
+상한이 아님
+2. 처리량 측정단일 worker → 복수 workerimages/s, GPU 메모리, 샘플당 용량을 측정한 뒤 시간·저장 예산
+설정
+3. 단계별 본생성100k → 500k → 1Mheadless worker/shard 운영. 단계마다 중복·클래스·가림·조
+명 coverage 검사
+4. 모델·ROS작은 학습 → 주 모델 비교YOLO11n/s-seg, 13클래스 유지. FP32 ONNX와 ROS 결과 비교
+5. 실물·로봇 검증실제 치수·K·TF·TCP 반영실물 validation으로 모델 선택. real test와 중심·파지·인계 결과
+최종 보고
+worker 수와 독립적인 재현완료 manifest로 중단·재개
+scene_id→seed를 고정합니다. 같은 물리 배치의 외관
+variant는 한 split에 묶고, worker별 renderer·메모리
+를 따로 관리합니다.샘플의 필수 파일을 모두 검증한 뒤 원자적으로 커밋합니
+다. shard·완료 manifest를 남겨 중단 후 중복 없이 다시
+이어갑니다.
+별도 집계할 값실행 예산과 품질 판단
+장면·이미지·인스턴스고유 물리 scene / 외관 variant / 최종 이미지 수를 구분. 13종 균형은 instance 수 기준(시작점 각각 약
+7.69%)
+처리 시간·저장량실측 images/s와 샘플당 용량으로 목표 수량의 예상 시간·필요 용량 산정.
+RGB·depth·mask·metadata와 여유 공간 포함
+모델·파지 성능실제 ID recall·mask IoU·중심 오차(mm)·파지/인계 성공률을 따로 보고. 합성·실물 test를 구분
+검증 상태: 100만 장은 설정 가능한 목표이며, 사용자 장비에서의 달성 시간·처리량·정확도 향상은 아직 검증하지 않았습니다. 관측 치
+수와 CAD prior는 별도 기록하며, CAD prior를 강제한 fitting 결과를 독립 치수 검증으로 세지 않습니다.
+카메라 30 FPS와 생성 속도는 별개입니다. 오프라인 생성기는 실시간에 맞춘 sleep 없이, 측정한 자원 한도 안에서 최대 처리량으로 운
+용합니다.
+근거: 최신 사용자 대량 생성 요청 · W7~10. 규모는 설정 목표이며 실행·용량·속도 benchmark는 사용자 환경에서 진행합니다.
+20261201
+8 / 10
+===== PAGE 9 =====
+IC-PBL / ROBOT 1
+09 검사대 인계와 현장 입력
+놓기·후퇴·인계 완료를 각각 확인합니다
+로봇이 검사대 안에 있는 동안 다음 공정이 시작되지 않도록 상태를 나눕니다.
+예약파지·이송배치·release후퇴·commit
+빈 input 확보물체 보유 확인놓인 상태 확인robot_clear 확인
+인계 데이터에는 물체와 슬롯의 정체성을 함께 기록
+task_id · object_instance_id · geometry_id/profile · placed_pose · input_slot_id · reservation_token ·
+released · robot_clear · timestamp. 취급 라벨은 아직 읽지 않았다면 unknown을 유지합니다.
+현장에서 확정할 입력필요한 이유
+실제 출력 치수·스케일13종 ID별 치수·중심·파지폭과 합성 영상의 일치
+D435i 스트림 프로필·K·D모델은 확정. 실제 해상도·정렬·카메라 보정값 확인
+카메라↔로봇 보정물체 좌표를 robot1_base로 변환
+Robot1 모델·URDF·controller실제 가동범위·충돌·명령 어댑터
+그리퍼 TCP·손가락·최대폭·파지력기하 중심에서 안정적인 TCP 목표와 접근 자세 생성
+검사대 input 위치·점유 규약예약·배치 확인·후퇴·회전 허용 시점 연결
+지금 구현할 수 있는 범위
+생성기, 13종 정답·중심 GT, 작은 학습, ONNX export, ROS replay 추론을 먼저 완성합니다. 현장 입력은 교체 가능한 설정
+으로 분리하고, 미확정 값을 실측된 값으로 표현하지 않습니다.
+ID 불확실, depth 부족, TF 누락, 파지 실패, 예약 거절, 검사대 점유, 정지·취소는 명시적인 결과로 처리합니다. timeout 후에는 실제
+물체 위치를 확인해 복구합니다.
+근거: 최신 사용자 범위 · S3 p3~9 · S5. 인계 메시지·상태머신은 팀 통합을 위한 제안입니다.
+20261201
+9 / 10
+===== PAGE 10 =====
+IC-PBL / ROBOT 1
+10 자료와 구현 인계
+설계 원문·설정·Codex 프롬프트를 함께 사용합니다
+이 PDF는 시각적 요약입니다. 상세 구현 조건과 전체 프롬프트는 별도 Markdown에 보존합니다.
+구현 시작 순서
+환경·자산 감사 → 정지 장면 100장 QA → 처리량·용량 benchmark → headless 대량 생성 → 13클래스 학습
+·ONNX/ROS → 실물 중심·파지 검증
+프로젝트 자료
+S1
+협동로봇설계 11주차
+p2~12, p14~24: RGB-D·정렬 깊이·학습 환경
+S2
+협동로봇설계 12주차
+p14~21: C++ yolo_ros·ONNX·DetectionArray
+S3
+IC-PBL 기말팀프로젝트
+p3~9: 환경·13종·4~6개·규격·라벨 조건
+S4
+label_stickers.pdf
+p1~3: N/H/F별 5개 디자인, 반복 인쇄
+S5
+KakaoTalk_20261201_002435153.png
+팀 작업셀과 로봇 1·검사대 input 배치
+S6 / S7
+출력물품 ZIP / Worktable STL
+물체·작업대 bounds, triangle/mesh 직접 측정
+공식 문서·원본 코드
+W1 / W2
+MuJoCo 4.0.1 변경 / Python
+mujoco.readthedocs.io
+W3
+yolo_ros 원본 · 검토 SHA 3fa2c094…
+github.com/mgonzs13/yolo_ros
+W4
+NVIDIA CUDA on WSL
+docs.nvidia.com/cuda/wsl-user-guide
+W5 / W6
+MuJoCo mesh / classic Renderer
+mujoco.readthedocs.io · google-deepmind/mujoco
+W7~9
+Ultralytics segmentation / YOLO11
+docs.ultralytics.com/datasets/segment · models/yolo11
+W10
+yolo_ros ONNX export
+github.com/mgonzs13/yolo_ros/docs/models.md
+W11 / W12
+ROS REP103 / Humble QoS
+ros-infrastructure/rep · ros2/ros2_documentation
+W13
+D435i / D400 datasheet / depth tuning / SDK projection
+realsenseai.com · dev.realsenseai.com · librealsense
+검증 범위: 첨부자료 감사·원본 소스 검토·문서 레이아웃 QA. 사용자 WSL/ROS/GPU/실제 로봇 실행 검증은 포함하지 않습니다.
+20261201
+10 / 10

@@ -1,0 +1,249 @@
+
+===== PAGE 1 =====
+협동로봇설계
+12주차
+YOLO-ROS2
+인공지능로봇융합연구실
+AI & Robotics Lab.
+===== PAGE 2 =====
+YOLO Custom dataset Agumentation
+YOLO Custom Data (디렉토리 구성)
+$ mkdir –p ~/yolo11
+$ cd ~/yolo11
+$ git clone https://github.com/Cooniecoon/YOLOv5-Training
+생성
+생성
+YOLOv5-Training Git에서 복사
+생성
+AIRO Lab
+===== PAGE 3 =====
+YOLO
+Custom Data 수집
+아무 오브젝트를 핸드폰으로 대략 10장을 촬영하여
+~/yolo11/yolo_custom_data/data/original/images에 파일 저장
+resize_rename.py 수정
+resize_rename.py는 labeling작업 전 이미지 파일을 rename 및 resize해주는 파일이다.
+해당 파일에서 경로를 자기의 컴퓨터에 맞게 재설정 해준다.
+$ cd ~/yolo11/yolo_custom_dataset/
+$ python3 resize_rename.py
+AIRO Lab
+===== PAGE 4 =====
+YOLO Labeling
+labelImg
+설치
+$ cd ~/yolo11/
+$ git clone https://github.com/HumanSignal/labelImg.git
+$ cd ~/yolo11/labelImg/
+$ sudo apt-get update
+$ sudo apt-get install git make python3-pyqt5 python3-pyqt5.sip pyqt5-dev-tools python3-
+lxml
+$ hash –r
+$ make qt5py3python3 labelImg.py
+실행
+$ cd ~/yolo11/labelImg/
+$ python3 labelImg.py
+AIRO Lab
+===== PAGE 5 =====
+YOLO Labeling
+labelImg
+AIRO Lab
+===== PAGE 6 =====
+YOLO Labeling
+labelImg
+AIRO Lab
+===== PAGE 7 =====
+YOLO Labeling
+labelImg
+AIRO Lab
+===== PAGE 8 =====
+YOLO Labeling
+labelImg
+AIRO Lab
+===== PAGE 9 =====
+YOLO Labeling
+labelImg
+AIRO Lab
+===== PAGE 10 =====
+YOLO Custom dataset Agumentation
+• data augmentation
+- https://github.com/aleju/imgaug
+- pip3 install imgaug
+• blur
+• emboss
+• gray
+• contrast
+• bright
+• color
+• sharpen
+• edge
+• rotates
+• flip
+AIRO Lab
+git page에는 augmentation설명이 되어있다.
+해당 코드를 통해 python용 imgaug 라이브러리를 설치한다.
+===== PAGE 11 =====
+YOLO Custom dataset Agumentation
+• data augmentation
+augmentation.py 경로 수정
+augmentation.py 코드 수정
+실행
+$ cd ~/yolo11/yolo_custom_dataset/
+$ python3 augmentation.py
+$ python3 xml2txt.py
+AIRO Lab
+===== PAGE 12 =====
+YOLO Custom dataset Agumentation
+• data augmentation
+data.yaml 수정
+AIRO Lab
+===== PAGE 13 =====
+YOLO Custom dataset Agumentation
+• data augmentation
+custom_yolo.py 수정
+실행
+$ cd ~/yolo11/yolo_custom_dataset/
+$ python3 custom_yolo.py
+AIRO Lab
+===== PAGE 14 =====
+YOLO Train
+• 모델 Initial Setting
+항목YOLOv5 (기존)YOLO11
+Anchor Boxkmean_anchors로 계산 → yolov5s_custom.yaml에
+입력필요 없음 (Anchor-free 구조)
+클래스 수 (nc)yolov5s_custom.yaml의 nc 직접 수정data.yaml의 names에서 자동 설정
+모델 구조 파일--cfg yolov5s_custom.yaml필요 없음
+하이퍼파라미터--hyp hyp.yaml학습 명령어 인자로 지정
+사전학습 가중치--weights yolov5s.ptmodel=yolo11s.pt
+→ Custom 데이터 학습에 필요한 설정 파일은 data.yaml 하나뿐이다.
+사전학습 가중치 선택: yolo11n.pt / yolo11s.pt / yolo11m.pt / yolo11l.pt / yolo11x.pt
+(n: 가장 빠름 x: 가장 정확, 처음 사용할 때 자동 다운로드)
+AIRO Lab
+===== PAGE 15 =====
+YOLO Train
+• 모델 train
+$ yolo detect train data=<data.yaml_Path> model=yolo11s.pt epochs=500
+batch=<16_or_32_or_64> imgsz=640
+예시
+$ yolo detect train data=/home/oms/yolo11/yolo_custom_dataset/data.yaml
+model=yolo11s.pt epochs=10 batch=4 imgsz=640
+- batch size => 작을 수록 학습에 필요한 메모리가 감소한다. 단 학습이 오래걸린다.
+클 수록 안정적으로 학습이 된다.
+- epoch => 학습의 반복 횟수로 횟수를 너무 크게 하면 overfitting이 발생할 수 있다.
+학습 데이터의 양이 많지 않으면, 반복 횟수를 크게 설정해준다.
+-batch=-1 => GPU 메모리에 맞춰 batch size를 자동으로 설정한다.
+-patience => 설정한 epoch 동안 성능이 좋아지지 않으면 학습을 조기 종료한다. (기본 100)
+-학습 결과 => runs/detect/train/weights/best.pt (가장 성능이 좋은 가중치)
+AIRO Lab
+===== PAGE 16 =====
+YOLO
+• 모델 확인
+$ yolo predict model=<Trained_Weights_file_Path.pt>
+source=<Source_for_inference_Path> conf=<Confidence_Threshold>
+웹캠 테스트 예시
+$ yolo detect predict
+\ model=/home/oms/yolo11/yolo_custom_dataset/runs/detect/train/weights/best.pt \ source=0
+\ show=True \ imgsz=640 \ conf=0.25 \ device=0 \ save=False
+- model => 학습된 모델의 경로
+(예: runs/detect/train/weights/best.pt)
+- source => 모델을 적용할 자료 경로
+- conf => 객체를 감지했을 때, 신뢰도 범위
+- 결과 => runs/detect/predict 폴더에 저장
+(실행할 때마다 predict-2, predict-3 …)
+AIRO Lab
+===== PAGE 17 =====
+YOLO-ROS2
+Detection.msg (yolo_msgs)
+(xmin, ymin)
+- int32 class_id
+- string class_name
+- float64 score
+- string id (tracking ID)
+- BoundingBox2D bbox
+size.y (높이)
+center
+(position.x, y)
+- BoundingBox3D bbox3d (depth)
+size.x (폭)
+BoundingBox2D.msg
+- Pose2D center
+- Vector2 size
+DetectionArray.msg
+- Header header
+- Detection[] detections
+AIRO Lab
+(xmax, ymax)
+# 기존 BoundingBox.msg 형식으로 바꾸기
+xmin = center.position.x - size.x / 2
+ymin = center.position.y - size.y / 2
+xmax = center.position.x + size.x / 2
+ymax = center.position.y + size.y / 2
+===== PAGE 18 =====
+YOLO-ROS2
+yolo_ros 설치 (mgonzs13/yolo_ros)
+• C++ / ONNX Runtime 기반 → pip 패키지 없이 ONNX 모델 파일로 실행
+- cd ~/realsense_ws/src
+- git clone https://github.com/mgonzs13/yolo_ros.git
+- cd ~/realsense_ws
+- rosdep install --from-paths src --ignore-src -r -y
+- colcon build --symlink-install
+- source install/setup.bash
+- GPU(CUDA)로 실행하려면 (선택)
+• sudo src/yolo_ros/yolo_onnxruntime_vendor/scripts/install_gpu_deps.sh
+• colcon build --symlink-install --cmake-args -DONNX_GPU=ON
+• CUDA 12 → cuDNN 9 필요 (스크립트가 자동 설치)
+AIRO Lab
+===== PAGE 19 =====
+YOLO-ROS2
+YOLO11 모델을 ONNX로 변환 (11주차 환경에서 실행)
+yolo export model=yolo11n.pt format=onnx imgsz=640 opset=12
+# 직접 학습한 모델: model=runs/detect/train/weights/best.pt
+설정 파일(yaml) 복사 후 수정
+• 카메라 토픽과 모델 경로는 yaml 파일에서만 바꿀 수 있다.
+cp src/yolo_ros/yolo_bringup/config/yolo.yaml ~/realsense_ws/my_yolo.yaml
+plugins: ["detection", "tracking", "debug"]
+# detection3d 삭제
+cam0:
+rgb_topic: /image_raw
+# 웹캠(v4l2_camera) 토픽
+# depth_topic, depth_info_topic, depth_reliability 줄 삭제
+detection:
+# model_repo 줄 삭제 (남아 있으면 YOLO26이 자동 다운로드됨)
+model_path: /home/<user>/yolo11n.onnx
+# model_filename 줄 대신
+threshold: 0.5
+# 검출 신뢰도 (기본 0.7)
+provider: cpu
+# GPU 빌드 시 cuda
+AIRO Lab
+===== PAGE 20 =====
+YOLO-ROS2
+웹캠으로 실행
+- ~$ ros2 run v4l2_camera v4l2_camera_node
+• 실행이 안될 시: sudo apt install ros-humble-v4l2-camera
+- ~$ ros2 launch yolo_bringup yolo.launch.py
+params_file:=$HOME/realsense_ws/my_yolo.yaml
+• 실행 로그에 Model loaded: …/yolo11n.onnx 가 나오는지 확인
+결과 확인
+- ~$ ros2 topic echo /yolo/cam0/detections
+• 검출 결과 (yolo_msgs/DetectionArray): class_name, score, bbox
+- ~$ ros2 run rqt_image_view rqt_image_view
+• /yolo/cam0/debug_image 선택 → 박스가 그려진 영상 확인
+주의
+- launch 인자로 model_path:=… 만 주면 무시된다.
+• 기본 yaml의 model_repo(YOLO26 자동 다운로드)가 우선 → 반드시 my_yolo.yaml에서 수정
+AIRO Lab
+===== PAGE 21 =====
+YOLO-ROS2 + realsense
+yolo_ros + realsense
+- my_yolo.yaml을 수정하여 realsense 영상으로 YOLO11 3D 검출 실행하기
+- HINT
+• ~$ ros2 launch realsense2_camera rs_launch.py align_depth.enable:=true
+• ros2 topic list로 color / aligned_depth_to_color 토픽 이름을 확인하여
+• cam0의 rgb_topic, depth_topic, depth_info_topic에 입력
+• plugins에 detection3d 다시 추가: ["detection", "tracking", "detection3d", "debug"]
+• 로봇 TF가 없으면 detection3d의 target_frame: camera_link
+• 토픽이 들어오지 않으면 image_reliability, depth_reliability를 2(Best Effort)로 변경
+- 결과
+• /yolo/cam0/detections_3d (3D 위치 · 크기)
+• rviz2에서 /yolo/cam0/debug_bb_markers 표시
+AIRO Lab

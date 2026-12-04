@@ -1,0 +1,210 @@
+Current depth adapter audit started 2026-12-04T00:28:34.775941+09:00
+Historical depth_conversion.{json,log} preserved; not reused as current validation.
+test_above_table_mount_from_rectified_pixels (test_camera.Calibration) ... ok
+test_modified_brown_map_is_distinct (test_camera.Calibration) ... ok
+test_nonzero_distortion_two_modalities (test_camera.Calibration) ... ok
+test_rectified_grid_uses_valid_raw_pixels (test_camera.Calibration) ... ok
+test_source_and_raw_calibration (test_camera.Calibration) ... ok
+test_native_projection_and_fail_closed_calibration (test_camera.CameraAdapter) ... ok
+test_ros_pair (test_camera.CameraAdapter) ... ok
+test_exact_rectified_p_and_original_arrays_with_unknown_depth (test_import_camera_info.OfflineCameraInfo) ... ok
+test_json_ros1_and_calibration_yaml_forms (test_import_camera_info.OfflineCameraInfo) ... ok
+test_reject_incompatible_geometry_and_distortion (test_import_camera_info.OfflineCameraInfo) ... ok
+test_reject_missing_identity_attestation_and_ambiguous_sources (test_import_camera_info.OfflineCameraInfo) ... ok
+test_unchanged_zero_distortion_native_k (test_import_camera_info.OfflineCameraInfo) ... ok
+test_imported_metadata_and_native_depth_not_ready (test_import_camera_info.OfflineCameraInfoRosAdapter) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.265s
+
+OK
+{
+  "started_kst": "2026-12-04T00:28:34.775941+09:00",
+  "initial_sha256": {
+    "src/robot1/robot1/camera.py": "6c168859e4076cdb8f02ad455ee707eb2043a29f97d2ff1ba7ada64feaa53792",
+    "src/robot1/robot1/camera_adapter.py": "594e69c94f09fa35a4a903cdda095ea408c7117c2669fed108f150c462696b23",
+    "src/robot1/robot1/import_camera_info.py": "68e64aef8b2c2c428c7ae1e74da398ad8e98764631f367b3e65a045f4b715b75",
+    "src/robot1/test/test_camera.py": "09290f9b0c33fe7c2d22015828817c45f7933f0b1e892e2aa5272c1485e403fe",
+    "src/robot1/test/test_import_camera_info.py": "e3960eaaeea22c8c3f417f766a7f11086dfd9d943cd08c035ba4b07394a87e0f",
+    "output/docs/camera.md": "1089214e634f2e7a70117bbbc0dbad91224a13c3d4a70fe44991a479e837d186"
+  },
+  "audit_findings": [
+    "Native-depth conversion was already present at task start; prior depth_conversion evidence is historical",
+    "RGB CameraInfo-only import keeps native depth calibration unknown and adapter NOT_READY",
+    "Existing native calibration malformed-field errors and SDK runtime errors need consistent NOT_READY reporting",
+    "Finite float64 transformed Z may overflow canonical float32; reject unrepresentable output Z"
+  ],
+  "inspection_errors": [
+    "rg src/pbl_perception/src and src/robot1/robot1/check* failed: paths absent; existing source located separately"
+  ],
+  "not_executed": [
+    "physical camera capture",
+    "official SDK nonzero-distortion deprojection",
+    "actual DDS driver stream",
+    "physical center precision"
+  ],
+  "probe_started_kst": "2026-12-04T00:31:08.609205+09:00",
+  "adapter_projection": {
+    "rotation_vector_rad": [
+      0.13,
+      0.23,
+      -0.04
+    ],
+    "translation_m": [
+      0.03,
+      -0.02,
+      0.08
+    ],
+    "native_shape": [
+      8,
+      12
+    ],
+    "canonical_shape": [
+      7,
+      9
+    ],
+    "counts": {
+      "invalid": 5,
+      "behind": 0,
+      "outside": 0,
+      "overflow": 0,
+      "collisions": 73
+    },
+    "valid_output_pixels": 18,
+    "z_max_abs_error_m": 0.0,
+    "output_dtype": "float32",
+    "camera_info_k_rect_d_zero": true,
+    "bgr_to_rectified_rgb_checked": true,
+    "source_stamps_preserved": true,
+    "depth_frame_converted": true
+  },
+  "integer_unit": {
+    "ros_m_per_count": 0.002,
+    "sdk_scale_m": 0.0005,
+    "independent_units_verified": true,
+    "counts": {
+      "invalid": 1,
+      "behind": 0,
+      "outside": 0,
+      "overflow": 0,
+      "collisions": 75
+    }
+  },
+  "zero_and_holes_preserved": true,
+  "boundary_cases": [
+    {
+      "axis": 0,
+      "pixel_coordinate": -0.500001,
+      "accepted": false
+    },
+    {
+      "axis": 0,
+      "pixel_coordinate": -0.499999,
+      "accepted": true
+    },
+    {
+      "axis": 0,
+      "pixel_coordinate": 8.499999,
+      "accepted": true
+    },
+    {
+      "axis": 0,
+      "pixel_coordinate": 8.500001,
+      "accepted": false
+    },
+    {
+      "axis": 1,
+      "pixel_coordinate": -0.500001,
+      "accepted": false
+    },
+    {
+      "axis": 1,
+      "pixel_coordinate": -0.499999,
+      "accepted": true
+    },
+    {
+      "axis": 1,
+      "pixel_coordinate": 6.499999,
+      "accepted": true
+    },
+    {
+      "axis": 1,
+      "pixel_coordinate": 6.500001,
+      "accepted": false
+    }
+  ],
+  "behind_camera_rejected": true,
+  "unrepresentable_float32_z_rejected": true,
+  "reject_cases": [
+    "missing_raw_depth",
+    "missing_depth_scale_m",
+    "missing_depth_to_color_rotation",
+    "missing_depth_to_color_translation_m",
+    "missing_native_k",
+    "invalid_native_mapping",
+    "invalid_native_scale",
+    "nonnumeric_extrinsics",
+    "nonrigid_extrinsics",
+    "missing_depth_info",
+    "aligned_depth_frame",
+    "depth_k",
+    "depth_d",
+    "depth_r",
+    "depth_roi",
+    "depth_binning",
+    "depth_dimensions",
+    "rgb_k",
+    "rgb_d",
+    "missing_integer_unit",
+    "nonunit_z_cached_rays",
+    "nonzero_distortion_missing_sdk"
+  ],
+  "sdk_available": false,
+  "synthetic_rgb_z_unchanged": true,
+  "color_only_cli_rejection": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "robot1.camera_adapter",
+      "--camera",
+      "/tmp/robot1-ros-integration-6lcczz1v/depth-color-only-profile.json",
+      "--depth-unit-m",
+      ".001"
+    ],
+    "returncode": 1,
+    "stderr": "Camera adapter NOT_READY: native depth K/D, scale and depth-to-color extrinsics are required",
+    "native_fields_unknown": true
+  },
+  "realsense_ros_lookup": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Package not found"
+  },
+  "camera_unittest": {
+    "command": "source /opt/ros/humble/setup.bash; PYTHONPATH=$PWD/src/robot1 env -u PYTHONHOME /usr/bin/python3 -B -m unittest discover -s src/robot1/test -p 'test*camera*.py' -v",
+    "tests": 13,
+    "failures": 0,
+    "elapsed_s": 0.265,
+    "actual_ros_messages": true
+  },
+  "probe_completed_kst": "2026-12-04T00:31:09.327364+09:00",
+  "current_sha256": {
+    "src/robot1/robot1/camera.py": "6e7445d64d6f52e9ae0cbc24ebe4127f94091b66555ac99ace488713b4bb4c67",
+    "src/robot1/robot1/camera_adapter.py": "2de1f285b4b9cd06b96fee4fcb91dfb5ee6731b60c23cf9925c09cee9d02ab1d",
+    "src/robot1/robot1/import_camera_info.py": "68e64aef8b2c2c428c7ae1e74da398ad8e98764631f367b3e65a045f4b715b75",
+    "src/robot1/test/test_camera.py": "09290f9b0c33fe7c2d22015828817c45f7933f0b1e892e2aa5272c1485e403fe",
+    "src/robot1/test/test_import_camera_info.py": "e3960eaaeea22c8c3f417f766a7f11086dfd9d943cd08c035ba4b07394a87e0f",
+    "output/docs/camera.md": "9323029477df901bab7e474ab9e1891faa5267658f184978f9a0af9f599bc441"
+  },
+  "changed_files": [
+    "src/robot1/robot1/camera.py",
+    "src/robot1/robot1/camera_adapter.py",
+    "output/docs/camera.md"
+  ]
+}
+
+Final source SHA recheck passed; existing test/importer files unchanged.
+Own temporary comparison copies and color-only JSON input removed; shared work directory preserved.
+SDK runtime-error branch and malformed physical payload callback were code-reviewed only; no fake SDK/mock supplied.
+Completed 2026-12-04T00:32:05.604468+09:00

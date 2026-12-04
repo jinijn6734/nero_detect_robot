@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "failed_terminal_write_holds_only_changed_terminal",
+    "commit_failure_never_publishes_success",
+    "same_stamp_conflict_clears_cached_stop_and_holds_task",
+    "actual_action_first_save_failure_recheck_and_hold_record"
+  ],
+  "scope": "installed runtime storage failure injection and generated snapshot; last case actual same-process action, no main server or actuators"
+}

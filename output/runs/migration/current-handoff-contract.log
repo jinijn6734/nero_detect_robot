@@ -1,0 +1,40 @@
+test_all_13_geometries_and_independent_labels (__main__.ContractChecks) ... ok
+test_capture_gate_rejects_moving_stale_wrong_slot_and_invisible (__main__.ContractChecks) ... ok
+test_capture_readiness_and_future_frames_cannot_be_physical_success (__main__.ContractChecks) ... ok
+test_capture_retransmission_retake_and_not_present (__main__.ContractChecks) ... ok
+test_commit_stays_occupied_and_cannot_be_canceled (__main__.ContractChecks) ... ok
+test_confirm_requires_observation_after_intent_and_replays_exact_evidence (__main__.ContractChecks) ... ok
+test_durable_failure_latches_hold_and_forbids_more_transitions (__main__.ContractChecks) ... ok
+test_durable_task_ids_conflict_and_one_task (__main__.ContractChecks) ... ok
+test_entry_token_calibration_and_expiry_checks (__main__.ContractChecks) ... ok
+test_generated_types_and_cdr (__main__.ContractChecks) ... ok
+test_grasp_failure_requires_recheck (__main__.ContractChecks) ... ok
+test_identity_mismatch_is_rejected (__main__.ContractChecks) ... ok
+test_invalid_source_center_and_timeout (__main__.ContractChecks) ... ok
+test_legacy_commit_requires_independent_main_occupancy (__main__.ContractChecks) ... ok
+test_main_restart_index_view_and_motion_hold (__main__.ContractChecks) ... ok
+test_pick_confirmed_and_release_intent_restart_custody (__main__.ContractChecks) ... ok
+test_pick_intent_restart_holds_unknown_without_replay (__main__.ContractChecks) ... ok
+test_placed_clear_occupancy_are_independent (__main__.ContractChecks) ... ok
+test_recheck_requires_location_and_all_clearances (__main__.ContractChecks) ... ok
+test_release_requires_both_confirmations_and_fresh_valid_pose (__main__.ContractChecks) ... ok
+test_reservation_rejections (__main__.ContractChecks) ... ok
+test_reserve_cannot_reset_physical_phase_or_replace_token (__main__.ContractChecks) ... ok
+test_returned_snapshots_cannot_mutate_machine (__main__.ContractChecks) ... ok
+test_robot_clear_is_separate_from_release (__main__.ContractChecks) ... ok
+test_shortest_deadline_wins_at_boundary (__main__.ContractChecks) ... ok
+test_stable_absolute_state_and_exclusive_process (__main__.ContractChecks) ... ok
+test_state_path_alias_cannot_bypass_exclusive_owner (__main__.ContractChecks) ... ok
+test_stop_cancel_in_each_active_stage (__main__.ContractChecks) ... ok
+test_success_identity_evidence_and_unknown_label (__main__.ContractChecks) ... ok
+test_terminal_result_restart_replays_but_new_task_waits_for_resynchronization (__main__.ContractChecks) ... ok
+test_time_cannot_go_backwards_or_be_nonfinite (__main__.ContractChecks) ... ok
+test_timeout_in_each_stage_preserves_evidence_and_lock (__main__.ContractChecks) ... ok
+test_uncertain_id_depth_and_tf_explicit_results (__main__.ContractChecks) ... ok
+test_waiting_capture_loses_token_or_interlock_to_hold (__main__.ContractChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 38.866s
+
+OK
+{"schema": "robot1-offline-handoff-check-v3", "timestamp_utc": "2026-12-03T15:37:47.063483+00:00", "tests": 34, "failures": 0, "errors": 0, "passed": true, "scope": "generated ROS 2 Humble CDR + offline transitions + durable NERO ledger/restart/capture gates; no DDS server, actuators or measured poses", "observations": "artificial unit-test fixtures only; no physical performance validation", "failed_checks": []}

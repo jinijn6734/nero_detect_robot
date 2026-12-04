@@ -1,0 +1,17 @@
+{
+  "command": [
+    "ros2",
+    "launch",
+    "pbl_perception",
+    "source_perception.launch.py",
+    "dimensions_profile:=/home/jelly/workspace/robot/src/pbl_perception/config/source_stl_dimensions.json",
+    "calibration_source:=synthetic-launch-unmeasured",
+    "yolo_config:=/home/jelly/workspace/robot/output/runs/mujoco/final_eval_seed20261203/replay.yaml",
+    "use_sim_time:=true"
+  ],
+  "early_exit": true,
+  "returncode_after_requested_stop": 1,
+  "center_started": false,
+  "yolo_started": false,
+  "scope": "installed launch startup from unrelated cwd; no camera, no input replay, DDS UDP denied"
+}

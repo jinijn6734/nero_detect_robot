@@ -1,0 +1,165 @@
+{
+  "assets_sha256": {
+    "VIsion_Test_Worktable_ASM.STL": "d186f45d7c892265406361575334177156849cbd9b935868c37f046809226b9c",
+    "objects/B1.stl": "872103679a69f36f15a93d4c16bf4c83cddde306f3bc58cc8ae96f0a08ae656d",
+    "objects/B2.stl": "01a727fe97e8c991974bfd20b71e1a4bfaab287b728489c0fc390d9c5d58a2b6",
+    "objects/B3.stl": "f405089a6bde58eb21ef18ecf06144288b2d90500876052321c583b652218889",
+    "objects/B4.stl": "0010bf6de2133e962e0a0e7371eefb0cac4888777d79fffc89f9eac2e1bf0ac2",
+    "objects/B5.stl": "8d23e74561d4bca22303024432873593fa0fa2f1742e2990ca24a5eba9ffdfa6",
+    "objects/B6.stl": "995aa41cf41abe0679ed1fa29f7ff2393178dea8928716cfb359422979d1cd6b",
+    "objects/C1.stl": "c32664b4c5a79a467ac921e1ee54c0ac7bba103b2d567ae189f795c4270aaeec",
+    "objects/C2.stl": "580ca0bc77647e8510e01e3748e73b393a59bf6bb63d3d0b7fa64705c5957749",
+    "objects/C3.stl": "b73e7e08b59d39abe5edaa72cb7973b670ff7a4a127900f55e704e6b141a72c4",
+    "objects/C4.stl": "83bf9811fac41653f740b7ab799e5c084c72cb816930d446d2131e98b6f90aa8",
+    "objects/H1.stl": "2c5fb102fc71a01458bfa0f6ae4a310a9eabe3cddf5134c5f6fdbc1f52e4c875",
+    "objects/H2.stl": "af113fab00d54d84052167d3e1d63d67e41f1fcf37ba77e9f2ffea44e78aec14",
+    "objects/H3.stl": "5dcd3d0dc521b88120f626f600cfc091f1e759262e050fbddfeff9a04d3e7316",
+    "pallet/pallet_full_300x200.stl": "a7eeef86355e0e81b12d1d63cdf3b97a594efc0a00c5e4963f698976edd158ab",
+    "pallet/print_A_left.stl": "c98ae99d4b521da362d0abbd69c5aa8fb7ab4d75935365c2ad6a15a673a15bb9",
+    "pallet/print_B_right.stl": "721e280810716efaf33dbbe9880e0d6c241f0ca1da8c8905f3a42cac2aef2ed4",
+    "stickers/F1.png": "71bc199af0f8e5aeeb47b04f6cc80f4c0a9a6afdc46612a1c4e9d453d606d86f",
+    "stickers/F2.png": "c667d1f704b58bcd575774513036c85e861cd310d7993deb88e447bca0ebb4d4",
+    "stickers/F3.png": "1f7cebb4cde15d2302eb4b3763fffb5912deadc2b87a67840de35372e3594014",
+    "stickers/F4.png": "be42083f5ac18f9a0533031eb2a28bf557a0f20825da54128bef982541480609",
+    "stickers/F5.png": "96316cbe58888e11a1955d4a6fffa90d666792129883a59a0ed9df5adf95381d",
+    "stickers/H1.png": "3786850b286e8bc840120f021171a9d07ff6da80307b83cb35c6c22463c668e6",
+    "stickers/H2.png": "31ae14ea0a54e9f3dd5092a4bd5b70a32190e724d4971756ed90305350aad149",
+    "stickers/H3.png": "a5acebaf3a5a9b4eadf6aa99fc3386e690107ca5e0b39a0e7a6a2f8ac0686aaf",
+    "stickers/H4.png": "7806945d545ff207c93446d27386fca34172909eec7be7e0f25bd8716eb5818e",
+    "stickers/H5.png": "37ff8e62521f7da6df86a25f6221681939c2f5ad3ae4f6bc6e83df5cea9accb5",
+    "stickers/N1.png": "6803a12cc328f3f360ff0ba9569a12030530a0d122fa7981eeff41ddc76a9d3c",
+    "stickers/N2.png": "ddb9ff9b8880ae1cd03bac54d24eed95fed0e0893aab7b2114ca5303a22fd435",
+    "stickers/N3.png": "6b2a0cc9e51f6ff0460c19b37bf7070de428233d2dafa3d3ef7cf1f87330fcbe",
+    "stickers/N4.png": "1e60f5e75ac2be3231988aa93389ef687bad2d33b4c836e22ca0ac999bb3b1e6",
+    "stickers/N5.png": "d796a2519a6a355d5b23ee5858fb8579e48c0157d909c10142d799d6dc18f6fd"
+  },
+  "body_material_contract": {
+    "assignment": "independent_per_instance_equal_probability",
+    "illumination": "neutral_base_reflectance_before_lighting_and_exposure",
+    "palette_rgb": {
+      "black": [
+        24,
+        24,
+        24
+      ],
+      "white": [
+        230,
+        230,
+        230
+      ]
+    },
+    "policy": "black_white_v1"
+  },
+  "camera": {
+    "K_rect": [
+      931.20577835,
+      0.0,
+      639.5,
+      0.0,
+      937.83206329,
+      359.5,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "acquisition_method": "nominal_rgb_fov",
+    "calibration_status": "simulation_only_unmeasured",
+    "coeffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cx": 639.5,
+    "cy": 359.5,
+    "description": "Proposed rectified pinhole simulation at 1280x720. The published nominal RGB FOV is assumed to hold at this 16:9 mode; principal point is centered. No camera was connected.",
+    "distortion_model": "none",
+    "fps": 30,
+    "fx": 931.20577835,
+    "fy": 937.83206329,
+    "height": 720,
+    "model": "D435i",
+    "nominal_rgb_fov_deg": [
+      69.0,
+      42.0
+    ],
+    "notes": "Raw RGB values are placeholders for an ideal pinhole. Device-specific distortion, serial number and depth scale are unknown.",
+    "raw_color": {
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cx": 639.5,
+      "cy": 359.5,
+      "distortion_model": "none",
+      "fx": 931.20577835,
+      "fy": 937.83206329,
+      "height": 720,
+      "width": 1280
+    },
+    "schema": 1,
+    "source": "example",
+    "specification_url": "https://www.realsenseai.com/products/depth-camera-d435i/",
+    "width": 1280
+  },
+  "classes": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "format": "robot1-rgbd-v1",
+  "renderer_backend": {
+    "depth": "Renderer_metric_optical_axial_Z",
+    "engine_version_required": "4.0.1",
+    "gl_backend": "egl",
+    "image_origin": "top_left_pixel_center",
+    "implementation_version": 2,
+    "name": "mujoco",
+    "stickers": "existing_mask_clipped_top_plane_RGB_composite"
+  },
+  "renderer_runtime": {
+    "numpy": "2.5.5",
+    "opencv": "4.14.0"
+  },
+  "renderer_sha256": {
+    "mj_backend.py": "8bcd86a9f30da47c9f5dcc6e7a1daa16356e84470669f2d505fd0af2c6961871",
+    "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522",
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "232f928dea1b3a022c5b9375f35de7facda9e3841453f5ebff0dd7f4e386de60"
+  },
+  "scene": {
+    "backend": "mujoco",
+    "body_color_policy": "black_white_v1",
+    "clearance_m": 0.15,
+    "edge_margin_m": 0.006,
+    "geometry_profile": "source_stl",
+    "height_max_m": 1.25,
+    "height_min_m": 0.85,
+    "max_objects": 6,
+    "min_objects": 4,
+    "mount_status": "simulation_assumption",
+    "mujoco_gl": "egl",
+    "mujoco_version": "4.0.1",
+    "object_gap_m": 0.004,
+    "robot_max_height_m": 0.7,
+    "sticker_probability": 1.0
+  },
+  "seed": 20261202,
+  "shard_size": 1,
+  "variants": 2
+}

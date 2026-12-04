@@ -1,0 +1,2 @@
+[INFO] [1796138916.252542459] [rosbag2_storage]: Opened database 'runs/d435i_nominal/tmpx35qcf07/replay_val9/replay_val9_0.db3' for READ_WRITE.
+{"manifest_sha256": "4b737ca982abc76c86b7374c7b93a27fc4a4c7b41a8fc0d1cc6066058b0ac1fb", "split": "val", "sample_ids": [5, 11, 20, 48, 49, 87, 93, 95, 97], "fps": 2.0, "messages": 36}

@@ -1,0 +1,450 @@
+{
+  "confidence": 0.25,
+  "frames": 9,
+  "predicted_instances": 36,
+  "nonempty_polygon_masks": 36,
+  "nonempty_rasterized_masks": 36,
+  "minimum_score": 0.257181,
+  "minimum_mask_pixels": 2800,
+  "per_frame": [
+    {
+      "sample_id": 5,
+      "predictions": [
+        {
+          "class_id": 5,
+          "class_name": "B6",
+          "score": 0.443424,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 40,
+          "rasterized_mask_pixels": 3581
+        },
+        {
+          "class_id": 1,
+          "class_name": "B2",
+          "score": 0.399537,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 39,
+          "rasterized_mask_pixels": 3524
+        },
+        {
+          "class_id": 3,
+          "class_name": "B4",
+          "score": 0.362668,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 44,
+          "rasterized_mask_pixels": 3580
+        }
+      ]
+    },
+    {
+      "sample_id": 11,
+      "predictions": [
+        {
+          "class_id": 2,
+          "class_name": "B3",
+          "score": 0.551567,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 81,
+          "rasterized_mask_pixels": 2800
+        },
+        {
+          "class_id": 5,
+          "class_name": "B6",
+          "score": 0.371652,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 101,
+          "rasterized_mask_pixels": 2918
+        }
+      ]
+    },
+    {
+      "sample_id": 20,
+      "predictions": [
+        {
+          "class_id": 8,
+          "class_name": "C3",
+          "score": 0.68193,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 53,
+          "rasterized_mask_pixels": 3520
+        },
+        {
+          "class_id": 6,
+          "class_name": "C1",
+          "score": 0.626798,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 48,
+          "rasterized_mask_pixels": 3368
+        },
+        {
+          "class_id": 9,
+          "class_name": "C4",
+          "score": 0.546468,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 51,
+          "rasterized_mask_pixels": 3969
+        },
+        {
+          "class_id": 1,
+          "class_name": "B2",
+          "score": 0.326977,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 58,
+          "rasterized_mask_pixels": 3572
+        },
+        {
+          "class_id": 1,
+          "class_name": "B2",
+          "score": 0.259028,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 53,
+          "rasterized_mask_pixels": 3654
+        }
+      ]
+    },
+    {
+      "sample_id": 48,
+      "predictions": []
+    },
+    {
+      "sample_id": 49,
+      "predictions": []
+    },
+    {
+      "sample_id": 87,
+      "predictions": [
+        {
+          "class_id": 9,
+          "class_name": "C4",
+          "score": 0.530992,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 83,
+          "rasterized_mask_pixels": 3433
+        },
+        {
+          "class_id": 5,
+          "class_name": "B6",
+          "score": 0.427555,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 58,
+          "rasterized_mask_pixels": 3331
+        },
+        {
+          "class_id": 8,
+          "class_name": "C3",
+          "score": 0.391423,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 56,
+          "rasterized_mask_pixels": 3343
+        },
+        {
+          "class_id": 5,
+          "class_name": "B6",
+          "score": 0.383442,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 71,
+          "rasterized_mask_pixels": 3587
+        },
+        {
+          "class_id": 11,
+          "class_name": "H2",
+          "score": 0.329099,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 39,
+          "rasterized_mask_pixels": 4059
+        },
+        {
+          "class_id": 5,
+          "class_name": "B6",
+          "score": 0.288804,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 45,
+          "rasterized_mask_pixels": 4384
+        }
+      ]
+    },
+    {
+      "sample_id": 93,
+      "predictions": [
+        {
+          "class_id": 9,
+          "class_name": "C4",
+          "score": 0.611272,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 61,
+          "rasterized_mask_pixels": 3377
+        },
+        {
+          "class_id": 3,
+          "class_name": "B4",
+          "score": 0.595707,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 53,
+          "rasterized_mask_pixels": 2942
+        },
+        {
+          "class_id": 8,
+          "class_name": "C3",
+          "score": 0.57802,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 83,
+          "rasterized_mask_pixels": 3103
+        },
+        {
+          "class_id": 5,
+          "class_name": "B6",
+          "score": 0.518569,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 71,
+          "rasterized_mask_pixels": 2969
+        },
+        {
+          "class_id": 8,
+          "class_name": "C3",
+          "score": 0.453228,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 49,
+          "rasterized_mask_pixels": 3619
+        },
+        {
+          "class_id": 5,
+          "class_name": "B6",
+          "score": 0.341941,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 48,
+          "rasterized_mask_pixels": 3598
+        },
+        {
+          "class_id": 6,
+          "class_name": "C1",
+          "score": 0.300712,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 74,
+          "rasterized_mask_pixels": 3303
+        },
+        {
+          "class_id": 9,
+          "class_name": "C4",
+          "score": 0.297248,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 67,
+          "rasterized_mask_pixels": 3780
+        },
+        {
+          "class_id": 11,
+          "class_name": "H2",
+          "score": 0.284619,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 51,
+          "rasterized_mask_pixels": 3863
+        }
+      ]
+    },
+    {
+      "sample_id": 95,
+      "predictions": [
+        {
+          "class_id": 5,
+          "class_name": "B6",
+          "score": 0.697662,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 84,
+          "rasterized_mask_pixels": 3218
+        },
+        {
+          "class_id": 5,
+          "class_name": "B6",
+          "score": 0.379344,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 53,
+          "rasterized_mask_pixels": 3934
+        },
+        {
+          "class_id": 3,
+          "class_name": "B4",
+          "score": 0.361038,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 78,
+          "rasterized_mask_pixels": 3516
+        },
+        {
+          "class_id": 0,
+          "class_name": "B1",
+          "score": 0.346995,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 62,
+          "rasterized_mask_pixels": 3345
+        },
+        {
+          "class_id": 9,
+          "class_name": "C4",
+          "score": 0.313121,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 97,
+          "rasterized_mask_pixels": 3725
+        },
+        {
+          "class_id": 2,
+          "class_name": "B3",
+          "score": 0.312058,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 69,
+          "rasterized_mask_pixels": 3516
+        },
+        {
+          "class_id": 5,
+          "class_name": "B6",
+          "score": 0.257181,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 76,
+          "rasterized_mask_pixels": 3528
+        }
+      ]
+    },
+    {
+      "sample_id": 97,
+      "predictions": [
+        {
+          "class_id": 8,
+          "class_name": "C3",
+          "score": 0.488522,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 78,
+          "rasterized_mask_pixels": 3772
+        },
+        {
+          "class_id": 10,
+          "class_name": "H1",
+          "score": 0.379278,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 51,
+          "rasterized_mask_pixels": 3404
+        },
+        {
+          "class_id": 11,
+          "class_name": "H2",
+          "score": 0.307922,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 81,
+          "rasterized_mask_pixels": 3377
+        },
+        {
+          "class_id": 1,
+          "class_name": "B2",
+          "score": 0.273785,
+          "mask_grid": [
+            720,
+            1280
+          ],
+          "polygon_vertices": 67,
+          "rasterized_mask_pixels": 3667
+        }
+      ]
+    }
+  ]
+}

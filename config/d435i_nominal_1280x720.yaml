@@ -1,0 +1,52 @@
+width: 1280
+height: 720
+fx: 931.20577835
+fy: 937.83206329
+cx: 639.5
+cy: 359.5
+coeffs:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+distortion_model: none
+raw_color:
+  width: 1280
+  height: 720
+  fx: 931.20577835
+  fy: 937.83206329
+  cx: 639.5
+  cy: 359.5
+  coeffs:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  distortion_model: none
+K_rect:
+- 931.20577835
+- 0.0
+- 639.5
+- 0.0
+- 937.83206329
+- 359.5
+- 0.0
+- 0.0
+- 1.0
+schema: 1
+model: D435i
+source: example
+fps: 30
+acquisition_method: nominal_rgb_fov
+calibration_status: simulation_only_unmeasured
+description: Proposed rectified pinhole simulation at 1280x720. The published nominal
+  RGB FOV is assumed to hold at this 16:9 mode; principal point is centered. No camera
+  was connected.
+nominal_rgb_fov_deg:
+- 69.0
+- 42.0
+specification_url: https://www.realsenseai.com/products/depth-camera-d435i/
+notes: Raw RGB values are placeholders for an ideal pinhole. Device-specific distortion,
+  serial number and depth scale are unknown.

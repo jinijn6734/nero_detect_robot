@@ -1,0 +1,571 @@
+$ ros2 pkg prefix robot1
+/home/jelly/workspace/robot/output/colcon/install/robot1
+$ ros2 pkg executables robot1
+robot1 robot1-assets
+robot1 robot1-benchmark
+robot1 robot1-camera
+robot1 robot1-camera-adapter
+robot1 robot1-center
+robot1 robot1-compare-ros
+robot1 robot1-dataset
+robot1 robot1-export
+robot1 robot1-import-camera-info
+robot1 robot1-learning
+robot1 robot1-live
+robot1 robot1-mj-backend
+robot1 robot1-mount
+robot1 robot1-qa
+robot1 robot1-replay
+robot1 robot1-score-centers
+$ ros2 pkg prefix pbl_interfaces
+/home/jelly/workspace/robot/output/colcon/install/pbl_interfaces
+$ ros2 pkg executables pbl_interfaces
+$ ros2 pkg prefix pbl_perception
+/home/jelly/workspace/robot/output/colcon/install/pbl_perception
+$ ros2 pkg executables pbl_perception
+pbl_perception center_node
+pbl_perception make_dimensions_profile
+$ ros2 pkg prefix pbl_handoff
+/home/jelly/workspace/robot/output/colcon/install/pbl_handoff
+$ ros2 pkg executables pbl_handoff
+pbl_handoff nero_handoff
+$ ros2 pkg prefix pbl_replay
+/home/jelly/workspace/robot/output/colcon/install/pbl_replay
+$ ros2 pkg executables pbl_replay
+pbl_replay check_replay
+$ ros2 interface show pbl_interfaces/action/PickToInspection
+# /pbl/robot1/pick_to_inspection: main client -> NERO server.
+# Empty object_instance_id is assigned once by NERO and persisted by task_id.
+# A goal is a selected observation; it is NOT permission to move.
+string task_id
+string object_instance_id
+string geometry_id
+string geometry_profile
+string input_slot_id
+string reservation_token
+string handling_label "UNKNOWN"
+# Upstream observed geometric center in metres, not a grasp/TCP target.
+geometry_msgs/PointStamped object_center
+	std_msgs/Header header
+		builtin_interfaces/Time stamp
+			int32 sec
+			uint32 nanosec
+		string frame_id
+	Point point
+		float64 x
+		float64 y
+		float64 z
+bool identity_confirmed
+bool depth_valid
+bool transform_valid
+float64 timeout_sec
+# Required by the NERO runtime (legacy offline fixtures may leave these empty).
+string observation_id
+string calibration_id
+string station_id
+string coordinator_epoch
+string coordinator_boot_id
+string participant_boot_id
+uint64 index_seq
+uint64 view_seq
+---
+uint8 SUCCESS=0
+uint8 REJECTED=1
+uint8 ID_UNCERTAIN=2
+uint8 DEPTH_INSUFFICIENT=3
+uint8 TF_MISSING=4
+uint8 GRASP_FAILED=5
+uint8 RESERVATION_DENIED=6
+uint8 INPUT_OCCUPIED=7
+uint8 STOPPED=8
+uint8 CANCELED=9
+uint8 TIMED_OUT=10
+uint8 RECHECK_REQUIRED=11
+uint8 INVALID_CONFIRMATION=12
+uint8 NOT_READY=13
+uint8 ID_CONFLICT=14
+uint8 BUSY=15
+uint8 CONTEXT_STALE=16
+uint8 code
+string detail
+pbl_interfaces/HandoffRecord handoff
+	uint8 RESERVED=1
+	uint8 PICKING=2
+	uint8 HELD=3
+	uint8 RELEASED=4
+	uint8 ROBOT_CLEAR=5
+	uint8 COMMITTED=6
+	uint8 NEEDS_RECHECK=7
+	uint8 RECHECKED=8
+	uint8 HOLD=9
+	uint8 NOT_READY=10
+	uint8 WAITING_RESERVATION=11
+	uint8 WAITING_CAPTURE=12
+	std_msgs/Header header
+		builtin_interfaces/Time stamp
+			int32 sec
+			uint32 nanosec
+		string frame_id
+	string task_id
+	string object_instance_id
+	string geometry_id
+	string geometry_profile
+	string input_slot_id
+	string reservation_token
+	string handling_label "UNKNOWN"
+	uint8 state
+	bool object_held
+	bool placed_pose_valid
+	geometry_msgs/PoseStamped placed_pose
+		std_msgs/Header header
+			builtin_interfaces/Time stamp
+				int32 sec
+				uint32 nanosec
+			string frame_id
+		Pose pose
+			Point position
+				float64 x
+				float64 y
+				float64 z
+			Quaternion orientation
+				float64 x 0
+				float64 y 0
+				float64 z 0
+				float64 w 1
+	bool released
+	bool robot_clear
+	bool recheck_required
+	string recheck_evidence
+	string station_id
+	string coordinator_epoch
+	string coordinator_boot_id
+	string participant_boot_id
+	string publisher_boot_id
+	uint64 index_seq
+	uint64 view_seq
+	string observation_id
+	string calibration_id
+	string phase
+	string custody
+	bool intent_in_progress
+	bool occupancy_confirmed
+	builtin_interfaces/Time placed_at
+		int32 sec
+		uint32 nanosec
+	builtin_interfaces/Time arm_clear_at
+		int32 sec
+		uint32 nanosec
+	builtin_interfaces/Time occupancy_at
+		int32 sec
+		uint32 nanosec
+	string capture_request_id
+	uint32 attempt_seq
+	string detail
+---
+# NERO reports placed and arm clear separately. Only main confirms occupancy.
+pbl_interfaces/HandoffRecord handoff
+	uint8 RESERVED=1
+	uint8 PICKING=2
+	uint8 HELD=3
+	uint8 RELEASED=4
+	uint8 ROBOT_CLEAR=5
+	uint8 COMMITTED=6
+	uint8 NEEDS_RECHECK=7
+	uint8 RECHECKED=8
+	uint8 HOLD=9
+	uint8 NOT_READY=10
+	uint8 WAITING_RESERVATION=11
+	uint8 WAITING_CAPTURE=12
+	std_msgs/Header header
+		builtin_interfaces/Time stamp
+			int32 sec
+			uint32 nanosec
+		string frame_id
+	string task_id
+	string object_instance_id
+	string geometry_id
+	string geometry_profile
+	string input_slot_id
+	string reservation_token
+	string handling_label "UNKNOWN"
+	uint8 state
+	bool object_held
+	bool placed_pose_valid
+	geometry_msgs/PoseStamped placed_pose
+		std_msgs/Header header
+			builtin_interfaces/Time stamp
+				int32 sec
+				uint32 nanosec
+			string frame_id
+		Pose pose
+			Point position
+				float64 x
+				float64 y
+				float64 z
+			Quaternion orientation
+				float64 x 0
+				float64 y 0
+				float64 z 0
+				float64 w 1
+	bool released
+	bool robot_clear
+	bool recheck_required
+	string recheck_evidence
+	string station_id
+	string coordinator_epoch
+	string coordinator_boot_id
+	string participant_boot_id
+	string publisher_boot_id
+	uint64 index_seq
+	uint64 view_seq
+	string observation_id
+	string calibration_id
+	string phase
+	string custody
+	bool intent_in_progress
+	bool occupancy_confirmed
+	builtin_interfaces/Time placed_at
+		int32 sec
+		uint32 nanosec
+	builtin_interfaces/Time arm_clear_at
+		int32 sec
+		uint32 nanosec
+	builtin_interfaces/Time occupancy_at
+		int32 sec
+		uint32 nanosec
+	string capture_request_id
+	uint32 attempt_seq
+	string detail
+string detail
+$ ros2 interface show pbl_interfaces/srv/ReserveInput
+# Main owns this service and atomically interlocks RESERVE with rotation.
+# READINESS_CHECK is read-only: never reserve, rotate, release or change occupancy.
+uint8 RESERVE=0
+uint8 VALIDATE_ENTRY=1
+uint8 READINESS_CHECK=2
+uint8 operation
+string request_id
+string task_id
+string object_instance_id
+string geometry_id
+string geometry_profile
+string input_slot_id
+string handling_label "UNKNOWN"
+float64 lease_sec
+string station_id
+string coordinator_epoch
+string coordinator_boot_id
+string participant_boot_id
+uint64 index_seq
+uint64 view_seq
+string calibration_id
+string observation_id
+string reservation_token
+---
+uint8 ACCEPTED=0
+uint8 SLOT_UNKNOWN=1
+uint8 INPUT_OCCUPIED=2
+uint8 ALREADY_RESERVED=3
+uint8 INVALID_REQUEST=4
+uint8 TASK_EXISTS=5
+uint8 RECHECK_REQUIRED=6
+uint8 ID_CONFLICT=7
+uint8 CONTEXT_STALE=8
+uint8 NOT_READY=9
+bool accepted
+uint8 code
+string detail
+string reservation_token
+builtin_interfaces/Time expires_at
+	int32 sec
+	uint32 nanosec
+pbl_interfaces/HandoffRecord handoff
+	uint8 RESERVED=1
+	uint8 PICKING=2
+	uint8 HELD=3
+	uint8 RELEASED=4
+	uint8 ROBOT_CLEAR=5
+	uint8 COMMITTED=6
+	uint8 NEEDS_RECHECK=7
+	uint8 RECHECKED=8
+	uint8 HOLD=9
+	uint8 NOT_READY=10
+	uint8 WAITING_RESERVATION=11
+	uint8 WAITING_CAPTURE=12
+	std_msgs/Header header
+		builtin_interfaces/Time stamp
+			int32 sec
+			uint32 nanosec
+		string frame_id
+	string task_id
+	string object_instance_id
+	string geometry_id
+	string geometry_profile
+	string input_slot_id
+	string reservation_token
+	string handling_label "UNKNOWN"
+	uint8 state
+	bool object_held
+	bool placed_pose_valid
+	geometry_msgs/PoseStamped placed_pose
+		std_msgs/Header header
+			builtin_interfaces/Time stamp
+				int32 sec
+				uint32 nanosec
+			string frame_id
+		Pose pose
+			Point position
+				float64 x
+				float64 y
+				float64 z
+			Quaternion orientation
+				float64 x 0
+				float64 y 0
+				float64 z 0
+				float64 w 1
+	bool released
+	bool robot_clear
+	bool recheck_required
+	string recheck_evidence
+	string station_id
+	string coordinator_epoch
+	string coordinator_boot_id
+	string participant_boot_id
+	string publisher_boot_id
+	uint64 index_seq
+	uint64 view_seq
+	string observation_id
+	string calibration_id
+	string phase
+	string custody
+	bool intent_in_progress
+	bool occupancy_confirmed
+	builtin_interfaces/Time placed_at
+		int32 sec
+		uint32 nanosec
+	builtin_interfaces/Time arm_clear_at
+		int32 sec
+		uint32 nanosec
+	builtin_interfaces/Time occupancy_at
+		int32 sec
+		uint32 nanosec
+	string capture_request_id
+	uint32 attempt_seq
+	string detail
+# RESERVE/VALIDATE_ENTRY additionally require all three to be true.
+bool rotation_locked
+bool turntable_stopped
+bool support_stopped
+$ ros2 interface show pbl_interfaces/srv/CaptureObservation
+# NERO client -> main capture server, after confirmed bottom-view stop.
+# Same capture_request_id + identical request returns the stored result.
+# A deliberate retake uses a new capture_request_id and larger attempt_seq.
+# READINESS_CHECK never acquires a frame, writes a file or changes reservation/state.
+# It uses attempt_seq=0, empty stopped_at/not_before and echoes the exact context.
+uint8 CAPTURE=0
+uint8 READINESS_CHECK=1
+uint8 operation
+string task_id
+string object_instance_id
+string capture_request_id
+uint32 attempt_seq
+string coordinator_epoch
+string coordinator_boot_id
+string participant_boot_id
+string input_slot_id
+string station_id
+uint64 index_seq
+uint64 view_seq
+string reservation_token
+string calibration_id
+string view_role
+builtin_interfaces/Time stopped_at
+	int32 sec
+	uint32 nanosec
+builtin_interfaces/Time not_before
+	int32 sec
+	uint32 nanosec
+---
+uint8 OK=0
+uint8 FAILED=1
+uint8 ID_CONFLICT=2
+uint8 CONTEXT_STALE=3
+uint8 NOT_READY=4
+uint8 code
+string detail
+# Echo the exact request context. Consumers must compare it before proceeding.
+uint8 operation
+string task_id
+string object_instance_id
+string capture_request_id
+uint32 attempt_seq
+string coordinator_epoch
+string coordinator_boot_id
+string participant_boot_id
+string input_slot_id
+string station_id
+uint64 index_seq
+uint64 view_seq
+string reservation_token
+string calibration_id
+string view_role
+std_msgs/Header image_header
+	builtin_interfaces/Time stamp
+		int32 sec
+		uint32 nanosec
+	string frame_id
+bool turntable_stopped
+bool support_stopped
+# Readiness reports camera profile and durable storage availability separately.
+bool camera_ready
+bool storage_ready
+bool saved
+string saved_uri
+bool bottom_visible
+# DETECTED / NOT_PRESENT / UNREADABLE. NOT_PRESENT can be a valid observation.
+string label_observation
+# N / H / F / UNKNOWN. Never infer N from NOT_PRESENT.
+string handling_label
+$ ros2 interface show pbl_interfaces/msg/HandoffRecord
+# Integration evidence only; no TCP, actuator command or certified safety state.
+uint8 RESERVED=1
+uint8 PICKING=2
+uint8 HELD=3
+uint8 RELEASED=4
+uint8 ROBOT_CLEAR=5
+uint8 COMMITTED=6
+uint8 NEEDS_RECHECK=7
+uint8 RECHECKED=8
+uint8 HOLD=9
+uint8 NOT_READY=10
+uint8 WAITING_RESERVATION=11
+uint8 WAITING_CAPTURE=12
+# Runtime header is status publication time; physical evidence has separate stamps.
+# The legacy offline machine uses its injected transition time here.
+std_msgs/Header header
+	builtin_interfaces/Time stamp
+		int32 sec
+		uint32 nanosec
+	string frame_id
+string task_id
+string object_instance_id
+string geometry_id
+# Immutable profile identifier, including its type/source/hash when available.
+string geometry_profile
+string input_slot_id
+string reservation_token
+# N / H / F / UNKNOWN. Initial selection remains UNKNOWN until observed.
+string handling_label "UNKNOWN"
+uint8 state
+bool object_held
+bool placed_pose_valid
+# Externally confirmed pose, metres, with an explicit frame and observation stamp.
+# Ignore the default pose unless placed_pose_valid is true.
+geometry_msgs/PoseStamped placed_pose
+	std_msgs/Header header
+		builtin_interfaces/Time stamp
+			int32 sec
+			uint32 nanosec
+		string frame_id
+	Pose pose
+		Point position
+			float64 x
+			float64 y
+			float64 z
+		Quaternion orientation
+			float64 x 0
+			float64 y 0
+			float64 z 0
+			float64 w 1
+bool released
+bool robot_clear
+bool recheck_required
+string recheck_evidence
+# Runtime context. input_slot_id is physical; station_id is a fixed station.
+string station_id
+string coordinator_epoch
+string coordinator_boot_id
+string participant_boot_id
+# Current publisher boot. A replayed task retains its original participant boot.
+string publisher_boot_id
+uint64 index_seq
+uint64 view_seq
+string observation_id
+string calibration_id
+string phase
+# SUPPLY / GRIPPER / SLOT / UNKNOWN, based on confirmed physical evidence.
+string custody
+bool intent_in_progress
+bool occupancy_confirmed
+builtin_interfaces/Time placed_at
+	int32 sec
+	uint32 nanosec
+builtin_interfaces/Time arm_clear_at
+	int32 sec
+	uint32 nanosec
+builtin_interfaces/Time occupancy_at
+	int32 sec
+	uint32 nanosec
+string capture_request_id
+uint32 attempt_seq
+string detail
+$ ros2 interface show pbl_interfaces/msg/CellState
+# Main-owned current snapshot, reliable/transient_local/depth 1.
+# Never execute a command from this snapshot. ROS observation time, SI units.
+std_msgs/Header header
+	builtin_interfaces/Time stamp
+		int32 sec
+		uint32 nanosec
+	string frame_id
+string coordinator_epoch
+string coordinator_boot_id
+uint64 index_seq
+string input_slot_id
+string station_id
+uint64 view_seq
+bool turntable_stopped
+bool support_stopped
+bool panda_clear
+bool nero_input_phase
+bool rotation_permitted
+string reservation_token
+$ ros2 launch pbl_handoff handoff.launch.py --show-args
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'config':
+        Absolute path to config/handoff.yaml
+
+    'state_path':
+        Absolute stable NERO state JSON path
+$ ros2 launch pbl_perception source_perception.launch.py --show-args
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'dimensions_profile':
+        Absolute measured or source-STL profile JSON
+
+    'calibration_source':
+        Calibration ID/provenance; explicitly label simulation
+
+    'center_config':
+        no description given
+        (default: '/home/jelly/workspace/robot/output/colcon/install/pbl_perception/share/pbl_perception/config/center.yaml')
+
+    'camera_profile':
+        Optional measured native RGB/depth profile; starts adapter only
+        (default: '')
+
+    'input_prefix':
+        no description given
+        (default: '/camera/camera')
+
+    'depth_unit_m':
+        Verified native ROS 16UC1 meters/count; required for 16UC1, no guessed default
+        (default: '')
+
+    'yolo_config':
+        Optional existing yolo_bringup YAML with local ONNX path
+        (default: '')
+
+    'use_sim_time':
+        no description given
+        (default: 'false')

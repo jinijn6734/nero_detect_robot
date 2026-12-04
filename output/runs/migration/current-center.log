@@ -1,0 +1,280 @@
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:09.338 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:09.338 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:09.338 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312229.561571240] [pbl_center_node]: Publishing geometry observations on /pbl/check_0/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:09.619 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:09.619 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:09.619 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312229.625434574] [pbl_center_node]: Publishing geometry observations on /pbl/check_1/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:09.668 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:09.668 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:09.668 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312229.675069185] [pbl_center_node]: Publishing geometry observations on /pbl/check_2/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:09.719 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:09.719 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:09.719 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312229.730641314] [pbl_center_node]: Publishing geometry observations on /pbl/check_3/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:09.810 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:09.810 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:09.810 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312229.817083896] [pbl_center_node]: Publishing geometry observations on /pbl/check_4/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:10.022 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:10.022 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:10.022 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312230.028629216] [pbl_center_node]: Publishing geometry observations on /pbl/check_5/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:10.233 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:10.234 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:10.234 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312230.239938729] [pbl_center_node]: Publishing geometry observations on /pbl/check_6/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:10.449 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:10.449 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:10.449 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[WARN] [1796312230.465639484] [pbl_center_node]: missing_geometry_profile: set dimensions_profile explicitly
+[INFO] [1796312230.469815814] [pbl_center_node]: Publishing geometry observations on /pbl/check_7/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:10.527 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:10.527 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:10.527 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312230.534253189] [pbl_center_node]: Publishing geometry observations on /pbl/check_8/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:10.740 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:10.740 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:10.740 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312230.746491314] [pbl_center_node]: Publishing geometry observations on /pbl/check_9/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:10.951 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:10.951 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:10.951 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312230.957306693] [pbl_center_node]: Publishing geometry observations on /pbl/check_10/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:11.163 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:11.163 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:11.163 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312231.171300195] [pbl_center_node]: Publishing geometry observations on /pbl/check_11/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:11.376 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:11.376 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:11.376 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312231.383653693] [pbl_center_node]: Publishing geometry observations on /pbl/check_12/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:11.588 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:11.588 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:11.589 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312231.596177573] [pbl_center_node]: Publishing geometry observations on /pbl/check_13/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:11.638 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:11.638 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:11.638 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312231.645466653] [pbl_center_node]: Publishing geometry observations on /pbl/check_14/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:11.688 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:11.688 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:11.688 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312231.697937224] [pbl_center_node]: Publishing geometry observations on /pbl/check_15/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:11.746 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:11.746 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:11.746 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312231.759211388] [pbl_center_node]: Publishing geometry observations on /pbl/check_16/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:11.801 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:11.801 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:11.801 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312231.807862831] [pbl_center_node]: Publishing geometry observations on /pbl/check_17/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:11.849 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:11.849 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:11.849 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312231.856555228] [pbl_center_node]: Publishing geometry observations on /pbl/check_18/objects
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:37:11.903 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:37:11.903 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:37:11.903 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312232.070643152] [pbl_center_node]: Publishing geometry observations on /pbl/check_19/objects
+{
+  "test": "actual_Humble_rclpy_yolo_msgs_mask_to_pbl_interfaces",
+  "cases": [
+    {
+      "case": "valid",
+      "valid": true,
+      "center_work_m": [
+        0.04600000008940697,
+        -0.002499999478459358,
+        0.020000021457672112
+      ],
+      "error_mm": 2.146419555180276e-05,
+      "expected_center_work_m": [
+        0.046,
+        -0.0025,
+        0.02
+      ],
+      "camera_height_m": 1.0,
+      "depth_rgb_skew_ms": 0.0
+    },
+    {
+      "case": "bounded_skew",
+      "valid": true,
+      "center_work_m": [
+        0.04600000008940697,
+        -0.002499999478459358,
+        0.020000021457672112
+      ],
+      "error_mm": 2.146419555180276e-05,
+      "expected_center_work_m": [
+        0.046,
+        -0.0025,
+        0.02
+      ],
+      "camera_height_m": 1.0,
+      "depth_rgb_skew_ms": 15.0
+    },
+    {
+      "case": "variable_height",
+      "valid": true,
+      "center_work_m": [
+        0.04570833221077919,
+        -0.00247916579246521,
+        0.020000033378601036
+      ],
+      "error_mm": 0.29241095155053287,
+      "expected_center_work_m": [
+        0.046,
+        -0.0025,
+        0.02
+      ],
+      "camera_height_m": 1.2,
+      "depth_rgb_skew_ms": 0.0
+    },
+    {
+      "case": "late_inputs",
+      "valid": true,
+      "center_work_m": [
+        0.04600000008940697,
+        -0.002499999478459358,
+        0.020000021457672112
+      ],
+      "error_mm": 2.146419555180276e-05,
+      "expected_center_work_m": [
+        0.046,
+        -0.0025,
+        0.02
+      ],
+      "camera_height_m": 1.0,
+      "depth_rgb_skew_ms": 0.0
+    },
+    {
+      "case": "missing_calibration",
+      "valid": false,
+      "reason": "missing_calibration"
+    },
+    {
+      "case": "missing_depth",
+      "valid": false,
+      "reason": "missing_depth"
+    },
+    {
+      "case": "missing_tf",
+      "valid": false,
+      "reason": "missing_tf"
+    },
+    {
+      "case": "missing_profile",
+      "valid": false,
+      "reason": "missing_geometry_profile"
+    },
+    {
+      "case": "stale_depth",
+      "valid": false,
+      "reason": "stale_depth"
+    },
+    {
+      "case": "stale_info",
+      "valid": false,
+      "reason": "stale_calibration"
+    },
+    {
+      "case": "stale_tf",
+      "valid": false,
+      "reason": "missing_tf"
+    },
+    {
+      "case": "frame_mismatch",
+      "valid": false,
+      "reason": "frame_mismatch"
+    },
+    {
+      "case": "zero_timestamp",
+      "valid": false,
+      "reason": "missing_timestamp"
+    },
+    {
+      "case": "missing_mask",
+      "valid": false,
+      "reason": "missing_mask"
+    },
+    {
+      "case": "unknown_geometry",
+      "valid": false,
+      "reason": "unknown_geometry"
+    },
+    {
+      "case": "bad_depth_units",
+      "valid": false,
+      "reason": "unsupported_depth_encoding"
+    },
+    {
+      "case": "unrectified",
+      "valid": false,
+      "reason": "noncanonical_calibration"
+    },
+    {
+      "case": "grid_mismatch",
+      "valid": false,
+      "reason": "grid_mismatch"
+    },
+    {
+      "case": "depth_holes",
+      "valid": false,
+      "reason": "insufficient_depth"
+    },
+    {
+      "case": "sim_clock_paused",
+      "valid": false,
+      "reason": "missing_depth"
+    }
+  ],
+  "input": "synthetic_known_B1_rectangle_and_ideal_depth",
+  "physical_validation": false,
+  "transport": "same-process FastDDS publisher/subscriber plus output CDR roundtrip; sandbox UDP denied",
+  "cross_process_network_tested": false
+}

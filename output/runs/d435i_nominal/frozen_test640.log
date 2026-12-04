@@ -1,0 +1,24 @@
+/home/jelly/workspace/avsim-assignment/.venv-yolo/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+Ultralytics 8.4.208 🚀 Python-3.10.12 torch-2.14.1+cu130 CPU (AMD Ryzen 5 5600 6-Core Processor)
+YOLO11n-seg summary (fused): 113 layers, 2,837,103 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 892.7±293.1 MB/s, size: 192.9 KB)
+[K[34m[1mval: [0mScanning /home/jelly/workspace/robot/runs/d435i_nominal/yolo/segment/labels/test... 10 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 10/10 487.6it/s 0.0s
+[34m[1mval: [0mNew cache created: /home/jelly/workspace/robot/runs/d435i_nominal/yolo/segment/labels/test.cache
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 10% ━─────────── 1/10 19.5s/it 5.9s<2:56[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 2/10 11.4s/it 11.7s<1:31[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 30% ━━━╸──────── 3/10 7.2s/it 15.5s<50.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 4/10 3.4s/it 17.0s<20.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 5/10 3.0s/it 19.4s<14.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 6/10 2.6s/it 21.4s<10.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 70% ━━━━━━━━──── 7/10 2.3s/it 23.3s<7.0s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 8/10 1.6s/it 24.1s<3.1s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 90% ━━━━━━━━━━╸─ 9/10 2.1it/s 24.3s<0.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 10/10 2.4s/it 24.4s
+                   all         10         52      0.219      0.251      0.174     0.0934      0.109      0.487      0.187     0.0896
+                    B1          3          3          0          0     0.0506     0.0224     0.0382      0.318     0.0506     0.0192
+                    B2          4          4      0.244        0.5      0.258      0.122     0.0807        0.5      0.274      0.104
+                    B3          3          3      0.068      0.333      0.133     0.0679     0.0636      0.703      0.188     0.0885
+                    B4          1          1          0          0     0.0474    0.00997     0.0402          1     0.0474      0.031
+                    B5          7          7      0.324      0.143      0.245      0.123      0.212      0.286      0.245       0.12
+                    B6          4          4          0          0     0.0473     0.0266      0.031       0.25     0.0473     0.0213
+                    C1          7          7      0.222      0.286      0.106     0.0356      0.187      0.571      0.217     0.0783
+                    C2          5          5          1          0      0.142     0.0963      0.162        0.2      0.142      0.102
+                    C3          4          4      0.084       0.25       0.15     0.0592     0.0817        0.5      0.145     0.0246
+                    C4          2          2      0.111          1      0.236      0.149     0.0605          1      0.236      0.131
+                    H1          4          4          0          0      0.102     0.0491     0.0632       0.25      0.102     0.0566
+                    H2          4          4      0.588        0.5      0.613      0.382       0.32        0.5      0.613      0.315
+                    H3          4          4      0.211       0.25      0.128     0.0719     0.0724       0.25      0.128     0.0738
+Speed: 20.0ms preprocess, 2227.7ms inference, 0.0ms loss, 105.8ms postprocess per image
+runs/d435i_nominal/frozen_test640.json

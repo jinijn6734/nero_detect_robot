@@ -1,0 +1,11 @@
+{
+  "schema": "robot1-offline-handoff-check-v3",
+  "timestamp_utc": "2026-12-03T15:37:47.063483+00:00",
+  "tests": 34,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "scope": "generated ROS 2 Humble CDR + offline transitions + durable NERO ledger/restart/capture gates; no DDS server, actuators or measured poses",
+  "observations": "artificial unit-test fixtures only; no physical performance validation",
+  "failed_checks": []
+}

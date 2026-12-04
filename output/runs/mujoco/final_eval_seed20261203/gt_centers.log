@@ -1,0 +1,58 @@
+[INFO] [1796142752.384814617] [rosbag2_storage]: Opened database 'runs/mujoco/final_eval_seed20261203/replay_test8/replay_test8_0.db3' for READ_ONLY.
+{
+  "manifest_sha256": "05b30060243a0aa35ecbecf057f9554d838eb7b4ff23832b2caa05f68bd62d9e",
+  "receipts_sha256": "0cdaeecb418ac7903eae7070afc30b5a5f856b0ebdd9ce91395bf5a55ab6b06e",
+  "replay_sample_receipt_sha256": "21a476ba2b2455cdfb22eaa80337e66cc158c63591c696b1b8e5359d5aab3df1",
+  "bag_file_sha256": {
+    "replay_test8_0.db3": "6ccc8ff395aa8dbe0cb8a176df82c0de6f9717e541c411b0d992f8a434725f92"
+  },
+  "dimensions_profile_sha256": "dc5fbb24d3133d42039cfacab3a5eb18ed9ce7ad97465fda0d0ede39c5fe3c58",
+  "dimensions_profile_type": "source_stl",
+  "dimensions_source": "reference/objects/*.stl; source coordinates assumed mm; physical dimensions unverified",
+  "camera_source": "example",
+  "masks": "predicted_C++_yolo_ros_DetectionArray_polygons",
+  "ids": "predicted_13_geometry_classes",
+  "depth": "replay_bag_32FC1_axial_m_ideal_synthetic",
+  "calibration": "replay_CameraInfo_and_timestamped_TF",
+  "matching": "one_to_one_same_class_polygon_mask_IoU>=0.5; applied_after_center_fitting",
+  "counts": {
+    "frames": 8,
+    "ground_truth_instances": 43,
+    "predictions": 36,
+    "predicted_valid_centers": 5,
+    "matched_same_class_mask_iou50": 4,
+    "matched_valid_centers": 4,
+    "unmatched_predictions": 32,
+    "missed_ground_truth_instances": 39
+  },
+  "rejected_all_predictions": {
+    "height_disagrees_with_profile": 30,
+    "incomplete_or_inconsistent_outline": 1
+  },
+  "rejected_matched_predictions": {},
+  "matched_center_error_mm": {
+    "count": 4,
+    "mean": 0.12724930588550065,
+    "median": 0.1131066024179044,
+    "p95": 0.23471798894398124,
+    "maximum": 0.25500199671264134
+  },
+  "matched_mask_iou": {
+    "count": 4,
+    "mean": 0.7566841340234689,
+    "median": 0.7598387810764112,
+    "p95": 0.8152717233362394,
+    "maximum": 0.8222045574986752
+  },
+  "detection_coverage_fraction": 0.09302325581395349,
+  "valid_center_coverage_fraction": 0.09302325581395349,
+  "physical_validation": false,
+  "provided_inference_config": {
+    "path": "runs/mujoco/final_eval_seed20261203/replay.yaml",
+    "sha256": "4bcab42eaaec8707eac0d3029769be2ccb9077057768d224c8c341c525146f77",
+    "onnx_path": "/home/jelly/workspace/robot/runs/mujoco/train_16e640/weights/best.onnx",
+    "onnx_sha256": "912c0d2830629d0da4f177dd892457715cf053bf89aed979c31b9bf3e295ef61",
+    "confidence": 0.25,
+    "iou_nms": 0.45
+  }
+}

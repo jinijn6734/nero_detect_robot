@@ -1,0 +1,128 @@
+Looking in links: .cache/downloads/learning-cp310
+Processing ./.cache/downloads/learning-cp310/numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/ultralytics-8.4.208-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/ultralytics-8.4.208-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/torch-2.14.1-cp310-cp310-manylinux_2_28_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/torch-2.14.1-cp310-cp310-manylinux_2_28_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/torchvision-0.29.2-py3-none-manylinux_2_28_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/torchvision-0.29.2-py3-none-manylinux_2_28_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/onnx-1.20.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/onnx-1.20.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/onnxruntime-1.23.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/onnxruntime-1.23.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_ml_py-13.615.71-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_ml_py-13.615.71-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/setuptools-80.9.0-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/setuptools-80.9.0-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/ultralytics_thop-2.2.5-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/ultralytics_thop-2.2.5-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/requests-2.34.2-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/requests-2.34.2-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/polars-2.0.0-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/polars-2.0.0-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/typing_extensions-4.16.0-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/typing_extensions-4.16.0-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/cuda_bindings-13.4.4-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/cuda_bindings-13.4.4-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/jinja2-3.1.6-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/jinja2-3.1.6-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/filelock-4.1.0-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/filelock-4.1.0-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/triton-3.8.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/triton-3.8.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/cuda_toolkit-13.0.3.0-py2.py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/cuda_toolkit-13.0.3.0-py2.py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/fsspec-2026.9.0-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/fsspec-2026.9.0-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/networkx-3.4.2-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/networkx-3.4.2-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/sympy-1.14.0-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/sympy-1.14.0-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/ml_dtypes-0.5.4-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/ml_dtypes-0.5.4-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/flatbuffers-25.12.19-py2.py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/flatbuffers-25.12.19-py2.py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/coloredlogs-15.0.1-py2.py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/coloredlogs-15.0.1-py2.py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/packaging-26.4-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/packaging-26.4-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/python_dateutil-3.0.0-py2.py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/python_dateutil-3.0.0-py2.py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/pyparsing-3.3.3-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/pyparsing-3.3.3-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/cycler-0.12.1-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/cycler-0.12.1-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_nvjitlink-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_nvjitlink-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/cuda_pathfinder-1.8.3-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/cuda_pathfinder-1.8.3-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/polars_runtime_32-2.0.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/polars_runtime_32-2.0.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/six-1.17.0-py2.py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/six-1.17.0-py2.py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/tzdata-2026.6-py2.py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/tzdata-2026.6-py2.py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/idna-3.20-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/idna-3.20-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/certifi-2026.11.20-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/certifi-2026.11.20-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/urllib3-2.8.0-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/urllib3-2.8.0-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+Processing ./.cache/downloads/learning-cp310/mpmath-1.3.0-py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/mpmath-1.3.0-py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/humanfriendly-10.0-py2.py3-none-any.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/humanfriendly-10.0-py2.py3-none-any.whl
+Processing ./.cache/downloads/learning-cp310/markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+  File was already downloaded /home/jelly/workspace/robot/.cache/downloads/learning-cp310/markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Successfully downloaded numpy opencv-python scipy ultralytics torch torchvision onnx onnxruntime PyYAML Pillow matplotlib nvidia-ml-py nvidia-cudnn-cu13 nvidia-cusparselt-cu13 nvidia-nccl-cu13 nvidia-nvshmem-cu13 nvidia-cublas nvidia-cuda-cupti nvidia-cuda-nvrtc nvidia-cuda-runtime nvidia-cufft nvidia-cufile nvidia-curand nvidia-cusolver nvidia-cusparse nvidia-nvtx contourpy cuda-bindings cycler fonttools fsspec kiwisolver ml_dtypes networkx packaging polars polars-runtime-32 protobuf psutil pyparsing python-dateutil requests sympy triton typing-extensions ultralytics-thop coloredlogs filelock flatbuffers jinja2 certifi charset_normalizer cuda-pathfinder humanfriendly idna MarkupSafe mpmath nvidia-nvjitlink six urllib3 cuda-toolkit tzdata setuptools

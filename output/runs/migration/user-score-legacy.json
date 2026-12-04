@@ -1,0 +1,559 @@
+{
+  "bag_file_sha256": {
+    "replay_test8_0.db3": "6ccc8ff395aa8dbe0cb8a176df82c0de6f9717e541c411b0d992f8a434725f92"
+  },
+  "calibration": "replay_CameraInfo_and_timestamped_TF",
+  "camera_source": "example",
+  "counts": {
+    "empty_frames_with_predictions": 0,
+    "empty_ground_truth_frames": 0,
+    "frames": 8,
+    "ground_truth_instances": 43,
+    "matched_same_class_mask_iou50": 4,
+    "matched_valid_centers": 4,
+    "missed_ground_truth_instances": 39,
+    "nonempty_frames_without_predictions": 1,
+    "predicted_valid_centers": 5,
+    "predictions": 36,
+    "predictions_on_empty_frames": 0,
+    "unmatched_predictions": 32
+  },
+  "depth": "replay_bag_32FC1_axial_m_ideal_synthetic",
+  "detection_coverage_fraction": 0.09302325581395349,
+  "dimensions_profile_sha256": "3f30c3bb77b08a4484648596f925ceae2d9677a7dd14b3becbc556b05f34e402",
+  "dimensions_profile_type": "source_stl",
+  "dimensions_source": "assets/reference/objects/*.stl; source coordinates assumed mm; physical dimensions unverified",
+  "empty_frame_false_positive_fraction": null,
+  "frames": [
+    {
+      "camera_height_m": 1.2111236473196123,
+      "ground_truth_instances": 6,
+      "observation_case": "object_predictions",
+      "predictions": [
+        {
+          "class_id": 8,
+          "confidence": 0.625494,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "C3"
+        },
+        {
+          "center_error_mm": 0.25500199671264134,
+          "class_id": 5,
+          "confidence": 0.521432,
+          "estimate": {
+            "center_camera_m": [
+              0.1838696151971817,
+              -0.11933913081884384,
+              1.1561332779850644
+            ],
+            "center_world_m": [
+              0.1838696151971817,
+              0.11933913081884384,
+              0.054990369334547935
+            ],
+            "class_name": "B6",
+            "observed_to_prior_area": 0.953934277887573,
+            "support_widths_m": [
+              0.06000548228621483,
+              0.06045021116733551
+            ],
+            "top_height_m": 0.10999036933454794,
+            "top_plane_points": 2519,
+            "valid": true,
+            "yaw_rad": 0.3719267248017287
+          },
+          "geometry_id": "B6",
+          "mask_iou": 0.6848544164423783,
+          "matched_gt_instance_id": 6
+        },
+        {
+          "center_error_mm": 0.10643792658090112,
+          "class_id": 8,
+          "confidence": 0.486621,
+          "estimate": {
+            "center_camera_m": [
+              -0.08804339683709031,
+              -0.0007561880210878117,
+              1.156127645572708
+            ],
+            "center_world_m": [
+              -0.08804339683709031,
+              0.0007561880210878117,
+              0.054996001746904145
+            ],
+            "class_name": "C3",
+            "observed_to_prior_area": 0.9720100758961213,
+            "support_widths_m": [
+              0.07105127857360873
+            ],
+            "top_height_m": 0.10999600174690415,
+            "top_plane_points": 2915,
+            "valid": true,
+            "yaw_rad": null
+          },
+          "geometry_id": "C3",
+          "mask_iou": 0.8222045574986752,
+          "matched_gt_instance_id": 5
+        },
+        {
+          "class_id": 2,
+          "confidence": 0.428567,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B3"
+        },
+        {
+          "class_id": 8,
+          "confidence": 0.421299,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "C3"
+        },
+        {
+          "class_id": 9,
+          "confidence": 0.372518,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "C4"
+        },
+        {
+          "class_id": 3,
+          "confidence": 0.360851,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B4"
+        },
+        {
+          "class_id": 0,
+          "confidence": 0.269929,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B1"
+        },
+        {
+          "class_id": 5,
+          "confidence": 0.267301,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B6"
+        }
+      ],
+      "sample_id": 2,
+      "timestamp_ns": 1000000000
+    },
+    {
+      "camera_height_m": 0.8829508684182327,
+      "ground_truth_instances": 4,
+      "observation_case": "missed_all_objects",
+      "predictions": [],
+      "sample_id": 5,
+      "timestamp_ns": 1500000000
+    },
+    {
+      "camera_height_m": 1.1952609175700233,
+      "ground_truth_instances": 6,
+      "observation_case": "object_predictions",
+      "predictions": [
+        {
+          "class_id": 5,
+          "confidence": 0.806621,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B6"
+        },
+        {
+          "center_error_mm": 0.11977527825490769,
+          "class_id": 5,
+          "confidence": 0.69189,
+          "estimate": {
+            "center_camera_m": [
+              0.12398585677146912,
+              -0.028004169464111328,
+              1.140268664267636
+            ],
+            "center_world_m": [
+              0.12398585677146912,
+              0.028004169464111328,
+              0.054992253302387224
+            ],
+            "class_name": "B6",
+            "observed_to_prior_area": 0.9485604468865763,
+            "support_widths_m": [
+              0.06010420247912407,
+              0.060136180371046066
+            ],
+            "top_height_m": 0.10999225330238722,
+            "top_plane_points": 2580,
+            "valid": true,
+            "yaw_rad": 0.9976564964925622
+          },
+          "geometry_id": "B6",
+          "mask_iou": 0.7759856630824373,
+          "matched_gt_instance_id": 4
+        },
+        {
+          "class_id": 2,
+          "confidence": 0.432252,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B3"
+        },
+        {
+          "class_id": 9,
+          "confidence": 0.362627,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "C4"
+        },
+        {
+          "class_id": 8,
+          "confidence": 0.33652,
+          "estimate": {
+            "center_camera_m": [
+              0.12285291649163733,
+              -0.027910273101349043,
+              1.1402687698450444
+            ],
+            "center_world_m": [
+              0.12285291649163733,
+              0.027910273101349043,
+              0.05499214772497884
+            ],
+            "class_name": "C3",
+            "observed_to_prior_area": 0.8289399882149623,
+            "support_widths_m": [
+              0.06582793822495143
+            ],
+            "top_height_m": 0.10999214772497884,
+            "top_plane_points": 2545,
+            "valid": true,
+            "yaw_rad": null
+          },
+          "geometry_id": "C3"
+        },
+        {
+          "class_id": 9,
+          "confidence": 0.280203,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "C4"
+        }
+      ],
+      "sample_id": 12,
+      "timestamp_ns": 2000000000
+    },
+    {
+      "camera_height_m": 1.1956993504884108,
+      "ground_truth_instances": 6,
+      "observation_case": "object_predictions",
+      "predictions": [
+        {
+          "class_id": 4,
+          "confidence": 0.705691,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B5"
+        },
+        {
+          "class_id": 4,
+          "confidence": 0.541691,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B5"
+        },
+        {
+          "class_id": 8,
+          "confidence": 0.476656,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "C3"
+        },
+        {
+          "class_id": 5,
+          "confidence": 0.328144,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B6"
+        },
+        {
+          "center_error_mm": 0.027782021993552484,
+          "class_id": 3,
+          "confidence": 0.272445,
+          "estimate": {
+            "center_camera_m": [
+              -0.009719561785459518,
+              0.03054863214492798,
+              1.1606994009017944
+            ],
+            "center_world_m": [
+              -0.009719561785459518,
+              -0.03054863214492798,
+              0.03499994958661637
+            ],
+            "class_name": "B4",
+            "observed_to_prior_area": 0.9033913893351367,
+            "support_widths_m": [
+              0.06586387753486633,
+              0.06594308465719223
+            ],
+            "top_height_m": 0.06999994958661637,
+            "top_plane_points": 2731,
+            "valid": true,
+            "yaw_rad": 1.0490697534429234
+          },
+          "geometry_id": "B4",
+          "mask_iou": 0.7436918990703851,
+          "matched_gt_instance_id": 3
+        }
+      ],
+      "sample_id": 52,
+      "timestamp_ns": 2500000000
+    },
+    {
+      "camera_height_m": 0.8770173661261392,
+      "ground_truth_instances": 5,
+      "observation_case": "object_predictions",
+      "predictions": [
+        {
+          "class_id": 3,
+          "confidence": 0.303478,
+          "estimate": {
+            "reason": "incomplete_or_inconsistent_outline",
+            "valid": false
+          },
+          "geometry_id": "B4"
+        },
+        {
+          "class_id": 8,
+          "confidence": 0.296773,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "C3"
+        }
+      ],
+      "sample_id": 83,
+      "timestamp_ns": 3000000000
+    },
+    {
+      "camera_height_m": 1.0376367570745806,
+      "ground_truth_instances": 6,
+      "observation_case": "object_predictions",
+      "predictions": [
+        {
+          "class_id": 5,
+          "confidence": 0.541061,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B6"
+        },
+        {
+          "class_id": 3,
+          "confidence": 0.452636,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B4"
+        },
+        {
+          "class_id": 8,
+          "confidence": 0.291568,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "C3"
+        },
+        {
+          "class_id": 5,
+          "confidence": 0.27785,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B6"
+        }
+      ],
+      "sample_id": 86,
+      "timestamp_ns": 3500000000
+    },
+    {
+      "camera_height_m": 0.9742960052342752,
+      "ground_truth_instances": 4,
+      "observation_case": "object_predictions",
+      "predictions": [
+        {
+          "class_id": 5,
+          "confidence": 0.88186,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B6"
+        },
+        {
+          "class_id": 10,
+          "confidence": 0.748115,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "H1"
+        },
+        {
+          "class_id": 9,
+          "confidence": 0.631672,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "C4"
+        },
+        {
+          "class_id": 0,
+          "confidence": 0.45781,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B1"
+        },
+        {
+          "class_id": 6,
+          "confidence": 0.456036,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "C1"
+        },
+        {
+          "class_id": 8,
+          "confidence": 0.424265,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "C3"
+        },
+        {
+          "class_id": 5,
+          "confidence": 0.287084,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B6"
+        },
+        {
+          "class_id": 4,
+          "confidence": 0.264476,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B5"
+        },
+        {
+          "class_id": 0,
+          "confidence": 0.25367,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B1"
+        }
+      ],
+      "sample_id": 94,
+      "timestamp_ns": 4000000000
+    },
+    {
+      "camera_height_m": 1.06586703803843,
+      "ground_truth_instances": 6,
+      "observation_case": "object_predictions",
+      "predictions": [
+        {
+          "class_id": 5,
+          "confidence": 0.255268,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B6"
+        }
+      ],
+      "sample_id": 99,
+      "timestamp_ns": 4500000000
+    }
+  ],
+  "ids": "predicted_13_geometry_classes",
+  "manifest_sha256": "05b30060243a0aa35ecbecf057f9554d838eb7b4ff23832b2caa05f68bd62d9e",
+  "masks": "predicted_C++_yolo_ros_DetectionArray_polygons",
+  "matched_center_error_mm": {
+    "count": 4,
+    "maximum": 0.25500199671264134,
+    "mean": 0.12724930588550065,
+    "median": 0.1131066024179044,
+    "p95": 0.23471798894398124
+  },
+  "matched_mask_iou": {
+    "count": 4,
+    "maximum": 0.8222045574986752,
+    "mean": 0.7566841340234689,
+    "median": 0.7598387810764112,
+    "p95": 0.8152717233362394
+  },
+  "matching": "one_to_one_same_class_polygon_mask_IoU>=0.5; applied_after_center_fitting",
+  "physical_validation": false,
+  "provided_inference_config": {
+    "confidence": 0.25,
+    "iou_nms": 0.45,
+    "onnx_path": "/home/jelly/workspace/robot/output/runs/mujoco/train_16e640/weights/best.onnx",
+    "onnx_sha256": "912c0d2830629d0da4f177dd892457715cf053bf89aed979c31b9bf3e295ef61",
+    "path": "output/runs/mujoco/final_eval_seed20261203/replay.yaml",
+    "sha256": "0bd895bdb05ad0a8a5eb84844b66f4a47dd0d182f9d9dfb480494f3743ae3cf2"
+  },
+  "receipts_sha256": "0cdaeecb418ac7903eae7070afc30b5a5f856b0ebdd9ce91395bf5a55ab6b06e",
+  "rejected_all_predictions": {
+    "height_disagrees_with_profile": 30,
+    "incomplete_or_inconsistent_outline": 1
+  },
+  "rejected_matched_predictions": {},
+  "replay_sample_receipt_sha256": "21a476ba2b2455cdfb22eaa80337e66cc158c63591c696b1b8e5359d5aab3df1",
+  "valid_center_coverage_fraction": 0.09302325581395349
+}

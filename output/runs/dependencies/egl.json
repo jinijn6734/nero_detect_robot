@@ -1,0 +1,11 @@
+{
+  "egl_query_devices_ok": true,
+  "egl_devices": 1,
+  "initialized_devices": [
+    {
+      "egl_version": "1.5",
+      "vendor": "Mesa Project"
+    }
+  ],
+  "mujoco_executed": false
+}

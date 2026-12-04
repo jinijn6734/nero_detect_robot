@@ -1,0 +1,6 @@
+1796312864.2479079 [INFO] [launch]: All log files can be found below /home/jelly/workspace/robot/output/runs/migration/ros_log/2026-12-04-00-47-44-246740-polra-81
+1796312864.2480526 [INFO] [launch]: Default logging verbosity is set to INFO
+1796312864.2836990 [INFO] [nero_handoff-1]: process started with pid [82]
+1796312868.0388656 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796312868.0398448 [INFO] [nero_handoff-1]: sending signal 'SIGINT' to process[nero_handoff-1]
+1796312868.1699800 [INFO] [nero_handoff-1]: process has finished cleanly [pid 82]

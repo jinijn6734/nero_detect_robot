@@ -1,0 +1,302 @@
+---
+header:
+  stamp:
+    sec: 1
+    nanosec: 0
+  frame_id: "camera_color_optical_frame"
+detections:
+-
+  class_id: 2
+  class_name: "B3"
+  score: 0.633263
+  id: "0"
+  bbox:
+    center:
+      position:
+        x: 668.696
+        y: 210.437
+      theta: 0.00000
+    size:
+      x: 61.2317
+      y: 60.1705
+  bbox3d:
+    center:
+      position:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+      orientation:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+        w: 1.00000
+    size:
+      x: 0.00000
+      y: 0.00000
+      z: 0.00000
+    frame_id: ""
+  mask:
+    height: 720
+    width: 1280
+    data:
+    -
+      x: 638.000
+      y: 180.000
+    -
+      x: 638.000
+      y: 239.000
+    -
+      x: 694.000
+      y: 239.000
+    -
+      x: 696.000
+      y: 237.000
+    -
+      x: 696.000
+      y: 236.000
+    -
+      x: 698.000
+      y: 234.000
+    -
+      x: 698.000
+      y: 180.000
+  keypoints:
+    data: []
+  keypoints3d:
+    data: []
+    frame_id: ""
+
+---
+header:
+  stamp:
+    sec: 1
+    nanosec: 500000000
+  frame_id: "camera_color_optical_frame"
+detections: []
+
+---
+header:
+  stamp:
+    sec: 2
+    nanosec: 0
+  frame_id: "camera_color_optical_frame"
+detections:
+-
+  class_id: 6
+  class_name: "C1"
+  score: 0.304155
+  id: "0"
+  bbox:
+    center:
+      position:
+        x: 749.277
+        y: 231.802
+      theta: 0.00000
+    size:
+      x: 58.5829
+      y: 54.3116
+  bbox3d:
+    center:
+      position:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+      orientation:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+        w: 1.00000
+    size:
+      x: 0.00000
+      y: 0.00000
+      z: 0.00000
+    frame_id: ""
+  mask:
+    height: 720
+    width: 1280
+    data:
+    -
+      x: 719.000
+      y: 204.000
+    -
+      x: 719.000
+      y: 257.000
+    -
+      x: 776.000
+      y: 257.000
+    -
+      x: 776.000
+      y: 207.000
+    -
+      x: 775.000
+      y: 206.000
+    -
+      x: 775.000
+      y: 204.000
+  keypoints:
+    data: []
+  keypoints3d:
+    data: []
+    frame_id: ""
+
+---
+header:
+  stamp:
+    sec: 2
+    nanosec: 500000000
+  frame_id: "camera_color_optical_frame"
+detections:
+-
+  class_id: 2
+  class_name: "B3"
+  score: 0.430281
+  id: "0"
+  bbox:
+    center:
+      position:
+        x: 445.998
+        y: 476.451
+      theta: 0.00000
+    size:
+      x: 58.6306
+      y: 60.5421
+  bbox3d:
+    center:
+      position:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+      orientation:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+        w: 1.00000
+    size:
+      x: 0.00000
+      y: 0.00000
+      z: 0.00000
+    frame_id: ""
+  mask:
+    height: 720
+    width: 1280
+    data:
+    -
+      x: 416.000
+      y: 446.000
+    -
+      x: 416.000
+      y: 504.000
+    -
+      x: 417.000
+      y: 505.000
+    -
+      x: 473.000
+      y: 505.000
+    -
+      x: 473.000
+      y: 446.000
+  keypoints:
+    data: []
+  keypoints3d:
+    data: []
+    frame_id: ""
+
+---
+header:
+  stamp:
+    sec: 3
+    nanosec: 0
+  frame_id: "camera_color_optical_frame"
+detections: []
+
+---
+header:
+  stamp:
+    sec: 3
+    nanosec: 500000000
+  frame_id: "camera_color_optical_frame"
+detections: []
+
+---
+header:
+  stamp:
+    sec: 4
+    nanosec: 0
+  frame_id: "camera_color_optical_frame"
+detections: []
+
+---
+header:
+  stamp:
+    sec: 4
+    nanosec: 500000000
+  frame_id: "camera_color_optical_frame"
+detections:
+-
+  class_id: 1
+  class_name: "B2"
+  score: 0.485342
+  id: "0"
+  bbox:
+    center:
+      position:
+        x: 481.240
+        y: 436.335
+      theta: 0.00000
+    size:
+      x: 56.1191
+      y: 54.4211
+  bbox3d:
+    center:
+      position:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+      orientation:
+        x: 0.00000
+        y: 0.00000
+        z: 0.00000
+        w: 1.00000
+    size:
+      x: 0.00000
+      y: 0.00000
+      z: 0.00000
+    frame_id: ""
+  mask:
+    height: 720
+    width: 1280
+    data:
+    -
+      x: 453.000
+      y: 409.000
+    -
+      x: 453.000
+      y: 462.000
+    -
+      x: 508.000
+      y: 462.000
+    -
+      x: 508.000
+      y: 409.000
+  keypoints:
+    data: []
+  keypoints3d:
+    data: []
+    frame_id: ""
+
+---
+header:
+  stamp:
+    sec: 5
+    nanosec: 0
+  frame_id: "camera_color_optical_frame"
+detections: []
+
+---
+header:
+  stamp:
+    sec: 5
+    nanosec: 500000000
+  frame_id: "camera_color_optical_frame"
+detections: []
+

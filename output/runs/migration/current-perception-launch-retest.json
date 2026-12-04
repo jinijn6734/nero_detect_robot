@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "early_exit": false,
+  "returncode_after_requested_stop": 0,
+  "center_started": true,
+  "yolo_started": true,
+  "clock_override_resolved_true_over_yaml_false": true,
+  "invalid_depth_units_rejected": 3,
+  "cwd": "/tmp/robot1-ros-integration-6lcczz1v",
+  "scope": "installed launch startup and actual parameter file order; no camera/input replay, DDS UDP denied"
+}

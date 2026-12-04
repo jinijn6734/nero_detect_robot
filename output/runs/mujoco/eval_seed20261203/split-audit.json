@@ -1,0 +1,100 @@
+{
+  "datasets": [
+    {
+      "data": "runs/qa100",
+      "manifest_sha256": "19c6b85ee319dd01d964020855cf471c355baa67466142616b86bcfd80bbc12d",
+      "master_seed": 20261201,
+      "physical_scenes": 50,
+      "test_ids": [
+        26,
+        27,
+        30,
+        31,
+        64,
+        65,
+        92,
+        93,
+        96,
+        97
+      ],
+      "test_instance_counts": {
+        "B1": 6,
+        "B2": 2,
+        "B3": 6,
+        "B5": 6,
+        "B6": 2,
+        "C1": 6,
+        "C2": 6,
+        "C3": 4,
+        "C4": 4,
+        "H1": 4,
+        "H2": 6,
+        "H3": 2
+      }
+    },
+    {
+      "data": "runs/mujoco/qa100",
+      "manifest_sha256": "19e269f2d4f1374f7cbeee5f76a72b7e99f8023bd89a41dc48b5e5a1410ec675",
+      "master_seed": 20261202,
+      "physical_scenes": 50,
+      "test_ids": [
+        0,
+        1,
+        14,
+        15,
+        20,
+        21,
+        54,
+        55,
+        82,
+        83
+      ],
+      "test_instance_counts": {
+        "B1": 4,
+        "B3": 4,
+        "B5": 8,
+        "B6": 4,
+        "C1": 6,
+        "C2": 6,
+        "C3": 2,
+        "C4": 2,
+        "H1": 6,
+        "H2": 6,
+        "H3": 6
+      }
+    },
+    {
+      "data": "runs/mujoco/eval_seed20261203/data",
+      "manifest_sha256": "05b30060243a0aa35ecbecf057f9554d838eb7b4ff23832b2caa05f68bd62d9e",
+      "master_seed": 20261203,
+      "physical_scenes": 100,
+      "test_ids": [
+        2,
+        5,
+        12,
+        52,
+        83,
+        86,
+        94,
+        99
+      ],
+      "test_instance_counts": {
+        "B1": 1,
+        "B2": 4,
+        "B3": 3,
+        "B4": 3,
+        "B5": 2,
+        "B6": 3,
+        "C1": 6,
+        "C2": 4,
+        "C3": 3,
+        "C4": 2,
+        "H1": 4,
+        "H2": 3,
+        "H3": 5
+      }
+    }
+  ],
+  "final_eval_scene_seeds_seen_in_warm_start_or_smoke": 0,
+  "final_eval_exact_layouts_seen_in_warm_start_or_smoke": 0
+}

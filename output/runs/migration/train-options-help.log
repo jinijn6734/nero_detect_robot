@@ -1,0 +1,18 @@
+usage: robot1-learning configured-train [-h] --project-root PROJECT_ROOT
+                                        [--config CONFIG] [--prepare PREPARE]
+                                        [--prepare-only] [--dry-run]
+                                        [overrides ...]
+
+positional arguments:
+  overrides             key=value arguments override TRAIN_PARAMS and optional
+                        YAML
+
+options:
+  -h, --help            show this help message and exit
+  --project-root PROJECT_ROOT
+  --config CONFIG       Optional YAML overrides; defaults are TRAIN_PARAMS at
+                        the top of learning.py
+  --prepare PREPARE     Prepare this committed collection before selection
+  --prepare-only        Prepare/select data without loading a model or
+                        training
+  --dry-run             Resolve and validate inputs; do not train

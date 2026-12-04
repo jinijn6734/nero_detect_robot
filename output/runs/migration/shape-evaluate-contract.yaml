@@ -1,0 +1,8 @@
+inference: false
+legacy_rejected_before_model_load: true
+model_loaded: false
+new_three_shape_test:
+  test:
+    images: 410
+    instances: 2020
+training: false

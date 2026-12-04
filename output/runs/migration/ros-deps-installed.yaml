@@ -1,0 +1,13 @@
+interpreter: /usr/bin/python3
+version: 3.10.12
+abi: cpython-310-x86_64-linux-gnu
+source_install_equal:
+  robot1.camera_adapter: /home/jelly/workspace/robot/output/colcon/install/robot1/lib/python3.10/site-packages/robot1/camera_adapter.py
+  robot1.score_centers: /home/jelly/workspace/robot/output/colcon/install/robot1/lib/python3.10/site-packages/robot1/score_centers.py
+  pbl_perception.node: /home/jelly/workspace/robot/output/colcon/install/pbl_perception/lib/python3.10/site-packages/pbl_perception/node.py
+package_manifests_equal: 5
+global_console_shebangs: 3
+cmake_global_interpreters: 2
+training_executed: false
+physical_execution: false
+

@@ -1,0 +1,496 @@
+{
+  "checked_utc": "2026-12-02T14:23:25.000710+00:00",
+  "scope": "11 existing operational Markdown files; implementation guide excluded",
+  "files": {
+    "output/docs/CENTER.md": "65552a692458e637eaa458fc04a4ff9cce84865db6f69f665fda47b34c3c161a",
+    "output/docs/camera.md": "c455b7a0dc9fcce9b2f33b09637f73df0dd53720532a11d34d6636b35961753f",
+    "output/docs/dataset.md": "161b9175c5f6a10f0ff25a82f1086dc65ec8e92ce251e6b2ffcf65056531f39d",
+    "output/docs/dependencies.md": "f32768880844dbd67a57b27429e3e01d8871b6850805c89dd63e99e67d548cdf",
+    "output/docs/handoff.md": "19f69d82c3219a35261c469e2b9ea268935d7b3f9843e26c4b3bc3f1b27c05a5",
+    "output/docs/learning-replay.md": "ed143fc61f1ad0d01955cb87c34f4541c445e19f66925811e6e881d3b9da837b",
+    "output/docs/mujoco.md": "961c580b91cacef34475101ddeb527aa887ad0638116b0080152359333ac2bce",
+    "output/docs/mujoco-learning.md": "f5229e3674635646b57d665247ed622078d022c2ab06c7513174569ade513cdb",
+    "output/docs/nominal-learning.md": "8cd08a7822b6179d5f7fa046830486f2bb9267dc04ac0adfd9ac87c74c8a97c5",
+    "output/docs/perception-ros.md": "44ca20dd42b1bf79e399daaaa429109b0ab84fafa1c72c729ebb247b01844706",
+    "output/docs/simulation.md": "b1e3bd490ef043587963dc1dfbaa4b95da5d8a4491511fdebce083f24ededf7b"
+  },
+  "local_markdown_links": [
+    {
+      "file": "dependencies.md",
+      "target": "../runs/dependencies/ros-python-abi.json",
+      "exists": true
+    },
+    {
+      "file": "dependencies.md",
+      "target": "../runs/dependencies/ros-shell-prepare.log",
+      "exists": true
+    },
+    {
+      "file": "dependencies.md",
+      "target": "../runs/dependencies/ros-python-replay.log",
+      "exists": true
+    },
+    {
+      "file": "dependencies.md",
+      "target": "camera.md",
+      "exists": true
+    },
+    {
+      "file": "dependencies.md",
+      "target": "../runs/mujoco/prepare-qa100.log",
+      "exists": true
+    },
+    {
+      "file": "dependencies.md",
+      "target": "../../.cache/downloads/mujoco-cp312/SHA256SUMS",
+      "exists": true
+    },
+    {
+      "file": "dependencies.md",
+      "target": "../runs/mujoco/check_nominal/check.json",
+      "exists": true
+    },
+    {
+      "file": "dependencies.md",
+      "target": "../../src/robot1/scripts/prepare_mujoco.sh",
+      "exists": true
+    },
+    {
+      "file": "dependencies.md",
+      "target": "../runs/dependencies/status.json",
+      "exists": true
+    },
+    {
+      "file": "handoff.md",
+      "target": "perception-ros.md",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "dependencies.md",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/check_nominal/check.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/backend_diagnostic_offcenter/check.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/shadow_diagnostic/comparison.png",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/shadow_diagnostic/report.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/shadow_diagnostic/floor-receives-shadow.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../datasets/mujoco/qa100/qa/report.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../datasets/mujoco/qa100/qa/contact-000.jpg",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/gt-centers.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/process-launch-check.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/spawn-recovery-check.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/recovery-check.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/gl-info.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/benchmark/benchmark.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/backend-unit-tests.log",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/backend-unit-tests-numpy2.log",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/cpu_regression_qa/report.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/dependencies/cpu-compatibility.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/manifest-compatibility-system.log",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/dependencies/legacy-append-check.json",
+      "exists": true
+    },
+    {
+      "file": "mujoco.md",
+      "target": "../runs/mujoco/xml_only_nominal/check.json",
+      "exists": true
+    },
+    {
+      "file": "simulation.md",
+      "target": "../datasets/d435i_nominal/yolo/segment/images/val/000000005.png",
+      "exists": true
+    },
+    {
+      "file": "simulation.md",
+      "target": "../runs/d435i_nominal/letterbox-000000005.png",
+      "exists": true
+    },
+    {
+      "file": "simulation.md",
+      "target": "../datasets/d435i_nominal/qa100/qa/report.json",
+      "exists": true
+    },
+    {
+      "file": "simulation.md",
+      "target": "../runs/d435i_nominal/center/report.json",
+      "exists": true
+    },
+    {
+      "file": "simulation.md",
+      "target": "nominal-learning.md",
+      "exists": true
+    },
+    {
+      "file": "simulation.md",
+      "target": "../runs/d435i_nominal/benchmark/benchmark.json",
+      "exists": true
+    },
+    {
+      "file": "simulation.md",
+      "target": "dataset.md",
+      "exists": true
+    },
+    {
+      "file": "simulation.md",
+      "target": "camera.md",
+      "exists": true
+    }
+  ],
+  "shell_syntax": [
+    {
+      "file": "CENTER.md",
+      "block": 0,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "camera.md",
+      "block": 0,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "camera.md",
+      "block": 1,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "camera.md",
+      "block": 2,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "camera.md",
+      "block": 3,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "camera.md",
+      "block": 4,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "camera.md",
+      "block": 5,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "camera.md",
+      "block": 6,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "camera.md",
+      "block": 7,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "dataset.md",
+      "block": 0,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "dataset.md",
+      "block": 1,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "dataset.md",
+      "block": 2,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "dependencies.md",
+      "block": 0,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "dependencies.md",
+      "block": 1,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "dependencies.md",
+      "block": 2,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "handoff.md",
+      "block": 0,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "learning-replay.md",
+      "block": 0,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "learning-replay.md",
+      "block": 1,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "learning-replay.md",
+      "block": 2,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "learning-replay.md",
+      "block": 3,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco.md",
+      "block": 0,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco.md",
+      "block": 1,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco.md",
+      "block": 2,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco.md",
+      "block": 3,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco.md",
+      "block": 4,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco.md",
+      "block": 5,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco-learning.md",
+      "block": 0,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco-learning.md",
+      "block": 1,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco-learning.md",
+      "block": 3,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco-learning.md",
+      "block": 4,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco-learning.md",
+      "block": 5,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco-learning.md",
+      "block": 6,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "mujoco-learning.md",
+      "block": 7,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "nominal-learning.md",
+      "block": 0,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "nominal-learning.md",
+      "block": 1,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "nominal-learning.md",
+      "block": 3,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "nominal-learning.md",
+      "block": 4,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "perception-ros.md",
+      "block": 0,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "perception-ros.md",
+      "block": 2,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "perception-ros.md",
+      "block": 3,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "perception-ros.md",
+      "block": 4,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "perception-ros.md",
+      "block": 5,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "simulation.md",
+      "block": 0,
+      "passed": true,
+      "error": ""
+    },
+    {
+      "file": "simulation.md",
+      "block": 1,
+      "passed": true,
+      "error": ""
+    }
+  ],
+  "python_syntax": [
+    {
+      "file": "mujoco-learning.md",
+      "block": 2,
+      "passed": true
+    },
+    {
+      "file": "nominal-learning.md",
+      "block": 2,
+      "passed": true
+    }
+  ],
+  "missing_historical_command_inputs": [],
+  "stale_paths": [],
+  "execution_scope": "Static path/link/syntax validation only; archived runs, hardware workflows and large generation examples were not executed by this documentation check.",
+  "passed": true
+}

@@ -1,0 +1,54 @@
+{
+  "before_vs_after_same_current_process": {
+    "rgb": {
+      "equal": true,
+      "differing_elements": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "depth": {
+      "equal": true,
+      "differing_elements": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "mask": {
+      "equal": true,
+      "differing_elements": 0,
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "archive_vs_before_current_process": {
+    "rgb": {
+      "equal": false,
+      "differing_elements": 85986,
+      "maximum_absolute_difference": 179.0
+    },
+    "depth": {
+      "equal": false,
+      "differing_elements": 664152,
+      "maximum_absolute_difference": 9.948015213012695e-05
+    },
+    "mask": {
+      "equal": true,
+      "differing_elements": 0,
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "appended_vs_after_current_process": {
+    "rgb": {
+      "equal": true,
+      "differing_elements": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "depth": {
+      "equal": true,
+      "differing_elements": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "mask": {
+      "equal": true,
+      "differing_elements": 0,
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "before_after_metadata_equal": true
+}

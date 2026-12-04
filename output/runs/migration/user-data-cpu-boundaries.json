@@ -1,0 +1,90 @@
+{
+  "boundary_sets": {
+    "empty": {
+      "committed_after_resume": 5,
+      "empty_scenes": 2,
+      "exported": true,
+      "instances": 0,
+      "object_counts": {
+        "0": 4
+      },
+      "repeated_class_scenes": 0,
+      "resumed": true,
+      "scoped_qa_images": 4
+    },
+    "mixed": {
+      "committed_after_resume": 17,
+      "empty_scenes": 4,
+      "exported": true,
+      "instances": 23,
+      "object_counts": {
+        "0": 4,
+        "1": 5,
+        "2": 3,
+        "3": 4
+      },
+      "repeated_class_scenes": 1,
+      "resumed": true,
+      "scoped_qa_images": 16
+    },
+    "one": {
+      "committed_after_resume": 3,
+      "empty_scenes": 0,
+      "exported": true,
+      "instances": 2,
+      "object_counts": {
+        "1": 2
+      },
+      "repeated_class_scenes": 0,
+      "resumed": true,
+      "scoped_qa_images": 2
+    },
+    "repeated": {
+      "committed_after_resume": 5,
+      "empty_scenes": 0,
+      "exported": true,
+      "instances": 24,
+      "object_counts": {
+        "6": 4
+      },
+      "repeated_class_scenes": 1,
+      "resumed": true,
+      "scoped_qa_images": 4
+    },
+    "three": {
+      "committed_after_resume": 3,
+      "empty_scenes": 0,
+      "exported": true,
+      "instances": 6,
+      "object_counts": {
+        "3": 2
+      },
+      "repeated_class_scenes": 0,
+      "resumed": true,
+      "scoped_qa_images": 2
+    },
+    "two": {
+      "committed_after_resume": 3,
+      "empty_scenes": 0,
+      "exported": true,
+      "instances": 4,
+      "object_counts": {
+        "2": 2
+      },
+      "repeated_class_scenes": 0,
+      "resumed": true,
+      "scoped_qa_images": 2
+    }
+  },
+  "byte_identical_cpu_samples": 9,
+  "byte_identical_mujoco_xml": 9,
+  "empty_labels_zero_bytes": true,
+  "mixed_current_images": 17,
+  "mixed_dataset_for_scoring": "/tmp/robot1-user-part-dvmh5c1l/cpu-mixed",
+  "observed_duplicate_sample_id": 13,
+  "policy_and_instance_rejections": true,
+  "runtime": {
+    "numpy": "1.21.5",
+    "opencv": "4.5.4"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "identical_empty_views_across_scenes_rejected": "duplicate physical scene at 1",
+  "same_empty_scene_appearance_variants_accepted": true,
+  "cpu_empty_final_qa_images": 5,
+  "cpu_one_final_qa_images": 3,
+  "cpu_two_final_qa_images": 3,
+  "cpu_three_final_qa_images": 3,
+  "cpu_repeated_final_qa_images": 5,
+  "cpu_mixed_final_qa_images": 17
+}

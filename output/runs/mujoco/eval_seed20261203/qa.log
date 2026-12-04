@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "camera_source": "example",
+  "manifest_sha256": "05b30060243a0aa35ecbecf057f9554d838eb7b4ff23832b2caa05f68bd62d9e",
+  "renderer_sha256": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d",
+    "mj_backend.py": "0d504c2013f60623597bff6161d5e21cc020594a59f3a6ad90803031c3fc3b87"
+  },
+  "renderer_runtime": {
+    "numpy": "2.5.5",
+    "opencv": "4.14.0"
+  },
+  "manifest_compatibility": null,
+  "image_size": [
+    1280,
+    720
+  ],
+  "images": 100,
+  "physical_scenes": 100,
+  "appearance_variants_per_scene": 1,
+  "instances": 499,
+  "instances_by_class": {
+    "H1": 40,
+    "B3": 40,
+    "C1": 39,
+    "H3": 38,
+    "C4": 38,
+    "B2": 42,
+    "B4": 41,
+    "C2": 38,
+    "B5": 35,
+    "C3": 40,
+    "B6": 39,
+    "H2": 38,
+    "B1": 31
+  },
+  "images_by_split": {
+    "train": 82,
+    "test": 8,
+    "val": 10
+  },
+  "instances_by_label_design": {
+    "H3": 38,
+    "N2": 31,
+    "H4": 33,
+    "F3": 49,
+    "F4": 32,
+    "N1": 39,
+    "H2": 29,
+    "F1": 35,
+    "N3": 23,
+    "F5": 33,
+    "N5": 40,
+    "H1": 21,
+    "N4": 38,
+    "H5": 34,
+    "F2": 24
+  },
+  "camera_height_observed_m": [
+    0.8534854917363114,
+    1.244196795661772
+  ],
+  "minimum_polygon_iou": 1.0,
+  "mean_polygon_iou": 1.0,
+  "reproduced_sample_ids": [
+    0,
+    50,
+    99
+  ],
+  "minimum_visible_fraction": 0.962404214559387,
+  "partially_occluded_instances": 3,
+  "exposure_gain_observed": [
+    0.8600729887152874,
+    1.0959466418705317
+  ],
+  "grid_checks": 100,
+  "depth_backprojection_and_pose_checks": 499,
+  "shard_sha256_checks": 5,
+  "contact_sheet_images": 100
+}

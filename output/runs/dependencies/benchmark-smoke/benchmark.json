@@ -1,0 +1,147 @@
+{
+  "calibration": {
+    "K_rect": [
+      931.20577835,
+      0.0,
+      639.5,
+      0.0,
+      937.83206329,
+      359.5,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "acquisition_method": "nominal_rgb_fov",
+    "calibration_status": "simulation_only_unmeasured",
+    "coeffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cx": 639.5,
+    "cy": 359.5,
+    "description": "Proposed rectified pinhole simulation at 1280x720. The published nominal RGB FOV is assumed to hold at this 16:9 mode; principal point is centered. No camera was connected.",
+    "distortion_model": "none",
+    "fps": 30,
+    "fx": 931.20577835,
+    "fy": 937.83206329,
+    "height": 720,
+    "model": "D435i",
+    "nominal_rgb_fov_deg": [
+      69.0,
+      42.0
+    ],
+    "notes": "Raw RGB values are placeholders for an ideal pinhole. Device-specific distortion, serial number and depth scale are unknown.",
+    "raw_color": {
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cx": 639.5,
+      "cy": 359.5,
+      "distortion_model": "none",
+      "fx": 931.20577835,
+      "fy": 937.83206329,
+      "height": 720,
+      "width": 1280
+    },
+    "schema": 1,
+    "source": "example",
+    "specification_url": "https://www.realsenseai.com/products/depth-camera-d435i/",
+    "width": 1280
+  },
+  "definition": "wall time from worker launch to publication of all sample archives and receipts",
+  "noisy_depth": false,
+  "nvidia_device_memory": {
+    "requested": false,
+    "status": "not_applicable_cpu"
+  },
+  "renderer_backend": "cpu",
+  "renderer_device": "CPU",
+  "runs": [
+    {
+      "archive_bytes": 1049425,
+      "archive_bytes_per_new_sample": 262356.25,
+      "committed_images": 4,
+      "estimates": {
+        "100000": {
+          "archive_bytes": 26235625000,
+          "seconds": 35135.167249973165
+        },
+        "1000000": {
+          "archive_bytes": 262356250000,
+          "seconds": 351351.67249973165
+        },
+        "500000": {
+          "archive_bytes": 131178125000,
+          "seconds": 175675.83624986582
+        }
+      },
+      "generated_this_run": 4,
+      "images_per_second": 2.846151244664315,
+      "manifest_compatibility": null,
+      "manifest_sha256": "afbd4e409d787fe91b7a7b9f32d50436156e7fd73a8594ddc59d62f645bfa5db",
+      "max_worker_peak_rss_kib": 196988,
+      "renderer_runtime": {
+        "numpy": "1.21.5",
+        "opencv": "4.5.4"
+      },
+      "renderer_sha256": {
+        "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+        "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+        "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+      },
+      "seconds": 1.4054066899989266,
+      "shards": 2,
+      "target": 4,
+      "unique_scenes": 4,
+      "workers": 1
+    },
+    {
+      "archive_bytes": 1049425,
+      "archive_bytes_per_new_sample": 262356.25,
+      "committed_images": 4,
+      "estimates": {
+        "100000": {
+          "archive_bytes": 26235625000,
+          "seconds": 26272.938799957046
+        },
+        "1000000": {
+          "archive_bytes": 262356250000,
+          "seconds": 262729.38799957046
+        },
+        "500000": {
+          "archive_bytes": 131178125000,
+          "seconds": 131364.69399978523
+        }
+      },
+      "generated_this_run": 4,
+      "images_per_second": 3.806197729207343,
+      "manifest_compatibility": null,
+      "manifest_sha256": "afbd4e409d787fe91b7a7b9f32d50436156e7fd73a8594ddc59d62f645bfa5db",
+      "max_worker_peak_rss_kib": 112460,
+      "renderer_runtime": {
+        "numpy": "1.21.5",
+        "opencv": "4.5.4"
+      },
+      "renderer_sha256": {
+        "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+        "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+        "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+      },
+      "seconds": 1.0509175519982819,
+      "shards": 2,
+      "target": 4,
+      "unique_scenes": 4,
+      "workers": 2
+    }
+  ],
+  "seed": 20261201,
+  "shard_size": 2,
+  "variants": 1
+}

@@ -1,0 +1,90 @@
+{
+  "warm_start_weights": "runs/train_pilot/weights/best.pt",
+  "warm_start_sha256": "d57b4c8a233d6d52f6c0b72dba52ef434788b415ae197302543f4275fb66298a",
+  "data_manifest_sha256": "4b737ca982abc76c86b7374c7b93a27fc4a4c7b41a8fc0d1cc6066058b0ac1fb",
+  "splits": {
+    "train": {
+      "images": 81,
+      "instances": 415,
+      "class_instances": {
+        "7": 35,
+        "1": 25,
+        "5": 31,
+        "12": 27,
+        "9": 39,
+        "0": 31,
+        "8": 36,
+        "11": 36,
+        "2": 39,
+        "6": 31,
+        "10": 30,
+        "4": 25,
+        "3": 30
+      }
+    },
+    "val": {
+      "images": 9,
+      "instances": 48,
+      "class_instances": {
+        "1": 2,
+        "0": 2,
+        "9": 8,
+        "12": 2,
+        "4": 6,
+        "11": 3,
+        "10": 2,
+        "2": 3,
+        "3": 4,
+        "5": 7,
+        "6": 3,
+        "7": 4,
+        "8": 2
+      }
+    },
+    "test": {
+      "images": 10,
+      "instances": 52,
+      "class_instances": {
+        "6": 7,
+        "4": 7,
+        "9": 2,
+        "0": 3,
+        "12": 4,
+        "7": 5,
+        "8": 4,
+        "11": 4,
+        "3": 1,
+        "2": 3,
+        "5": 4,
+        "1": 4,
+        "10": 4
+      }
+    }
+  },
+  "training_image_size": 640,
+  "epochs": 24,
+  "batch": 8,
+  "seed": 20261202,
+  "device": "cpu",
+  "previous_dataset_seed": 20261201,
+  "overlapping_physical_scene_seeds": 0,
+  "replay_executable": {
+    "path": "/tmp/robot1-learn-install/pbl_replay/lib/pbl_replay/check_replay",
+    "sha256": "bda2c6e14eae9dd2f77fab72c3fbc3c59a38bf6613823cdb3fb398725ab57518"
+  },
+  "software": {
+    "python": "3.10.12",
+    "ultralytics": "8.4.208",
+    "torch": "2.14.1+cu130",
+    "onnx": "1.20.1",
+    "python_onnxruntime": "1.23.2",
+    "ros": "Humble",
+    "vendor_onnxruntime": "1.28.0"
+  },
+  "requested_threads": 4,
+  "ultralytics_cpu_threads": 8,
+  "threads_note": "Ultralytics select_device(cpu) resets torch threads to NUM_THREADS=8; reproduced after the run. ORT sessions use 4.",
+  "completed_epochs": 24,
+  "training_elapsed_csv_s": 578.405,
+  "final_weights_sha256": "ef9a795921aedf5cb4c290893dd5c95d17137314252b13a05970ce817d9f186b"
+}

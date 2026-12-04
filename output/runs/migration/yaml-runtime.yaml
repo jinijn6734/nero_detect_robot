@@ -1,0 +1,36 @@
+checks_passed: 26
+checks:
+- camera legacy JSON equals YAML
+- 13 dimension values and provenance preserved
+- camera JSON output rejected before SDK import
+- malformed camera YAML reports ValueError
+- CameraInfo CLI writes YAML and native depth remains missing
+- CameraInfo JSON output rejected without file
+- mount YAML input and stdout retain NOT_READY
+- STL profile CLI writes usable 13-class YAML
+- STL JSON output rejected without file
+- fingerprint normalizes ROS ordered mappings
+- fingerprint rejects nonfinite values
+- ledger rejects JSON output path
+- YAML ledger accepts ordered goal and persists before return
+- same ID same content reuses record
+- same ID different content rejected
+- YAML suffix aliases share exclusive ownership
+- unfinished PICK restart remains HOLD/UNKNOWN
+- failed durable write forces task HOLD and storage error
+- legacy state imported with original hash and HOLD
+- legacy request explicitly requires reconciliation
+- migrated YAML restarts with legacy fingerprint preserved
+- changed legacy source blocks startup without overwriting YAML
+- legacy live-owner lock blocks new YAML owner
+- original installed JSON inputs preserved
+- no JSON fixture/output files created
+- CameraInfo nonfinite optional metadata rejected before YAML output
+syntax_files_checked: 13
+scope: offline YAML persistence/calibration/profile CLI and packaging metadata; no
+  DDS/hardware/training
+legacy_input_note: fixed JSON bytes read in memory; no JSON file generated
+source_dimensions_json_previous_sha256: 3f30c3bb77b08a4484648596f925ceae2d9677a7dd14b3becbc556b05f34e402
+legacy_readonly_sha256:
+  /home/jelly/workspace/robot/output/colcon/install/robot1/share/robot1/config/example_camera.json: f43b702e372da1c25976739b3f29f717030dd7ce6a50d3776b208ed4c4c84d9f
+  /home/jelly/workspace/robot/output/colcon/install/pbl_perception/share/pbl_perception/config/source_stl_dimensions.json: 3f30c3bb77b08a4484648596f925ceae2d9677a7dd14b3becbc556b05f34e402

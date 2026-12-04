@@ -1,0 +1,126 @@
+committed [0, 2)
+committed [2, 4)
+committed [4, 6)
+archive_bytes: 652768
+archive_bytes_per_new_sample: 108794.66666666667
+committed_images: 6
+estimates:
+  '100000':
+    archive_bytes: 10879466667
+    seconds: 22106.69751705912
+  '1000000':
+    archive_bytes: 108794666667
+    seconds: 221066.97517059123
+  '500000':
+    archive_bytes: 54397333333
+    seconds: 110533.48758529562
+generated_this_run: 6
+images_per_second: 4.5235160033665265
+manifest_compatibility: null
+manifest_sha256: f916a3024396b7a202276de354f3e9b4531873fbd6df897e7a00311fdc5ab4ce
+max_worker_peak_rss_kib: 165164
+renderer_runtime:
+  numpy: 1.21.5
+  opencv: 4.5.4
+renderer_sha256:
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: 3f9bac84ff6639d8b1125bab2a556f656e2330e07506e9fe662c2e065fa76fdd
+seconds: 1.3264018510235474
+shards: 3
+target: 6
+unique_scenes: 3
+workers: 1
+archive_bytes: 652768
+archive_bytes_per_new_sample: null
+committed_images: 6
+generated_this_run: 0
+images_per_second: null
+manifest_compatibility: null
+manifest_sha256: f916a3024396b7a202276de354f3e9b4531873fbd6df897e7a00311fdc5ab4ce
+max_worker_peak_rss_kib: null
+renderer_runtime:
+  numpy: 1.21.5
+  opencv: 4.5.4
+renderer_sha256:
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: 3f9bac84ff6639d8b1125bab2a556f656e2330e07506e9fe662c2e065fa76fdd
+seconds: 3.3999676816165447e-06
+shards: 3
+target: 6
+unique_scenes: 3
+workers: 1
+committed [0, 2)
+committed [2, 4)
+committed [4, 6)
+archive_bytes: 690643
+archive_bytes_per_new_sample: 115107.16666666667
+committed_images: 6
+estimates:
+  '100000':
+    archive_bytes: 11510716667
+    seconds: 22274.320917009998
+  '1000000':
+    archive_bytes: 115107166667
+    seconds: 222743.20917009996
+  '500000':
+    archive_bytes: 57553583333
+    seconds: 111371.60458504998
+generated_this_run: 6
+images_per_second: 4.489474690275925
+manifest_compatibility: null
+manifest_sha256: 5529bed154d62ed26c135a51e5cb8a0d78cf464a32376071be39b30df32200e2
+max_worker_peak_rss_kib: 178460
+renderer_runtime:
+  numpy: 1.21.5
+  opencv: 4.5.4
+renderer_sha256:
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: 3f9bac84ff6639d8b1125bab2a556f656e2330e07506e9fe662c2e065fa76fdd
+seconds: 1.3364592550205998
+shards: 3
+target: 6
+unique_scenes: 3
+workers: 1
+archive_bytes: 690643
+archive_bytes_per_new_sample: null
+committed_images: 6
+generated_this_run: 0
+images_per_second: null
+manifest_compatibility: null
+manifest_sha256: 5529bed154d62ed26c135a51e5cb8a0d78cf464a32376071be39b30df32200e2
+max_worker_peak_rss_kib: null
+renderer_runtime:
+  numpy: 1.21.5
+  opencv: 4.5.4
+renderer_sha256:
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: 3f9bac84ff6639d8b1125bab2a556f656e2330e07506e9fe662c2e065fa76fdd
+seconds: 4.010042175650597e-06
+shards: 3
+target: 6
+unique_scenes: 3
+workers: 1
+json_output_rejected: true
+legacy_pickle_identity_preserved: true
+new:
+- case: empty
+  images: 6
+  instances: 0
+  noop_resume: true
+  qa_passed: true
+- case: objects
+  images: 6
+  instances: 8
+  noop_resume: true
+  qa_passed: true
+nonfinite_rejected: 3
+passed: true
+syntax_modules: 4

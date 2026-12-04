@@ -1,0 +1,30 @@
+{
+  "checks": [
+    "RGB bytes",
+    "float32 metric depth bytes",
+    "uint16 mask bytes",
+    "canonical metadata bytes"
+  ],
+  "numpy": "1.21.5",
+  "opencv": "4.5.4",
+  "original_cpu_render_sha256": "f8179dfd1bbe8e8624f22d3f9c2f52f70da902eac10814e923273cd746a687b9",
+  "results": [
+    {
+      "all_samples_identical": true,
+      "instances": 498,
+      "manifest_sha256": "19c6b85ee319dd01d964020855cf471c355baa67466142616b86bcfd80bbc12d",
+      "root": "runs/qa100",
+      "samples": 100,
+      "seconds": 7.725464455987094
+    },
+    {
+      "all_samples_identical": true,
+      "instances": 515,
+      "manifest_sha256": "4b737ca982abc76c86b7374c7b93a27fc4a4c7b41a8fc0d1cc6066058b0ac1fb",
+      "root": "runs/d435i_nominal/qa100",
+      "samples": 100,
+      "seconds": 13.334751100017456
+    }
+  ],
+  "tested_cpu_render_sha256": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+}

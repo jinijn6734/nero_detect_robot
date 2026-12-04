@@ -1,0 +1,150 @@
+learning-cli-results.yaml:
+- arguments:
+  - --dry-run
+  - epochs=3
+  - batch=2
+  - name=explicit
+  returncode: 0
+  expected: 0
+  output: "Creating new Ultralytics Settings v0.0.8 file ✅ \nView Ultralytics Settings\
+    \ with 'yolo settings' or at '/tmp/robot1-train-paths-bglw0i6g/guard_settings/Ultralytics/settings.json'\n\
+    Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'.\
+    \ For help see https://docs.ultralytics.com/usage/settings\nERROR ❌ Error writing\
+    \ to /tmp/robot1-train-paths-bglw0i6g/guard_settings/Ultralytics/settings.json:\
+    \ JSON writes are disabled; use YAML: /tmp/robot1-train-paths-bglw0i6g/guard_settings/Ultralytics/settings.json\n\
+    ERROR ❌ Error writing to /tmp/robot1-train-paths-bglw0i6g/guard_settings/Ultralytics/settings.json:\
+    \ JSON writes are disabled; use YAML: /tmp/robot1-train-paths-bglw0i6g/guard_settings/Ultralytics/settings.json\n\
+    status: dry_run\ndata: /home/jelly/workspace/robot/output/datasets/mujoco/train_bw_20261203/segment/data.yaml\n\
+    model: /home/jelly/workspace/robot/output/runs/mujoco/train_16e640/weights/best.pt\n\
+    counts:\n  train:\n    images: 2951\n    instances: 15035\n  val:\n    images:\
+    \ 370\n    instances: 1880\noptions:\n  task: segment\n  mode: train\n  model:\
+    \ /home/jelly/workspace/robot/output/runs/mujoco/train_16e640/weights/best.pt\n\
+    \  data: /home/jelly/workspace/robot/output/datasets/mujoco/train_bw_20261203/segment/data.yaml\n\
+    \  project: /home/jelly/workspace/robot/output/runs/mujoco\n  name: explicit\n\
+    \  epochs: 3\n  imgsz: 640\n  mask_ratio: 2\n  batch: 2\n  device: null\n  workers:\
+    \ 0\n  seed: 20261203\n  pretrained: true\n  resume: false\n  exist_ok: false\n\
+    \  amp: false\n  cache: false\n  rect: false\n  plots: true\n  mosaic: 0.0\n \
+    \ fliplr: 0.0\n  translate: 0.0\n  scale: 0.0\n  single_cls: false\n  classes:\
+    \ null\n  save: true\n  save_json: false\n  val: true\n"
+- arguments:
+  - --dry-run
+  - task=detect
+  returncode: 1
+  expected: 1
+  output: "Traceback (most recent call last):\n  File \"/usr/lib/python3.10/runpy.py\"\
+    , line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n\
+    \  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code,\
+    \ run_globals)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 543, in <module>\n    main()\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 539, in main\n    args.run(args)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 344, in configured_train\n    raise ValueError(f\"13-class warm-start training\
+    \ requires {key}={value}\")\nValueError: 13-class warm-start training requires\
+    \ task=segment\n"
+- arguments:
+  - --dry-run
+  - resume=true
+  returncode: 1
+  expected: 1
+  output: "Traceback (most recent call last):\n  File \"/usr/lib/python3.10/runpy.py\"\
+    , line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n\
+    \  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code,\
+    \ run_globals)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 543, in <module>\n    main()\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 539, in main\n    args.run(args)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 344, in configured_train\n    raise ValueError(f\"13-class warm-start training\
+    \ requires {key}={value}\")\nValueError: 13-class warm-start training requires\
+    \ resume=False\n"
+- arguments:
+  - --dry-run
+  - single_cls=true
+  returncode: 1
+  expected: 1
+  output: "Traceback (most recent call last):\n  File \"/usr/lib/python3.10/runpy.py\"\
+    , line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n\
+    \  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code,\
+    \ run_globals)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 543, in <module>\n    main()\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 539, in main\n    args.run(args)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 344, in configured_train\n    raise ValueError(f\"13-class warm-start training\
+    \ requires {key}={value}\")\nValueError: 13-class warm-start training requires\
+    \ single_cls=False\n"
+- arguments:
+  - --dry-run
+  - save_json=true
+  returncode: 1
+  expected: 1
+  output: "Traceback (most recent call last):\n  File \"/usr/lib/python3.10/runpy.py\"\
+    , line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n\
+    \  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code,\
+    \ run_globals)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 543, in <module>\n    main()\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 539, in main\n    args.run(args)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 344, in configured_train\n    raise ValueError(f\"13-class warm-start training\
+    \ requires {key}={value}\")\nValueError: 13-class warm-start training requires\
+    \ save_json=False\n"
+- arguments:
+  - --dry-run
+  - classes=[0]
+  returncode: 1
+  expected: 1
+  output: "Traceback (most recent call last):\n  File \"/usr/lib/python3.10/runpy.py\"\
+    , line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n\
+    \  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code,\
+    \ run_globals)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 543, in <module>\n    main()\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 539, in main\n    args.run(args)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 344, in configured_train\n    raise ValueError(f\"13-class warm-start training\
+    \ requires {key}={value}\")\nValueError: 13-class warm-start training requires\
+    \ classes=None\n"
+- arguments:
+  - --dry-run
+  returncode: 1
+  expected: 1
+  output: "Traceback (most recent call last):\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 123, in exclusive_lock\n    fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)\n\
+    BlockingIOError: [Errno 11] Resource temporarily unavailable\n\nThe above exception\
+    \ was the direct cause of the following exception:\n\nTraceback (most recent call\
+    \ last):\n  File \"/usr/lib/python3.10/runpy.py\", line 196, in _run_module_as_main\n\
+    \    return _run_code(code, main_globals, None,\n  File \"/usr/lib/python3.10/runpy.py\"\
+    , line 86, in _run_code\n    exec(code, run_globals)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 543, in <module>\n    main()\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 539, in main\n    args.run(args)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 323, in configured_train\n    with exclusive_lock(project_root / \"output/runs/mujoco/.training.lock\"\
+    ):\n  File \"/usr/lib/python3.10/contextlib.py\", line 135, in __enter__\n   \
+    \ return next(self.gen)\n  File \"/home/jelly/workspace/robot/src/robot1/robot1/learning.py\"\
+    , line 125, in exclusive_lock\n    raise RuntimeError(f\"Another process owns\
+    \ {path}; retry after it finishes\") from exc\nRuntimeError: Another process owns\
+    \ /home/jelly/workspace/robot/output/runs/mujoco/.training.lock; retry after it\
+    \ finishes\n"
+learning-prepare-results.yaml:
+- case: immutable export reuse
+  result:
+    promoted: true
+    data: /tmp/robot1-train-paths-bglw0i6g/learning-project/output/datasets/prepared/yaml-objects-205eef41471d376cd31d/segment/data.yaml
+    counts:
+      train:
+        images: 4
+        instances: 6
+      val:
+        images: 2
+        instances: 2
+- case: empty-only retained previous
+  result:
+    promoted: false
+    prepared: /tmp/robot1-train-paths-bglw0i6g/learning-project/output/datasets/prepared/yaml-empty-10050dc9b65b1d869ca1
+    reason: train/val need labelled instances; previous dataset retained
+- case: current authoritative
+  result:
+    promoted: true
+    data: /tmp/robot1-train-paths-bglw0i6g/learning-project/output/datasets/prepared/yaml-objects-205eef41471d376cd31d/segment/data.yaml
+    counts:
+      train:
+        images: 4
+        instances: 6
+      val:
+        images: 2
+        instances: 2
+- case: source writer lock
+  error: generation already active at /tmp/robot1-train-paths-bglw0i6g/yaml-objects
+- case: changed snapshot rejected
+  error: 'Changed export source snapshot: /tmp/robot1-train-paths-bglw0i6g/learning-project/output/datasets/prepared/yaml-objects-205eef41471d376cd31d/source_snapshot.yaml'

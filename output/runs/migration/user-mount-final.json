@@ -1,0 +1,1764 @@
+{
+  "kind": "synthetic_actual_cli_not_hardware",
+  "opencv": "4.5.4",
+  "source_sha256": "fb4f919be68178487907d40fb0515387c7d6c81d0a078522e7919f6306b20831",
+  "camera_doc_sha256": "0a7c70739550231cd97f36db9e461211975d0c0b4fa35da20a5551f72a4a37c9",
+  "cases": {
+    "exact": {
+      "exit": 0,
+      "fit_rms_px": 1.9929003246908062e-13,
+      "validation": {
+        "status": "NOT_READY",
+        "reasons": [
+          "synthetic_or_example_input_is_not_measured_calibration"
+        ],
+        "correspondences": 8,
+        "scope": "camera_optical_to_work_surface_only",
+        "provenance": {
+          "calibration_id": "SYNTHETIC-MOUNT-NOT-MEASURED",
+          "source": "synthetic",
+          "work_frame": "work_surface",
+          "camera_optical_frame": "synthetic_color_optical_frame",
+          "observed_utc": "2026-12-03T16:02:24.757708+00:00",
+          "units": {
+            "position": "m",
+            "pixel": "rectified_rgb_pixel",
+            "direction": "rad"
+          },
+          "depth_semantics": "rectified_rgb_optical_z"
+        },
+        "reference_heights_m": [
+          0.02,
+          0.12
+        ],
+        "reference_xy_span_m": [
+          0.33,
+          0.2
+        ],
+        "xy_error_m": {
+          "rms": 1.1861754486569007e-15,
+          "max": 1.6148402845793503e-15
+        },
+        "z_error_m": {
+          "rms": 1.4477387294533136e-15,
+          "max": 2.01574867908505e-15
+        },
+        "direction_error_rad": 0.0,
+        "direction_rotation_vector_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_direction_error_rad": 0.0,
+        "per_height": [
+          {
+            "reference_z_m": 0.02,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 5.510635208224706e-16,
+              "max": 5.77722822261946e-16
+            },
+            "z_error_m": {
+              "rms": 1.5155130458828623e-15,
+              "max": 2.01574867908505e-15
+            },
+            "direction_error_rad": 0.0,
+            "direction_rotation_vector_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "reference_z_m": 0.12,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 1.5844094754865431e-15,
+              "max": 1.6148402845793503e-15
+            },
+            "z_error_m": {
+              "rms": 1.3766317827498535e-15,
+              "max": 1.887379141862766e-15
+            },
+            "direction_error_rad": 0.0,
+            "direction_rotation_vector_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+        "observed_work_xyz_m": [
+          [
+            -0.16999999999999948,
+            -0.10000000000000024,
+            0.020000000000001128
+          ],
+          [
+            0.1600000000000005,
+            -0.10000000000000017,
+            0.01999999999999824
+          ],
+          [
+            -0.1699999999999995,
+            0.0999999999999998,
+            0.020000000000002016
+          ],
+          [
+            0.16000000000000053,
+            0.09999999999999983,
+            0.01999999999999913
+          ],
+          [
+            -0.14999999999999858,
+            -0.08000000000000068,
+            0.120000000000001
+          ],
+          [
+            0.14000000000000143,
+            -0.0800000000000006,
+            0.11999999999999844
+          ],
+          [
+            -0.14999999999999852,
+            0.07999999999999934,
+            0.12000000000000188
+          ],
+          [
+            0.14000000000000148,
+            0.07999999999999934,
+            0.11999999999999922
+          ]
+        ],
+        "error_work_xyz_m": [
+          [
+            5.273559366969494e-16,
+            -2.3592239273284576e-16,
+            1.1275702593849246e-15
+          ],
+          [
+            4.996003610813204e-16,
+            -1.6653345369377348e-16,
+            -1.7590096046404824e-15
+          ],
+          [
+            4.996003610813204e-16,
+            -2.0816681711721685e-16,
+            2.01574867908505e-15
+          ],
+          [
+            5.273559366969494e-16,
+            -1.8041124150158794e-16,
+            -8.708311849403572e-16
+          ],
+          [
+            1.4155343563970746e-15,
+            -6.800116025829084e-16,
+            9.992007221626409e-16
+          ],
+          [
+            1.4155343563970746e-15,
+            -5.967448757360216e-16,
+            -1.5543122344752192e-15
+          ],
+          [
+            1.4710455076283324e-15,
+            -6.661338147750939e-16,
+            1.887379141862766e-15
+          ],
+          [
+            1.4710455076283324e-15,
+            -6.661338147750939e-16,
+            -7.771561172376096e-16
+          ]
+        ],
+        "acceptance": {
+          "evaluated": true,
+          "passed": true,
+          "limits": {
+            "max_xy_m": 0.0002,
+            "max_z_m": 0.0003,
+            "max_direction_rad": 0.002
+          }
+        }
+      }
+    },
+    "depth-scale-2pct": {
+      "exit": 0,
+      "fit_rms_px": 1.9929003246908062e-13,
+      "validation": {
+        "status": "NOT_READY",
+        "reasons": [
+          "synthetic_or_example_input_is_not_measured_calibration"
+        ],
+        "correspondences": 8,
+        "scope": "camera_optical_to_work_surface_only",
+        "provenance": {
+          "calibration_id": "SYNTHETIC-MOUNT-NOT-MEASURED",
+          "source": "synthetic",
+          "work_frame": "work_surface",
+          "camera_optical_frame": "synthetic_color_optical_frame",
+          "observed_utc": "2026-12-03T16:02:24.757708+00:00",
+          "units": {
+            "position": "m",
+            "pixel": "rectified_rgb_pixel",
+            "direction": "rad"
+          },
+          "depth_semantics": "rectified_rgb_optical_z"
+        },
+        "reference_heights_m": [
+          0.02,
+          0.12
+        ],
+        "reference_xy_span_m": [
+          0.33,
+          0.2
+        ],
+        "xy_error_m": {
+          "rms": 0.003619392214170767,
+          "max": 0.00416173040933722
+        },
+        "z_error_m": {
+          "rms": 0.019625493624365112,
+          "max": 0.020600000000001933
+        },
+        "direction_error_rad": 0.0,
+        "direction_rotation_vector_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_direction_error_rad": 0.0,
+        "per_height": [
+          {
+            "reference_z_m": 0.02,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 0.0038807215823864713,
+              "max": 0.00416173040933722
+            },
+            "z_error_m": {
+              "rms": 0.020599999999999934,
+              "max": 0.020600000000001933
+            },
+            "direction_error_rad": 0.0,
+            "direction_rotation_vector_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "reference_z_m": 0.12,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 0.0033376638536556946,
+              "max": 0.0036055512754647316
+            },
+            "z_error_m": {
+              "rms": 0.01859999999999984,
+              "max": 0.018600000000001615
+            },
+            "direction_error_rad": 0.0,
+            "direction_rotation_vector_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+        "observed_work_xyz_m": [
+          [
+            -0.17319999999999972,
+            -0.10160000000000013,
+            -0.0005999999999988237
+          ],
+          [
+            0.16340000000000032,
+            -0.10160000000000008,
+            -0.0006000000000019323
+          ],
+          [
+            -0.17319999999999972,
+            0.1023999999999999,
+            -0.0005999999999979355
+          ],
+          [
+            0.16340000000000038,
+            0.10239999999999992,
+            -0.0006000000000010441
+          ],
+          [
+            -0.15279999999999877,
+            -0.08120000000000056,
+            0.10140000000000104
+          ],
+          [
+            0.1430000000000013,
+            -0.08120000000000052,
+            0.10139999999999838
+          ],
+          [
+            -0.1527999999999987,
+            0.08199999999999942,
+            0.10140000000000193
+          ],
+          [
+            0.1430000000000013,
+            0.08199999999999942,
+            0.10139999999999927
+          ]
+        ],
+        "error_work_xyz_m": [
+          [
+            -0.003199999999999703,
+            -0.001600000000000129,
+            -0.020599999999998824
+          ],
+          [
+            0.0034000000000003194,
+            -0.0016000000000000736,
+            -0.020600000000001933
+          ],
+          [
+            -0.003199999999999703,
+            0.0023999999999998883,
+            -0.020599999999997936
+          ],
+          [
+            0.003400000000000375,
+            0.002399999999999916,
+            -0.020600000000001045
+          ],
+          [
+            -0.0027999999999987757,
+            -0.0012000000000005617,
+            -0.01859999999999895
+          ],
+          [
+            0.0030000000000012794,
+            -0.00120000000000052,
+            -0.018600000000001615
+          ],
+          [
+            -0.0027999999999986924,
+            0.001999999999999419,
+            -0.018599999999998063
+          ],
+          [
+            0.0030000000000012794,
+            0.001999999999999419,
+            -0.018600000000000727
+          ]
+        ],
+        "acceptance": {
+          "evaluated": true,
+          "passed": false,
+          "limits": {
+            "max_xy_m": 0.0002,
+            "max_z_m": 0.0003,
+            "max_direction_rad": 0.002
+          }
+        }
+      }
+    },
+    "extrinsic-translation": {
+      "exit": 0,
+      "fit_rms_px": 1.9929003246908062e-13,
+      "validation": {
+        "status": "NOT_READY",
+        "reasons": [
+          "synthetic_or_example_input_is_not_measured_calibration"
+        ],
+        "correspondences": 8,
+        "scope": "camera_optical_to_work_surface_only",
+        "provenance": {
+          "calibration_id": "SYNTHETIC-MOUNT-NOT-MEASURED",
+          "source": "synthetic",
+          "work_frame": "work_surface",
+          "camera_optical_frame": "synthetic_color_optical_frame",
+          "observed_utc": "2026-12-03T16:02:24.757708+00:00",
+          "units": {
+            "position": "m",
+            "pixel": "rectified_rgb_pixel",
+            "direction": "rad"
+          },
+          "depth_semantics": "rectified_rgb_optical_z"
+        },
+        "reference_heights_m": [
+          0.02,
+          0.12
+        ],
+        "reference_xy_span_m": [
+          0.33,
+          0.2
+        ],
+        "xy_error_m": {
+          "rms": 0.013416407864999938,
+          "max": 0.013416407865000481
+        },
+        "z_error_m": {
+          "rms": 0.008999999999999989,
+          "max": 0.009000000000001913
+        },
+        "direction_error_rad": 0.0,
+        "direction_rotation_vector_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_direction_error_rad": 0.0,
+        "per_height": [
+          {
+            "reference_z_m": 0.02,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 0.013416407864999409,
+              "max": 0.013416407864999426
+            },
+            "z_error_m": {
+              "rms": 0.00899999999999997,
+              "max": 0.009000000000001913
+            },
+            "direction_error_rad": 0.0,
+            "direction_rotation_vector_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "reference_z_m": 0.12,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 0.013416407865000469,
+              "max": 0.013416407865000481
+            },
+            "z_error_m": {
+              "rms": 0.009000000000000008,
+              "max": 0.009000000000001673
+            },
+            "direction_error_rad": 0.0,
+            "direction_rotation_vector_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+        "observed_work_xyz_m": [
+          [
+            -0.15799999999999936,
+            -0.10600000000000025,
+            0.029000000000001025
+          ],
+          [
+            0.17200000000000065,
+            -0.10600000000000019,
+            0.02899999999999814
+          ],
+          [
+            -0.1579999999999994,
+            0.09399999999999976,
+            0.029000000000001913
+          ],
+          [
+            0.17200000000000062,
+            0.09399999999999976,
+            0.028999999999998805
+          ],
+          [
+            -0.13799999999999843,
+            -0.08600000000000076,
+            0.129000000000001
+          ],
+          [
+            0.15200000000000158,
+            -0.08600000000000076,
+            0.12899999999999834
+          ],
+          [
+            -0.13799999999999846,
+            0.07399999999999926,
+            0.12900000000000167
+          ],
+          [
+            0.1520000000000016,
+            0.07399999999999929,
+            0.128999999999999
+          ]
+        ],
+        "error_work_xyz_m": [
+          [
+            0.012000000000000649,
+            -0.006000000000000241,
+            0.009000000000001025
+          ],
+          [
+            0.012000000000000649,
+            -0.006000000000000186,
+            0.008999999999998138
+          ],
+          [
+            0.012000000000000621,
+            -0.006000000000000241,
+            0.009000000000001913
+          ],
+          [
+            0.012000000000000621,
+            -0.006000000000000241,
+            0.008999999999998804
+          ],
+          [
+            0.012000000000001565,
+            -0.006000000000000755,
+            0.009000000000001007
+          ],
+          [
+            0.012000000000001565,
+            -0.006000000000000755,
+            0.008999999999998343
+          ],
+          [
+            0.012000000000001537,
+            -0.006000000000000741,
+            0.009000000000001673
+          ],
+          [
+            0.012000000000001593,
+            -0.006000000000000713,
+            0.008999999999999009
+          ]
+        ],
+        "acceptance": {
+          "evaluated": true,
+          "passed": false,
+          "limits": {
+            "max_xy_m": 0.0002,
+            "max_z_m": 0.0003,
+            "max_direction_rad": 0.002
+          }
+        }
+      }
+    },
+    "extrinsic-rotation": {
+      "exit": 0,
+      "fit_rms_px": 1.9929003246908062e-13,
+      "validation": {
+        "status": "NOT_READY",
+        "reasons": [
+          "synthetic_or_example_input_is_not_measured_calibration"
+        ],
+        "correspondences": 8,
+        "scope": "camera_optical_to_work_surface_only",
+        "provenance": {
+          "calibration_id": "SYNTHETIC-MOUNT-NOT-MEASURED",
+          "source": "synthetic",
+          "work_frame": "work_surface",
+          "camera_optical_frame": "synthetic_color_optical_frame",
+          "observed_utc": "2026-12-03T16:02:24.757708+00:00",
+          "units": {
+            "position": "m",
+            "pixel": "rectified_rgb_pixel",
+            "direction": "rad"
+          },
+          "depth_semantics": "rectified_rgb_optical_z"
+        },
+        "reference_heights_m": [
+          0.02,
+          0.12
+        ],
+        "reference_xy_span_m": [
+          0.33,
+          0.2
+        ],
+        "xy_error_m": {
+          "rms": 0.004577578576450963,
+          "max": 0.005722317112213882
+        },
+        "z_error_m": {
+          "rms": 0.002077714766446188,
+          "max": 0.0031760616708911456
+        },
+        "direction_error_rad": 0.03082207001484642,
+        "direction_rotation_vector_rad": [
+          0.015000000000005774,
+          -0.009999999999991559,
+          0.025000000000001806
+        ],
+        "max_direction_error_rad": 0.03082207001484642,
+        "per_height": [
+          {
+            "reference_z_m": 0.02,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 0.004900167552134693,
+              "max": 0.005722317112213882
+            },
+            "z_error_m": {
+              "rms": 0.002244255598786363,
+              "max": 0.0031760616708911456
+            },
+            "direction_error_rad": 0.030822070014846416,
+            "direction_rotation_vector_rad": [
+              0.015000000000005656,
+              -0.00999999999999142,
+              0.025000000000001927
+            ]
+          },
+          {
+            "reference_z_m": 0.12,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 0.004230462056108285,
+              "max": 0.005036261117800311
+            },
+            "z_error_m": {
+              "rms": 0.0018966059445053782,
+              "max": 0.0026748909327526382
+            },
+            "direction_error_rad": 0.030822070014846416,
+            "direction_rotation_vector_rad": [
+              0.01500000000000592,
+              -0.009999999999991696,
+              0.025000000000001656
+            ]
+          }
+        ],
+        "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+        "observed_work_xyz_m": [
+          [
+            -0.16694254206401102,
+            -0.10331334548929166,
+            0.016840187042691523
+          ],
+          [
+            0.16293784240600165,
+            -0.09508939971793323,
+            0.020201534669224364
+          ],
+          [
+            -0.17195674924748522,
+            0.09660166123966187,
+            0.019814714044358528
+          ],
+          [
+            0.15792363522252742,
+            0.10482560701102031,
+            0.023176061670891146
+          ],
+          [
+            -0.14843230536693264,
+            -0.08433568538228589,
+            0.11732510906724736
+          ],
+          [
+            0.14146257795519962,
+            -0.07710858152260722,
+            0.12027902061783691
+          ],
+          [
+            -0.15244367111371204,
+            0.07559632000087693,
+            0.119704730668581
+          ],
+          [
+            0.13745121220842027,
+            0.08282342386055558,
+            0.12265864221917044
+          ]
+        ],
+        "error_work_xyz_m": [
+          [
+            0.003057457935988994,
+            -0.003313345489291658,
+            -0.003159812957308477
+          ],
+          [
+            0.002937842406001645,
+            0.004910600282066774,
+            0.00020153466922436317
+          ],
+          [
+            -0.0019567492474852066,
+            -0.0033983387603381404,
+            -0.00018528595564147252
+          ],
+          [
+            -0.0020763647774725835,
+            0.004825607011020305,
+            0.0031760616708911456
+          ],
+          [
+            0.001567694633067357,
+            -0.004335685382285889,
+            -0.0026748909327526382
+          ],
+          [
+            0.0014625779551996065,
+            0.002891418477392785,
+            0.00027902061783691146
+          ],
+          [
+            -0.002443671113712048,
+            -0.00440367999912307,
+            -0.00029526933141899026
+          ],
+          [
+            -0.002548787791579743,
+            0.0028234238605555767,
+            0.0026586422191704484
+          ]
+        ],
+        "acceptance": {
+          "evaluated": true,
+          "passed": false,
+          "limits": {
+            "max_xy_m": 0.0002,
+            "max_z_m": 0.0003,
+            "max_direction_rad": 0.002
+          }
+        }
+      }
+    },
+    "limits-missing": {
+      "exit": 0,
+      "fit_rms_px": 1.9929003246908062e-13,
+      "validation": {
+        "status": "NOT_READY",
+        "reasons": [
+          "acceptance_limits_missing",
+          "synthetic_or_example_input_is_not_measured_calibration"
+        ],
+        "correspondences": 8,
+        "scope": "camera_optical_to_work_surface_only",
+        "provenance": {
+          "calibration_id": "SYNTHETIC-MOUNT-NOT-MEASURED",
+          "source": "synthetic",
+          "work_frame": "work_surface",
+          "camera_optical_frame": "synthetic_color_optical_frame",
+          "observed_utc": "2026-12-03T16:02:24.757708+00:00",
+          "units": {
+            "position": "m",
+            "pixel": "rectified_rgb_pixel",
+            "direction": "rad"
+          },
+          "depth_semantics": "rectified_rgb_optical_z"
+        },
+        "reference_heights_m": [
+          0.02,
+          0.12
+        ],
+        "reference_xy_span_m": [
+          0.33,
+          0.2
+        ],
+        "xy_error_m": {
+          "rms": 1.1861754486569007e-15,
+          "max": 1.6148402845793503e-15
+        },
+        "z_error_m": {
+          "rms": 1.4477387294533136e-15,
+          "max": 2.01574867908505e-15
+        },
+        "direction_error_rad": 0.0,
+        "direction_rotation_vector_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_direction_error_rad": 0.0,
+        "per_height": [
+          {
+            "reference_z_m": 0.02,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 5.510635208224706e-16,
+              "max": 5.77722822261946e-16
+            },
+            "z_error_m": {
+              "rms": 1.5155130458828623e-15,
+              "max": 2.01574867908505e-15
+            },
+            "direction_error_rad": 0.0,
+            "direction_rotation_vector_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "reference_z_m": 0.12,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 1.5844094754865431e-15,
+              "max": 1.6148402845793503e-15
+            },
+            "z_error_m": {
+              "rms": 1.3766317827498535e-15,
+              "max": 1.887379141862766e-15
+            },
+            "direction_error_rad": 0.0,
+            "direction_rotation_vector_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+        "observed_work_xyz_m": [
+          [
+            -0.16999999999999948,
+            -0.10000000000000024,
+            0.020000000000001128
+          ],
+          [
+            0.1600000000000005,
+            -0.10000000000000017,
+            0.01999999999999824
+          ],
+          [
+            -0.1699999999999995,
+            0.0999999999999998,
+            0.020000000000002016
+          ],
+          [
+            0.16000000000000053,
+            0.09999999999999983,
+            0.01999999999999913
+          ],
+          [
+            -0.14999999999999858,
+            -0.08000000000000068,
+            0.120000000000001
+          ],
+          [
+            0.14000000000000143,
+            -0.0800000000000006,
+            0.11999999999999844
+          ],
+          [
+            -0.14999999999999852,
+            0.07999999999999934,
+            0.12000000000000188
+          ],
+          [
+            0.14000000000000148,
+            0.07999999999999934,
+            0.11999999999999922
+          ]
+        ],
+        "error_work_xyz_m": [
+          [
+            5.273559366969494e-16,
+            -2.3592239273284576e-16,
+            1.1275702593849246e-15
+          ],
+          [
+            4.996003610813204e-16,
+            -1.6653345369377348e-16,
+            -1.7590096046404824e-15
+          ],
+          [
+            4.996003610813204e-16,
+            -2.0816681711721685e-16,
+            2.01574867908505e-15
+          ],
+          [
+            5.273559366969494e-16,
+            -1.8041124150158794e-16,
+            -8.708311849403572e-16
+          ],
+          [
+            1.4155343563970746e-15,
+            -6.800116025829084e-16,
+            9.992007221626409e-16
+          ],
+          [
+            1.4155343563970746e-15,
+            -5.967448757360216e-16,
+            -1.5543122344752192e-15
+          ],
+          [
+            1.4710455076283324e-15,
+            -6.661338147750939e-16,
+            1.887379141862766e-15
+          ],
+          [
+            1.4710455076283324e-15,
+            -6.661338147750939e-16,
+            -7.771561172376096e-16
+          ]
+        ],
+        "acceptance": {
+          "evaluated": false,
+          "passed": null,
+          "limits": null
+        }
+      }
+    },
+    "validation-missing": {
+      "exit": 0,
+      "fit_rms_px": 1.9929003246908062e-13,
+      "validation": {
+        "status": "NOT_READY",
+        "reasons": [
+          "independent_validation_missing"
+        ],
+        "xy_error_m": null,
+        "z_error_m": null,
+        "direction_error_rad": null,
+        "max_direction_error_rad": null,
+        "per_height": null,
+        "acceptance": {
+          "evaluated": false,
+          "passed": null,
+          "limits": null
+        }
+      }
+    },
+    "one-height": {
+      "exit": 0,
+      "fit_rms_px": 1.9929003246908062e-13,
+      "validation": {
+        "status": "NOT_READY",
+        "reasons": [
+          "independent_points_need_at_least_two_heights",
+          "synthetic_or_example_input_is_not_measured_calibration"
+        ],
+        "correspondences": 8,
+        "scope": "camera_optical_to_work_surface_only",
+        "provenance": {
+          "calibration_id": "SYNTHETIC-MOUNT-NOT-MEASURED",
+          "source": "synthetic",
+          "work_frame": "work_surface",
+          "camera_optical_frame": "synthetic_color_optical_frame",
+          "observed_utc": "2026-12-03T16:02:24.757708+00:00",
+          "units": {
+            "position": "m",
+            "pixel": "rectified_rgb_pixel",
+            "direction": "rad"
+          },
+          "depth_semantics": "rectified_rgb_optical_z"
+        },
+        "reference_heights_m": [
+          0.02
+        ],
+        "reference_xy_span_m": [
+          0.33,
+          0.2
+        ],
+        "xy_error_m": {
+          "rms": 5.606351459942526e-16,
+          "max": 5.881301029635769e-16
+        },
+        "z_error_m": {
+          "rms": 1.448987427804637e-15,
+          "max": 2.01574867908505e-15
+        },
+        "direction_error_rad": 0.0,
+        "direction_rotation_vector_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_direction_error_rad": 0.0,
+        "per_height": [
+          {
+            "reference_z_m": 0.02,
+            "correspondences": 8,
+            "xy_error_m": {
+              "rms": 5.606351459942526e-16,
+              "max": 5.881301029635769e-16
+            },
+            "z_error_m": {
+              "rms": 1.448987427804637e-15,
+              "max": 2.01574867908505e-15
+            },
+            "direction_error_rad": 0.0,
+            "direction_rotation_vector_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+        "observed_work_xyz_m": [
+          [
+            -0.16999999999999948,
+            -0.10000000000000024,
+            0.020000000000001128
+          ],
+          [
+            0.1600000000000005,
+            -0.10000000000000017,
+            0.01999999999999824
+          ],
+          [
+            -0.1699999999999995,
+            0.0999999999999998,
+            0.020000000000002016
+          ],
+          [
+            0.16000000000000053,
+            0.09999999999999983,
+            0.01999999999999913
+          ],
+          [
+            -0.14999999999999947,
+            -0.0800000000000002,
+            0.020000000000001128
+          ],
+          [
+            0.14000000000000057,
+            -0.08000000000000014,
+            0.019999999999998463
+          ],
+          [
+            -0.14999999999999947,
+            0.07999999999999982,
+            0.020000000000001794
+          ],
+          [
+            0.14000000000000057,
+            0.07999999999999981,
+            0.01999999999999913
+          ]
+        ],
+        "error_work_xyz_m": [
+          [
+            5.273559366969494e-16,
+            -2.3592239273284576e-16,
+            1.1275702593849246e-15
+          ],
+          [
+            4.996003610813204e-16,
+            -1.6653345369377348e-16,
+            -1.7590096046404824e-15
+          ],
+          [
+            4.996003610813204e-16,
+            -2.0816681711721685e-16,
+            2.01574867908505e-15
+          ],
+          [
+            5.273559366969494e-16,
+            -1.8041124150158794e-16,
+            -8.708311849403572e-16
+          ],
+          [
+            5.273559366969494e-16,
+            -1.942890293094024e-16,
+            1.1275702593849246e-15
+          ],
+          [
+            5.551115123125783e-16,
+            -1.3877787807814457e-16,
+            -1.536964999715451e-15
+          ],
+          [
+            5.273559366969494e-16,
+            -1.8041124150158794e-16,
+            1.7937040741600185e-15
+          ],
+          [
+            5.551115123125783e-16,
+            -1.942890293094024e-16,
+            -8.708311849403572e-16
+          ]
+        ],
+        "acceptance": {
+          "evaluated": false,
+          "passed": null,
+          "limits": {
+            "max_xy_m": 0.0002,
+            "max_z_m": 0.0003,
+            "max_direction_rad": 0.002
+          }
+        }
+      }
+    },
+    "depth-missing": {
+      "exit": 1,
+      "error": "ValueError: validation requires positive finite color optical depth_m per point"
+    },
+    "depth-nan": {
+      "exit": 1,
+      "error": "ValueError: validation requires positive finite color optical depth_m per point"
+    },
+    "depth-negative": {
+      "exit": 1,
+      "error": "ValueError: validation requires positive finite color optical depth_m per point"
+    },
+    "depth-inf": {
+      "exit": 1,
+      "error": "ValueError: validation requires positive finite color optical depth_m per point"
+    },
+    "duplicate-reference": {
+      "exit": 1,
+      "error": "ValueError: Independent reference points must not be duplicates"
+    },
+    "fit-leak": {
+      "exit": 1,
+      "error": "ValueError: Independent reference XY positions must not reuse fitting points, even at another height"
+    },
+    "native-depth-semantic": {
+      "exit": 1,
+      "error": "ValueError: validation depth_m must be rectified RGB optical Z, not native depth Z"
+    },
+    "frame-wrong": {
+      "exit": 1,
+      "error": "ValueError: The planar fit defines work_surface, not a cell, robot or TCP frame"
+    },
+    "units-missing": {
+      "exit": 1,
+      "error": "ValueError: validation units must declare m, rectified_rgb_pixel and rad"
+    },
+    "time-offset-missing": {
+      "exit": 1,
+      "error": "ValueError: validation observed_utc requires an explicit UTC offset"
+    },
+    "limits-partial": {
+      "exit": 1,
+      "error": "ValueError: validation limits require max_xy_m, max_z_m and max_direction_rad together"
+    },
+    "limits-nonfinite": {
+      "exit": 1,
+      "error": "ValueError: validation limits must be positive finite m/rad values"
+    },
+    "fit-duplicate": {
+      "exit": 1,
+      "error": "ValueError: Fitting XY and pixel correspondences must not contain duplicates"
+    },
+    "duplicate-observation": {
+      "exit": 1,
+      "error": "ValueError: Independent UV/depth observations must not be duplicates"
+    },
+    "doc-eight-points": {
+      "exit": 0,
+      "fit_rms_px": 0.0,
+      "validation": {
+        "status": "NOT_READY",
+        "reasons": [
+          "acceptance_limits_missing",
+          "synthetic_or_example_input_is_not_measured_calibration"
+        ],
+        "correspondences": 8,
+        "scope": "camera_optical_to_work_surface_only",
+        "provenance": {
+          "calibration_id": "SYNTHETIC-FORMAT-EXAMPLE",
+          "source": "synthetic",
+          "work_frame": "work_surface",
+          "camera_optical_frame": "synthetic_color_optical_frame",
+          "observed_utc": "2026-12-04T00:00:00+09:00",
+          "units": {
+            "position": "m",
+            "pixel": "rectified_rgb_pixel",
+            "direction": "rad"
+          },
+          "depth_semantics": "rectified_rgb_optical_z"
+        },
+        "reference_heights_m": [
+          0.0,
+          0.1
+        ],
+        "reference_xy_span_m": [
+          0.3,
+          0.16
+        ],
+        "xy_error_m": {
+          "rms": 4.878048763534707e-10,
+          "max": 6.898602866504254e-10
+        },
+        "z_error_m": {
+          "rms": 1.962615573354719e-17,
+          "max": 2.7755575615628914e-17
+        },
+        "direction_error_rad": 0.0,
+        "direction_rotation_vector_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_direction_error_rad": 0.0,
+        "per_height": [
+          {
+            "reference_z_m": 0.0,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 1.3877787807814457e-17,
+              "max": 1.3877787807814457e-17
+            },
+            "z_error_m": {
+              "rms": 0.0,
+              "max": 0.0
+            },
+            "direction_error_rad": 0.0,
+            "direction_rotation_vector_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "reference_z_m": 0.1,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 6.898602719308088e-10,
+              "max": 6.898602866504254e-10
+            },
+            "z_error_m": {
+              "rms": 2.7755575615628914e-17,
+              "max": 2.7755575615628914e-17
+            },
+            "direction_error_rad": 0.0,
+            "direction_rotation_vector_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+        "observed_work_xyz_m": [
+          [
+            -0.15,
+            -0.07999999999999999,
+            0.0
+          ],
+          [
+            0.15,
+            -0.07999999999999999,
+            0.0
+          ],
+          [
+            -0.15,
+            0.07999999999999999,
+            0.0
+          ],
+          [
+            0.15,
+            0.07999999999999999,
+            0.0
+          ],
+          [
+            -0.14000000048780487,
+            -0.06999999951219511,
+            0.09999999999999998
+          ],
+          [
+            0.1400000004878049,
+            -0.06999999951219511,
+            0.09999999999999998
+          ],
+          [
+            -0.14000000048780487,
+            0.06999999951219513,
+            0.09999999999999998
+          ],
+          [
+            0.1400000004878049,
+            0.06999999951219513,
+            0.09999999999999998
+          ]
+        ],
+        "error_work_xyz_m": [
+          [
+            0.0,
+            1.3877787807814457e-17,
+            0.0
+          ],
+          [
+            0.0,
+            1.3877787807814457e-17,
+            0.0
+          ],
+          [
+            0.0,
+            -1.3877787807814457e-17,
+            0.0
+          ],
+          [
+            0.0,
+            -1.3877787807814457e-17,
+            0.0
+          ],
+          [
+            -4.878048520673417e-10,
+            4.878048937007051e-10,
+            -2.7755575615628914e-17
+          ],
+          [
+            4.878048798229173e-10,
+            4.878048937007051e-10,
+            -2.7755575615628914e-17
+          ],
+          [
+            -4.878048520673417e-10,
+            -4.878048798229173e-10,
+            -2.7755575615628914e-17
+          ],
+          [
+            4.878048798229173e-10,
+            -4.878048798229173e-10,
+            -2.7755575615628914e-17
+          ]
+        ],
+        "acceptance": {
+          "evaluated": false,
+          "passed": null,
+          "limits": null
+        }
+      }
+    },
+    "opposite-height-rotation": {
+      "exit": 0,
+      "fit_rms_px": 1.9929003246908062e-13,
+      "validation": {
+        "status": "NOT_READY",
+        "reasons": [
+          "synthetic_or_example_input_is_not_measured_calibration"
+        ],
+        "correspondences": 8,
+        "scope": "camera_optical_to_work_surface_only",
+        "provenance": {
+          "calibration_id": "SYNTHETIC-MOUNT-NOT-MEASURED",
+          "source": "synthetic",
+          "work_frame": "work_surface",
+          "camera_optical_frame": "synthetic_color_optical_frame",
+          "observed_utc": "2026-12-03T16:02:24.757708+00:00",
+          "units": {
+            "position": "m",
+            "pixel": "rectified_rgb_pixel",
+            "direction": "rad"
+          },
+          "depth_semantics": "rectified_rgb_optical_z"
+        },
+        "reference_heights_m": [
+          0.02,
+          0.12
+        ],
+        "reference_xy_span_m": [
+          0.33,
+          0.2
+        ],
+        "xy_error_m": {
+          "rms": 0.007191182404012303,
+          "max": 0.007716998062083401
+        },
+        "z_error_m": {
+          "rms": 1.4806878533211839e-15,
+          "max": 2.237793284010081e-15
+        },
+        "direction_error_rad": 0.006066579876271031,
+        "direction_rotation_vector_rad": [
+          4.829919722393831e-15,
+          9.058407151621306e-15,
+          0.006066579876271031
+        ],
+        "max_direction_error_rad": 0.04000000000000062,
+        "per_height": [
+          {
+            "reference_z_m": 0.02,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 0.0077169980620829795,
+              "max": 0.007716998062083401
+            },
+            "z_error_m": {
+              "rms": 1.5915083422411035e-15,
+              "max": 2.237793284010081e-15
+            },
+            "direction_error_rad": 0.04000000000000062,
+            "direction_rotation_vector_rad": [
+              4.813664600659232e-15,
+              9.182351816278551e-15,
+              0.04000000000000062
+            ]
+          },
+          {
+            "reference_z_m": 0.12,
+            "correspondences": 4,
+            "xy_error_m": {
+              "rms": 0.006623756460299537,
+              "max": 0.0066237564603008016
+            },
+            "z_error_m": {
+              "rms": 1.3608726004012153e-15,
+              "max": 1.7763568394002505e-15
+            },
+            "direction_error_rad": 0.04000000000000061,
+            "direction_rotation_vector_rad": [
+              4.689612347792011e-15,
+              8.905229650667243e-15,
+              -0.04000000000000061
+            ]
+          }
+        ],
+        "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+        "observed_work_xyz_m": [
+          [
+            -0.16586908418039742,
+            -0.1065182508068926,
+            0.020000000000001128
+          ],
+          [
+            0.16386695101772528,
+            -0.0933217705253033,
+            0.01999999999999824
+          ],
+          [
+            -0.17386695101772423,
+            0.09332177052530297,
+            0.020000000000002238
+          ],
+          [
+            0.1558690841803985,
+            0.10651825080689228,
+            0.01999999999999913
+          ],
+          [
+            -0.15308316220077112,
+            -0.07413755507581697,
+            0.1200000000000011
+          ],
+          [
+            0.13668486873091257,
+            -0.08573446198994084,
+            0.11999999999999844
+          ],
+          [
+            -0.1466848687309096,
+            0.08573446198993953,
+            0.12000000000000177
+          ],
+          [
+            0.14308316220077397,
+            0.07413755507581561,
+            0.11999999999999922
+          ]
+        ],
+        "error_work_xyz_m": [
+          [
+            0.004130915819602593,
+            -0.006518250806892598,
+            1.1275702593849246e-15
+          ],
+          [
+            0.003866951017725273,
+            0.006678229474696706,
+            -1.7590096046404824e-15
+          ],
+          [
+            -0.0038669510177242183,
+            -0.006678229474697039,
+            2.237793284010081e-15
+          ],
+          [
+            -0.0041309158196015106,
+            0.006518250806892278,
+            -8.708311849403572e-16
+          ],
+          [
+            -0.0030831622007711224,
+            0.00586244492418303,
+            1.1102230246251565e-15
+          ],
+          [
+            -0.0033151312690874457,
+            -0.005734461989940834,
+            -1.5543122344752192e-15
+          ],
+          [
+            0.003315131269090388,
+            0.005734461989939529,
+            1.7763568394002505e-15
+          ],
+          [
+            0.0030831622007739534,
+            -0.00586244492418439,
+            -7.771561172376096e-16
+          ]
+        ],
+        "acceptance": {
+          "evaluated": true,
+          "passed": false,
+          "limits": {
+            "max_xy_m": 1.0,
+            "max_z_m": 1.0,
+            "max_direction_rad": 0.02
+          }
+        }
+      }
+    },
+    "per-height-underconstrained": {
+      "exit": 0,
+      "fit_rms_px": 1.9929003246908062e-13,
+      "validation": {
+        "status": "NOT_READY",
+        "reasons": [
+          "height_0.02_point_set_direction_unobservable",
+          "height_0.12_point_set_direction_unobservable",
+          "synthetic_or_example_input_is_not_measured_calibration"
+        ],
+        "correspondences": 4,
+        "scope": "camera_optical_to_work_surface_only",
+        "provenance": {
+          "calibration_id": "SYNTHETIC-MOUNT-NOT-MEASURED",
+          "source": "synthetic",
+          "work_frame": "work_surface",
+          "camera_optical_frame": "synthetic_color_optical_frame",
+          "observed_utc": "2026-12-03T16:02:24.757708+00:00",
+          "units": {
+            "position": "m",
+            "pixel": "rectified_rgb_pixel",
+            "direction": "rad"
+          },
+          "depth_semantics": "rectified_rgb_optical_z"
+        },
+        "reference_heights_m": [
+          0.02,
+          0.12
+        ],
+        "reference_xy_span_m": [
+          0.33,
+          0.020000000000000004
+        ],
+        "xy_error_m": {
+          "rms": 1.1658787271838787e-15,
+          "max": 1.5703990874258222e-15
+        },
+        "z_error_m": {
+          "rms": 1.3946162630340778e-15,
+          "max": 1.7590096046404824e-15
+        },
+        "direction_error_rad": 0.0,
+        "direction_rotation_vector_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_direction_error_rad": null,
+        "per_height": [
+          {
+            "reference_z_m": 0.02,
+            "correspondences": 2,
+            "xy_error_m": {
+              "rms": 5.527646747731217e-16,
+              "max": 5.77722822261946e-16
+            },
+            "z_error_m": {
+              "rms": 1.4774182683090887e-15,
+              "max": 1.7590096046404824e-15
+            },
+            "direction_error_rad": null,
+            "direction_rotation_vector_rad": null
+          },
+          {
+            "reference_z_m": 0.12,
+            "correspondences": 2,
+            "xy_error_m": {
+              "rms": 1.5533826403442158e-15,
+              "max": 1.5703990874258222e-15
+            },
+            "z_error_m": {
+              "rms": 1.306577323660887e-15,
+              "max": 1.5543122344752192e-15
+            },
+            "direction_error_rad": null,
+            "direction_rotation_vector_rad": null
+          }
+        ],
+        "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+        "observed_work_xyz_m": [
+          [
+            -0.16999999999999948,
+            -0.10000000000000024,
+            0.020000000000001128
+          ],
+          [
+            0.1600000000000005,
+            -0.10000000000000017,
+            0.01999999999999824
+          ],
+          [
+            -0.14999999999999858,
+            -0.08000000000000068,
+            0.120000000000001
+          ],
+          [
+            0.14000000000000143,
+            -0.0800000000000006,
+            0.11999999999999844
+          ]
+        ],
+        "error_work_xyz_m": [
+          [
+            5.273559366969494e-16,
+            -2.3592239273284576e-16,
+            1.1275702593849246e-15
+          ],
+          [
+            4.996003610813204e-16,
+            -1.6653345369377348e-16,
+            -1.7590096046404824e-15
+          ],
+          [
+            1.4155343563970746e-15,
+            -6.800116025829084e-16,
+            9.992007221626409e-16
+          ],
+          [
+            1.4155343563970746e-15,
+            -5.967448757360216e-16,
+            -1.5543122344752192e-15
+          ]
+        ],
+        "acceptance": {
+          "evaluated": false,
+          "passed": null,
+          "limits": {
+            "max_xy_m": 0.0002,
+            "max_z_m": 0.0003,
+            "max_direction_rad": 0.002
+          }
+        }
+      }
+    },
+    "global-direction-unobservable": {
+      "exit": 0,
+      "fit_rms_px": 1.9929003246908062e-13,
+      "validation": {
+        "status": "NOT_READY",
+        "reasons": [
+          "fewer_than_four_independent_points",
+          "independent_xy_does_not_span_area",
+          "point_set_direction_unobservable",
+          "height_0.02_point_set_direction_unobservable",
+          "height_0.12_point_set_direction_unobservable",
+          "synthetic_or_example_input_is_not_measured_calibration"
+        ],
+        "correspondences": 2,
+        "scope": "camera_optical_to_work_surface_only",
+        "provenance": {
+          "calibration_id": "SYNTHETIC-MOUNT-NOT-MEASURED",
+          "source": "synthetic",
+          "work_frame": "work_surface",
+          "camera_optical_frame": "synthetic_color_optical_frame",
+          "observed_utc": "2026-12-03T16:02:24.757708+00:00",
+          "units": {
+            "position": "m",
+            "pixel": "rectified_rgb_pixel",
+            "direction": "rad"
+          },
+          "depth_semantics": "rectified_rgb_optical_z"
+        },
+        "reference_heights_m": [
+          0.02,
+          0.12
+        ],
+        "reference_xy_span_m": [
+          0.020000000000000018,
+          0.020000000000000004
+        ],
+        "xy_error_m": {
+          "rms": 1.1831984096401927e-15,
+          "max": 1.5703990874258222e-15
+        },
+        "z_error_m": {
+          "rms": 1.0653207904241166e-15,
+          "max": 1.1275702593849246e-15
+        },
+        "direction_error_rad": null,
+        "direction_rotation_vector_rad": null,
+        "max_direction_error_rad": null,
+        "per_height": [
+          {
+            "reference_z_m": 0.02,
+            "correspondences": 1,
+            "xy_error_m": {
+              "rms": 5.77722822261946e-16,
+              "max": 5.77722822261946e-16
+            },
+            "z_error_m": {
+              "rms": 1.1275702593849246e-15,
+              "max": 1.1275702593849246e-15
+            },
+            "direction_error_rad": null,
+            "direction_rotation_vector_rad": null
+          },
+          {
+            "reference_z_m": 0.12,
+            "correspondences": 1,
+            "xy_error_m": {
+              "rms": 1.5703990874258222e-15,
+              "max": 1.5703990874258222e-15
+            },
+            "z_error_m": {
+              "rms": 9.992007221626409e-16,
+              "max": 9.992007221626409e-16
+            },
+            "direction_error_rad": null,
+            "direction_rotation_vector_rad": null
+          }
+        ],
+        "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+        "observed_work_xyz_m": [
+          [
+            -0.16999999999999948,
+            -0.10000000000000024,
+            0.020000000000001128
+          ],
+          [
+            -0.14999999999999858,
+            -0.08000000000000068,
+            0.120000000000001
+          ]
+        ],
+        "error_work_xyz_m": [
+          [
+            5.273559366969494e-16,
+            -2.3592239273284576e-16,
+            1.1275702593849246e-15
+          ],
+          [
+            1.4155343563970746e-15,
+            -6.800116025829084e-16,
+            9.992007221626409e-16
+          ]
+        ],
+        "acceptance": {
+          "evaluated": false,
+          "passed": null,
+          "limits": {
+            "max_xy_m": 0.0002,
+            "max_z_m": 0.0003,
+            "max_direction_rad": 0.002
+          }
+        }
+      }
+    },
+    "limits-boolean": {
+      "exit": 1,
+      "error": "ValueError: validation limits must be positive finite m/rad values"
+    },
+    "reference-inf": {
+      "exit": 1,
+      "error": "ValueError: validation requires finite reference_xyz_m points"
+    },
+    "legacy_api": {
+      "keys": [
+        "T_work_from_camera",
+        "reprojection_rms_px",
+        "nominal_optical_height_m",
+        "correspondences"
+      ],
+      "unchanged": true
+    }
+  }
+}

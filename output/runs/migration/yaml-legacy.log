@@ -1,0 +1,34 @@
+manifests: 10
+passed: true
+rows:
+- manifest_sha256: 4b737ca982abc76c86b7374c7b93a27fc4a4c7b41a8fc0d1cc6066058b0ac1fb
+  path: output/datasets/d435i_nominal/qa100/manifest.json
+  shards: 4
+- manifest_sha256: 05b30060243a0aa35ecbecf057f9554d838eb7b4ff23832b2caa05f68bd62d9e
+  path: output/datasets/mujoco/final_eval_seed20261203/data/manifest.json
+  shards: 5
+- manifest_sha256: f116afbeb45dd01419684a273923773361ff5f08a38c9f0372695b71ec6bae85
+  path: output/datasets/mujoco/generated/manifest.json
+  shards: 25
+- manifest_sha256: d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc
+  path: output/datasets/mujoco/live_bw/manifest.json
+  shards: 3731
+- manifest_sha256: a1af609b3e319294a9d693b0522f88eb365c97515e339dbc0555d86cde17cd5c
+  path: output/datasets/mujoco/live_bw_demo/manifest.json
+  shards: 5
+- manifest_sha256: 3c92c4887e0fdb5c2530fa96fe0bb38b5a89143f62a096ece5d19c9e763f30e9
+  path: output/datasets/mujoco/live_bw_verified/manifest.json
+  shards: 6
+- manifest_sha256: 19e269f2d4f1374f7cbeee5f76a72b7e99f8023bd89a41dc48b5e5a1410ec675
+  path: output/datasets/mujoco/qa100/manifest.json
+  shards: 5
+- manifest_sha256: 56a03dc44366fa722c54a66421706182ed66649ddd20d1ded1ba501533bf3bf9
+  path: output/datasets/mujoco/qa100-before-floor-fix/manifest.json
+  shards: 5
+- manifest_sha256: 706f6f285b4b15a6bfadad83f182cf970fc31f0f5488680ab189505e7a011516
+  path: output/datasets/mujoco/qa100_bw/manifest.json
+  shards: 5
+- manifest_sha256: 19c6b85ee319dd01d964020855cf471c355baa67466142616b86bcfd80bbc12d
+  path: output/datasets/qa100/manifest.json
+  shards: 4
+shards: 3795

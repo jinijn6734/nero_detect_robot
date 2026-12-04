@@ -1,0 +1,33 @@
+/home/jelly/workspace/avsim-assignment/.venv-yolo/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+Ultralytics 8.4.208 🚀 Python-3.10.12 torch-2.14.1+cu130 CPU (AMD Ryzen 5 5600 6-Core Processor)
+YOLO11n-seg summary (fused): 113 layers, 2,837,103 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 3772.8±461.0 MB/s, size: 196.4 KB)
+[K[34m[1mval: [0mScanning /home/jelly/workspace/robot/runs/d435i_nominal/yolo/segment/labels/val.cache... 9 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 9/9 2.9Mit/s 0.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 11% ━─────────── 1/9 18.2s/it 5.5s<2:26[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 22% ━━╸───────── 2/9 10.6s/it 10.8s<1:14[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 33% ━━━━──────── 3/9 5.4s/it 13.4s<32.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 44% ━━━━━─────── 4/9 1.8s/it 14.1s<9.0s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 55% ━━━━━━╸───── 5/9 2.0s/it 16.7s<8.0s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 66% ━━━━━━━━──── 6/9 1.3s/it 17.4s<3.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 77% ━━━━━━━━━─── 7/9 1.5s/it 19.7s<3.0s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 88% ━━━━━━━━━━╸─ 8/9 1.3s/it 20.7s<1.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 9/9 2.4s/it 21.8s
+                   all          9         48     0.0953      0.409      0.164      0.076     0.0953      0.409      0.166     0.0779
+                    B1          2          2          0          0     0.0524     0.0215          0          0     0.0524      0.024
+                    B2          2          2          0          0     0.0569     0.0296          0          0     0.0569     0.0212
+                    B3          3          3      0.104          1      0.124     0.0615      0.104          1      0.124     0.0699
+                    B4          4          4     0.0387       0.25     0.0812     0.0356     0.0387       0.25     0.0812     0.0349
+                    B5          6          6      0.254      0.333      0.219      0.121      0.254      0.333       0.22      0.112
+                    B6          7          7      0.184      0.857       0.28      0.159      0.184      0.857       0.28      0.148
+                    C1          3          3     0.0922      0.667      0.555      0.156     0.0922      0.667      0.571      0.194
+                    C2          4          4      0.178        0.5      0.191      0.111      0.178        0.5      0.192      0.126
+                    C3          2          2     0.0415        0.5     0.0513     0.0265     0.0415        0.5     0.0513     0.0125
+                    C4          8          8     0.0993      0.375      0.251      0.163     0.0993      0.375      0.251      0.129
+                    H1          2          2          0          0     0.0587     0.0207          0          0     0.0587     0.0383
+                    H2          3          3      0.169      0.333      0.131     0.0493      0.169      0.333      0.149     0.0709
+                    H3          2          2     0.0785        0.5     0.0744     0.0327     0.0785        0.5     0.0744     0.0319
+Speed: 20.8ms preprocess, 2168.0ms inference, 0.0ms loss, 133.8ms postprocess per image
+{
+  "metrics/precision(B)": 0.09532004120474759,
+  "metrics/recall(B)": 0.4088827838827838,
+  "metrics/mAP50(B)": 0.16357363625118623,
+  "metrics/mAP50-95(B)": 0.07596717238179482,
+  "metrics/precision(M)": 0.09532004120474759,
+  "metrics/recall(M)": 0.4088827838827838,
+  "metrics/mAP50(M)": 0.1663023386760856,
+  "metrics/mAP50-95(M)": 0.07792004445564009,
+  "fitness": 0.1538872168374349
+}

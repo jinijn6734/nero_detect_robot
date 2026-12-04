@@ -1,0 +1,9 @@
+class_names:
+- B
+- C
+- H
+committed: 3
+current_exists: true
+prepared: 3
+returncode: 130
+training: false

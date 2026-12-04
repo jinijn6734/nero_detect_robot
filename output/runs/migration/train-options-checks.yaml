@@ -1,0 +1,32 @@
+checks_passed: 14
+checks:
+- top dict and YAML/CLI precedence
+- 87 settings exposed / 86 upstream arguments
+- top dict not mutated
+- rejected ['device=[0,1]']
+- rejected ['device=0,1']
+- rejected ['split=test']
+- rejected ['single_cls=true']
+- rejected ['save_json=true']
+- rejected ['save_dir=/tmp/bypass']
+- rejected ['distill_model=missing-teacher.pt']
+- rejected ['pretrained=missing-init.pt']
+- rejected ['augmentations=[{}]']
+- external DDP rejected
+- legacy train inherits the same default block
+ultralytics: 8.4.208
+default_yaml_sha256: f1ef53a8cf26a3c398d7a56a5d6ac29937c4838c35df78957e75952a5019fb05
+top_setting_count: 87
+forwarded_setting_count: 86
+actual_config_precedence:
+  epochs: 23
+  optimizer: AdamW
+  lr0: 0.003
+  momentum: 0.85
+  batch: 2
+data_names:
+- B
+- C
+- H
+training_executed: false
+new_source_files: 0

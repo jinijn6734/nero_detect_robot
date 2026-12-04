@@ -1,0 +1,7 @@
+live PNGs: /tmp/robot1-train-paths-bglw0i6g/yaml-live-cancel/images (0 already committed)
+committed [0, 1)
+saved /tmp/robot1-train-paths-bglw0i6g/yaml-live-cancel/images/000000000.png
+live generation interrupted; rerun the same command to resume
+prepared: /tmp/robot1-train-paths-bglw0i6g/collection-hook-project/output/datasets/prepared/yaml-live-cancel-d63dbbbf13d61bf56155
+promoted: false
+reason: train/val need labelled instances; previous dataset retained

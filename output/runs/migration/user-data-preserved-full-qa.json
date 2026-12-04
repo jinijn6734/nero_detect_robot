@@ -1,0 +1,127 @@
+{
+  "appearance_variants_per_scene": 2,
+  "camera_height_observed_m": [
+    0.8567081520557792,
+    1.2490826585697838
+  ],
+  "camera_source": "example",
+  "contact_sheet_images": 100,
+  "depth_backprojection_and_pose_checks": 498,
+  "duplicate_layout_checks": 50,
+  "empty_layout_identity": "camera_transform_and_ideal_depth_mask",
+  "empty_physical_scenes": 0,
+  "exposure_gain_observed": [
+    0.8618061392666898,
+    1.0971886955072714
+  ],
+  "full_dataset_qa_passed": true,
+  "grid_checks": 100,
+  "image_size": [
+    640,
+    480
+  ],
+  "images": 100,
+  "images_by_object_count": {
+    "4": 34,
+    "5": 34,
+    "6": 32
+  },
+  "images_by_split": {
+    "test": 10,
+    "train": 72,
+    "val": 18
+  },
+  "instances": 498,
+  "instances_by_class": {
+    "B1": 36,
+    "B2": 34,
+    "B3": 36,
+    "B4": 38,
+    "B5": 42,
+    "B6": 36,
+    "C1": 38,
+    "C2": 34,
+    "C3": 48,
+    "C4": 34,
+    "H1": 34,
+    "H2": 52,
+    "H3": 36
+  },
+  "instances_by_label_design": {
+    "F1": 26,
+    "F2": 28,
+    "F3": 19,
+    "F4": 35,
+    "F5": 40,
+    "H1": 27,
+    "H2": 42,
+    "H3": 35,
+    "H4": 40,
+    "H5": 36,
+    "N1": 35,
+    "N2": 41,
+    "N3": 33,
+    "N4": 34,
+    "N5": 27
+  },
+  "manifest_compatibility": {
+    "current_renderer_sha256": {
+      "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522",
+      "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+      "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+      "render.py": "3f9bac84ff6639d8b1125bab2a556f656e2330e07506e9fe662c2e065fa76fdd"
+    },
+    "generation_policy_compatibility": {
+      "generation_policy": {
+        "scene_policy": "upright_xy_yaw_unique_classes_v1",
+        "source_sha256": {
+          "sample_keys": "d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb",
+          "seed_for": "ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06"
+        },
+        "version": "robot1-generation-v1"
+      },
+      "kind": "legacy_generation_policy_v1",
+      "stored_manifest_preserved": true
+    },
+    "kind": "source_layout_paths_v1",
+    "legacy_body_material_preserved": true,
+    "legacy_cpu_float32_scalar_fix": true,
+    "positive_unique_scene_bytes_preserved": true,
+    "previous_renderer_sha256": {
+      "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+      "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+      "render.py": "f8179dfd1bbe8e8624f22d3f9c2f52f70da902eac10814e923273cd746a687b9"
+    },
+    "runtime": {
+      "numpy": "1.21.5",
+      "opencv": "4.5.4"
+    }
+  },
+  "manifest_sha256": "19c6b85ee319dd01d964020855cf471c355baa67466142616b86bcfd80bbc12d",
+  "mean_polygon_iou": 1.0,
+  "minimum_polygon_iou": 1.0,
+  "minimum_visible_fraction": 1.0,
+  "missing_classes": [],
+  "missing_splits": [],
+  "partially_occluded_instances": 0,
+  "passed": true,
+  "physical_scenes": 50,
+  "renderer_runtime": {
+    "numpy": "1.21.5",
+    "opencv": "4.5.4"
+  },
+  "renderer_sha256": {
+    "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522",
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "3f9bac84ff6639d8b1125bab2a556f656e2330e07506e9fe662c2e065fa76fdd"
+  },
+  "repeated_class_physical_scenes": 0,
+  "reproduced_sample_ids": [
+    0,
+    50,
+    99
+  ],
+  "shard_sha256_checks": 4,
+  "validation_scope": "full_dataset"
+}

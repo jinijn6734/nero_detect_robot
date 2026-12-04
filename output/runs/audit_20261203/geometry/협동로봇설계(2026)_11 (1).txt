@@ -1,0 +1,278 @@
+
+===== PAGE 1 =====
+협동로봇설계
+11주차
+RealSense · OpenCV · YOLO11
+인공지능로봇융합연구실
+AI & Robotics Lab.
+===== PAGE 2 =====
+RealSense 카메라
+RealSense D435i, L515
+- RGB 영상과 Depth(거리) 데이터를 제공하는 깊이 카메라
+- 6축 IMU(가속도계·자이로) 내장: 움직임 정보 측정
+AIRO Lab
+===== PAGE 3 =====
+RealSense SDK
+사전 준비: 공식 저장소 등록
+$ sudo apt install curl gnupg lsb-release
+$ sudo mkdir -p /etc/apt/keyrings
+$ curl -sSf \
+https://librealsense.realsenseai.com/Debian/librealsenseai.asc \
+| gpg --dearmor \
+| sudo tee /etc/apt/keyrings/librealsenseai.gpg > /dev/null
+$ echo "deb [signed-by=/etc/apt/keyrings/librealsenseai.gpg] \
+https://librealsense.realsenseai.com/Debian/apt-repo \
+$ (lsb_release -cs) main" \
+| sudo tee /etc/apt/sources.list.d/librealsense.list
+sudo apt update
+$ sudo apt install librealsense2-dkms
+$ sudo apt install librealsense2-utils
+$ sudo apt install librealsense2-dev
+$ sudo apt install librealsense2-dbg
+$ realsense-viewer
+AIRO Lab
+===== PAGE 4 =====
+RealSense ROS2
+사전 준비: realsense-ros 4.54.1 설치
+# 옵션 1
+$ sudo apt install ros-humble-realsense2-*
+# 옵션 2
+$ mkdir -p ~/realsense_ws/src
+$ cd ~/realsense_ws/src
+$ git clone \
+https://github.com/IntelRealSense/realsense-ros.git
+$ source /opt/ros/humble/setup.bash
+$ cd ~/realsense_ws/src
+$ colcon build –symlink-install
+$ source install/setup.bash
+AIRO Lab
+===== PAGE 5 =====
+RealSense ROS 2 연동
+터미널 1 : 카메라 노드 실행
+- align_depth.enable: RGB 위치에 깊이 정렬
+- pointcloud.enable: 깊이를 PointCloud2 토픽으로 발행
+$ source /opt/ros/humble/setup.bash
+$ source ~/realsense_ws/install/setup.bash
+$ ros2 launch realsense2_camera rs_launch.py camera_name:=camera \
+align_depth.enable:=true pointcloud.enable:=true
+RGB
+픽셀의 색상 정보
+AIRO Lab
+Depth
+픽셀의 깊이 정보
+Aligned Depth
+RGB 영상 위치에 맞춘 깊이
+===== PAGE 6 =====
+RealSense ROS 2 연동
+RViz2에서 영상과 포인트클라우드 확인
+Fixed Frame
+camera_link
+Add > By topic
+컬러·깊이: Image
+포인트클라우드: PointCloud2
+영상이 없으면
+토픽 이름과 QoS 확인
+AIRO Lab
+===== PAGE 7 =====
+OpenCV bridge
+cv_bridge : ROS 이미지를 OpenCV 배열로 변환
+카메라 노드 → ROS Image 토픽 → cv_bridge → OpenCV
+color = bridge.imgmsg_to_cv2(color_msg, 'bgr8')
+depth = bridge.imgmsg_to_cv2(depth_msg, 'passthrough’)
+cv2.imshow('RealSense RGB', color)
+cv2.imwrite('rgb.png', color)
+- bgr8 : OpenCV에서 사용할 컬러 영상으로 변환
+- passthrough : Depth의 값과 자료형을 유지
+AIRO Lab
+===== PAGE 8 =====
+OpenCV bridge 준비
+필요한 모듈 설치 및 import 확인
+$ sudo apt install ros-humble-cv-bridge \
+ros-humble-message-filters python3-opencv python3-numpy
+- ROS 환경 적용 후 필요한 모듈이 불러와지는지 확인
+$ source /opt/ros/humble/setup.bash
+$ python3 -c \
+"import cv2, numpy, cv_bridge, message_filters; print('OK')"
+AIRO Lab
+===== PAGE 9 =====
+OpenCV 뷰어 패키지
+realsense_opencv_viewer 받기
+$ mkdir -p ~/realsense_ws/src
+$ cd ~/realsense_ws/src
+$ git clone \
+https://github.com/ingyu0808/realsense_opencv_viewer.git
+뷰어 패키지 빌드하고 실행 파일 확인
+$ source /opt/ros/humble/setup.bash
+$ cd ~/realsense_ws
+$ colcon build --symlink-install \
+--packages-select realsense_opencv_viewer
+$ source install/setup.bash
+AIRO Lab
+===== PAGE 10 =====
+OpenCV 뷰어 패키지
+OpenCV bridge 테스트(두 실행 방법 중 택 1)
+- 터미널 1의 카메라 노드는 실행 상태 유지
+$ source /opt/ros/humble/setup.bash
+$ source ~/realsense_ws/install/setup.bash
+$ ros2 run realsense_opencv_viewer rs_opencv_viewer
+또는
+$ ros2 launch realsense_opencv_viewer viewer.launch.py \
+launch_camera:=false
+- 카메라와 뷰어를 한꺼번에 실행
+$ source /opt/ros/humble/setup.bash
+$ source ~/realsense_ws/install/setup.bash
+$ ros2 launch realsense_opencv_viewer viewer.launch.py
+- 새 창에 왼쪽 RGB / 오른쪽 Aligned Depth가 표시
+- 실제 토픽이 /camera/...이면 camera_ns:=/camera 사용
+- 뷰어 종료: q 또는 ESC
+AIRO Lab
+===== PAGE 11 =====
+OpenCV bridge 테스트
+RGB 영상과 Aligned Depth 화면 확인
+제공 패키지 문서의 실행 예시
+- 왼쪽: RGB / 오른쪽: 0~5 m 범위의 Depth 컬러맵
+- 파랑: 가까움 / 빨강: 멂 / 검정: 유효 깊이 없음
+- 예시의 no depth는 해당 픽셀에 측정값이 없다는 뜻
+AIRO Lab
+===== PAGE 12 =====
+OpenCV bridge 테스트
+마우스 위치를 바꾸며 깊이값 확인
+① 카메라 앞에 상자를 놓고 RGB·Depth 변화를 확인
+② 마우스를 상자 내부로 옮겨 m 단위 숫자 확인
+③ 상자를 앞뒤로 움직이며 값이 변하는지 확인
+depth_m = float(depth[y, x]) * 0.001
+- D435i 16UC1 깊이값: mm → m 변환
+- 값이 0이면 no depth로 표시
+- Depth는 카메라 정면 Z축 방향의 깊이
+AIRO Lab
+===== PAGE 13 =====
+OpenCV bridge 테스트
+창 없이 한 장 저장하기
+- 카메라 실행을 유지하고 새 터미널에서 저장
+$ source /opt/ros/humble/setup.bash
+$ source ~/realsense_ws/install/setup.bash
+$ cd ~/realsense_ws
+$ ros2 run realsense_opencv_viewer rs_opencv_viewer \
+--ros-args -p save_path:=camera_test.png
+- 프레임 수신 후 약 1.5초 뒤 이미지 저장 및 뷰어 종료
+- 저장 위치: ~/realsense_ws/camera_test.png
+- RGB·Depth가 함께 저장되었는지 이미지 파일 확인
+AIRO Lab
+===== PAGE 14 =====
+YOLO
+YOLO
+- git URI : https://github.com/ultralytics/ultralytics
+- 문서 : https://docs.ultralytics.com
+- 본 수업: YOLO11 객체 검출 / yolo11n.pt 또는 yolo11s.pt
+You Only Look Once
+- YOLO는 이미지 전체를 한 번의 신경망 추론에 넣어 객체 위치와 클래스 점수를 예측한
+다. 영역 후보를 개별 처리하던 초기 검출 방식과 구별된다.
+Unified
+- 하나의 검출 네트워크에서 박스 위치와 클래스를 함께 예측한다. 입력 크기 조정과
+NMS 등의 전후처리는 별도로 수행한다.
+Real-time Object Detection
+- 모델 크기와 실행 장치에 따라 정확도와 속도가 달라진다. 수업에서는 작은 n 모델로 추
+론부터 확인한다.
+AIRO Lab
+===== PAGE 15 =====
+YOLO
+install
+PyTorch를 먼저 설치한 뒤(아래), Ultralytics 패키지를 pip으로 설치 (Python>=3.8)
+pip3 install ultralytics
+yolo checks
+PyTorch
+- https://pytorch.org/
+AIRO Lab
+# git clone, requirements.txt 불필요
+# 설치 확인
+===== PAGE 16 =====
+YOLO
+CUDA 12.4
+-
+AIRO Lab
+https://developer.nvidia.com/cuda-12-4-0-download-archive
+===== PAGE 17 =====
+YOLO
+CUDA 환경 경로 설정
+- sudo gedit ~/.profile
+11.6
+- source ~/.profile
+AIRO Lab
+11.6
+===== PAGE 18 =====
+YOLO
+Realtime Kernel이 설치되어 있는 경우!
+- sudo apt-get –y install cuda 에서 kernel check에러가 발생함.
+- 따라서 nvidia driver의 설정 값을 변경해줘야한다.
+- 여기서 nvidia driver의 버전은 설치중인 driver의 버전에 맞춰 변경하여 입력한다.
+- 설정 후 재부팅
+AIRO Lab
+===== PAGE 19 =====
+YOLO
+cuDNN 설치
+https://developer.nvidia.com/cudnn
+AIRO Lab
+===== PAGE 20 =====
+YOLO
+cuDNN 설치
+AIRO Lab
+===== PAGE 21 =====
+YOLO
+pip3
+- sudo apt install python3-pip
+- pip3 install --upgrade pip
+- pip3 install ultralytics "numpy<2" "opencv-python<4.12"
+- yolo checks
+← Ultralytics · PyTorch · CUDA 버전 확인
+- numpy<2로 고정하는 이유
+• ROS2 Humble의 cv_bridge(12주차)와 imgaug(데이터 증강)는 numpy 2.x에서 오류 발생
+• opencv-python 4.12 이상은 numpy 2.x를 요구하므로 함께 버전 고정
+- 오류가 발생할 시, 발생한 부분을 다시 재설치한다.
+AIRO Lab
+===== PAGE 22 =====
+YOLO
+Inference
+- CLI
+yolo predict model=yolo11n.pt source=bus.jpg
+yolo predict model=yolo11n.pt source=video.mp4
+yolo predict model=yolo11n.pt source=images/
+yolo predict model=yolo11n.pt source=0 show=True
+# 이미지
+# 동영상
+# 폴더
+# 웹캠
+- Python
+from ultralytics import YOLO
+model = YOLO("yolo11n.pt")
+results = model("bus.jpg")
+results[0].show()
+# 추론
+# 결과 이미지 보기
+- 직접 이미지, 영상 등을 넣어 동작을 확인해본다.
+- 사전학습 모델(yolo11n.pt)은 처음 실행할 때 자동으로 다운로드된다.
+- 결과 이미지는 ${현재경로}/runs/detect/predict 폴더에 저장된다. (CLI 기준)
+- Test
+mkdir ~/yolo11
+cd ~/yolo11
+yolo predict model=yolo11n.pt source=0 show=True
+AIRO Lab
+===== PAGE 23 =====
+YOLO
+Inference
+AIRO Lab
+===== PAGE 24 =====
+YOLO
+Training
+- 예제 데이터셋 COCO8(이미지 8장, 자동 다운로드)으로 학습 테스트
+cd ~/yolo11
+yolo detect train data=coco8.yaml model=yolo11n.pt epochs=100 imgsz=640
+- YOLO11 모델 크기별 성능 (COCO val2017, 입력 640)
+모델mAP50-95CPU ONNX (ms)T4 TensorRT (ms)파라미터 (M)FLOPs (B)
+YOLO11n39.556.11.52.66.5
+YOLO11s47.090.02.59.421.6
+YOLO11m51.5183.24.720.168.1
+YOLO11l53.4238.66.225.387.2
+YOLO11x54.7462.811.356.9195.3
+n → x로 갈수록 정확도는 높아지고 속도는 느려진다. 실습 PC ·로봇에서는 n 또는 s를 권장한다.
+출처: docs.ultralytics.com/models/yolo11
+AIRO Lab

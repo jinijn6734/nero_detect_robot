@@ -1,0 +1,19 @@
+{
+  "backend": {
+    "name": "mujoco",
+    "implementation_version": 1,
+    "engine_version_required": "4.0.1",
+    "gl_backend": "egl",
+    "depth": "Renderer_metric_optical_axial_Z",
+    "image_origin": "top_left_pixel_center",
+    "stickers": "existing_mask_clipped_top_plane_RGB_composite"
+  },
+  "camera_source": "example",
+  "xml_written": true,
+  "runtime_rendered": false,
+  "seed": 0,
+  "appearance_seed": 1,
+  "physical_validation": false,
+  "failed_stage": "import",
+  "error": "MuJoCo import: No module named 'mujoco'"
+}

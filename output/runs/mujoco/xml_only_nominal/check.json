@@ -1,0 +1,17 @@
+{
+  "appearance_seed": 1,
+  "backend": {
+    "depth": "Renderer_metric_optical_axial_Z",
+    "engine_version_required": "4.0.1",
+    "gl_backend": "egl",
+    "image_origin": "top_left_pixel_center",
+    "implementation_version": 1,
+    "name": "mujoco",
+    "stickers": "existing_mask_clipped_top_plane_RGB_composite"
+  },
+  "camera_source": "example",
+  "physical_validation": false,
+  "runtime_rendered": false,
+  "seed": 0,
+  "xml_written": true
+}

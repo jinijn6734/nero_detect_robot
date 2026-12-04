@@ -1,0 +1,178 @@
+{
+  "calibration": {
+    "K_rect": [
+      931.20577835,
+      0.0,
+      639.5,
+      0.0,
+      937.83206329,
+      359.5,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "acquisition_method": "nominal_rgb_fov",
+    "calibration_status": "simulation_only_unmeasured",
+    "coeffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cx": 639.5,
+    "cy": 359.5,
+    "description": "Proposed rectified pinhole simulation at 1280x720. The published nominal RGB FOV is assumed to hold at this 16:9 mode; principal point is centered. No camera was connected.",
+    "distortion_model": "none",
+    "fps": 30,
+    "fx": 931.20577835,
+    "fy": 937.83206329,
+    "height": 720,
+    "model": "D435i",
+    "nominal_rgb_fov_deg": [
+      69.0,
+      42.0
+    ],
+    "notes": "Raw RGB values are placeholders for an ideal pinhole. Device-specific distortion, serial number and depth scale are unknown.",
+    "raw_color": {
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cx": 639.5,
+      "cy": 359.5,
+      "distortion_model": "none",
+      "fx": 931.20577835,
+      "fy": 937.83206329,
+      "height": 720,
+      "width": 1280
+    },
+    "schema": 1,
+    "source": "example",
+    "specification_url": "https://www.realsenseai.com/products/depth-camera-d435i/",
+    "width": 1280
+  },
+  "definition": "wall time from worker launch to publication of all sample archives and receipts",
+  "noisy_depth": false,
+  "nvidia_device_memory": {
+    "requested": true,
+    "status": "see_each_run"
+  },
+  "renderer_backend": "mujoco",
+  "renderer_device": "OpenGL (device unverified)",
+  "renderer_gl_backend": "egl",
+  "runs": [
+    {
+      "archive_bytes": 29227670,
+      "archive_bytes_per_new_sample": 292276.7,
+      "committed_images": 100,
+      "estimates": {
+        "100000": {
+          "archive_bytes": 29227670000,
+          "seconds": 54701.85317299911
+        },
+        "1000000": {
+          "archive_bytes": 292276700000,
+          "seconds": 547018.5317299911
+        },
+        "500000": {
+          "archive_bytes": 146138350000,
+          "seconds": 273509.26586499554
+        }
+      },
+      "generated_this_run": 100,
+      "images_per_second": 1.8280916312604945,
+      "manifest_compatibility": null,
+      "manifest_sha256": "2bf1409ad331afddd1b781a4d81376d2785e8d07f23aa4b39d2f7bb711d639ec",
+      "max_worker_peak_rss_kib": 603232,
+      "nvidia_device_memory": {
+        "devices": [],
+        "last_error": "nvidia-smi exited 255: Failed to initialize NVML: GPU access blocked by the operating system\nFailed to properly shut down NVML: GPU access blocked by the operating system",
+        "poll_delay_s": 1.0,
+        "query_errors": 1,
+        "query_timeout_s": 2,
+        "renderer_device_identified": false,
+        "sampler_errors": 0,
+        "samples": 0,
+        "sampling_schedule": "before, periodic while generating, after",
+        "scope": "whole NVIDIA device, all processes",
+        "status": "unavailable",
+        "tool": "/usr/lib/wsl/lib/nvidia-smi"
+      },
+      "renderer_runtime": {
+        "numpy": "2.5.5",
+        "opencv": "4.14.0"
+      },
+      "renderer_sha256": {
+        "mj_backend.py": "0d504c2013f60623597bff6161d5e21cc020594a59f3a6ad90803031c3fc3b87",
+        "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+        "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+        "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+      },
+      "seconds": 54.70185317299911,
+      "shards": 10,
+      "target": 100,
+      "unique_scenes": 50,
+      "workers": 1
+    },
+    {
+      "archive_bytes": 29227670,
+      "archive_bytes_per_new_sample": 292276.7,
+      "committed_images": 100,
+      "estimates": {
+        "100000": {
+          "archive_bytes": 29227670000,
+          "seconds": 24642.12257100735
+        },
+        "1000000": {
+          "archive_bytes": 292276700000,
+          "seconds": 246421.2257100735
+        },
+        "500000": {
+          "archive_bytes": 146138350000,
+          "seconds": 123210.61285503674
+        }
+      },
+      "generated_this_run": 100,
+      "images_per_second": 4.058091980990909,
+      "manifest_compatibility": null,
+      "manifest_sha256": "2bf1409ad331afddd1b781a4d81376d2785e8d07f23aa4b39d2f7bb711d639ec",
+      "max_worker_peak_rss_kib": 602060,
+      "nvidia_device_memory": {
+        "devices": [],
+        "last_error": "nvidia-smi exited 255: Failed to initialize NVML: GPU access blocked by the operating system\nFailed to properly shut down NVML: GPU access blocked by the operating system",
+        "poll_delay_s": 1.0,
+        "query_errors": 1,
+        "query_timeout_s": 2,
+        "renderer_device_identified": false,
+        "sampler_errors": 0,
+        "samples": 0,
+        "sampling_schedule": "before, periodic while generating, after",
+        "scope": "whole NVIDIA device, all processes",
+        "status": "unavailable",
+        "tool": "/usr/lib/wsl/lib/nvidia-smi"
+      },
+      "renderer_runtime": {
+        "numpy": "2.5.5",
+        "opencv": "4.14.0"
+      },
+      "renderer_sha256": {
+        "mj_backend.py": "0d504c2013f60623597bff6161d5e21cc020594a59f3a6ad90803031c3fc3b87",
+        "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+        "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+        "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+      },
+      "seconds": 24.64212257100735,
+      "shards": 10,
+      "target": 100,
+      "unique_scenes": 50,
+      "workers": 3
+    }
+  ],
+  "seed": 20261202,
+  "shard_size": 10,
+  "variants": 2
+}

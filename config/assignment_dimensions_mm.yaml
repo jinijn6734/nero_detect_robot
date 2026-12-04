@@ -1,0 +1,58 @@
+source: reference/IC-PBL_기말팀프로젝트 (1).pdf, p.6
+dimension_order:
+  B:
+  - length
+  - width
+  - height
+  C:
+  - diameter
+  - height
+  H:
+  - across_flats
+  - height
+items:
+  B1:
+  - 70
+  - 45
+  - 40
+  B2:
+  - 110
+  - 65
+  - 45
+  B3:
+  - 130
+  - 90
+  - 55
+  B4:
+  - 160
+  - 95
+  - 70
+  B5:
+  - 210
+  - 100
+  - 45
+  B6:
+  - 85
+  - 85
+  - 110
+  C1:
+  - 50
+  - 80
+  C2:
+  - 75
+  - 60
+  C3:
+  - 90
+  - 110
+  C4:
+  - 100
+  - 45
+  H1:
+  - 60
+  - 70
+  H2:
+  - 85
+  - 50
+  H3:
+  - 100
+  - 90

@@ -1,0 +1,168 @@
+{
+  "passed": true,
+  "validation_scope": "boundary_only",
+  "full_dataset_qa_passed": false,
+  "missing_classes": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "missing_splits": [
+    "test"
+  ],
+  "camera_source": "example",
+  "manifest_sha256": "18e71e3fb3302220fcda01fa1a5efe01a5b6d90cb56eb8d4894b1a7531649b87",
+  "renderer_sha256": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "3f9bac84ff6639d8b1125bab2a556f656e2330e07506e9fe662c2e065fa76fdd",
+    "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522",
+    "mj_backend.py": "5b149765391a1accb5cd5914c6bf2e3cfb5266e965a694e8a3899de76d385f72"
+  },
+  "renderer_runtime": {
+    "numpy": "2.5.5",
+    "opencv": "4.14.0"
+  },
+  "manifest_compatibility": null,
+  "image_size": [
+    640,
+    480
+  ],
+  "images": 2,
+  "physical_scenes": 2,
+  "appearance_variants_per_scene": 1,
+  "instances": 0,
+  "instances_by_class": {},
+  "images_by_split": {
+    "val": 1,
+    "train": 1
+  },
+  "images_by_object_count": {
+    "0": 2
+  },
+  "empty_physical_scenes": 2,
+  "repeated_class_physical_scenes": 0,
+  "duplicate_layout_checks": 2,
+  "empty_layout_identity": "camera_transform_and_ideal_depth_mask",
+  "instances_by_label_design": {},
+  "camera_height_observed_m": [
+    0.8567081520557792,
+    1.121157039384895
+  ],
+  "minimum_polygon_iou": null,
+  "mean_polygon_iou": null,
+  "reproduced_sample_ids": [
+    0,
+    1
+  ],
+  "minimum_visible_fraction": null,
+  "partially_occluded_instances": 0,
+  "exposure_gain_observed": [
+    0.8796478573687798,
+    0.8961430511110949
+  ],
+  "grid_checks": 2,
+  "depth_backprojection_and_pose_checks": 0,
+  "shard_sha256_checks": 2,
+  "contact_sheet_images": 2,
+  "body_material_contract": {
+    "assignment": "independent_per_instance_equal_probability",
+    "illumination": "neutral_base_reflectance_before_lighting_and_exposure",
+    "palette_rgb": {
+      "black": [
+        24,
+        24,
+        24
+      ],
+      "white": [
+        230,
+        230,
+        230
+      ]
+    },
+    "policy": "black_white_v1"
+  },
+  "instances_by_body_color": {}
+}
+{
+  "manifest_sha256": "18e71e3fb3302220fcda01fa1a5efe01a5b6d90cb56eb8d4894b1a7531649b87",
+  "counts": {
+    "val": 1,
+    "train": 1
+  },
+  "instances": 0,
+  "source_snapshot_file": "source_snapshot.json",
+  "source_snapshot_sha256": "dff957befddf194fa6ed4fbaa47b36a819b3d63fb64ca6905734cb9ac8a10553",
+  "source_sample_range": [
+    0,
+    2
+  ],
+  "source_shard_sha256_checks": 2,
+  "sample_validation_checks": 2,
+  "instances_by_class_by_split": {
+    "train": {},
+    "val": {},
+    "test": {}
+  },
+  "complete_class_coverage_by_split": false,
+  "missing_classes_by_split": {
+    "train": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "H1",
+      "H2",
+      "H3"
+    ],
+    "val": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "H1",
+      "H2",
+      "H3"
+    ],
+    "test": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "H1",
+      "H2",
+      "H3"
+    ]
+  },
+  "require_complete": false,
+  "minimum_polygon_iou": null,
+  "mean_polygon_iou": null
+}

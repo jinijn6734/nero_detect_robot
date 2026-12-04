@@ -1,0 +1,217 @@
+[37;1m2026-12-02 00:35:34.428 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:34.428 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:34.428 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:34.597 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:34.597 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:34.597 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:34.670 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:34.670 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:34.670 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:34.740 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:34.740 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:34.740 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:34.847 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:34.847 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:34.847 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:35.066 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:35.066 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:35.066 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:35.299 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:35.299 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:35.299 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:35.558 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:35.558 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:35.558 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:35.634 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:35.634 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:35.634 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:35.865 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:35.865 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:35.865 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:36.113 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:36.113 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:36.113 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:36.348 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:36.348 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:36.348 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:36.580 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:36.580 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:36.580 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:36.809 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:36.809 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:36.809 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:36.878 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:36.878 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:36.878 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:36.940 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:36.940 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:36.940 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:37.017 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:37.017 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:37.017 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:37.084 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:37.084 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:37.084 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:37.150 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:37.150 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:37.150 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[37;1m2026-12-02 00:35:37.223 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-02 00:35:37.223 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-02 00:35:37.223 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+{
+  "test": "actual_Humble_rclpy_yolo_msgs_mask_to_pbl_interfaces",
+  "cases": [
+    {
+      "case": "valid",
+      "valid": true,
+      "center_work_m": [
+        0.04600000008940697,
+        -0.002499999478459358,
+        0.020000021457672112
+      ],
+      "error_mm": 2.146419555180276e-05,
+      "expected_center_work_m": [
+        0.046,
+        -0.0025,
+        0.02
+      ],
+      "camera_height_m": 1.0,
+      "depth_rgb_skew_ms": 0.0
+    },
+    {
+      "case": "bounded_skew",
+      "valid": true,
+      "center_work_m": [
+        0.04600000008940697,
+        -0.002499999478459358,
+        0.020000021457672112
+      ],
+      "error_mm": 2.146419555180276e-05,
+      "expected_center_work_m": [
+        0.046,
+        -0.0025,
+        0.02
+      ],
+      "camera_height_m": 1.0,
+      "depth_rgb_skew_ms": 15.0
+    },
+    {
+      "case": "variable_height",
+      "valid": true,
+      "center_work_m": [
+        0.04570833221077919,
+        -0.00247916579246521,
+        0.020000033378601036
+      ],
+      "error_mm": 0.29241095155053287,
+      "expected_center_work_m": [
+        0.046,
+        -0.0025,
+        0.02
+      ],
+      "camera_height_m": 1.2,
+      "depth_rgb_skew_ms": 0.0
+    },
+    {
+      "case": "late_inputs",
+      "valid": true,
+      "center_work_m": [
+        0.04600000008940697,
+        -0.002499999478459358,
+        0.020000021457672112
+      ],
+      "error_mm": 2.146419555180276e-05,
+      "expected_center_work_m": [
+        0.046,
+        -0.0025,
+        0.02
+      ],
+      "camera_height_m": 1.0,
+      "depth_rgb_skew_ms": 0.0
+    },
+    {
+      "case": "missing_calibration",
+      "valid": false,
+      "reason": "missing_calibration"
+    },
+    {
+      "case": "missing_depth",
+      "valid": false,
+      "reason": "missing_depth"
+    },
+    {
+      "case": "missing_tf",
+      "valid": false,
+      "reason": "missing_tf"
+    },
+    {
+      "case": "missing_profile",
+      "valid": false,
+      "reason": "missing_geometry_profile"
+    },
+    {
+      "case": "stale_depth",
+      "valid": false,
+      "reason": "stale_depth"
+    },
+    {
+      "case": "stale_info",
+      "valid": false,
+      "reason": "stale_calibration"
+    },
+    {
+      "case": "stale_tf",
+      "valid": false,
+      "reason": "missing_tf"
+    },
+    {
+      "case": "frame_mismatch",
+      "valid": false,
+      "reason": "frame_mismatch"
+    },
+    {
+      "case": "zero_timestamp",
+      "valid": false,
+      "reason": "missing_timestamp"
+    },
+    {
+      "case": "missing_mask",
+      "valid": false,
+      "reason": "missing_mask"
+    },
+    {
+      "case": "unknown_geometry",
+      "valid": false,
+      "reason": "unknown_geometry"
+    },
+    {
+      "case": "bad_depth_units",
+      "valid": false,
+      "reason": "unsupported_depth_encoding"
+    },
+    {
+      "case": "unrectified",
+      "valid": false,
+      "reason": "noncanonical_calibration"
+    },
+    {
+      "case": "grid_mismatch",
+      "valid": false,
+      "reason": "grid_mismatch"
+    },
+    {
+      "case": "depth_holes",
+      "valid": false,
+      "reason": "insufficient_depth"
+    },
+    {
+      "case": "sim_clock_paused",
+      "valid": false,
+      "reason": "missing_depth"
+    }
+  ],
+  "input": "synthetic_known_B1_rectangle_and_ideal_depth",
+  "physical_validation": false,
+  "transport": "same-process FastDDS publisher/subscriber plus output CDR roundtrip; sandbox UDP denied",
+  "cross_process_network_tested": false
+}

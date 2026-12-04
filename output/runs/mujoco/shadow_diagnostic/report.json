@@ -1,0 +1,43 @@
+{
+  "appearance_seed": 1,
+  "camera_file": "configs/d435i_nominal_1280x720.json",
+  "camera_sha256": "27cb5b2e6de76f99662110836f46126de7619f6f48e078a187c51f77dbe330e4",
+  "seed": 0,
+  "variants": {
+    "all_shadow_off": {
+      "black_pixels_lower_left": 0,
+      "depth_identical_to_baseline": true,
+      "mask_identical_to_baseline": true
+    },
+    "baseline": {
+      "black_pixels_lower_left": 9267,
+      "depth_identical_to_baseline": true,
+      "mask_identical_to_baseline": true
+    },
+    "floor_shadow_off": {
+      "black_pixels_lower_left": 0,
+      "depth_identical_to_baseline": true,
+      "mask_identical_to_baseline": true
+    },
+    "shadowclip_2": {
+      "black_pixels_lower_left": 0,
+      "depth_identical_to_baseline": true,
+      "mask_identical_to_baseline": true
+    },
+    "shadowclip_4": {
+      "black_pixels_lower_left": 0,
+      "depth_identical_to_baseline": true,
+      "mask_identical_to_baseline": true
+    },
+    "shadowsize_4096": {
+      "black_pixels_lower_left": 9267,
+      "depth_identical_to_baseline": true,
+      "mask_identical_to_baseline": true
+    },
+    "table_shadow_off": {
+      "black_pixels_lower_left": 9267,
+      "depth_identical_to_baseline": true,
+      "mask_identical_to_baseline": true
+    }
+  }
+}

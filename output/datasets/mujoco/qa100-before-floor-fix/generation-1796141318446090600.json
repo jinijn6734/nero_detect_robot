@@ -1,0 +1,39 @@
+{
+  "archive_bytes": 31272727,
+  "archive_bytes_per_new_sample": 312727.27,
+  "committed_images": 100,
+  "estimates": {
+    "100000": {
+      "archive_bytes": 31272727000,
+      "seconds": 72377.96438700752
+    },
+    "1000000": {
+      "archive_bytes": 312727270000,
+      "seconds": 723779.6438700752
+    },
+    "500000": {
+      "archive_bytes": 156363635000,
+      "seconds": 361889.8219350376
+    }
+  },
+  "generated_this_run": 100,
+  "images_per_second": 1.381635983367762,
+  "manifest_compatibility": null,
+  "manifest_sha256": "56a03dc44366fa722c54a66421706182ed66649ddd20d1ded1ba501533bf3bf9",
+  "max_worker_peak_rss_kib": 586964,
+  "renderer_runtime": {
+    "numpy": "2.5.5",
+    "opencv": "4.14.0"
+  },
+  "renderer_sha256": {
+    "mj_backend.py": "fced9b371a6aef22ce4c141e9dcc7db022e13b2cf00087a4ec3275ce6c7ca8e9",
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+  },
+  "seconds": 72.37796438700752,
+  "shards": 5,
+  "target": 100,
+  "unique_scenes": 50,
+  "workers": 1
+}

@@ -1,0 +1,92 @@
+Traceback (most recent call last):
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/launch_description_sources/any_launch_file_utilities.py", line 54, in get_launch_description_from_any_launch_file
+    return loader(launch_file_path)
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/launch_description_sources/python_launch_file_utilities.py", line 70, in get_launch_description_from_python_launch_file
+    return getattr(launch_file_module, 'generate_launch_description')()
+  File "/home/jelly/workspace/robot/output/colcon/install/pbl_handoff/share/pbl_handoff/launch/handoff.launch.py", line 10, in generate_launch_description
+    DeclareLaunchArgument("config", description="Absolute path to config/handoff.yaml"),
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/actions/declare_launch_argument.py", line 118, in __init__
+    self.__logger = launch.logging.get_logger(__name__)
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/logging/__init__.py", line 298, in get_logger
+    launch_log_file_handler = launch_config.get_log_file_handler()
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/logging/__init__.py", line 272, in get_log_file_handler
+    file_path = self.get_log_file_path(file_name)
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/logging/__init__.py", line 258, in get_log_file_path
+    return os.path.join(self.log_dir, file_name)
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/logging/__init__.py", line 119, in log_dir
+    self._log_dir = _make_unique_log_dir(
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/logging/__init__.py", line 81, in _make_unique_log_dir
+    os.makedirs(log_dir, exist_ok=True)
+  File "/usr/lib/python3.10/os.py", line 225, in makedirs
+    mkdir(name, mode)
+OSError: [Errno 30] Read-only file system: '/home/jelly/.ros/log/2026-12-04-00-05-38-292708-polra-19'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/ros/humble/bin/ros2", line 33, in <module>
+    sys.exit(load_entry_point('ros2cli==0.18.21', 'console_scripts', 'ros2')())
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/cli.py", line 91, in main
+    rc = extension.main(parser=parser, args=args)
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2launch/command/launch.py", line 170, in main
+    return print_arguments_of_launch_file(launch_file_path=path)
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2launch/api/api.py", line 123, in print_arguments_of_launch_file
+    launch_description = get_launch_description_from_any_launch_file(launch_file_path)
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/launch_description_sources/any_launch_file_utilities.py", line 57, in get_launch_description_from_any_launch_file
+    raise InvalidLaunchFileError(extension, likely_errors=exceptions)
+launch.invalid_launch_file_error.InvalidLaunchFileError: Caught multiple exceptions when trying to load file of format [py]:
+ - OSError: [Errno 30] Read-only file system: '/home/jelly/.ros/log/2026-12-04-00-05-38-292708-polra-19'
+ - InvalidFrontendLaunchFileError: The launch file may have a syntax error, or its format is unknown
+Error in sys.excepthook:
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 153, in apport_excepthook
+    with os.fdopen(os.open(pr_filename,
+OSError: [Errno 30] Read-only file system: '/var/crash/_opt_ros_humble_bin_ros2.1000.crash'
+
+Original exception was:
+Traceback (most recent call last):
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/launch_description_sources/any_launch_file_utilities.py", line 54, in get_launch_description_from_any_launch_file
+    return loader(launch_file_path)
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/launch_description_sources/python_launch_file_utilities.py", line 70, in get_launch_description_from_python_launch_file
+    return getattr(launch_file_module, 'generate_launch_description')()
+  File "/home/jelly/workspace/robot/output/colcon/install/pbl_handoff/share/pbl_handoff/launch/handoff.launch.py", line 10, in generate_launch_description
+    DeclareLaunchArgument("config", description="Absolute path to config/handoff.yaml"),
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/actions/declare_launch_argument.py", line 118, in __init__
+    self.__logger = launch.logging.get_logger(__name__)
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/logging/__init__.py", line 298, in get_logger
+    launch_log_file_handler = launch_config.get_log_file_handler()
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/logging/__init__.py", line 272, in get_log_file_handler
+    file_path = self.get_log_file_path(file_name)
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/logging/__init__.py", line 258, in get_log_file_path
+    return os.path.join(self.log_dir, file_name)
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/logging/__init__.py", line 119, in log_dir
+    self._log_dir = _make_unique_log_dir(
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/logging/__init__.py", line 81, in _make_unique_log_dir
+    os.makedirs(log_dir, exist_ok=True)
+  File "/usr/lib/python3.10/os.py", line 225, in makedirs
+    mkdir(name, mode)
+OSError: [Errno 30] Read-only file system: '/home/jelly/.ros/log/2026-12-04-00-05-38-292708-polra-19'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/ros/humble/bin/ros2", line 33, in <module>
+    sys.exit(load_entry_point('ros2cli==0.18.21', 'console_scripts', 'ros2')())
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/cli.py", line 91, in main
+    rc = extension.main(parser=parser, args=args)
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2launch/command/launch.py", line 170, in main
+    return print_arguments_of_launch_file(launch_file_path=path)
+  File "/opt/ros/humble/lib/python3.10/site-packages/ros2launch/api/api.py", line 123, in print_arguments_of_launch_file
+    launch_description = get_launch_description_from_any_launch_file(launch_file_path)
+  File "/opt/ros/humble/lib/python3.10/site-packages/launch/launch_description_sources/any_launch_file_utilities.py", line 57, in get_launch_description_from_any_launch_file
+    raise InvalidLaunchFileError(extension, likely_errors=exceptions)
+launch.invalid_launch_file_error.InvalidLaunchFileError: Caught multiple exceptions when trying to load file of format [py]:
+ - OSError: [Errno 30] Read-only file system: '/home/jelly/.ros/log/2026-12-04-00-05-38-292708-polra-19'
+ - InvalidFrontendLaunchFileError: The launch file may have a syntax error, or its format is unknown
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'config':
+        Absolute path to config/handoff.yaml
+
+    'state_path':
+        Absolute stable NERO state JSON path

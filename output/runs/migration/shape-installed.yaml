@@ -1,0 +1,52 @@
+source_install_equal:
+  src/robot1/robot1/assets.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/assets.py
+  src/robot1/robot1/compare_ros.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/compare_ros.py
+  src/robot1/robot1/live.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/live.py
+  src/robot1/robot1/mj_backend.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/mj_backend.py
+  src/robot1/robot1/score_centers.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/score_centers.py
+  src/robot1/robot1/qa.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/qa.py
+  src/robot1/robot1/replay.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/replay.py
+  src/robot1/robot1/learning.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/learning.py
+  src/robot1/robot1/export.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/export.py
+  src/robot1/robot1/taxonomy.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/taxonomy.py
+  src/robot1/robot1/raster.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/raster.py
+  src/robot1/robot1/render.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/render.py
+  src/robot1/robot1/import_camera_info.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/import_camera_info.py
+  src/robot1/robot1/mount.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/mount.py
+  src/robot1/robot1/paths.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/paths.py
+  src/robot1/robot1/center.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/center.py
+  src/robot1/robot1/benchmark.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/benchmark.py
+  src/robot1/robot1/camera.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/camera.py
+  src/robot1/robot1/__init__.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/__init__.py
+  src/robot1/robot1/live_view.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/live_view.py
+  src/robot1/robot1/camera_adapter.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/camera_adapter.py
+  src/robot1/robot1/dataset.py: output/colcon/install/robot1/lib/python3.10/site-packages/robot1/dataset.py
+  src/pbl_perception/pbl_perception/profiles.py: output/colcon/install/pbl_perception/lib/python3.10/site-packages/pbl_perception/profiles.py
+  src/pbl_perception/pbl_perception/node.py: output/colcon/install/pbl_perception/lib/python3.10/site-packages/pbl_perception/node.py
+  src/pbl_perception/pbl_perception/__init__.py: output/colcon/install/pbl_perception/lib/python3.10/site-packages/pbl_perception/__init__.py
+  src/pbl_handoff/pbl_handoff/runtime.py: output/colcon/install/pbl_handoff/lib/python3.10/site-packages/pbl_handoff/runtime.py
+  src/pbl_handoff/pbl_handoff/node.py: output/colcon/install/pbl_handoff/lib/python3.10/site-packages/pbl_handoff/node.py
+  src/pbl_handoff/pbl_handoff/__init__.py: output/colcon/install/pbl_handoff/lib/python3.10/site-packages/pbl_handoff/__init__.py
+wire_version: 0.4.0
+fields:
+  detection_index: uint32
+  class_id: int32
+  geometry_id: string
+  tracking_id: string
+  confidence: double
+  valid: boolean
+  invalid_reason: string
+  center_work_m: geometry_msgs/Point
+  center_camera_m: geometry_msgs/Point
+  dimensions_m: geometry_msgs/Vector3
+  dimensions_source: string
+  yaw_rad: double
+  yaw_observable: boolean
+  yaw_period_rad: double
+  outline_resolution_m: double
+  top_height_m: double
+  support_widths_m: sequence<double>
+  observed_to_prior_area: double
+  observed_to_fit_area: double
+  top_plane_points: uint32
+

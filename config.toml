@@ -1,0 +1,19 @@
+model = "gpt-6.1-sol"
+model_reasoning_effort = "max"
+model_context_window = 1000000
+service_tier = "default"
+[tui]
+screen_reader_detection_done = true
+sidebar_width_percent = 63
+
+[tui.model_availability_nux]
+"gpt-6.1-sol" = 4
+
+[projects."/home/jelly/workspace/avsim-assignment"]
+trust_level = "trusted"
+
+[projects."/home/jelly/workspace/robot"]
+trust_level = "trusted"
+
+[notice]
+hide_rate_limit_model_nudge = true

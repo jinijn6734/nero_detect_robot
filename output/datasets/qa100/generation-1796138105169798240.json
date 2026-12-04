@@ -1,0 +1,13 @@
+{
+  "archive_bytes": 14106836,
+  "archive_bytes_per_new_sample": null,
+  "committed_images": 100,
+  "generated_this_run": 0,
+  "images_per_second": null,
+  "max_worker_peak_rss_kib": null,
+  "seconds": 5.259993486106396e-06,
+  "shards": 4,
+  "target": 100,
+  "unique_scenes": 50,
+  "workers": 3
+}

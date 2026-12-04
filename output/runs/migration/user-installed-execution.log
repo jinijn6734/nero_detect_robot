@@ -1,0 +1,432 @@
+$ ros2 run robot1 robot1-dataset --camera /home/jelly/workspace/robot/config/example_camera.json --allow-example --scene /home/jelly/workspace/robot/config/scene.json --count 2 --variants 2 --shard-size 2 --workers 1 --min-objects 0 --max-objects 0 --out /tmp/robot1-user-part-dvmh5c1l/installed-boundary
+committed [0, 2)
+{
+  "target": 2,
+  "generated_this_run": 2,
+  "committed_images": 2,
+  "manifest_sha256": "2ffde1487ecc7c116783b6c7856f744b767bd80a527c35271ed9be9b1b303cc8",
+  "renderer_sha256": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "3f9bac84ff6639d8b1125bab2a556f656e2330e07506e9fe662c2e065fa76fdd",
+    "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522"
+  },
+  "renderer_runtime": {
+    "numpy": "1.21.5",
+    "opencv": "4.5.4"
+  },
+  "manifest_compatibility": null,
+  "unique_scenes": 1,
+  "workers": 1,
+  "seconds": 0.5322719790274277,
+  "images_per_second": 3.7574775280382378,
+  "archive_bytes_per_new_sample": 110703.0,
+  "max_worker_peak_rss_kib": 166128,
+  "shards": 1,
+  "archive_bytes": 221406,
+  "estimates": {
+    "100000": {
+      "seconds": 26613.598951371387,
+      "archive_bytes": 11070300000
+    },
+    "500000": {
+      "seconds": 133067.99475685693,
+      "archive_bytes": 55351500000
+    },
+    "1000000": {
+      "seconds": 266135.98951371387,
+      "archive_bytes": 110703000000
+    }
+  }
+}
+$ ros2 run robot1 robot1-qa --data /tmp/robot1-user-part-dvmh5c1l/installed-boundary --out /tmp/robot1-user-part-dvmh5c1l/installed-boundary-qa --count 2 --boundary-only
+{
+  "passed": true,
+  "validation_scope": "boundary_only",
+  "full_dataset_qa_passed": false,
+  "missing_classes": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "missing_splits": [
+    "test",
+    "train"
+  ],
+  "camera_source": "example",
+  "manifest_sha256": "2ffde1487ecc7c116783b6c7856f744b767bd80a527c35271ed9be9b1b303cc8",
+  "renderer_sha256": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "3f9bac84ff6639d8b1125bab2a556f656e2330e07506e9fe662c2e065fa76fdd",
+    "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522"
+  },
+  "renderer_runtime": {
+    "numpy": "1.21.5",
+    "opencv": "4.5.4"
+  },
+  "manifest_compatibility": null,
+  "image_size": [
+    640,
+    480
+  ],
+  "images": 2,
+  "physical_scenes": 1,
+  "appearance_variants_per_scene": 2,
+  "instances": 0,
+  "instances_by_class": {},
+  "images_by_split": {
+    "val": 2
+  },
+  "images_by_object_count": {
+    "0": 2
+  },
+  "empty_physical_scenes": 1,
+  "repeated_class_physical_scenes": 0,
+  "duplicate_layout_checks": 1,
+  "empty_layout_identity": "camera_transform_and_ideal_depth_mask",
+  "instances_by_label_design": {},
+  "camera_height_observed_m": [
+    0.8567081520557792,
+    0.8567081520557792
+  ],
+  "minimum_polygon_iou": null,
+  "mean_polygon_iou": null,
+  "reproduced_sample_ids": [
+    0,
+    1
+  ],
+  "minimum_visible_fraction": null,
+  "partially_occluded_instances": 0,
+  "exposure_gain_observed": [
+    0.8796478573687798,
+    0.8961430511110949
+  ],
+  "grid_checks": 2,
+  "depth_backprojection_and_pose_checks": 0,
+  "shard_sha256_checks": 1,
+  "contact_sheet_images": 2,
+  "body_material_contract": {
+    "assignment": "independent_per_instance_equal_probability",
+    "illumination": "neutral_base_reflectance_before_lighting_and_exposure",
+    "palette_rgb": {
+      "black": [
+        24,
+        24,
+        24
+      ],
+      "white": [
+        230,
+        230,
+        230
+      ]
+    },
+    "policy": "black_white_v1"
+  },
+  "instances_by_body_color": {}
+}
+$ ros2 run robot1 robot1-export --data /tmp/robot1-user-part-dvmh5c1l/installed-boundary --out /tmp/robot1-user-part-dvmh5c1l/installed-boundary-export
+{
+  "manifest_sha256": "2ffde1487ecc7c116783b6c7856f744b767bd80a527c35271ed9be9b1b303cc8",
+  "counts": {
+    "val": 2
+  },
+  "instances": 0,
+  "source_snapshot_file": "source_snapshot.json",
+  "source_snapshot_sha256": "ec87a0261ee418537501de2312f68269e19d4819b9a84fc2092407cc31b22892",
+  "source_sample_range": [
+    0,
+    2
+  ],
+  "source_shard_sha256_checks": 1,
+  "sample_validation_checks": 2,
+  "instances_by_class_by_split": {
+    "train": {},
+    "val": {},
+    "test": {}
+  },
+  "complete_class_coverage_by_split": false,
+  "missing_classes_by_split": {
+    "train": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "H1",
+      "H2",
+      "H3"
+    ],
+    "val": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "H1",
+      "H2",
+      "H3"
+    ],
+    "test": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "H1",
+      "H2",
+      "H3"
+    ]
+  },
+  "require_complete": false,
+  "minimum_polygon_iou": null,
+  "mean_polygon_iou": null
+}
+$ ros2 run robot1 robot1-mount --camera /home/jelly/workspace/robot/config/example_camera.json --allow-example --points /tmp/robot1-user-part-dvmh5c1l/mount-final-doc-eight-points.json
+{
+  "T_work_from_camera": [
+    [
+      1.0,
+      -5.323087076257899e-49,
+      -1.1292316823923513e-32,
+      1.1518163160401983e-32
+    ],
+    [
+      8.506012577117837e-49,
+      -1.0,
+      1.2246467991473532e-16,
+      -1.224646799147353e-16
+    ],
+    [
+      -1.1292316823923513e-32,
+      -1.2246467991473532e-16,
+      -1.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "reprojection_rms_px": 0.0,
+  "nominal_optical_height_m": 1.0,
+  "correspondences": 4,
+  "validation": {
+    "status": "NOT_READY",
+    "reasons": [
+      "acceptance_limits_missing",
+      "synthetic_or_example_input_is_not_measured_calibration"
+    ],
+    "correspondences": 8,
+    "scope": "camera_optical_to_work_surface_only",
+    "provenance": {
+      "calibration_id": "SYNTHETIC-FORMAT-EXAMPLE",
+      "source": "synthetic",
+      "work_frame": "work_surface",
+      "camera_optical_frame": "synthetic_color_optical_frame",
+      "observed_utc": "2026-12-04T00:00:00+09:00",
+      "units": {
+        "position": "m",
+        "pixel": "rectified_rgb_pixel",
+        "direction": "rad"
+      },
+      "depth_semantics": "rectified_rgb_optical_z"
+    },
+    "reference_heights_m": [
+      0.0,
+      0.1
+    ],
+    "reference_xy_span_m": [
+      0.3,
+      0.16
+    ],
+    "xy_error_m": {
+      "rms": 4.878048763534707e-10,
+      "max": 6.898602866504254e-10
+    },
+    "z_error_m": {
+      "rms": 1.962615573354719e-17,
+      "max": 2.7755575615628914e-17
+    },
+    "direction_error_rad": 0.0,
+    "direction_rotation_vector_rad": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_direction_error_rad": 0.0,
+    "per_height": [
+      {
+        "reference_z_m": 0.0,
+        "correspondences": 4,
+        "xy_error_m": {
+          "rms": 1.3877787807814457e-17,
+          "max": 1.3877787807814457e-17
+        },
+        "z_error_m": {
+          "rms": 0.0,
+          "max": 0.0
+        },
+        "direction_error_rad": 0.0,
+        "direction_rotation_vector_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "reference_z_m": 0.1,
+        "correspondences": 4,
+        "xy_error_m": {
+          "rms": 6.898602719308088e-10,
+          "max": 6.898602866504254e-10
+        },
+        "z_error_m": {
+          "rms": 2.7755575615628914e-17,
+          "max": 2.7755575615628914e-17
+        },
+        "direction_error_rad": 0.0,
+        "direction_rotation_vector_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+    "observed_work_xyz_m": [
+      [
+        -0.15,
+        -0.07999999999999999,
+        0.0
+      ],
+      [
+        0.15,
+        -0.07999999999999999,
+        0.0
+      ],
+      [
+        -0.15,
+        0.07999999999999999,
+        0.0
+      ],
+      [
+        0.15,
+        0.07999999999999999,
+        0.0
+      ],
+      [
+        -0.14000000048780487,
+        -0.06999999951219511,
+        0.09999999999999998
+      ],
+      [
+        0.1400000004878049,
+        -0.06999999951219511,
+        0.09999999999999998
+      ],
+      [
+        -0.14000000048780487,
+        0.06999999951219513,
+        0.09999999999999998
+      ],
+      [
+        0.1400000004878049,
+        0.06999999951219513,
+        0.09999999999999998
+      ]
+    ],
+    "error_work_xyz_m": [
+      [
+        0.0,
+        1.3877787807814457e-17,
+        0.0
+      ],
+      [
+        0.0,
+        1.3877787807814457e-17,
+        0.0
+      ],
+      [
+        0.0,
+        -1.3877787807814457e-17,
+        0.0
+      ],
+      [
+        0.0,
+        -1.3877787807814457e-17,
+        0.0
+      ],
+      [
+        -4.878048520673417e-10,
+        4.878048937007051e-10,
+        -2.7755575615628914e-17
+      ],
+      [
+        4.878048798229173e-10,
+        4.878048937007051e-10,
+        -2.7755575615628914e-17
+      ],
+      [
+        -4.878048520673417e-10,
+        -4.878048798229173e-10,
+        -2.7755575615628914e-17
+      ],
+      [
+        4.878048798229173e-10,
+        -4.878048798229173e-10,
+        -2.7755575615628914e-17
+      ]
+    ],
+    "acceptance": {
+      "evaluated": false,
+      "passed": null,
+      "limits": null
+    }
+  },
+  "provenance": {
+    "camera_profile_path": "/home/jelly/workspace/robot/config/example_camera.json",
+    "camera_profile_sha256": "f43b702e372da1c25976739b3f29f717030dd7ce6a50d3776b208ed4c4c84d9f",
+    "camera_profile_source": "example",
+    "camera_serial": null,
+    "points_path": "/tmp/robot1-user-part-dvmh5c1l/mount-final-doc-eight-points.json",
+    "points_sha256": "7177df1b87489ff3e42d9ffdc33756d7ea28652ce1a69af054592901f22d3869",
+    "fit_frame": "work_surface",
+    "fit_input_units": {
+      "xy_m": "m",
+      "pixel_uv": "rectified_rgb_pixel"
+    },
+    "fit_xy_span_m": [
+      0.4,
+      0.24
+    ],
+    "reprojection_scope": "fitting_points_only; not_independent_metric_accuracy"
+  }
+}

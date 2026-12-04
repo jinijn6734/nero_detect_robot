@@ -1,0 +1,6 @@
+images: 100
+instances: 498
+legacy_manifest_path: manifest.json
+legacy_shards: 4
+manifest_sha256: 19c6b85ee319dd01d964020855cf471c355baa67466142616b86bcfd80bbc12d
+passed: true

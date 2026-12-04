@@ -1,0 +1,15 @@
+{
+  "selected_at_utc": "2026-12-01T16:30:11.092225+00:00",
+  "weights": "runs/mujoco/train_16e640/weights/best.pt",
+  "weights_sha256": "fd1ac0312331895a31b5b2cca824d66348addc2cf449ab718c6c9cead0a81bb4",
+  "selection_rule": "Ultralytics best.pt from ordinary original val only after fixed 16 epochs; no fresh images or predictions read before this record",
+  "original_manifest_sha256": "19e269f2d4f1374f7cbeee5f76a72b7e99f8023bd89a41dc48b5e5a1410ec675",
+  "completed_epochs": 16,
+  "training_elapsed_csv_s": 388.58,
+  "warm_start_sha256": "d4b1d8fb0c4c73cd0499543027761b18f4d54f44a3da18f7cdae4120c3858997",
+  "operating_confidence": 0.25,
+  "operating_nms_iou": 0.45,
+  "fresh_qa_ready_received": true,
+  "fresh_images_consumed_before_selection": false,
+  "protected_prior_artifacts_unchanged": true
+}

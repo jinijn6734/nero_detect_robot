@@ -1,0 +1,17 @@
+/home/jelly/workspace/avsim-assignment/.venv-yolo/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+{
+  "pt_instances": 4,
+  "ros_instances": 4,
+  "matched_same_class_at_iou50": 4,
+  "frames": 10,
+  "confidence": 0.25,
+  "iou_nms": 0.45,
+  "matched_box_iou_mean": 0.9999842421639659,
+  "matched_polygon_iou_mean": 0.9224587267737574,
+  "compared_nonempty_mask_pairs": 4,
+  "max_score_error": 3.5895290374510225e-06,
+  "weights_sha256": "d4b1d8fb0c4c73cd0499543027761b18f4d54f44a3da18f7cdae4120c3858997",
+  "onnx_sha256": "5b8df3fd6eaad961820277b3bef6932d0c99bf67910b74d48c3716eb5814de1b"
+}
+

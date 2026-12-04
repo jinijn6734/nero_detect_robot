@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "scope": "actual score entry with generated ROS bag and synthetic DetectionArray fixtures; no learned predictions, ROS traffic or physical performance",
+  "results": [
+    {
+      "split": "train",
+      "counts": {
+        "frames": 12,
+        "ground_truth_instances": 15,
+        "predictions": 1,
+        "predicted_valid_centers": 0,
+        "matched_same_class_mask_iou50": 0,
+        "matched_valid_centers": 0,
+        "empty_ground_truth_frames": 4,
+        "empty_frames_with_predictions": 1,
+        "predictions_on_empty_frames": 1,
+        "nonempty_frames_without_predictions": 8,
+        "unmatched_predictions": 1,
+        "missed_ground_truth_instances": 15
+      },
+      "empty_frame_false_positive_fraction": 0.25,
+      "observation_cases": [
+        "missed_all_objects",
+        "false_positive_on_empty",
+        "missed_all_objects",
+        "missed_all_objects",
+        "missed_all_objects",
+        "missed_all_objects",
+        "missed_all_objects",
+        "missed_all_objects",
+        "missed_all_objects",
+        "correct_empty",
+        "correct_empty",
+        "correct_empty"
+      ]
+    },
+    {
+      "split": "test",
+      "counts": {
+        "frames": 1,
+        "ground_truth_instances": 2,
+        "predictions": 2,
+        "predicted_valid_centers": 2,
+        "matched_same_class_mask_iou50": 2,
+        "matched_valid_centers": 2,
+        "empty_ground_truth_frames": 0,
+        "empty_frames_with_predictions": 0,
+        "predictions_on_empty_frames": 0,
+        "nonempty_frames_without_predictions": 0,
+        "unmatched_predictions": 0,
+        "missed_ground_truth_instances": 0
+      },
+      "empty_frame_false_positive_fraction": null,
+      "observation_cases": [
+        "object_predictions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+collection_root: /tmp/robot1-train-paths-bglw0i6g/no-collection
+reason: no_committed_samples
+status: not_ready
+images: 2
+live_status: complete
+no_committed_hook: not_ready
+passed: true
+pngs: 2

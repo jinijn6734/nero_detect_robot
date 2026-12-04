@@ -1,0 +1,67 @@
+# Proposed service: /pbl/inspection/reserve_input
+string task_id
+string object_instance_id
+string geometry_id
+string geometry_profile
+string input_slot_id
+string handling_label "unknown"
+float64 lease_sec
+---
+uint8 ACCEPTED=0
+uint8 SLOT_UNKNOWN=1
+uint8 INPUT_OCCUPIED=2
+uint8 ALREADY_RESERVED=3
+uint8 INVALID_REQUEST=4
+uint8 TASK_EXISTS=5
+uint8 RECHECK_REQUIRED=6
+bool accepted
+uint8 code
+string detail
+string reservation_token
+builtin_interfaces/Time expires_at
+	int32 sec
+	uint32 nanosec
+pbl_interfaces/HandoffRecord handoff
+	uint8 RESERVED=1
+	uint8 PICKING=2
+	uint8 HELD=3
+	uint8 RELEASED=4
+	uint8 ROBOT_CLEAR=5
+	uint8 COMMITTED=6
+	uint8 NEEDS_RECHECK=7
+	uint8 RECHECKED=8
+	std_msgs/Header header
+		builtin_interfaces/Time stamp
+			int32 sec
+			uint32 nanosec
+		string frame_id
+	string task_id
+	string object_instance_id
+	string geometry_id
+	string geometry_profile
+	string input_slot_id
+	string reservation_token
+	string handling_label "unknown"
+	uint8 state
+	bool object_held
+	bool placed_pose_valid
+	geometry_msgs/PoseStamped placed_pose
+		std_msgs/Header header
+			builtin_interfaces/Time stamp
+				int32 sec
+				uint32 nanosec
+			string frame_id
+		Pose pose
+			Point position
+				float64 x
+				float64 y
+				float64 z
+			Quaternion orientation
+				float64 x 0
+				float64 y 0
+				float64 z 0
+				float64 w 1
+	bool released
+	bool robot_clear
+	bool recheck_required
+	string recheck_evidence

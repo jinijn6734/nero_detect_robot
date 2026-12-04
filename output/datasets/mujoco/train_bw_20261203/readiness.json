@@ -1,0 +1,329 @@
+{
+  "status": "ready_for_user_training",
+  "checked_at_utc": "2026-12-03T12:56:35.508522+00:00",
+  "training_executed": false,
+  "model_inference_executed": false,
+  "network_access_permitted": false,
+  "downloads_executed": false,
+  "seconds": 19.864915889978874,
+  "source_root": "/home/jelly/workspace/robot/output/datasets/mujoco/live_bw",
+  "source_manifest_sha256": "d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc",
+  "source_snapshot_sha256": "289fd53e545a82ecf17491a5c770703bf4c882a567139895dcba1e913cc9f050",
+  "source_sample_range": [
+    0,
+    3731
+  ],
+  "source_shards_verified": 3731,
+  "source_and_export_rgb_bytes_equal": 3731,
+  "physical_scenes": 374,
+  "physical_scenes_by_split": {
+    "test": 41,
+    "train": 296,
+    "val": 37
+  },
+  "unique_scenes_by_class_by_split": {
+    "train": {
+      "C2": 125,
+      "B3": 111,
+      "B1": 114,
+      "B4": 116,
+      "B2": 110,
+      "C3": 127,
+      "C4": 130,
+      "H3": 114,
+      "H1": 107,
+      "B6": 110,
+      "H2": 115,
+      "B5": 119,
+      "C1": 110
+    },
+    "val": {
+      "B3": 11,
+      "B6": 13,
+      "C1": 16,
+      "C4": 15,
+      "B5": 15,
+      "H2": 17,
+      "B4": 14,
+      "C2": 17,
+      "B1": 18,
+      "C3": 13,
+      "H1": 12,
+      "B2": 13,
+      "H3": 14
+    },
+    "test": {
+      "B3": 15,
+      "C2": 17,
+      "C1": 17,
+      "H2": 14,
+      "H1": 17,
+      "B5": 19,
+      "H3": 15,
+      "B1": 22,
+      "B6": 11,
+      "C3": 18,
+      "C4": 12,
+      "B2": 14,
+      "B4": 11
+    }
+  },
+  "scene_split_overlap": 0,
+  "exact_duplicate_rgb": 0,
+  "body_colors": {
+    "black": 9446,
+    "white": 9489
+  },
+  "instances": 18935,
+  "minimum_polygon_iou": 1.0,
+  "datasets": {
+    "segment": {
+      "train": {
+        "images": 2951,
+        "instances": 15035,
+        "classes": {
+          "C2": 1241,
+          "B3": 1101,
+          "B1": 1140,
+          "B4": 1160,
+          "B2": 1091,
+          "C3": 1270,
+          "C4": 1300,
+          "H3": 1131,
+          "H1": 1070,
+          "B6": 1091,
+          "H2": 1150,
+          "B5": 1190,
+          "C1": 1100
+        },
+        "image_tensor_shape": [
+          8,
+          3,
+          640,
+          640
+        ],
+        "mask_tensor_shape": [
+          8,
+          320,
+          320
+        ],
+        "actual_loader_scan_passed": true
+      },
+      "val": {
+        "images": 370,
+        "instances": 1880,
+        "classes": {
+          "B3": 110,
+          "B6": 130,
+          "C1": 160,
+          "C4": 150,
+          "B5": 150,
+          "H2": 170,
+          "B4": 140,
+          "C2": 170,
+          "B1": 180,
+          "C3": 130,
+          "H1": 120,
+          "B2": 130,
+          "H3": 140
+        },
+        "image_tensor_shape": [
+          8,
+          3,
+          640,
+          640
+        ],
+        "mask_tensor_shape": [
+          8,
+          320,
+          320
+        ],
+        "actual_loader_scan_passed": true
+      },
+      "test": {
+        "images": 410,
+        "instances": 2020,
+        "classes": {
+          "B3": 150,
+          "C2": 170,
+          "C1": 170,
+          "H2": 140,
+          "H1": 170,
+          "B5": 190,
+          "H3": 150,
+          "B1": 220,
+          "B6": 110,
+          "C3": 180,
+          "C4": 120,
+          "B2": 140,
+          "B4": 110
+        },
+        "image_tensor_shape": [
+          8,
+          3,
+          640,
+          640
+        ],
+        "mask_tensor_shape": [
+          8,
+          320,
+          320
+        ],
+        "actual_loader_scan_passed": true
+      }
+    },
+    "detect": {
+      "train": {
+        "images": 2951,
+        "instances": 15035,
+        "classes": {
+          "C2": 1241,
+          "B3": 1101,
+          "B1": 1140,
+          "B4": 1160,
+          "B2": 1091,
+          "C3": 1270,
+          "C4": 1300,
+          "H3": 1131,
+          "H1": 1070,
+          "B6": 1091,
+          "H2": 1150,
+          "B5": 1190,
+          "C1": 1100
+        },
+        "image_tensor_shape": [
+          8,
+          3,
+          640,
+          640
+        ],
+        "mask_tensor_shape": null,
+        "actual_loader_scan_passed": true
+      },
+      "val": {
+        "images": 370,
+        "instances": 1880,
+        "classes": {
+          "B3": 110,
+          "B6": 130,
+          "C1": 160,
+          "C4": 150,
+          "B5": 150,
+          "H2": 170,
+          "B4": 140,
+          "C2": 170,
+          "B1": 180,
+          "C3": 130,
+          "H1": 120,
+          "B2": 130,
+          "H3": 140
+        },
+        "image_tensor_shape": [
+          8,
+          3,
+          640,
+          640
+        ],
+        "mask_tensor_shape": null,
+        "actual_loader_scan_passed": true
+      },
+      "test": {
+        "images": 410,
+        "instances": 2020,
+        "classes": {
+          "B3": 150,
+          "C2": 170,
+          "C1": 170,
+          "H2": 140,
+          "H1": 170,
+          "B5": 190,
+          "H3": 150,
+          "B1": 220,
+          "B6": 110,
+          "C3": 180,
+          "C4": 120,
+          "B2": 140,
+          "B4": 110
+        },
+        "image_tensor_shape": [
+          8,
+          3,
+          640,
+          640
+        ],
+        "mask_tensor_shape": null,
+        "actual_loader_scan_passed": true
+      }
+    }
+  },
+  "training_defaults": {
+    "task": "segment",
+    "mode": "train",
+    "model": "/home/jelly/workspace/robot/output/runs/mujoco/train_16e640/weights/best.pt",
+    "data": "/home/jelly/workspace/robot/output/datasets/mujoco/train_bw_20261203/segment/data.yaml",
+    "project": "/home/jelly/workspace/robot/output/runs/mujoco",
+    "name": "train_bw_20261203",
+    "epochs": 100,
+    "imgsz": 640,
+    "mask_ratio": 2,
+    "batch": 8,
+    "device": null,
+    "workers": 0,
+    "seed": 20261203,
+    "pretrained": true,
+    "resume": false,
+    "exist_ok": false,
+    "amp": false,
+    "cache": false,
+    "rect": false,
+    "plots": true,
+    "mosaic": 0.0,
+    "fliplr": 0.0,
+    "translate": 0.0,
+    "scale": 0.0
+  },
+  "training_config_sha256": "4105b755721d6770a09afddaa527ab2b80c887a0219a8c5a494fe1a3ce1cd75b",
+  "training_launcher_sha256": "484debcc09a8c24013b8b0ab926d9a37a8a696d2b94c6b5a0d557bf14c8d7234",
+  "warm_start_weights_sha256": "fd1ac0312331895a31b5b2cca824d66348addc2cf449ab718c6c9cead0a81bb4",
+  "model_task": "segment",
+  "model_classes": {
+    "0": "B1",
+    "1": "B2",
+    "2": "B3",
+    "3": "B4",
+    "4": "B5",
+    "5": "B6",
+    "6": "C1",
+    "7": "C2",
+    "8": "C3",
+    "9": "C4",
+    "10": "H1",
+    "11": "H2",
+    "12": "H3"
+  },
+  "runtime": {
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.208",
+    "numpy": "2.2.6",
+    "opencv": "5.0.0",
+    "cuda_available_in_verification_environment": false
+  },
+  "plot_font": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  "command": "bash src/robot1/scripts/train.sh",
+  "data_yaml": "/home/jelly/workspace/robot/output/datasets/mujoco/train_bw_20261203/segment/data.yaml",
+  "result_directory": "/home/jelly/workspace/robot/output/runs/mujoco/train_bw_20261203",
+  "profile_scope": {
+    "geometry": "source_stl",
+    "camera": "simulation_only_unmeasured",
+    "source_materials_unchanged": true,
+    "geometry_and_camera_not_physically_measured": true
+  },
+  "checks_not_executed": [
+    "training",
+    "new_model_onnx_export",
+    "new_model_ros_replay",
+    "physical_camera_connection",
+    "full_seed_rerender_qa"
+  ]
+}

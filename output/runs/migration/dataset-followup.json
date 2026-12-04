@@ -1,0 +1,99 @@
+{
+  "verified_at": "2026-12-03T23:59:28.328731+09:00",
+  "tests": {
+    "tests_run": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 8.596441824978683,
+    "success": true
+  },
+  "inline": {
+    "configured_small_scenes": {
+      "images": 3,
+      "instances": 6,
+      "counts": [
+        1,
+        2,
+        3
+      ],
+      "geometry_checks": 6,
+      "count_mismatch_rejected": true
+    },
+    "legacy_bw_resume": {
+      "images": 2,
+      "manifest_bytes_preserved": true,
+      "committed_files_preserved": true,
+      "policy_mismatch_rejected": true
+    },
+    "locked_snapshot": {
+      "callback_lock_held": true,
+      "snapshot_images": 1,
+      "subsequent_images": 2,
+      "snapshot_unchanged": true
+    },
+    "interrupted_snapshot": {
+      "durable_images": 1,
+      "interrupt_propagated": true
+    },
+    "source_sha256": {
+      "dataset.py": "6020de9192019c6f76e8df4de7effc0ef4975abf7474a32121c740ca76a56562",
+      "qa.py": "89b941bca154c6570d72e374b4713859983ba85e5fdb61f74f839a0546683778",
+      "live.py": "4e946694812fddecb6933f7dc3e0aef968310d37b4abd37d505b91af80d4e522",
+      "render.py": "232f928dea1b3a022c5b9375f35de7facda9e3841453f5ebff0dd7f4e386de60",
+      "mj_backend.py": "8bcd86a9f30da47c9f5dcc6e7a1daa16356e84470669f2d505fd0af2c6961871"
+    }
+  },
+  "mujoco_live_headless": {
+    "committed_images": 1,
+    "error": null,
+    "manifest_sha256": "8744d08ca669a1a9e878f313d70444d60f383188f2620a9ad449ab81664bc415",
+    "originals": "shards/shard-*/samples.zip",
+    "png_directory": "/tmp/robot1-followup/dataset/live-headless/images",
+    "pngs_restored_this_run": 0,
+    "pngs_written_this_run": 1,
+    "seconds": 2.5505459560081363,
+    "snapshot_time_ns": 1796309924710007418,
+    "status": "complete",
+    "target": 1,
+    "viewer_displayed_count": 0,
+    "viewer_enabled": false,
+    "viewer_engine_version": null,
+    "viewer_last_sample_id": null,
+    "viewer_last_simulation_steps": null,
+    "viewer_last_simulation_time_seconds": null,
+    "viewer_max_static_position_change_m": null,
+    "viewer_max_static_rotation_change": null,
+    "viewer_min_simulation_steps": null,
+    "viewer_min_simulation_time_seconds": null,
+    "viewer_mode": "disabled",
+    "viewer_requested_mode": "disabled",
+    "viewer_screenshot_path": null
+  },
+  "changed_files": [
+    "src/robot1/robot1/dataset.py",
+    "src/robot1/robot1/qa.py",
+    "src/robot1/robot1/live.py",
+    "src/robot1/test/test_manifest_compatibility.py",
+    "output/docs/dataset.md"
+  ],
+  "unchanged_renderer_source_sha256": {
+    "render.py": "232f928dea1b3a022c5b9375f35de7facda9e3841453f5ebff0dd7f4e386de60",
+    "mj_backend.py": "8bcd86a9f30da47c9f5dcc6e7a1daa16356e84470669f2d505fd0af2c6961871"
+  },
+  "execution_commands": [
+    "PYTHONPATH=\"$PWD/src/robot1\" OPENBLAS_NUM_THREADS=1 TMPDIR=/tmp/robot1-followup/dataset /usr/bin/python3 inline unittest.TestLoader.discover: test_manifest_compatibility.py,test_dataset_recovery.py,test_mj_backend.py",
+    "PYTHONPATH=\"$PWD/src/robot1\" OPENBLAS_NUM_THREADS=1 /usr/bin/python3 inline: configured 1/2/3 images + QA geometry + legacy append + policy mismatch + lock/snapshot + KeyboardInterrupt",
+    "env -u PYTHONHOME PYTHONPATH=\"$PWD/src/robot1\" OPENBLAS_NUM_THREADS=1 .venv-mujoco/bin/python -m robot1.live --camera config/example_camera.json --allow-example --scene /tmp/robot1-followup/dataset/scene-mj1.json --out /tmp/robot1-followup/dataset/live-headless --count 1 --variants 1 --no-viewer"
+  ],
+  "not_executed": [
+    "0-object generation policy",
+    "duplicate-class generation policy",
+    "interactive desktop viewer",
+    "full 100-image QA",
+    "new export/training",
+    "large dataset generation",
+    "devices or robot motion"
+  ],
+  "temporary_artifacts": "/tmp/robot1-followup/dataset"
+}

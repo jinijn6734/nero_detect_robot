@@ -4,6 +4,27 @@
 
 ## 처음 사용하는 순서
 
+**clone한 뒤에는 필요한 라이브러리를 각자 설치한다.** 설치 파일을 Git에 함께 올리지 않는다. 다운로드 목록과 실행 순서는 [다운로드·설치 안내](output/docs/dependencies.md#clone-후-다운로드와-설치)에 있다. 기준 환경은 Ubuntu 22.04 x86-64이며, ROS는 Humble/Python 3.10, 학습은 `/usr/bin/python3`, MuJoCo는 별도 Python 3.12 환경을 사용한다.
+
+| 사용할 기능 | 준비할 항목 |
+| --- | --- |
+| 학습·ONNX export | [learning.txt](config/requirements/learning.txt)의 패키지 다운로드 → 사용자 Python 경로에 설치 |
+| MuJoCo 합성 수집 | [mujoco.txt](config/requirements/mujoco.txt), Python 3.12 → 기존 `prepare_mujoco.sh fetch` → `install` |
+| ROS 인식·인계·replay | ROS 2 Humble, `package.xml` 의존성, 외부 YOLO C++/ONNX Runtime 설치본 → 직접 colcon 빌드 |
+| 실물 카메라·NERO | 실제 장치에 맞는 RealSense·AgileX 드라이버와 보정. 설치 안내에서 별도로 확인 |
+
+`.gitignore`는 `.venv*`, `.runtime`, `.cache`, 설치 라이브러리, wheel/deb, 빌드 결과와 자격증명을 제외한다. **소스·원본 자료·데이터·가중치·보정·문서는 포함 대상**이다. 학습/수집/ROS 노드는 설치만으로 시작되지 않으며 사용자가 실행한다. 이미 준비된 다른 장비의 venv나 `install/`을 복사하지 말고 새 장비에서 다시 설치·빌드한다.
+
+업로드 전 프로젝트 루트에서 아래 읽기 명령으로 확인한다.
+
+```bash
+git status --short
+# 출력이 없으면 현재 추적 파일 중 ignore 대상이 없다.
+git ls-files -ci --exclude-standard
+```
+
+이미 추적 중인 파일에는 새 ignore 규칙이 자동 적용되지 않는다. 두 번째 명령에 라이브러리 경로가 나오면 **그 경로만** 추적 대상에서 해제하고 실제 파일은 보존한다. 데이터·모델을 함께 올릴 때의 LFS 설정은 라이브러리 제외와 별개다. 현재 데이터 전체를 올리려면 첫 `git add` 전에 [Git LFS 추적 설정](https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage)을 적용한다. LFS를 사용한 저장소를 받은 사람은 Git LFS 설치 후 clone한 저장소에서 `git lfs pull`로 실물 파일을 받는다.
+
 [구현·설정·실행 안내서 PDF](output/docs/robot1-implementation-guide.pdf) · [편집 가능한 Markdown](output/docs/robot1-implementation-guide.md)
 
 [프로젝트 전체 시행착오·작업 이력](시행착오.md)에는 요구사항 변경, 실패와 수정, 실행·검증 결과, 앞으로 진행할 작업을 누적 기록한다.
@@ -80,13 +101,13 @@ codex --profile astra-1m --model gpt-6-astra
 
 ROS는 가상환경 없이 **전역 `/usr/bin/python3` 3.10.12 + Ubuntu 22.04/Humble**로 실행한다. 학습은 기본 `/usr/bin/python3`에서 사용자 site의 학습 라이브러리를 사용하고, ROS는 `PYTHONNOUSERSITE=1`로 시스템 라이브러리를 사용한다. MuJoCo `.venv-mujoco`는 별도3.12 환경이다. venv/conda가 활성화돼 있다면 먼저 `deactivate`/`conda deactivate`로 종료한다.
 
-프로젝트 루트의 ROS 전용 터미널에서 아래 명령을 직접 실행한다. 두 번째 source는 `avsim-assignment`에 이미 설치된 공유 YOLO/ORT 패키지이며 다시 clone하거나 ROS용 venv를 만들지 않는다.
+프로젝트 루트의 ROS 전용 터미널에서 아래 명령을 직접 실행한다. 두 번째 source는 기본적으로 이웃 `avsim-assignment`의 공유 YOLO/ORT 설치본이다. 새 PC에서 위 설치 안내의 `robot1-deps`를 사용했다면 먼저 `export ROBOT1_YOLO_SETUP="$(dirname "$PWD")/robot1-deps/install/setup.bash"`로 지정한다. 기존 설치본을 재사용하며 ROS용 venv를 만들지 않는다.
 
 ```bash
 unset PYTHONHOME PYTHONPATH
 export PYTHONNOUSERSITE=1
 source /opt/ros/humble/setup.bash
-source /home/jelly/workspace/avsim-assignment/ros2_ws/install/setup.bash
+source "${ROBOT1_YOLO_SETUP:-../avsim-assignment/ros2_ws/install/setup.bash}"
 /usr/bin/colcon list
 PYTHONPATH="/usr/lib/python3/dist-packages:$PYTHONPATH" /usr/bin/colcon build
 source output/colcon/install/setup.bash
@@ -130,20 +151,13 @@ bash src/robot1/scripts/prepare_mujoco.sh live \
 
 카메라는 실제 활성 프로필과 측정점을 확보한 뒤 [보정 입력 형식](output/docs/camera.md#장착-높이와-외부보정)에 맞춰 기존 `robot1-mount`를 사용한다. 평면 피팅의 작은 pixel RMS와 독립 검증을 구분하고, 두 높이의 방향 오차가 상쇄돼 합격하지 않도록 각각 확인한다. 이 결과가 NERO/Panda base·TCP 보정을 대신하지 않는다.
 
-## 전역 학습 패키지 다운로드와 native 이전
+## 학습 패키지 다운로드와 native 이전
 
-현재는 WSL 임시 개발 환경이다. native Ubuntu/Git 이전의 공유 의존성, 별도 전달할 데이터·가중치, 경로 재설정과 재빌드 순서는 [시행착오의 최신 이전 기록](시행착오.md)에 정리했다. robot 폴더만 Git으로 옮겨도 OS·ROS·공유 AVSim 설치·학습 환경이 자동 생성되지는 않는다.
+새 PC의 다운로드·설치는 [다운로드·설치 안내](output/docs/dependencies.md#clone-후-다운로드와-설치)를 따른다. [learning.txt](config/requirements/learning.txt)의 wheel을 먼저 받고 `/usr/bin/python3 -m pip install --user`로 사용자 경로에 설치한다. ROS는 `PYTHONNOUSERSITE=1`로 학습 패키지와 분리한다. MuJoCo만 별도 Python 3.12 환경을 사용한다.
 
-현재 `/usr/bin/python3`는 사용자 site(`~/.local`)의 NumPy2.2.6·Ultralytics8.4.226·torch2.14.1을 읽는다. `/usr/lib`의 ROS용 NumPy1.21.5와 설치 위치가 다르며, ROS의 사용자 site 차단을 해제해 섞지 않는다. [learning.txt](config/requirements/learning.txt)는 **전역 설치용 후보**다. 현재 wheel63개(약3.26GB)를 확보하고 로컬 오프라인 의존성 해결을 확인했다. 전역 설치 후 ROS 호환성은 아직 미검증이다. 일반 WSL Ubuntu 터미널에서 아래 명령으로 필요한 wheel을 먼저 받는다. 이 단계는 전역 설치를 바꾸지 않는다.
+현재 개발 환경은 WSL이며 native Ubuntu에서의 신규 설치·빌드는 별도로 확인해야 한다. `robot`을 clone해도 OS·ROS·공유 YOLO/AVSim 환경은 자동 설치되지 않는다. 기존 PC에서 관측한 라이브러리 버전과 실패·해결 기록은 [시행착오](시행착오.md)에 보존한다. 다운로드 캐시를 Git에 포함하거나 기존 venv를 복사하지 않는다.
 
-```bash
-mkdir -p .cache/downloads/learning-cp310
-/usr/bin/python3 -m pip download --index-url https://pypi.org/simple \
-  --only-binary=:all: --dest .cache/downloads/learning-cp310 \
-  -r config/requirements/learning.txt
-```
-
-Codex 세션의 직접 PyPI 요청은 DNS 실패였다. 사용자 안내 후 목적지에 생긴 wheel63개는 오프라인으로 확인했으며, 같은 파일을 다시 받을 필요는 없다. 이 세션은 전역 경로가 읽기 전용이지만, 이후 외부 설치로 /usr/local의 NumPy1.26.4/Ultralytics8.4.208/torch2.14.1도 관측됐다. 기본Python은 우선순위가 높은 사용자 site의8.4.226을 선택한다. 파일 전송 확인은 캐시의 SHA256SUMS를 사용한다. 현재 train.sh의 기본은 `/usr/bin/python3`이며 AVSim venv를 자동 선택하지 않는다. `LEARN_PY`는 사용자가 다른 interpreter를 명시할 때만 사용한다. 학습 자식 프로세스에서만 ROS의 Python 경로와 PYTHONNOUSERSITE를 해제한다.
+`train.sh`의 기본 Python은 `/usr/bin/python3`이며 `LEARN_PY`는 다른 interpreter를 명시할 때만 사용한다. 실제 데이터·초기 가중치가 준비됐는지 먼저 `--dry-run`으로 확인하고 학습은 사용자가 시작한다.
 
 ## 학습 코드는 여기서 수정
 

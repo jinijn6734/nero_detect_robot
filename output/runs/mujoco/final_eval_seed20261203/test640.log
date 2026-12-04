@@ -1,0 +1,24 @@
+/home/jelly/workspace/avsim-assignment/.venv-yolo/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+Ultralytics 8.4.208 🚀 Python-3.10.12 torch-2.14.1+cu130 CPU (AMD Ryzen 5 5600 6-Core Processor)
+YOLO11n-seg summary (fused): 113 layers, 2,837,103 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 2172.3±1193.3 MB/s, size: 209.0 KB)
+[K[34m[1mval: [0mScanning /home/jelly/workspace/robot/runs/mujoco/eval_seed20261203/yolo/segment/labels/test... 8 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 8/8 285.4it/s 0.0s
+[34m[1mval: [0mNew cache created: /home/jelly/workspace/robot/runs/mujoco/eval_seed20261203/yolo/segment/labels/test.cache
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 12% ━─────────── 1/8 2.5it/s 0.1s<2.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 37% ━━━━──────── 3/8 5.4it/s 0.3s<0.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 62% ━━━━━━━───── 5/8 7.5it/s 0.4s<0.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 87% ━━━━━━━━━━── 7/8 9.0it/s 0.6s<0.1s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 8/8 11.5it/s 0.7s
+                   all          8         43      0.145        0.4      0.161     0.0701      0.144      0.404      0.166     0.0774
+                    B1          1          1          0          0     0.0109    0.00219          0          0          0          0
+                    B2          4          4      0.111        0.5      0.354      0.107      0.108        0.5      0.354      0.139
+                    B3          3          3     0.0712      0.667      0.101      0.037     0.0711      0.667      0.101     0.0415
+                    B4          3          3       0.13          1      0.228     0.0618      0.129          1      0.228     0.0865
+                    B5          2          2          0          0     0.0559     0.0235          0          0     0.0559     0.0145
+                    B6          3          3     0.0569      0.667      0.283      0.176     0.0561      0.667      0.283      0.135
+                    C1          6          6      0.164        0.5      0.274     0.0926      0.161        0.5      0.307       0.15
+                    C2          4          4          1          0      0.146     0.0828          1          0      0.147     0.0909
+                    C3          3          3     0.0976      0.667      0.195      0.115     0.0968      0.667      0.195       0.12
+                    C4          2          2     0.0809      0.798     0.0995     0.0697      0.086      0.852     0.0995     0.0517
+                    H1          4          4          0          0      0.102      0.039          0          0      0.135     0.0531
+                    H2          3          3          0          0     0.0479     0.0247          0          0     0.0479     0.0255
+                    H3          5          5      0.169        0.4      0.201     0.0807      0.166        0.4      0.206     0.0985
+Speed: 0.8ms preprocess, 52.8ms inference, 0.0ms loss, 14.6ms postprocess per image
+runs/mujoco/final_eval_seed20261203/test640.json

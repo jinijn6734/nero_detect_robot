@@ -1,0 +1,9 @@
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-04 00:38:39.715 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+[37;1m2026-12-04 00:38:39.715 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-04 00:38:39.715 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796312319.957975399] [nero_handoff]: NERO preflight active; motion/gripper/TCP integration NOT_READY; boot=e6a94677697d46c0a2ea56eade123d26
+{"passed": true, "cases": [{"case": "actual_in_process_action", "missing_main": "main_snapshot_missing_or_expired", "same_task_same_object": true, "conflict_code": 14}, {"case": "injected_future_reserve_and_capture", "requests": ["reserve", "capture"], "status_callbacks_during_wait": 3, "result": "physical_driver_tool_tcp_path_not_ready", "real_main_service": false}, {"case": "pending_response_cancel", "cancel_observed": true, "state_query_unblocked": true, "pending_removed": true}], "scope": "actual same-process action client/server plus injected generated response Futures; no main server, no physical commands, no multi-PC DDS"}

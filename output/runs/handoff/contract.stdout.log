@@ -1,0 +1,1 @@
+{"schema": "robot1-offline-handoff-check-v1", "timestamp_utc": "2026-12-01T15:43:20.367817+00:00", "tests": 17, "failures": 0, "errors": 0, "passed": true, "scope": "generated ROS 2 Humble CDR + in-process state logic; no DDS server, actuators or measured poses", "observations": "artificial unit-test fixtures only; no physical performance validation", "failed_checks": []}

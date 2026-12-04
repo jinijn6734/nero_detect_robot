@@ -1,0 +1,125 @@
+checked_at_kst: '2026-12-04T01:56:43.892373+09:00'
+syntax_files: 5
+inline_checks:
+- prediction_B_C_H_accept
+- prediction_legacy_missing_name_and_id_mismatch_reject
+- manifest_and_explicit_legacy_plane_contracts
+- durable_new_shape_idempotency_and_preserved_legacy_terminal_no_replay
+not_executed:
+- model_training
+- learned_3_class_replay
+- hardware_motion
+- full_colcon_build
+
+actual_legacy_13class_ONNX_rejected: Expected a B/C/H three-class segmentation ONNX; legacy 13-asset checkpoints require retraining
+cpp_syntax_command: /usr/bin/c++ -std=c++17 -fsyntax-only -DCV_BRIDGE_H -DDEFAULT_RMW_IMPLEMENTATION=rmw_fastrtps_cpp -DFASTCDR_DYN_LINK -DMESSAGE_FILTERS_OLD_API -DRCUTILS_ENABLE_FAULT_INJECTION -I/usr/include/opencv4 -I/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_ros/include -I/opt/ros/humble/include/rclcpp_lifecycle -isystem /home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_msgs/include/yolo_msgs -isystem /opt/ros/humble/include/rclcpp -isystem /opt/ros/humble/include/rosbag2_cpp -isystem /opt/ros/humble/include/sensor_msgs -isystem /opt/ros/humble/include/tf2_msgs -isystem /opt/ros/humble/include/pluginlib -isystem /opt/ros/humble/include/visualization_msgs -isystem /opt/ros/humble/include/message_filters -isystem /opt/ros/humble/include/tf2_ros -isystem /opt/ros/humble/include/geometry_msgs -isystem /opt/ros/humble/include/ament_index_cpp -isystem /opt/ros/humble/include/libstatistics_collector -isystem /opt/ros/humble/include/builtin_interfaces -isystem /opt/ros/humble/include/rosidl_runtime_c -isystem /opt/ros/humble/include/rcutils -isystem /opt/ros/humble/include/rosidl_typesupport_interface -isystem /opt/ros/humble/include/fastcdr -isystem /opt/ros/humble/include/rosidl_runtime_cpp -isystem /opt/ros/humble/include/rosidl_typesupport_fastrtps_cpp -isystem /opt/ros/humble/include/rmw -isystem /opt/ros/humble/include/rosidl_typesupport_fastrtps_c -isystem /opt/ros/humble/include/rosidl_typesupport_introspection_c -isystem /opt/ros/humble/include/rosidl_typesupport_introspection_cpp -isystem /opt/ros/humble/include/rcl -isystem /opt/ros/humble/include/rcl_interfaces -isystem /opt/ros/humble/include/rcl_logging_interface -isystem /opt/ros/humble/include/rcl_yaml_param_parser -isystem /opt/ros/humble/include/libyaml_vendor -isystem /opt/ros/humble/include/tracetools -isystem /opt/ros/humble/include/rcpputils -isystem /opt/ros/humble/include/statistics_msgs -isystem /opt/ros/humble/include/rosgraph_msgs -isystem /opt/ros/humble/include/rosidl_typesupport_cpp -isystem /opt/ros/humble/include/rosidl_typesupport_c -isystem /opt/ros/humble/include/class_loader -isystem /opt/ros/humble/include/rosbag2_storage -isystem /opt/ros/humble/include/std_msgs -isystem /opt/ros/humble/include/action_msgs -isystem /opt/ros/humble/include/unique_identifier_msgs -isystem /opt/ros/humble/include/rcl_lifecycle -isystem /opt/ros/humble/include/lifecycle_msgs -isystem /opt/ros/humble/include/rclcpp_action -isystem /opt/ros/humble/include/rcl_action -isystem /opt/ros/humble/include/tf2 -I/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_onnxruntime_vendor/include src/pbl_replay/src/check_replay.cpp
+
+cpp_syntax_exit: 0
+INLINE CONSUMER CHECK: handcrafted GT polygons with explicit 3-shape labels; not learned predictions or C++ inference
+bag_file_sha256:
+  replay_smoke_0.db3: 32b6c9978a11e0347413dfbf10c20f0a37f0d8e94af4a4aafa3d02ca1419a0ac
+calibration: replay_CameraInfo_and_timestamped_TF
+camera_source: example
+class_names:
+- B
+- C
+- H
+class_schema: robot1-shape-v1
+counts:
+  empty_frames_with_predictions: 0
+  empty_ground_truth_frames: 0
+  frames: 3
+  ground_truth_instances: 12
+  matched_same_class_mask_iou50: 12
+  matched_valid_centers: 12
+  missed_ground_truth_instances: 0
+  nonempty_frames_without_predictions: 0
+  predicted_valid_centers: 12
+  predictions: 12
+  predictions_on_empty_frames: 0
+  unmatched_predictions: 0
+coverage_by_asset:
+  B1:
+    ground_truth_instances: 2
+    matched_same_class_mask_iou50: 2
+    matched_valid_centers: 2
+  B2:
+    ground_truth_instances: 0
+    matched_same_class_mask_iou50: 0
+    matched_valid_centers: 0
+  B3:
+    ground_truth_instances: 1
+    matched_same_class_mask_iou50: 1
+    matched_valid_centers: 1
+  B4:
+    ground_truth_instances: 2
+    matched_same_class_mask_iou50: 2
+    matched_valid_centers: 2
+  B5:
+    ground_truth_instances: 1
+    matched_same_class_mask_iou50: 1
+    matched_valid_centers: 1
+  B6:
+    ground_truth_instances: 2
+    matched_same_class_mask_iou50: 2
+    matched_valid_centers: 2
+  C1:
+    ground_truth_instances: 1
+    matched_same_class_mask_iou50: 1
+    matched_valid_centers: 1
+  C2:
+    ground_truth_instances: 0
+    matched_same_class_mask_iou50: 0
+    matched_valid_centers: 0
+  C3:
+    ground_truth_instances: 1
+    matched_same_class_mask_iou50: 1
+    matched_valid_centers: 1
+  C4:
+    ground_truth_instances: 0
+    matched_same_class_mask_iou50: 0
+    matched_valid_centers: 0
+  H1:
+    ground_truth_instances: 0
+    matched_same_class_mask_iou50: 0
+    matched_valid_centers: 0
+  H2:
+    ground_truth_instances: 2
+    matched_same_class_mask_iou50: 2
+    matched_valid_centers: 2
+  H3:
+    ground_truth_instances: 0
+    matched_same_class_mask_iou50: 0
+    matched_valid_centers: 0
+depth: replay_bag_32FC1_axial_m_ideal_synthetic
+detection_coverage_fraction: 1.0
+dimensions_source: rgbd_shape_fit_verified_support_plane
+empty_frame_false_positive_fraction: null
+ground_truth_asset_role: coverage_and_postfit_matching_only
+ids: predicted_3_shape_classes_B_C_H
+manifest_sha256: 19c6b85ee319dd01d964020855cf471c355baa67466142616b86bcfd80bbc12d
+masks: predicted_C++_yolo_ros_DetectionArray_polygons
+matched_center_error_mm:
+  count: 12
+  maximum: 0.784607646687457
+  mean: 0.22392385240933507
+  median: 0.17003264790795872
+  p95: 0.5260130087339447
+matched_mask_iou:
+  count: 12
+  maximum: 1.0
+  mean: 1.0
+  median: 1.0
+  p95: 1.0
+matching: one_to_one_same_class_polygon_mask_IoU>=0.5; applied_after_center_fitting
+physical_validation: false
+receipts_sha256: 9a943d6985ecc5d1a5c0e7e21a26b017ee54b7f9f7065821a6366a1b6e192beb
+rejected_all_predictions: {}
+rejected_matched_predictions: {}
+replay_sample_receipt_sha256: fa13498bde299530b612b7a216395c2c24bf0afd29f9f47183cafb70a709892e
+schema: robot1-center-score-v2
+support_plane_source: legacy_robot1_synthetic_work_surface
+support_plane_z_m: 0.0
+valid_center_coverage_fraction: 1.0
+legacy_receipt_rejected: Prediction requires explicit 0:B, 1:C, 2:H names; legacy 13-asset predictions must be regenerated
+legacy_status_HOLD_no_current_geometry_or_clear: passed; historical_task_unchanged

@@ -1,0 +1,8 @@
+{
+  "requested_threads": 4,
+  "before_select_device": 4,
+  "ultralytics_NUM_THREADS": 8,
+  "after_select_device": 8,
+  "python_ort_intra_op_threads": 4,
+  "ros_vendor_ort_threads": 4
+}

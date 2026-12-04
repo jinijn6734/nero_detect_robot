@@ -1,0 +1,2 @@
+[INFO] [1796142668.843305218] [rosbag2_storage]: Opened database 'runs/mujoco/final_eval_seed20261203/tmpew5_l3j8/replay_test8/replay_test8_0.db3' for READ_WRITE.
+{"manifest_sha256": "05b30060243a0aa35ecbecf057f9554d838eb7b4ff23832b2caa05f68bd62d9e", "split": "test", "sample_ids": [2, 5, 12, 52, 83, 86, 94, 99], "fps": 2.0, "messages": 32}

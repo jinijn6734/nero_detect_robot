@@ -1,0 +1,48 @@
+status: dry_run
+data: /home/jelly/workspace/robot/output/datasets/prepared/live_bw-7f287adb009d587a9d0a/segment/data.yaml
+model: /home/jelly/workspace/robot/output/runs/mujoco/train_16e640/weights/best.pt
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+initialization_only: true
+handling_label_training: false
+center_estimation: RGB-D shape fitting with verified support plane
+counts:
+  train:
+    images: 2951
+    instances: 15035
+  val:
+    images: 370
+    instances: 1880
+options:
+  task: segment
+  mode: train
+  model: /home/jelly/workspace/robot/output/runs/mujoco/train_16e640/weights/best.pt
+  data: /home/jelly/workspace/robot/output/datasets/prepared/live_bw-7f287adb009d587a9d0a/segment/data.yaml
+  project: /home/jelly/workspace/robot/output/runs/mujoco
+  name: train
+  epochs: 100
+  imgsz: 640
+  mask_ratio: 2
+  batch: 8
+  device: null
+  workers: 0
+  seed: 20261203
+  pretrained: true
+  resume: false
+  exist_ok: false
+  amp: false
+  cache: false
+  rect: false
+  plots: true
+  mosaic: 0.0
+  fliplr: 0.0
+  translate: 0.0
+  scale: 0.0
+  single_cls: false
+  classes: null
+  save: true
+  save_json: false
+  val: true

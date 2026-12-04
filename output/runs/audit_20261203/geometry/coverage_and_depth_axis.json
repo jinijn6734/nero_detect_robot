@@ -1,0 +1,176 @@
+{
+  "sample_range": [
+    0,
+    1999
+  ],
+  "physical_scenes_checked": 200,
+  "duplicate_class_scenes": 0,
+  "pairwise_footprint_gap_mm_percentile_0_5_50_95_100": [
+    4.840464568263541,
+    22.012404377545774,
+    119.78503805940834,
+    277.6083245967894,
+    387.3270059614188
+  ],
+  "scene_minimum_gap_mm_percentile_0_5_50_95_100": [
+    4.840464568263541,
+    8.051658537893633,
+    24.30532371364794,
+    64.84029864904643,
+    124.8412838542878
+  ],
+  "objects_checked": 1021,
+  "object_short_bbox_side_at_640_px_percentiles_0_5_50_95_100": [
+    17.5,
+    24.0,
+    34.0,
+    47.0,
+    56.0
+  ],
+  "depth_axis_sensitivity_hypothetical": [
+    {
+      "hypothetical_rotation_y_deg": 0,
+      "hypothetical_tz_mm": 1,
+      "depth_point_m": [
+        -0.2,
+        0.0,
+        1.0
+      ],
+      "true_color_z_m": 1.001,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 1.0197647374958452
+    },
+    {
+      "hypothetical_rotation_y_deg": 0,
+      "hypothetical_tz_mm": 1,
+      "depth_point_m": [
+        0,
+        0,
+        1
+      ],
+      "true_color_z_m": 1.001,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 0.9999999999998899
+    },
+    {
+      "hypothetical_rotation_y_deg": 0,
+      "hypothetical_tz_mm": 1,
+      "depth_point_m": [
+        0.2,
+        0.0,
+        1.0
+      ],
+      "true_color_z_m": 1.001,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 1.0197647374958452
+    },
+    {
+      "hypothetical_rotation_y_deg": 0.1,
+      "hypothetical_tz_mm": 0,
+      "depth_point_m": [
+        -0.2,
+        0.0,
+        1.0
+      ],
+      "true_color_z_m": 1.0003475425864674,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 0.3543021509544329
+    },
+    {
+      "hypothetical_rotation_y_deg": 0.1,
+      "hypothetical_tz_mm": 0,
+      "depth_point_m": [
+        0,
+        0,
+        1
+      ],
+      "true_color_z_m": 0.9999984769132877,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 0.0015230890321039422
+    },
+    {
+      "hypothetical_rotation_y_deg": 0.1,
+      "hypothetical_tz_mm": 0,
+      "depth_point_m": [
+        0.2,
+        0.0,
+        1.0
+      ],
+      "true_color_z_m": 0.999649411240108,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 0.35765717617300624
+    },
+    {
+      "hypothetical_rotation_y_deg": 1,
+      "hypothetical_tz_mm": 0,
+      "depth_point_m": [
+        -0.2,
+        0.0,
+        1.0
+      ],
+      "true_color_z_m": 1.003338176443848,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 3.392959069359112
+    },
+    {
+      "hypothetical_rotation_y_deg": 1,
+      "hypothetical_tz_mm": 0,
+      "depth_point_m": [
+        0,
+        0,
+        1
+      ],
+      "true_color_z_m": 0.9998476951563913,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 0.15232804390763505
+    },
+    {
+      "hypothetical_rotation_y_deg": 1,
+      "hypothetical_tz_mm": 0,
+      "depth_point_m": [
+        0.2,
+        0.0,
+        1.0
+      ],
+      "true_color_z_m": 0.9963572138689346,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 3.728509676568865
+    },
+    {
+      "hypothetical_rotation_y_deg": 1,
+      "hypothetical_tz_mm": 2,
+      "depth_point_m": [
+        -0.2,
+        0.0,
+        1.0
+      ],
+      "true_color_z_m": 1.005338176443848,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 5.42543554607929
+    },
+    {
+      "hypothetical_rotation_y_deg": 1,
+      "hypothetical_tz_mm": 2,
+      "depth_point_m": [
+        0,
+        0,
+        1
+      ],
+      "true_color_z_m": 1.0018476951563913,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 1.847975489640192
+    },
+    {
+      "hypothetical_rotation_y_deg": 1,
+      "hypothetical_tz_mm": 2,
+      "depth_point_m": [
+        0.2,
+        0.0,
+        1.0
+      ],
+      "true_color_z_m": 0.9983572138689346,
+      "aligned_native_z_m": 1.0,
+      "reconstructed_center_error_mm": 1.6812918894078495
+    }
+  ]
+}

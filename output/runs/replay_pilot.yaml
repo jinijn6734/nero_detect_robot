@@ -1,0 +1,38 @@
+/yolo/yolo_node:
+  ros__parameters:
+    plugins:
+    - detection
+    - debug
+    cameras:
+    - cam0
+    cam0:
+      rgb:
+        topic: /pbl/source_camera/color/image_rect
+        reliability: 2
+      depth:
+        topic: /pbl/source_camera/aligned_depth_to_color/image_raw
+        info_topic: /pbl/source_camera/color/camera_info
+        reliability: 2
+    detection:
+      plugin: yolo_ros/DetectionPlugin
+      cameras:
+      - cam0
+      model:
+        type: segment
+        path: /home/jelly/workspace/robot/output/runs/train_pilot/weights/best.onnx
+        repo: ''
+        filename: ''
+      inference:
+        threshold: 0.25
+        iou: 0.45
+      provider: cpu
+      device: cpu
+      cpu:
+        n_threads: 4
+      input:
+        width: 640
+        height: 640
+    debug:
+      plugin: yolo_ros/DebugPlugin
+      cameras:
+      - cam0

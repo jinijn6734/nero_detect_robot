@@ -1,0 +1,217 @@
+{
+  "stl_unit_assumption": "mm",
+  "profile": "source_stl",
+  "physical_status": "unverified",
+  "dimension_order": {
+    "B": [
+      "length",
+      "width",
+      "height"
+    ],
+    "C": [
+      "diameter",
+      "height"
+    ],
+    "H": [
+      "across_flats",
+      "height"
+    ]
+  },
+  "items": [
+    {
+      "geometry_id": "B1",
+      "source_stl_mm": [
+        70.0,
+        45.0,
+        40.0
+      ],
+      "assignment_spec_mm": [
+        70,
+        45,
+        40
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": true
+    },
+    {
+      "geometry_id": "B2",
+      "source_stl_mm": [
+        80.0,
+        42.0,
+        45.0
+      ],
+      "assignment_spec_mm": [
+        110,
+        65,
+        45
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": false
+    },
+    {
+      "geometry_id": "B3",
+      "source_stl_mm": [
+        72.0,
+        58.0,
+        55.0
+      ],
+      "assignment_spec_mm": [
+        130,
+        90,
+        55
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": false
+    },
+    {
+      "geometry_id": "B4",
+      "source_stl_mm": [
+        66.0,
+        66.0,
+        70.0
+      ],
+      "assignment_spec_mm": [
+        160,
+        95,
+        70
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": false
+    },
+    {
+      "geometry_id": "B5",
+      "source_stl_mm": [
+        76.0,
+        56.0,
+        45.0
+      ],
+      "assignment_spec_mm": [
+        210,
+        100,
+        45
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": false
+    },
+    {
+      "geometry_id": "B6",
+      "source_stl_mm": [
+        60.0,
+        60.0,
+        110.0
+      ],
+      "assignment_spec_mm": [
+        85,
+        85,
+        110
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": false
+    },
+    {
+      "geometry_id": "C1",
+      "source_stl_mm": [
+        50.0,
+        80.0
+      ],
+      "assignment_spec_mm": [
+        50,
+        80
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": true
+    },
+    {
+      "geometry_id": "C2",
+      "source_stl_mm": [
+        64.0,
+        60.0
+      ],
+      "assignment_spec_mm": [
+        75,
+        60
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": false
+    },
+    {
+      "geometry_id": "C3",
+      "source_stl_mm": [
+        72.0,
+        110.0
+      ],
+      "assignment_spec_mm": [
+        90,
+        110
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": false
+    },
+    {
+      "geometry_id": "C4",
+      "source_stl_mm": [
+        80.0,
+        45.0
+      ],
+      "assignment_spec_mm": [
+        100,
+        45
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": false
+    },
+    {
+      "geometry_id": "H1",
+      "source_stl_mm": [
+        52.0,
+        70.0
+      ],
+      "assignment_spec_mm": [
+        60,
+        70
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": false
+    },
+    {
+      "geometry_id": "H2",
+      "source_stl_mm": [
+        62.0,
+        50.0
+      ],
+      "assignment_spec_mm": [
+        85,
+        50
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": false
+    },
+    {
+      "geometry_id": "H3",
+      "source_stl_mm": [
+        69.0,
+        90.0
+      ],
+      "assignment_spec_mm": [
+        100,
+        90
+      ],
+      "measured_mm": null,
+      "agrees_with_assignment": false
+    }
+  ],
+  "worktable_extent_mm": [
+    500.0,
+    1200.0,
+    720.0
+  ],
+  "work_surface_extent_mm": [
+    500.0,
+    350.0
+  ],
+  "work_surface_origin_source_mm": [
+    254.600005,
+    245.30436,
+    724.51398
+  ]
+}

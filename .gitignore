@@ -1,0 +1,58 @@
+# Install dependencies from config/requirements and output/docs/dependencies.md.
+# Keep source, reference assets, datasets, weights and calibration eligible.
+
+# Python environments and downloaded/installed libraries.
+.venv*/
+venv/
+env/
+.runtime/
+.cache/
+site-packages/
+dist-packages/
+node_modules/
+/vendor/
+/third_party/
+*.whl
+*.deb
+*.rpm
+
+# Python/C/C++ build outputs.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.so
+*.so.*
+*.a
+*.o
+*.obj
+*.dll
+*.dylib
+/build/
+/install/
+/log/
+/dist/
+/output/colcon/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Machine-local training caches and process locks, not training data.
+/output/runs/mujoco/learning_settings/
+/output/runs/mujoco/learning_mpl/
+/output/datasets/**/*.cache
+.writer.lock
+.prepare.lock
+.training.lock
+/output/runs/handoff/*.lock
+
+# Credentials and local editor/OS files.
+.env
+.env.*
+!.env.example
+!.env.template
+.aws/
+.ssh/
+/.vscode/
+*:Zone.Identifier
+.DS_Store

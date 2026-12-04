@@ -1,0 +1,6 @@
+Starting >>> pbl_replay
+Starting >>> robot1
+Finished <<< robot1 [3.86s]
+Finished <<< pbl_replay [5.07s]
+
+Summary: 2 packages finished [5.34s]

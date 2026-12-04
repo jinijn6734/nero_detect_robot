@@ -1,0 +1,90 @@
+{
+  "runtime": {
+    "numpy": "1.21.5",
+    "opencv": "4.5.4"
+  },
+  "byte_identical_cpu_samples": 9,
+  "byte_identical_mujoco_xml": 9,
+  "boundary_sets": {
+    "empty": {
+      "scoped_qa_images": 4,
+      "committed_after_resume": 5,
+      "instances": 0,
+      "object_counts": {
+        "0": 4
+      },
+      "empty_scenes": 2,
+      "repeated_class_scenes": 0,
+      "resumed": true,
+      "exported": true
+    },
+    "one": {
+      "scoped_qa_images": 2,
+      "committed_after_resume": 3,
+      "instances": 2,
+      "object_counts": {
+        "1": 2
+      },
+      "empty_scenes": 0,
+      "repeated_class_scenes": 0,
+      "resumed": true,
+      "exported": true
+    },
+    "two": {
+      "scoped_qa_images": 2,
+      "committed_after_resume": 3,
+      "instances": 4,
+      "object_counts": {
+        "2": 2
+      },
+      "empty_scenes": 0,
+      "repeated_class_scenes": 0,
+      "resumed": true,
+      "exported": true
+    },
+    "three": {
+      "scoped_qa_images": 2,
+      "committed_after_resume": 3,
+      "instances": 6,
+      "object_counts": {
+        "3": 2
+      },
+      "empty_scenes": 0,
+      "repeated_class_scenes": 0,
+      "resumed": true,
+      "exported": true
+    },
+    "repeated": {
+      "scoped_qa_images": 4,
+      "committed_after_resume": 5,
+      "instances": 24,
+      "object_counts": {
+        "6": 4
+      },
+      "empty_scenes": 0,
+      "repeated_class_scenes": 1,
+      "resumed": true,
+      "exported": true
+    },
+    "mixed": {
+      "scoped_qa_images": 16,
+      "committed_after_resume": 17,
+      "instances": 23,
+      "object_counts": {
+        "0": 4,
+        "1": 5,
+        "2": 3,
+        "3": 4
+      },
+      "empty_scenes": 4,
+      "repeated_class_scenes": 1,
+      "resumed": true,
+      "exported": true
+    }
+  },
+  "empty_labels_zero_bytes": true,
+  "observed_duplicate_sample_id": 13,
+  "policy_and_instance_rejections": true,
+  "mixed_dataset_for_scoring": "/tmp/robot1-user-part-dvmh5c1l/cpu-mixed",
+  "mixed_current_images": 17
+}

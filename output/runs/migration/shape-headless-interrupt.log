@@ -1,0 +1,12 @@
+committed [0, 1)
+committed [1, 2)
+generation interrupted; committed shards are retained
+counts:
+  train:
+    images: 1
+    instances: 6
+  val:
+    images: 1
+    instances: 5
+data: /tmp/robot1-train-paths-bglw0i6g/headless_interrupt/project/output/datasets/prepared/collection-8f6cc9f86167d3604c26/segment/data.yaml
+promoted: true

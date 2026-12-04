@@ -1,0 +1,54 @@
+{
+  "ros_runtime": {
+    "command": [
+      "/usr/bin/python3",
+      "-c",
+      "import sys,sysconfig; from rclpy.impl.implementation_singleton import rclpy_implementation; from rclpy.serialization import serialize_message,deserialize_message; from sensor_msgs.msg import Image; b=Image(width=1280,height=720,encoding='rgb8'); assert deserialize_message(serialize_message(b),Image)==b; print(sys.version.split()[0],sysconfig.get_config_var('SOABI'),rclpy_implementation.__file__,'CDR round-trip OK')"
+    ],
+    "exit": 0,
+    "output": "3.10.12 cpython-310-x86_64-linux-gnu /opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/_rclpy_pybind11.cpython-310-x86_64-linux-gnu.so CDR round-trip OK",
+    "error": ""
+  },
+  "wrong_interpreter": {
+    "command": [
+      "/home/jelly/workspace/robot/.venv-mujoco/bin/python",
+      "-c",
+      "from rclpy.impl.implementation_singleton import rclpy_implementation"
+    ],
+    "exit": 1,
+    "output": "",
+    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py\", line 49, in <module>\n    from rclpy.signals import install_signal_handlers\n  File \"/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/signals.py\", line 15, in <module>\n    from rclpy.exceptions import InvalidHandle\n  File \"/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/exceptions.py\", line 15, in <module>\n    from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy\n  File \"/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/impl/implementation_singleton.py\", line 32, in <module>\n    rclpy_implementation = import_c_library('._rclpy_pybind11', package)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/ros/humble/lib/python3.10/site-packages/rpyutils/import_c_library.py\", line 39, in import_c_library\n    return importlib.import_module(name, package=package)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jelly/workspace/robot/.runtime/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'rclpy._rclpy_pybind11'\nThe C extension '/opt/ros/humble/lib/python3.10/site-packages/_rclpy_pybind11.cpython-312-x86_64-linux-gnu.so' isn't present on the system. Please refer to 'https://docs.ros.org/en/humble/Guides/Installation-Troubleshooting.html#import-failing-without-library-present-on-the-system' for possible solutions"
+  },
+  "sourced_pip": {
+    "command": [
+      "/home/jelly/workspace/robot/.venv-mujoco/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit": 1,
+    "output": "team-07 0.1.0 requires setuptools, which is not installed.\nav-sim-bringup 0.1.0 requires setuptools, which is not installed.\nros-tcp-endpoint 0.0.1 requires setuptools, which is not installed.\nrqt-reconfigure 1.1.4 requires setuptools, which is not installed.\nament-lint 0.12.15 requires setuptools, which is not installed.\nexamples-rclpy-minimal-action-client 0.15.5 requires setuptools, which is not installed.\nsros2 0.10.9 requires setuptools, which is not installed.\nament-copyright 0.12.15 requires setuptools, which is not installed.\nlaunch 1.0.16 requires setuptools, which is not installed.\nexamples-rclpy-minimal-publisher 0.15.5 requires setuptools, which is not installed.\ntf2-ros-py 0.25.24 requires setuptools, which is not installed.\nlaunch-testing 1.0.16 requires setuptools, which is not installed.\nlaunch-yaml 1.0.16 requires setuptools, which is not installed.\nrqt-gui 1.1.10 requires setuptools, which is not installed.\nsensor-msgs-py 4.9.2 requires setuptools, which is not installed.\ntf2-tools 0.25.24 requires setuptools, which is not installed.\nrqt-console 2.0.3 requires setuptools, which is not installed.\nexamples-rclpy-minimal-action-server 0.15.5 requires setuptools, which is not installed.\nament-index-python 1.4.1 requires setuptools, which is not installed.\nrqt-msg 1.2.1 requires setuptools, which is not installed.\njoint-state-publisher-gui 2.4.0 requires setuptools, which is not installed.\nrqt-plot 1.1.5 requires setuptools, which is not installed.\nexamples-rclpy-minimal-service 0.15.5 requires setuptools, which is not installed.\nteleop-twist-keyboard 2.4.1 requires setuptools, which is not installed.\ntopic-monitor 0.20.10 requires setuptools, which is not installed.\nrqt-action 2.0.1 requires setuptools, which is not installed.\nros2-controllers-test-nodes 2.54.1 requires setuptools, which is not installed.\nlaunch-param-builder 0.1.1 requires setuptools, which is not installed.\nament-lint-cmake 0.12.15 requires setuptools, which is not installed.\ndemo-nodes-py 0.20.10 requires setuptools, which is not installed.\naction-tutorials-py 0.20.10 requires setuptools, which is not installed.\nmoveit-configs-utils 2.5.10 requires setuptools, which is not installed.\ndomain-coordinator 0.10.1 requires setuptools, which is not installed.\nament-pep257 0.12.15 requires setuptools, which is not installed.\nrqt-graph 1.3.2 requires setuptools, which is not installed.\nquality-of-service-demo-py 0.20.10 requires setuptools, which is not installed.\nament-cppcheck 0.12.15 requires setuptools, which is not installed.\nlaunch-xml 1.0.16 requires setuptools, which is not installed.\ngenerate-parameter-library-py 0.7.7 requires jinja2, which is not installed.\ngenerate-parameter-library-py 0.7.7 requires setuptools, which is not installed.\ngenerate-parameter-library-py 0.7.7 requires typeguard, which is not installed.\nament-flake8 0.12.15 requires setuptools, which is not installed.\nrqt-topic 1.5.1 requires setuptools, which is not installed.\nrqt-gui-py 1.1.10 requires setuptools, which is not installed.\nrqt-py-console 1.0.2 requires setuptools, which is not installed.\nrqt-bag 1.1.6 requires setuptools, which is not installed.\nament-cpplint 0.12.15 requires setuptools, which is not installed.\nrqt-publisher 1.5.0 requires setuptools, which is not installed.\nrqt-service-caller 1.0.5 requires setuptools, which is not installed.\nexamples-rclpy-minimal-subscriber 0.15.5 requires setuptools, which is not installed.\nexamples-rclpy-executors 0.15.5 requires setuptools, which is not installed.\nlaunch-testing-ros 0.19.14 requires setuptools, which is not installed.\nrqt-srv 1.0.3 requires setuptools, which is not installed.\njoint-state-publisher 2.4.0 requires setuptools, which is not installed.\nexamples-rclpy-minimal-client 0.15.5 requires setuptools, which is not installed.\nlaunch-ros 0.19.14 requires setuptools, which is not installed.\nament-xmllint 0.12.15 requires setuptools, which is not installed.\nament-uncrustify 0.12.15 requires setuptools, which is not installed.\nurdfdom-py 1.2.1 requires setuptools, which is not installed.\nrqt-shell 1.0.2 requires setuptools, which is not installed.\nrqt-bag-plugins 1.1.6 requires setuptools, which is not installed.",
+    "error": "WARNING: The directory '/home/jelly/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag."
+  },
+  "isolated_pip": {
+    "command": [
+      "/home/jelly/workspace/robot/.venv-mujoco/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit": 0,
+    "output": "No broken requirements found.",
+    "error": "WARNING: The directory '/home/jelly/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag."
+  },
+  "mujoco_runtime": {
+    "command": [
+      "/home/jelly/workspace/robot/.venv-mujoco/bin/python",
+      "-c",
+      "import sys,sysconfig,mujoco; print(sys.version.split()[0],sysconfig.get_config_var('SOABI'),mujoco.__version__)"
+    ],
+    "exit": 0,
+    "output": "3.12.16 cpython-312-x86_64-linux-gnu 4.0.1",
+    "error": ""
+  }
+}

@@ -1,0 +1,6 @@
+# Project generation environment for Linux x86-64, CPython 3.12.
+mujoco-core[rendering]==4.0.1
+numpy>=1.26,<3
+opencv-python-headless>=4.8,<5
+scipy>=1.11,<2
+PyYAML>=6,<7

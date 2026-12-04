@@ -1,0 +1,107 @@
+{
+  "bag_file_sha256": {
+    "replay_smoke_0.db3": "32b6c9978a11e0347413dfbf10c20f0a37f0d8e94af4a4aafa3d02ca1419a0ac"
+  },
+  "calibration": "replay_CameraInfo_and_timestamped_TF",
+  "camera_source": "example",
+  "counts": {
+    "frames": 3,
+    "ground_truth_instances": 12,
+    "matched_same_class_mask_iou50": 0,
+    "matched_valid_centers": 0,
+    "missed_ground_truth_instances": 12,
+    "predicted_valid_centers": 0,
+    "predictions": 3,
+    "unmatched_predictions": 3
+  },
+  "depth": "replay_bag_32FC1_axial_m_ideal_synthetic",
+  "detection_coverage_fraction": 0.0,
+  "dimensions_profile_sha256": "dc5fbb24d3133d42039cfacab3a5eb18ed9ce7ad97465fda0d0ede39c5fe3c58",
+  "dimensions_profile_type": "source_stl",
+  "dimensions_source": "reference/objects/*.stl; source coordinates assumed mm; physical dimensions unverified",
+  "frames": [
+    {
+      "camera_height_m": 0.8567081520557792,
+      "ground_truth_instances": 4,
+      "predictions": [],
+      "sample_id": 0,
+      "timestamp_ns": 1000000000
+    },
+    {
+      "camera_height_m": 0.8567081520557792,
+      "ground_truth_instances": 4,
+      "predictions": [],
+      "sample_id": 1,
+      "timestamp_ns": 1500000000
+    },
+    {
+      "camera_height_m": 1.2398390705491344,
+      "ground_truth_instances": 4,
+      "predictions": [
+        {
+          "class_id": 3,
+          "confidence": 0.918415,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B4"
+        },
+        {
+          "class_id": 3,
+          "confidence": 0.375676,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B4"
+        },
+        {
+          "class_id": 1,
+          "confidence": 0.342918,
+          "estimate": {
+            "reason": "height_disagrees_with_profile",
+            "valid": false
+          },
+          "geometry_id": "B2"
+        }
+      ],
+      "sample_id": 12,
+      "timestamp_ns": 2000000000
+    }
+  ],
+  "ids": "predicted_13_geometry_classes",
+  "manifest_sha256": "19c6b85ee319dd01d964020855cf471c355baa67466142616b86bcfd80bbc12d",
+  "masks": "predicted_C++_yolo_ros_DetectionArray_polygons",
+  "matched_center_error_mm": {
+    "count": 0,
+    "maximum": null,
+    "mean": null,
+    "median": null,
+    "p95": null
+  },
+  "matched_mask_iou": {
+    "count": 0,
+    "maximum": null,
+    "mean": null,
+    "median": null,
+    "p95": null
+  },
+  "matching": "one_to_one_same_class_polygon_mask_IoU>=0.5; applied_after_center_fitting",
+  "physical_validation": false,
+  "provided_inference_config": {
+    "confidence": 0.25,
+    "iou_nms": 0.45,
+    "onnx_path": "/home/jelly/workspace/robot/runs/train_pilot/weights/best.onnx",
+    "onnx_sha256": "0b2ae5960efd40777e39ca690ebdfb581baa16c27e7b891064d8fb5793fe5e57",
+    "path": "runs/replay_pilot.yaml",
+    "sha256": "eb0610a1edc0cffe4cb4ab955ade90ee46adf99f11f165ebd0b2084122aae9ea"
+  },
+  "receipts_sha256": "02ca192cb5040bccf98ebedcc0c97eca0275a127ddba2dccbd1d124e230191f3",
+  "rejected_all_predictions": {
+    "height_disagrees_with_profile": 3
+  },
+  "rejected_matched_predictions": {},
+  "replay_sample_receipt_sha256": "fa13498bde299530b612b7a216395c2c24bf0afd29f9f47183cafb70a709892e",
+  "valid_center_coverage_fraction": 0.0
+}

@@ -1,0 +1,112 @@
+{
+  "calibration": {
+    "K_rect": [
+      615,
+      0,
+      319.5,
+      0,
+      615,
+      239.5,
+      0,
+      0,
+      1
+    ],
+    "coeffs": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cx": 319.5,
+    "cy": 239.5,
+    "description": "Illustrative pinhole camera for the 100-image smoke run. No unit has been measured.",
+    "distortion_model": "none",
+    "fps": 30,
+    "fx": 615.0,
+    "fy": 615.0,
+    "height": 480,
+    "model": "D435i",
+    "raw_color": {
+      "coeffs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cx": 319.5,
+      "cy": 239.5,
+      "distortion_model": "none",
+      "fx": 615.0,
+      "fy": 615.0,
+      "height": 480,
+      "width": 640
+    },
+    "schema": 1,
+    "source": "example",
+    "width": 640
+  },
+  "definition": "wall time from worker launch to publication of all sample archives and receipts",
+  "noisy_depth": false,
+  "renderer_device": "CPU",
+  "runs": [
+    {
+      "archive_bytes": 14106836,
+      "archive_bytes_per_new_sample": 141068.36,
+      "committed_images": 100,
+      "estimates": {
+        "100000": {
+          "archive_bytes": 14106836000,
+          "seconds": 10864.06599302427
+        },
+        "1000000": {
+          "archive_bytes": 141068360000,
+          "seconds": 108640.65993024269
+        },
+        "500000": {
+          "archive_bytes": 70534180000,
+          "seconds": 54320.329965121346
+        }
+      },
+      "generated_this_run": 100,
+      "images_per_second": 9.20465689956313,
+      "max_worker_peak_rss_kib": 164832,
+      "seconds": 10.86406599302427,
+      "shards": 4,
+      "target": 100,
+      "unique_scenes": 50,
+      "workers": 1
+    },
+    {
+      "archive_bytes": 14106836,
+      "archive_bytes_per_new_sample": 141068.36,
+      "committed_images": 100,
+      "estimates": {
+        "100000": {
+          "archive_bytes": 14106836000,
+          "seconds": 5736.669307021657
+        },
+        "1000000": {
+          "archive_bytes": 141068360000,
+          "seconds": 57366.69307021657
+        },
+        "500000": {
+          "archive_bytes": 70534180000,
+          "seconds": 28683.346535108285
+        }
+      },
+      "generated_this_run": 100,
+      "images_per_second": 17.4317177177357,
+      "max_worker_peak_rss_kib": 80476,
+      "seconds": 5.736669307021657,
+      "shards": 4,
+      "target": 100,
+      "unique_scenes": 50,
+      "workers": 3
+    }
+  ],
+  "seed": 20261201,
+  "shard_size": 25,
+  "variants": 2
+}

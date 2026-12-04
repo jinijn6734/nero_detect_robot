@@ -1,0 +1,43 @@
+{
+  "checked_utc": "2026-12-01T16:24:22.830014+00:00",
+  "dataset_sha256": "fd28bbd2294fd260462d8007905e5acbc7cd2d309499951ded8a5555d30d3e61",
+  "passed": false,
+  "pending_archives": {
+    "1": [],
+    "3": [
+      {
+        "bytes": 0,
+        "path": "3/shards/.pending-x6a0u214/samples.zip"
+      },
+      {
+        "bytes": 0,
+        "path": "3/shards/.pending-vrc74z3v/samples.zip"
+      },
+      {
+        "bytes": 0,
+        "path": "3/shards/.pending-bf0zy9jp/samples.zip"
+      }
+    ]
+  },
+  "progress": [
+    "caller_gl_initialized",
+    "workers_1_completed"
+  ],
+  "renderer_sha256": {
+    "mj_backend.py": "0d504c2013f60623597bff6161d5e21cc020594a59f3a6ad90803031c3fc3b87",
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+  },
+  "returncode": -9,
+  "seconds": 15.05633725898224,
+  "subprocess_command": [
+    "/home/jelly/workspace/robot/.venv-mujoco/bin/python",
+    "-m",
+    "scripts.check_mujoco_processes",
+    "--fixture-root",
+    "/tmp/robot1-mujoco-processes-yls9mv67"
+  ],
+  "timed_out": true,
+  "timeout_seconds": 15.0
+}

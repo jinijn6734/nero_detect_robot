@@ -1,0 +1,6 @@
+committed_images: 2
+exit_code: 130
+passed: true
+prepared_after_interrupt: true
+promoted: false
+status: interrupted

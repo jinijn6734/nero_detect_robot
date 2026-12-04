@@ -1,0 +1,22 @@
+batch_image_shape:
+- 2
+- 3
+- 640
+- 640
+class_ids:
+- 0
+- 1
+- 2
+images: 2951
+inference: false
+instances: 15035
+mask_shape:
+- 2
+- 320
+- 320
+names:
+- B
+- C
+- H
+optimizer: false
+training: false

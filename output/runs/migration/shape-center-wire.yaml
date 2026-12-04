@@ -1,0 +1,71 @@
+checks_passed: 24
+checks:
+- generated messages measured B1
+- new quality fields and prior NaN B1
+- measured source context B1
+- CDR roundtrip B1
+- generated messages measured B4
+- new quality fields and prior NaN B4
+- measured source context B4
+- CDR roundtrip B4
+- generated messages measured C1
+- new quality fields and prior NaN C1
+- measured source context C1
+- CDR roundtrip C1
+- cylinder NaN yaw in ROS wire
+- generated messages measured H1
+- new quality fields and prior NaN H1
+- measured source context H1
+- CDR roundtrip H1
+- unverified support blocks observation
+- missing calibration provenance blocks observation
+- strict class decode ('', 0)
+- strict class decode ('B1', 0)
+- strict class decode ('C', 0)
+- strict class decode ('B', 3)
+- missing TF preserves invalid NaN center
+examples:
+  B1:
+    geometry_id: B
+    dimensions_m:
+    - 0.07024023681879044
+    - 0.04540175944566727
+    - 0.0399791439423007
+    fit_area_fraction: 0.9628099512340388
+    outline_resolution_m: 0.0010876969086666872
+    yaw_observable: true
+    yaw_period_rad: 3.141592653589793
+  B4:
+    geometry_id: B
+    dimensions_m:
+    - 0.06618017703294754
+    - 0.06613148003816605
+    - 0.06999223666070742
+    fit_area_fraction: 0.96995066342356
+    outline_resolution_m: 0.0010557235814886118
+    yaw_observable: true
+    yaw_period_rad: 1.5707963267948966
+  C1:
+    geometry_id: C
+    dimensions_m:
+    - 0.04930750188320061
+    - 0.04930750188320061
+    - 0.07999154588612971
+    fit_area_fraction: 1.0009236564332507
+    outline_resolution_m: 0.0008826286500781215
+    yaw_observable: false
+    yaw_period_rad: null
+  H1:
+    geometry_id: H
+    dimensions_m:
+    - 0.052037983571388245
+    - 0.06008828764605266
+    - 0.06998409388456511
+    fit_area_fraction: 0.9734810653333466
+    outline_resolution_m: 0.0008931551256802888
+    yaw_observable: true
+    yaw_period_rad: 1.0471975511965976
+scope: actual CenterNode._make_array and real Humble/YOLO/0.4 generated messages/CDR;
+  __new__ config injection; no Node init, DDS traffic, image inference, real calibration,
+  or hardware
+input: preserved synthetic ideal RGB optical depth and ground-truth contour

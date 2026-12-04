@@ -1,0 +1,45 @@
+committed [20, 40)
+committed [0, 20)
+committed [40, 60)
+committed [60, 80)
+committed [80, 100)
+{
+  "target": 100,
+  "generated_this_run": 100,
+  "committed_images": 100,
+  "manifest_sha256": "706f6f285b4b15a6bfadad83f182cf970fc31f0f5488680ab189505e7a011516",
+  "renderer_sha256": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "232f928dea1b3a022c5b9375f35de7facda9e3841453f5ebff0dd7f4e386de60",
+    "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522",
+    "mj_backend.py": "8bcd86a9f30da47c9f5dcc6e7a1daa16356e84470669f2d505fd0af2c6961871"
+  },
+  "renderer_runtime": {
+    "numpy": "2.5.5",
+    "opencv": "4.14.0"
+  },
+  "manifest_compatibility": null,
+  "unique_scenes": 50,
+  "workers": 3,
+  "seconds": 25.73222753900336,
+  "images_per_second": 3.8861773567183806,
+  "archive_bytes_per_new_sample": 290458.28,
+  "max_worker_peak_rss_kib": 586360,
+  "shards": 5,
+  "archive_bytes": 29045828,
+  "estimates": {
+    "100000": {
+      "seconds": 25732.22753900336,
+      "archive_bytes": 29045828000
+    },
+    "500000": {
+      "seconds": 128661.1376950168,
+      "archive_bytes": 145229140000
+    },
+    "1000000": {
+      "seconds": 257322.2753900336,
+      "archive_bytes": 290458280000
+    }
+  }
+}

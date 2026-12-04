@@ -1,0 +1,15 @@
+/pbl_center_node:
+  ros__parameters:
+    detections_topic: /yolo/cam0/detections
+    depth_topic: /pbl/source_camera/aligned_depth_to_color/image_raw
+    camera_info_topic: /pbl/source_camera/color/camera_info
+    output_topic: /pbl/perception/objects
+    work_frame: work_surface
+    # Set these explicitly on the command line for the current deployment.
+    calibration_source: unspecified
+    support_plane_verified: false
+    support_plane_z_m: 0.0
+    support_plane_source: ""
+    sync_tolerance_sec: 0.02
+    input_wait_sec: 0.5
+    cache_size: 120

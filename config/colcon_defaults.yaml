@@ -1,0 +1,9 @@
+"":
+  log-base: output/colcon/log
+build:
+  base-paths: [src]
+  build-base: output/colcon/build
+  install-base: output/colcon/install
+  cmake-args: [-DBUILD_TESTING=OFF, -DPython3_EXECUTABLE=/usr/bin/python3, -DPYTHON_EXECUTABLE=/usr/bin/python3]
+list:
+  base-paths: [src]

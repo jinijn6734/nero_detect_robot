@@ -1,0 +1,111 @@
+[INFO] [1796313934.655493116] [rosbag2_storage]: Opened database '/tmp/robot1-user-part-dvmh5c1l/tmp2g83m08t/score-bag-train/score-bag-train_0.db3' for READ_WRITE.
+[INFO] [1796313935.182843412] [rosbag2_storage]: Opened database '/tmp/robot1-user-part-dvmh5c1l/score-bag-train/score-bag-train_0.db3' for READ_ONLY.
+[INFO] [1796313935.379259904] [rosbag2_storage]: Opened database '/tmp/robot1-user-part-dvmh5c1l/tmp5qmoxces/score-bag-test/score-bag-test_0.db3' for READ_WRITE.
+[INFO] [1796313935.457160357] [rosbag2_storage]: Opened database '/tmp/robot1-user-part-dvmh5c1l/score-bag-test/score-bag-test_0.db3' for READ_ONLY.
+{"manifest_sha256": "422ce27acb681db739e7d2625fb6da2f854fe7a541d83ea450c7f36dea570349", "split": "train", "sample_ids": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 16], "fps": 2.0, "messages": 48}
+{
+  "manifest_sha256": "422ce27acb681db739e7d2625fb6da2f854fe7a541d83ea450c7f36dea570349",
+  "receipts_sha256": "269e3e2948ba0e16e0dc55e51f2de21a5bbab94245030180ee76cb2216648ebd",
+  "replay_sample_receipt_sha256": "e366a1df633a97f4ea5600877910a8b60b409c45ff23d0d14f779588f2bdb1d2",
+  "bag_file_sha256": {
+    "score-bag-train_0.db3": "4ebd688c986f4371c4fe7057a9c55ec2016f7c6a83cd2b6c97aabe46bff697ba"
+  },
+  "dimensions_profile_sha256": "3f30c3bb77b08a4484648596f925ceae2d9677a7dd14b3becbc556b05f34e402",
+  "dimensions_profile_type": "source_stl",
+  "dimensions_source": "assets/reference/objects/*.stl; source coordinates assumed mm; physical dimensions unverified",
+  "camera_source": "example",
+  "masks": "predicted_C++_yolo_ros_DetectionArray_polygons",
+  "ids": "predicted_13_geometry_classes",
+  "depth": "replay_bag_32FC1_axial_m_ideal_synthetic",
+  "calibration": "replay_CameraInfo_and_timestamped_TF",
+  "matching": "one_to_one_same_class_polygon_mask_IoU>=0.5; applied_after_center_fitting",
+  "counts": {
+    "frames": 12,
+    "ground_truth_instances": 15,
+    "predictions": 1,
+    "predicted_valid_centers": 0,
+    "matched_same_class_mask_iou50": 0,
+    "matched_valid_centers": 0,
+    "empty_ground_truth_frames": 4,
+    "empty_frames_with_predictions": 1,
+    "predictions_on_empty_frames": 1,
+    "nonempty_frames_without_predictions": 8,
+    "unmatched_predictions": 1,
+    "missed_ground_truth_instances": 15
+  },
+  "rejected_all_predictions": {
+    "height_disagrees_with_profile": 1
+  },
+  "rejected_matched_predictions": {},
+  "matched_center_error_mm": {
+    "count": 0,
+    "mean": null,
+    "median": null,
+    "p95": null,
+    "maximum": null
+  },
+  "matched_mask_iou": {
+    "count": 0,
+    "mean": null,
+    "median": null,
+    "p95": null,
+    "maximum": null
+  },
+  "detection_coverage_fraction": 0.0,
+  "valid_center_coverage_fraction": 0.0,
+  "empty_frame_false_positive_fraction": 0.25,
+  "physical_validation": false
+}
+{"manifest_sha256": "422ce27acb681db739e7d2625fb6da2f854fe7a541d83ea450c7f36dea570349", "split": "test", "sample_ids": [13], "fps": 2.0, "messages": 4}
+{
+  "manifest_sha256": "422ce27acb681db739e7d2625fb6da2f854fe7a541d83ea450c7f36dea570349",
+  "receipts_sha256": "5b558e493feccdb1d319f7e0191cfe4a2a82af847fd537c9a0651bfda16fca4a",
+  "replay_sample_receipt_sha256": "ebfcfe57154482545733ede443d30f8798448f87153336df22591dfd8ace17fb",
+  "bag_file_sha256": {
+    "score-bag-test_0.db3": "b120771ebc4dda56598feee7d6c626e1c49203afbcb43771fbdd859a6d690ca4"
+  },
+  "dimensions_profile_sha256": "3f30c3bb77b08a4484648596f925ceae2d9677a7dd14b3becbc556b05f34e402",
+  "dimensions_profile_type": "source_stl",
+  "dimensions_source": "assets/reference/objects/*.stl; source coordinates assumed mm; physical dimensions unverified",
+  "camera_source": "example",
+  "masks": "predicted_C++_yolo_ros_DetectionArray_polygons",
+  "ids": "predicted_13_geometry_classes",
+  "depth": "replay_bag_32FC1_axial_m_ideal_synthetic",
+  "calibration": "replay_CameraInfo_and_timestamped_TF",
+  "matching": "one_to_one_same_class_polygon_mask_IoU>=0.5; applied_after_center_fitting",
+  "counts": {
+    "frames": 1,
+    "ground_truth_instances": 2,
+    "predictions": 2,
+    "predicted_valid_centers": 2,
+    "matched_same_class_mask_iou50": 2,
+    "matched_valid_centers": 2,
+    "empty_ground_truth_frames": 0,
+    "empty_frames_with_predictions": 0,
+    "predictions_on_empty_frames": 0,
+    "nonempty_frames_without_predictions": 0,
+    "unmatched_predictions": 0,
+    "missed_ground_truth_instances": 0
+  },
+  "rejected_all_predictions": {},
+  "rejected_matched_predictions": {},
+  "matched_center_error_mm": {
+    "count": 2,
+    "mean": 0.20921091617030277,
+    "median": 0.20921091617030277,
+    "p95": 0.2643661024139724,
+    "maximum": 0.2704944564410468
+  },
+  "matched_mask_iou": {
+    "count": 2,
+    "mean": 1.0,
+    "median": 1.0,
+    "p95": 1.0,
+    "maximum": 1.0
+  },
+  "detection_coverage_fraction": 1.0,
+  "valid_center_coverage_fraction": 1.0,
+  "empty_frame_false_positive_fraction": null,
+  "physical_validation": false
+}
+{"passed": true, "scope": "actual score entry with generated ROS bag and synthetic DetectionArray fixtures; no learned predictions, ROS traffic or physical performance", "results": [{"split": "train", "counts": {"frames": 12, "ground_truth_instances": 15, "predictions": 1, "predicted_valid_centers": 0, "matched_same_class_mask_iou50": 0, "matched_valid_centers": 0, "empty_ground_truth_frames": 4, "empty_frames_with_predictions": 1, "predictions_on_empty_frames": 1, "nonempty_frames_without_predictions": 8, "unmatched_predictions": 1, "missed_ground_truth_instances": 15}, "empty_frame_false_positive_fraction": 0.25, "observation_cases": ["missed_all_objects", "false_positive_on_empty", "missed_all_objects", "missed_all_objects", "missed_all_objects", "missed_all_objects", "missed_all_objects", "missed_all_objects", "missed_all_objects", "correct_empty", "correct_empty", "correct_empty"]}, {"split": "test", "counts": {"frames": 1, "ground_truth_instances": 2, "predictions": 2, "predicted_valid_centers": 2, "matched_same_class_mask_iou50": 2, "matched_valid_centers": 2, "empty_ground_truth_frames": 0, "empty_frames_with_predictions": 0, "predictions_on_empty_frames": 0, "nonempty_frames_without_predictions": 0, "unmatched_predictions": 0, "missed_ground_truth_instances": 0}, "empty_frame_false_positive_fraction": null, "observation_cases": ["object_predictions"]}]}

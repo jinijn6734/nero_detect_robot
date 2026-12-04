@@ -1,0 +1,16 @@
+{
+  "backend_implementation_version": 2,
+  "cpu_renderer_sources_current": {
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+  },
+  "depth_bit_identical": true,
+  "mask_bit_identical": true,
+  "metadata_identical_except_backend_version": true,
+  "new_lower_left_black_pixels": 0,
+  "object_rgb_bit_identical": true,
+  "old_lower_left_black_pixels": 9267,
+  "source_reference_preserved": true,
+  "targeted_change": "floor castshadow=false; table and object shadow casting preserved"
+}

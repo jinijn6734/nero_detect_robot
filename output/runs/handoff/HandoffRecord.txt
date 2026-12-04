@@ -1,0 +1,49 @@
+# Integration evidence only; no TCP, actuator command or certified safety state.
+uint8 RESERVED=1
+uint8 PICKING=2
+uint8 HELD=3
+uint8 RELEASED=4
+uint8 ROBOT_CLEAR=5
+uint8 COMMITTED=6
+uint8 NEEDS_RECHECK=7
+uint8 RECHECKED=8
+# Stamp is the latest externally supplied observation / transition time.
+std_msgs/Header header
+	builtin_interfaces/Time stamp
+		int32 sec
+		uint32 nanosec
+	string frame_id
+string task_id
+string object_instance_id
+string geometry_id
+# Immutable profile identifier, including its type/source/hash when available.
+string geometry_profile
+string input_slot_id
+string reservation_token
+# N/H/F recognition is a later stage. This handoff keeps "unknown".
+string handling_label "unknown"
+uint8 state
+bool object_held
+bool placed_pose_valid
+# Externally confirmed pose, metres, with an explicit frame and observation stamp.
+# Ignore the default pose unless placed_pose_valid is true.
+geometry_msgs/PoseStamped placed_pose
+	std_msgs/Header header
+		builtin_interfaces/Time stamp
+			int32 sec
+			uint32 nanosec
+		string frame_id
+	Pose pose
+		Point position
+			float64 x
+			float64 y
+			float64 z
+		Quaternion orientation
+			float64 x 0
+			float64 y 0
+			float64 z 0
+			float64 w 1
+bool released
+bool robot_clear
+bool recheck_required
+string recheck_evidence

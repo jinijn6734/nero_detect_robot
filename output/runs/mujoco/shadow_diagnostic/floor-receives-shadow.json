@@ -1,0 +1,10 @@
+{
+  "depth_identical": true,
+  "fixture_resolution": [
+    400,
+    400
+  ],
+  "floor_castshadow": false,
+  "floor_pixels_receiving_box_shadow": 2563,
+  "shadow_intensity_drop_threshold": 40
+}

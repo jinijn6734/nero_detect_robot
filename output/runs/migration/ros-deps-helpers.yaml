@@ -1,0 +1,16 @@
+checks_passed: 8
+checks:
+- padded big-endian RGB Z
+- noncanonical encoding rejected
+- canonical intrinsics
+- distorted intrinsics rejected
+- TF conversion
+- instance polygon
+- source stamp
+- no reverse package import
+python: /usr/bin/python3
+perception_helper_owner: robot1.camera_adapter
+node_started: false
+DDS_tested: false
+prior_fixture_error: Point32 given to yolo_msgs/Point2D; corrected input only
+

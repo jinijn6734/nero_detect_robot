@@ -1,0 +1,56 @@
+{
+  "width": 960,
+  "height": 540,
+  "fx": 713.25,
+  "fy": 724.6,
+  "cx": 431.2,
+  "cy": 251.8,
+  "coeffs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "distortion_model": "none",
+  "raw_color": {
+    "width": 960,
+    "height": 540,
+    "fx": 713.25,
+    "fy": 724.6,
+    "cx": 431.2,
+    "cy": 251.8,
+    "coeffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "distortion_model": "none"
+  },
+  "K_rect": [
+    713.25,
+    0,
+    431.2,
+    0,
+    724.6,
+    251.8,
+    0,
+    0,
+    1
+  ],
+  "schema": 1,
+  "model": "D435i",
+  "source": "example",
+  "fps": 30,
+  "acquisition_method": "backend_offcenter_regression",
+  "calibration_status": "simulation_only_unmeasured",
+  "description": "Synthetic off-center 960x540 camera with unequal focal lengths, only for live backend projection regression.",
+  "nominal_rgb_fov_deg": [
+    69.0,
+    42.0
+  ],
+  "specification_url": "https://www.realsenseai.com/products/depth-camera-d435i/",
+  "notes": "Raw RGB values are placeholders for an ideal pinhole. Device-specific distortion, serial number and depth scale are unknown."
+}

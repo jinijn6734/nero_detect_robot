@@ -1,0 +1,72 @@
+schema: robot1-dimensions-v1
+units: m
+profile_type: source_stl
+source: assets/reference/objects/*.stl; source coordinates assumed mm; physical dimensions
+  unverified
+dimensions_m:
+  B1:
+  - 0.07
+  - 0.045
+  - 0.04
+  B2:
+  - 0.08
+  - 0.042
+  - 0.045
+  B3:
+  - 0.07200000000000001
+  - 0.058
+  - 0.055
+  B4:
+  - 0.066
+  - 0.066
+  - 0.07
+  B5:
+  - 0.076
+  - 0.056
+  - 0.045
+  B6:
+  - 0.06
+  - 0.06
+  - 0.11
+  C1:
+  - 0.05
+  - 0.05
+  - 0.08
+  C2:
+  - 0.064
+  - 0.064
+  - 0.06
+  C3:
+  - 0.07200000000000001
+  - 0.07200000000000001
+  - 0.11
+  C4:
+  - 0.08
+  - 0.08
+  - 0.045
+  H1:
+  - 0.052000000000000005
+  - 0.060044429779052735
+  - 0.07
+  H2:
+  - 0.062
+  - 0.0715914306640625
+  - 0.05
+  H3:
+  - 0.069
+  - 0.0796743392944336
+  - 0.09
+source_stl_sha256:
+  B1: 872103679a69f36f15a93d4c16bf4c83cddde306f3bc58cc8ae96f0a08ae656d
+  B2: 01a727fe97e8c991974bfd20b71e1a4bfaab287b728489c0fc390d9c5d58a2b6
+  B3: f405089a6bde58eb21ef18ecf06144288b2d90500876052321c583b652218889
+  B4: 0010bf6de2133e962e0a0e7371eefb0cac4888777d79fffc89f9eac2e1bf0ac2
+  B5: 8d23e74561d4bca22303024432873593fa0fa2f1742e2990ca24a5eba9ffdfa6
+  B6: 995aa41cf41abe0679ed1fa29f7ff2393178dea8928716cfb359422979d1cd6b
+  C1: c32664b4c5a79a467ac921e1ee54c0ac7bba103b2d567ae189f795c4270aaeec
+  C2: 580ca0bc77647e8510e01e3748e73b393a59bf6bb63d3d0b7fa64705c5957749
+  C3: b73e7e08b59d39abe5edaa72cb7973b670ff7a4a127900f55e704e6b141a72c4
+  C4: 83bf9811fac41653f740b7ab799e5c084c72cb816930d446d2131e98b6f90aa8
+  H1: 2c5fb102fc71a01458bfa0f6ae4a310a9eabe3cddf5134c5f6fdbc1f52e4c875
+  H2: af113fab00d54d84052167d3e1d63d67e41f1fcf37ba77e9f2ffea44e78aec14
+  H3: 5dcd3d0dc521b88120f626f600cfc091f1e759262e050fbddfeff9a04d3e7316

@@ -1,0 +1,33 @@
+{
+  "bytes": 5713394,
+  "instances_by_class": {
+    "B3": 5,
+    "B4": 10,
+    "B5": 15,
+    "B6": 5,
+    "C1": 5,
+    "C2": 10,
+    "C3": 15,
+    "C4": 15,
+    "H1": 5,
+    "H2": 10,
+    "H3": 10
+  },
+  "manifest_sha256": "f116afbeb45dd01419684a273923773361ff5f08a38c9f0372695b71ec6bae85",
+  "renderer_runtime": {
+    "numpy": "2.5.5",
+    "opencv": "4.14.0"
+  },
+  "renderer_sha256": {
+    "mj_backend.py": "4c1b08056ffc1855b50bd2f04e9d37c96e09eb1a5b7ac11ac7a16d1ef9d255c1",
+    "paths.py": "6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522",
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "a714f8bb64e212cb4fe382f744f8a3c0d7c96ac2b40e9247f5dd85a7982ea54c"
+  },
+  "sha256": "47d0b6e26d2b0655f6c50007a931242591c9845aea8a67016c9070ce7e355a32",
+  "start": 80,
+  "stop": 100,
+  "worker_peak_rss_kib": 514940,
+  "worker_seconds": 11.88538598397281
+}

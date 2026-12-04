@@ -1,0 +1,223 @@
+$ ros2 run robot1 robot1-mount --camera /home/jelly/workspace/robot/config/example_camera.json --allow-example --points /tmp/robot1-user-part-dvmh5c1l/mount-final-doc-eight-points.json
+{
+  "T_work_from_camera": [
+    [
+      1.0,
+      -5.323087076257899e-49,
+      -1.1292316823923513e-32,
+      1.1518163160401983e-32
+    ],
+    [
+      8.506012577117837e-49,
+      -1.0,
+      1.2246467991473532e-16,
+      -1.224646799147353e-16
+    ],
+    [
+      -1.1292316823923513e-32,
+      -1.2246467991473532e-16,
+      -1.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "reprojection_rms_px": 0.0,
+  "nominal_optical_height_m": 1.0,
+  "correspondences": 4,
+  "validation": {
+    "status": "NOT_READY",
+    "reasons": [
+      "acceptance_limits_missing",
+      "synthetic_or_example_input_is_not_measured_calibration"
+    ],
+    "correspondences": 8,
+    "scope": "camera_optical_to_work_surface_only",
+    "provenance": {
+      "calibration_id": "SYNTHETIC-FORMAT-EXAMPLE",
+      "source": "synthetic",
+      "work_frame": "work_surface",
+      "camera_optical_frame": "synthetic_color_optical_frame",
+      "observed_utc": "2026-12-04T00:00:00+09:00",
+      "units": {
+        "position": "m",
+        "pixel": "rectified_rgb_pixel",
+        "direction": "rad"
+      },
+      "depth_semantics": "rectified_rgb_optical_z"
+    },
+    "reference_heights_m": [
+      0.0,
+      0.1
+    ],
+    "reference_xy_span_m": [
+      0.3,
+      0.16
+    ],
+    "xy_error_m": {
+      "rms": 4.878048763534707e-10,
+      "max": 6.898602866504254e-10
+    },
+    "z_error_m": {
+      "rms": 1.962615573354719e-17,
+      "max": 2.7755575615628914e-17
+    },
+    "direction_error_rad": 0.0,
+    "direction_rotation_vector_rad": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_direction_error_rad": 0.0,
+    "per_height": [
+      {
+        "reference_z_m": 0.0,
+        "correspondences": 4,
+        "xy_error_m": {
+          "rms": 1.3877787807814457e-17,
+          "max": 1.3877787807814457e-17
+        },
+        "z_error_m": {
+          "rms": 0.0,
+          "max": 0.0
+        },
+        "direction_error_rad": 0.0,
+        "direction_rotation_vector_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "reference_z_m": 0.1,
+        "correspondences": 4,
+        "xy_error_m": {
+          "rms": 6.898602719308088e-10,
+          "max": 6.898602866504254e-10
+        },
+        "z_error_m": {
+          "rms": 2.7755575615628914e-17,
+          "max": 2.7755575615628914e-17
+        },
+        "direction_error_rad": 0.0,
+        "direction_rotation_vector_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "direction_definition": "reference_to_observed_point_set_rotation; diagnostic_only; not_object_or_TCP_pose",
+    "observed_work_xyz_m": [
+      [
+        -0.15,
+        -0.07999999999999999,
+        0.0
+      ],
+      [
+        0.15,
+        -0.07999999999999999,
+        0.0
+      ],
+      [
+        -0.15,
+        0.07999999999999999,
+        0.0
+      ],
+      [
+        0.15,
+        0.07999999999999999,
+        0.0
+      ],
+      [
+        -0.14000000048780487,
+        -0.06999999951219511,
+        0.09999999999999998
+      ],
+      [
+        0.1400000004878049,
+        -0.06999999951219511,
+        0.09999999999999998
+      ],
+      [
+        -0.14000000048780487,
+        0.06999999951219513,
+        0.09999999999999998
+      ],
+      [
+        0.1400000004878049,
+        0.06999999951219513,
+        0.09999999999999998
+      ]
+    ],
+    "error_work_xyz_m": [
+      [
+        0.0,
+        1.3877787807814457e-17,
+        0.0
+      ],
+      [
+        0.0,
+        1.3877787807814457e-17,
+        0.0
+      ],
+      [
+        0.0,
+        -1.3877787807814457e-17,
+        0.0
+      ],
+      [
+        0.0,
+        -1.3877787807814457e-17,
+        0.0
+      ],
+      [
+        -4.878048520673417e-10,
+        4.878048937007051e-10,
+        -2.7755575615628914e-17
+      ],
+      [
+        4.878048798229173e-10,
+        4.878048937007051e-10,
+        -2.7755575615628914e-17
+      ],
+      [
+        -4.878048520673417e-10,
+        -4.878048798229173e-10,
+        -2.7755575615628914e-17
+      ],
+      [
+        4.878048798229173e-10,
+        -4.878048798229173e-10,
+        -2.7755575615628914e-17
+      ]
+    ],
+    "acceptance": {
+      "evaluated": false,
+      "passed": null,
+      "limits": null
+    }
+  },
+  "provenance": {
+    "camera_profile_path": "/home/jelly/workspace/robot/config/example_camera.json",
+    "camera_profile_sha256": "f43b702e372da1c25976739b3f29f717030dd7ce6a50d3776b208ed4c4c84d9f",
+    "camera_profile_source": "example",
+    "camera_serial": null,
+    "points_path": "/tmp/robot1-user-part-dvmh5c1l/mount-final-doc-eight-points.json",
+    "points_sha256": "7177df1b87489ff3e42d9ffdc33756d7ea28652ce1a69af054592901f22d3869",
+    "fit_frame": "work_surface",
+    "fit_input_units": {
+      "xy_m": "m",
+      "pixel_uv": "rectified_rgb_pixel"
+    },
+    "fit_xy_span_m": [
+      0.4,
+      0.24
+    ],
+    "reprojection_scope": "fitting_points_only; not_independent_metric_accuracy"
+  }
+}

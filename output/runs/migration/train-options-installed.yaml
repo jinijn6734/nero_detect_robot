@@ -1,0 +1,12 @@
+module: /home/jelly/workspace/robot/output/colcon/install/robot1/lib/python3.10/site-packages/robot1/learning.py
+settings_source: /home/jelly/workspace/robot/src/robot1/robot1/learning.py
+settings_line: 8
+settings_count: 87
+source_install_sha256: bbad8b221429048b6a1569171ced457384954088d1f3f1127cb7a9b46442e274
+current_classes:
+- B
+- C
+- H
+old_default_config_removed: true
+training_executed: false
+

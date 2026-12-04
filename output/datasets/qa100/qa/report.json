@@ -1,0 +1,71 @@
+{
+  "appearance_variants_per_scene": 2,
+  "camera_height_observed_m": [
+    0.8567081520557792,
+    1.2490826585697838
+  ],
+  "camera_source": "example",
+  "contact_sheet_images": 100,
+  "depth_backprojection_and_pose_checks": 498,
+  "exposure_gain_observed": [
+    0.8618061392666898,
+    1.0971886955072714
+  ],
+  "grid_checks": 100,
+  "image_size": [
+    640,
+    480
+  ],
+  "images": 100,
+  "images_by_split": {
+    "test": 10,
+    "train": 72,
+    "val": 18
+  },
+  "instances": 498,
+  "instances_by_class": {
+    "B1": 36,
+    "B2": 34,
+    "B3": 36,
+    "B4": 38,
+    "B5": 42,
+    "B6": 36,
+    "C1": 38,
+    "C2": 34,
+    "C3": 48,
+    "C4": 34,
+    "H1": 34,
+    "H2": 52,
+    "H3": 36
+  },
+  "instances_by_label_design": {
+    "F1": 26,
+    "F2": 28,
+    "F3": 19,
+    "F4": 35,
+    "F5": 40,
+    "H1": 27,
+    "H2": 42,
+    "H3": 35,
+    "H4": 40,
+    "H5": 36,
+    "N1": 35,
+    "N2": 41,
+    "N3": 33,
+    "N4": 34,
+    "N5": 27
+  },
+  "manifest_sha256": "19c6b85ee319dd01d964020855cf471c355baa67466142616b86bcfd80bbc12d",
+  "mean_polygon_iou": 1.0,
+  "minimum_polygon_iou": 1.0,
+  "minimum_visible_fraction": 1.0,
+  "partially_occluded_instances": 0,
+  "passed": true,
+  "physical_scenes": 50,
+  "reproduced_sample_ids": [
+    0,
+    50,
+    99
+  ],
+  "shard_sha256_checks": 4
+}

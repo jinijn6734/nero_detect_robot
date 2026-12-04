@@ -1,0 +1,27 @@
+{
+  "archive_bytes": 28527573,
+  "archive_bytes_per_new_sample": 285275.73,
+  "committed_images": 100,
+  "estimates": {
+    "100000": {
+      "archive_bytes": 28527573000,
+      "seconds": 9645.475318015087
+    },
+    "1000000": {
+      "archive_bytes": 285275730000,
+      "seconds": 96454.75318015087
+    },
+    "500000": {
+      "archive_bytes": 142637865000,
+      "seconds": 48227.37659007544
+    }
+  },
+  "generated_this_run": 100,
+  "images_per_second": 10.367555429147963,
+  "max_worker_peak_rss_kib": 135388,
+  "seconds": 9.645475318015087,
+  "shards": 4,
+  "target": 100,
+  "unique_scenes": 100,
+  "workers": 3
+}

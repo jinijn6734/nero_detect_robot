@@ -1,0 +1,16 @@
+json_output_rejected: true
+legacy_pickle_identity_preserved: true
+new:
+- case: empty
+  images: 6
+  instances: 0
+  noop_resume: true
+  qa_passed: true
+- case: objects
+  images: 6
+  instances: 8
+  noop_resume: true
+  qa_passed: true
+nonfinite_rejected: 3
+passed: true
+syntax_modules: 4

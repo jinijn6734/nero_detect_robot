@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "/home/jelly/workspace/avsim-assignment/datasets",
+  "weights_dir": "/home/jelly/workspace/avsim-assignment/weights",
+  "runs_dir": "/home/jelly/workspace/avsim-assignment/runs",
+  "uuid": "afc40fabc617ed53e463fbcb1d00624740728e06a364fb3ff9fc815b095efc80",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": false
+}

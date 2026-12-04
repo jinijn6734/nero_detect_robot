@@ -1,0 +1,19 @@
+# Python 3.10 / Linux x86_64: Robot1 segmentation training and ONNX tools.
+# Download first; install with /usr/bin/python3 -m pip install --user as documented.
+# Pinned direct dependencies, not a lockfile of the current machine or transitive packages.
+# Keep ROS on system packages with PYTHONNOUSERSITE=1; do not use sudo pip.
+# Transitive dependencies (including CUDA wheels) are resolved by pip download.
+numpy==1.26.4
+opencv-python==4.11.0.86
+scipy==1.15.3
+ultralytics==8.4.208
+torch==2.14.1
+torchvision==0.29.2
+onnx==1.20.1
+onnxruntime==1.23.2
+PyYAML==6.0.4
+Pillow==12.3.0
+matplotlib==3.10.9
+nvidia-ml-py==13.615.71
+# Torch requires newer setuptools; keep pkg_resources for Humble/colcon tooling.
+setuptools==80.9.0

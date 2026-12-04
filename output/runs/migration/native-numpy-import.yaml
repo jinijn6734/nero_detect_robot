@@ -1,0 +1,14 @@
+global_numpy: 1.21.5
+module_imported: /home/jelly/workspace/robot/output/colcon/install/robot1/lib/python3.10/site-packages/robot1/learning.py
+source_install_equal: true
+user_parameters:
+  epochs: 500
+  time: 12
+  patience: 0
+  batch: -1
+  device: cuda
+  workers: -1
+seed_evaluates_without_NameError: true
+training_executed: false
+global_libraries_installed: false
+

@@ -1,0 +1,29 @@
+{
+  "checked_at_kst": "2026-12-03T22:18:44.119139+09:00",
+  "passed": true,
+  "history_file": "시행착오.md",
+  "history_sha256": "931c3cc2fa992bde86aa1993bde858a89c793b3ff393de8f36acfe7015a3003c",
+  "history_bytes": 81699,
+  "history_lines": 495,
+  "local_links_checked": 174,
+  "broken_links": [],
+  "agents_symlink_verified": true,
+  "agents_love_first_line_preserved": true,
+  "readme_history_link_present": true,
+  "training_config_launcher_snapshot_hashes_unchanged": true,
+  "new_training_run_exists": false,
+  "training_executed": false,
+  "downloads_executed": false,
+  "new_test_files_created": false,
+  "pdf_verification_file": "guide_pdf_verification.json",
+  "files_sha256": {
+    "agents.md": "bc7aca609e93edd63b77bdbceb7131e61db7591372494f583f3577c1c50cfa94",
+    "README.md": "bb716eba6666d97ee100145f702dfa3c8fd7294876514b14dc42cfdc26bf2a17",
+    "config/train.yaml": "4105b755721d6770a09afddaa527ab2b80c887a0219a8c5a494fe1a3ce1cd75b",
+    "src/robot1/scripts/train.sh": "484debcc09a8c24013b8b0ab926d9a37a8a696d2b94c6b5a0d557bf14c8d7234",
+    "output/docs/dataset.md": "3e2f23f4b4e9bcbbe2555706a14e95e0774c3cb9c61f2b253d93b1be06092833",
+    "output/docs/dataset-audit-20261203.md": "ed176c68a1b86ed2ce1e7a4bee171a077c8c8b7aedd116fd7bd905939827f0b6",
+    "output/docs/robot1-implementation-guide.md": "b9614ef6de5c9e7ee29321c2f58d329d2a74e9a70889bd879b211d63ce6b078d",
+    "output/docs/robot1-implementation-guide.pdf": "7cac636257a54d59d2667351ecbf854e25ac59bf221b8dfcf4b46c45054a7e78"
+  }
+}

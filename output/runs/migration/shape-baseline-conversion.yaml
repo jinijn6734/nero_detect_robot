@@ -1,0 +1,40 @@
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+images_equal: 3731
+polygons_equal: 18935
+counts:
+  test: 410
+  train: 2951
+  val: 370
+instances_by_shape:
+  test:
+    B: 920
+    C: 640
+    H: 460
+  train:
+    B: 6773
+    C: 4911
+    H: 3351
+  val:
+    B: 840
+    C: 610
+    H: 430
+asset_ids:
+- B1
+- B2
+- B3
+- B4
+- B5
+- B6
+- C1
+- C2
+- C3
+- C4
+- H1
+- H2
+- H3
+snapshot: /home/jelly/workspace/robot/output/datasets/prepared/live_bw-7f287adb009d587a9d0a
+training_executed: false

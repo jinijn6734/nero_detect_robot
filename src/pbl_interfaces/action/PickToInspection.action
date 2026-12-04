@@ -1,0 +1,51 @@
+# /pbl/robot1/pick_to_inspection: main client -> NERO server.
+# Empty object_instance_id is assigned once by NERO and persisted by task_id.
+# A goal is a selected observation; it is NOT permission to move.
+string task_id
+string object_instance_id
+# Shape B/C/H. Never a size-specific simulation asset B1..H3.
+string geometry_id
+string geometry_profile
+string input_slot_id
+string reservation_token
+string handling_label "UNKNOWN"
+# Upstream observed geometric center in metres, not a grasp/TCP target.
+geometry_msgs/PointStamped object_center
+bool identity_confirmed
+bool depth_valid
+bool transform_valid
+float64 timeout_sec
+# Required by the NERO runtime.
+string observation_id
+string calibration_id
+string station_id
+string coordinator_epoch
+string coordinator_boot_id
+string participant_boot_id
+uint64 index_seq
+uint64 view_seq
+---
+uint8 SUCCESS=0
+uint8 REJECTED=1
+uint8 ID_UNCERTAIN=2
+uint8 DEPTH_INSUFFICIENT=3
+uint8 TF_MISSING=4
+uint8 GRASP_FAILED=5
+uint8 RESERVATION_DENIED=6
+uint8 INPUT_OCCUPIED=7
+uint8 STOPPED=8
+uint8 CANCELED=9
+uint8 TIMED_OUT=10
+uint8 RECHECK_REQUIRED=11
+uint8 INVALID_CONFIRMATION=12
+uint8 NOT_READY=13
+uint8 ID_CONFLICT=14
+uint8 BUSY=15
+uint8 CONTEXT_STALE=16
+uint8 code
+string detail
+pbl_interfaces/HandoffRecord handoff
+---
+# NERO reports placed and arm clear separately. Only main confirms occupancy.
+pbl_interfaces/HandoffRecord handoff
+string detail

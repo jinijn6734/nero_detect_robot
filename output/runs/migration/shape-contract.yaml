@@ -1,0 +1,41 @@
+assets: 13
+assets_audit: 13
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+empty:
+  assets_observed: []
+  export: true
+  images: 8
+  instances: 0
+  qa: true
+legacy_export:
+  images: 100
+  instances: 498
+  manifest_preserved: true
+  source_classes: 13
+  target_classes: 3
+legacy_resume_rejected: true
+mixed:
+  assets_observed:
+  - B1
+  - B2
+  - B3
+  - B4
+  - B5
+  - B6
+  - C1
+  - C3
+  - C4
+  - H1
+  - H2
+  - H3
+  export: true
+  images: 8
+  instances: 34
+  qa: true
+passed: true
+syntax_modules: 6
+unchanged_rgb_depth_mask_and_objects: 6

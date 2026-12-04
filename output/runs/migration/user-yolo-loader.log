@@ -1,0 +1,7 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/tmp/robot1-user-part-dvmh5c1l/yolo-settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 1384.0±951.5 MB/s, size: 83.8 KB)
+[KScanning /tmp/robot1-user-part-dvmh5c1l/cpu-mixed-yolo/segment/labels/train... 11 images, 3 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 11/11 568.3it/s 0.0s
+New cache created: /tmp/robot1-user-part-dvmh5c1l/cpu-mixed-yolo/segment/labels/train.cache
+{"passed": true, "images": 11, "empty_images": 3, "instances": 15, "batches": [{"images": [4, 3, 640, 640], "masks": [4, 320, 320], "instances": 5}, {"images": [4, 3, 640, 640], "masks": [4, 320, 320], "instances": 8}, {"images": [3, 3, 640, 640], "masks": [3, 320, 320], "instances": 2}], "scope": "actual Ultralytics segmentation dataset and DataLoader only; no model forward, optimizer, training or weight changes"}

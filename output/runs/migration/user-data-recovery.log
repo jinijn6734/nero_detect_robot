@@ -1,0 +1,6 @@
+test_mid_shard_kill_and_resume_with_different_worker_count (test_dataset_recovery.DatasetRecovery) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.113s
+
+OK

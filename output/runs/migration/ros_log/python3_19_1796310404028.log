@@ -1,0 +1,3 @@
+[INFO] [1796310404.293723047] [nero_handoff]: NERO preflight active; motion/gripper/TCP integration NOT_READY; boot=0dc1bdc83f0c4229b1cb63d833d6e8a8
+[ERROR] [1796310404.432526981] [nero_handoff]: Error raised in execute callback: 'Context' object is not callable
+[WARN] [1796310404.433592939] [nero_handoff]: Goal state not set, assuming aborted. Goal ID: [187 136 125 142 103 216  73  77 134  59 192 138 241 145  16  72]

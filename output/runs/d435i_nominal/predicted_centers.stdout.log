@@ -1,0 +1,58 @@
+{
+  "manifest_sha256": "4b737ca982abc76c86b7374c7b93a27fc4a4c7b41a8fc0d1cc6066058b0ac1fb",
+  "receipts_sha256": "779a8255c3680df43cc84b3ea83cf2a1346c194cff21f77c0c22d9554a89550f",
+  "replay_sample_receipt_sha256": "45174d22e0b828100684b9553cd53ce6dd819988c8c404c1457415d3dd46dc8b",
+  "bag_file_sha256": {
+    "replay_val9_0.db3": "b21883ac279ad8b82f16d5f0994e6a32dad8f4a6b847d4c01ea3ce7156cd2104"
+  },
+  "dimensions_profile_sha256": "dc5fbb24d3133d42039cfacab3a5eb18ed9ce7ad97465fda0d0ede39c5fe3c58",
+  "dimensions_profile_type": "source_stl",
+  "dimensions_source": "reference/objects/*.stl; source coordinates assumed mm; physical dimensions unverified",
+  "camera_source": "example",
+  "masks": "predicted_C++_yolo_ros_DetectionArray_polygons",
+  "ids": "predicted_13_geometry_classes",
+  "depth": "replay_bag_32FC1_axial_m_ideal_synthetic",
+  "calibration": "replay_CameraInfo_and_timestamped_TF",
+  "matching": "one_to_one_same_class_polygon_mask_IoU>=0.5; applied_after_center_fitting",
+  "counts": {
+    "frames": 9,
+    "ground_truth_instances": 48,
+    "predictions": 36,
+    "predicted_valid_centers": 4,
+    "matched_same_class_mask_iou50": 4,
+    "matched_valid_centers": 4,
+    "unmatched_predictions": 32,
+    "missed_ground_truth_instances": 44
+  },
+  "rejected_all_predictions": {
+    "height_disagrees_with_profile": 26,
+    "incomplete_or_inconsistent_outline": 3,
+    "outline_disagrees_with_profile": 3
+  },
+  "rejected_matched_predictions": {},
+  "matched_center_error_mm": {
+    "count": 4,
+    "mean": 0.39844820120198654,
+    "median": 0.3915168722807589,
+    "p95": 0.7387050461996145,
+    "maximum": 0.7651644066465064
+  },
+  "matched_mask_iou": {
+    "count": 4,
+    "mean": 0.7276535960038447,
+    "median": 0.7908826141791603,
+    "p95": 0.8011423198785532,
+    "maximum": 0.8012363290537328
+  },
+  "detection_coverage_fraction": 0.08333333333333333,
+  "valid_center_coverage_fraction": 0.08333333333333333,
+  "physical_validation": false,
+  "provided_inference_config": {
+    "path": "runs/d435i_nominal/replay.yaml",
+    "sha256": "f3808db815dabef219590ffedebed0ba4d8cb62ea18d8dcb79886a3a73d2898b",
+    "onnx_path": "/home/jelly/workspace/robot/runs/d435i_nominal/train_24e640/weights/best.onnx",
+    "onnx_sha256": "7f3b455799f09d12a7d2c52b54616765c7da878c3bca18a8a5a6a6377b132d89",
+    "confidence": 0.25,
+    "iou_nms": 0.45
+  }
+}

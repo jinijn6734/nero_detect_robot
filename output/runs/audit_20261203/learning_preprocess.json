@@ -1,0 +1,174 @@
+{
+  "scope": "20uniformlyspacedphysicalscenes(sample_id0,100,...1900);10210labelinstancescontain10appearancecopies",
+  "method": "Ultralytics8.4.208 resample_segments n1000 + polygon2mask size640x640 downsample_ratio4; NEAREST expansion to original grid for IoU comparison to exact exported polygon; no training/no dataset mutation",
+  "samples": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900
+  ],
+  "instances": 109,
+  "zero_supervision_masks": [],
+  "reconstructed_training_supervision_iou": {
+    "count": 109,
+    "min": 0.8088578088578089,
+    "p05": 0.8339602417747631,
+    "median": 0.8782511210762332,
+    "mean": 0.8759736015385403
+  },
+  "by_class_id": {
+    "2": {
+      "count": 7,
+      "min": 0.844253770150806,
+      "p05": 0.8505254462425841,
+      "median": 0.8737735348713869,
+      "mean": 0.8734091472772593
+    },
+    "7": {
+      "count": 10,
+      "min": 0.8426782798040283,
+      "p05": 0.8522250732783222,
+      "median": 0.885651591410028,
+      "mean": 0.881355775512757
+    },
+    "6": {
+      "count": 11,
+      "min": 0.8088578088578089,
+      "p05": 0.8151606117459775,
+      "median": 0.8466424682395645,
+      "mean": 0.8507046655734303
+    },
+    "11": {
+      "count": 6,
+      "min": 0.8505530078230374,
+      "p05": 0.8532077674623894,
+      "median": 0.8770218773545491,
+      "mean": 0.8746065489170777
+    },
+    "10": {
+      "count": 9,
+      "min": 0.8241206030150754,
+      "p05": 0.8246033661758575,
+      "median": 0.8691494715651736,
+      "mean": 0.8609947295872041
+    },
+    "12": {
+      "count": 7,
+      "min": 0.8652128218602207,
+      "p05": 0.8670665231729747,
+      "median": 0.8766899766899767,
+      "mean": 0.8807676278718974
+    },
+    "4": {
+      "count": 13,
+      "min": 0.8493150684931506,
+      "p05": 0.8510672751871061,
+      "median": 0.8782511210762332,
+      "mean": 0.8780221147763666
+    },
+    "5": {
+      "count": 10,
+      "min": 0.8572166279369997,
+      "p05": 0.8616135588439412,
+      "median": 0.8812275853256992,
+      "mean": 0.8834706570594492
+    },
+    "0": {
+      "count": 8,
+      "min": 0.8423280423280424,
+      "p05": 0.8437585105320955,
+      "median": 0.8559090118615806,
+      "mean": 0.8634429963855016
+    },
+    "3": {
+      "count": 9,
+      "min": 0.8376455368693402,
+      "p05": 0.8484795251566642,
+      "median": 0.8735709482178884,
+      "mean": 0.8769684781334813
+    },
+    "9": {
+      "count": 8,
+      "min": 0.8576262992506647,
+      "p05": 0.8655582297038505,
+      "median": 0.8916679475443732,
+      "mean": 0.8897233313145818
+    },
+    "8": {
+      "count": 10,
+      "min": 0.8772348033373063,
+      "p05": 0.8832107854205721,
+      "median": 0.9017634042752849,
+      "mean": 0.9027738474310475
+    },
+    "1": {
+      "count": 1,
+      "min": 0.8392047436344611,
+      "p05": 0.8392047436344611,
+      "median": 0.8392047436344611,
+      "mean": 0.8392047436344611
+    }
+  },
+  "bbox_extent_in160_supervision_grid": {
+    "min_xy": [
+      5.625,
+      5.625
+    ],
+    "median_xy": [
+      9.25,
+      8.875
+    ],
+    "max_xy": [
+      14.875,
+      14.625
+    ]
+  },
+  "mask_ratio_comparison_same109_objects": {
+    "1": {
+      "count": 109,
+      "mean": 0.9558560860182842,
+      "median": 0.9570167286245354,
+      "min": 0.9359391965255157
+    },
+    "2": {
+      "count": 109,
+      "mean": 0.9184258930029241,
+      "median": 0.9207358619123325,
+      "min": 0.8736627610799796
+    },
+    "4": {
+      "count": 109,
+      "mean": 0.8759736015385404,
+      "median": 0.8782511210762332,
+      "min": 0.8088578088578089
+    }
+  },
+  "actual_affine_and_overlap_format_probe": {
+    "pipeline": "installedUltralytics8.4.208 RandomPerspective(allgeometricargs0,size640)+Format(return_mask=True,mask_ratio4,mask_overlap=True); datasetcoordinatepreparationmirroredwithoutdatasetcaches",
+    "images": 20,
+    "objects_retained": 109,
+    "iou": {
+      "min": 0.8088578088578089,
+      "mean": 0.8759736015385404,
+      "median": 0.8782511210762332
+    },
+    "mask_cell_area_min": 29,
+    "mask_cell_area_max": 125
+  }
+}

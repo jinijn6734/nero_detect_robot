@@ -1,0 +1,160 @@
+{
+  "python": {
+    "generator": "/usr/bin/python3",
+    "learning": "/home/jelly/workspace/avsim-assignment/.venv-yolo/bin/python",
+    "ros": "/usr/bin/python3"
+  },
+  "required": {
+    "generator": {
+      "numpy": {
+        "ok": true,
+        "version": "1.21.5"
+      },
+      "cv2": {
+        "ok": true,
+        "version": "4.5.4"
+      },
+      "scipy": {
+        "ok": true,
+        "version": "1.8.0"
+      },
+      "yaml": {
+        "ok": true,
+        "version": "5.4.1"
+      }
+    },
+    "training": {
+      "ultralytics": {
+        "ok": true,
+        "version": "8.4.208"
+      },
+      "torch": {
+        "ok": true,
+        "version": "2.14.1+cu130"
+      },
+      "torchvision": {
+        "ok": true,
+        "version": "0.29.2+cu132"
+      },
+      "onnx": {
+        "ok": true,
+        "version": "1.20.1"
+      },
+      "onnxruntime": {
+        "ok": true,
+        "version": "1.23.2"
+      },
+      "cv2": {
+        "ok": true,
+        "version": "5.0.0"
+      },
+      "PIL": {
+        "ok": true,
+        "version": "12.3.0"
+      },
+      "yaml": {
+        "ok": true,
+        "version": "5.4.1"
+      },
+      "scipy": {
+        "ok": true,
+        "version": "1.15.3"
+      }
+    },
+    "ros": {
+      "rclpy": {
+        "ok": true,
+        "version": null
+      },
+      "rosbag2_py": {
+        "ok": true,
+        "version": null
+      },
+      "sensor_msgs": {
+        "ok": true,
+        "version": null
+      },
+      "geometry_msgs": {
+        "ok": true,
+        "version": null
+      },
+      "tf2_ros": {
+        "ok": true,
+        "version": null
+      },
+      "message_filters": {
+        "ok": true,
+        "version": null
+      },
+      "cv_bridge": {
+        "ok": true,
+        "version": null
+      },
+      "yolo_msgs": {
+        "ok": true,
+        "version": null
+      }
+    },
+    "ros_packages": {
+      "yolo_ros": {
+        "ok": true,
+        "prefix": "/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_ros"
+      },
+      "yolo_onnxruntime_vendor": {
+        "ok": true,
+        "prefix": "/home/jelly/workspace/avsim-assignment/ros2_ws/install/yolo_onnxruntime_vendor"
+      }
+    },
+    "tools": {
+      "cc": {
+        "ok": true,
+        "executable": "/usr/bin/cc"
+      },
+      "colcon": {
+        "ok": true,
+        "executable": "/usr/bin/colcon"
+      },
+      "cmake": {
+        "ok": true,
+        "executable": "/usr/bin/cmake"
+      }
+    }
+  },
+  "missing_required": [],
+  "optional_physical_camera": {
+    "pyrealsense2": {
+      "ok": false,
+      "error": "No module named 'pyrealsense2'"
+    },
+    "realsense2_camera": {
+      "ok": false,
+      "error": "Package not found"
+    }
+  },
+  "mujoco_environment": {
+    "mujoco": {
+      "ok": true,
+      "version": "4.0.1"
+    },
+    "glfw": {
+      "ok": true,
+      "version": "2.11.0"
+    },
+    "OpenGL": {
+      "ok": true,
+      "version": "3.1.10"
+    },
+    "numpy": {
+      "ok": true,
+      "version": "2.5.5"
+    },
+    "cv2": {
+      "ok": true,
+      "version": "4.14.0"
+    },
+    "scipy": {
+      "ok": true,
+      "version": "1.18.1"
+    }
+  }
+}

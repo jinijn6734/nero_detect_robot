@@ -1,0 +1,77 @@
+promoted: true
+data: /home/jelly/workspace/robot/output/datasets/prepared/live_bw-7f287adb009d587a9d0a/segment/data.yaml
+counts:
+  train:
+    images: 2951
+    instances: 15035
+  val:
+    images: 370
+    instances: 1880
+usage: robot1-dataset [-h] --camera CAMERA [--allow-example]
+                      [--verify-existing] [--noisy-depth] [--scene SCENE]
+                      [--min-objects MIN_OBJECTS] [--max-objects MAX_OBJECTS]
+                      [--asset-sampling {unique,with_replacement}]
+                      [--reference REFERENCE] --out OUT
+                      [--training-project TRAINING_PROJECT]
+                      [--run-config RUN_CONFIG]
+                      [--trials TRIALS | --count COUNT] [--seed SEED]
+                      [--variants VARIANTS] [--shard-size SHARD_SIZE]
+                      [--workers WORKERS]
+
+Generate and stream immutable RGB-D shards. Sample ids start at zero.
+
+options:
+  -h, --help            show this help message and exit
+  --camera CAMERA
+  --allow-example
+  --verify-existing     rehash committed archives before resume
+  --noisy-depth         also preserve illustrative, uncalibrated noisy depth
+  --scene SCENE
+  --min-objects MIN_OBJECTS
+                        override scene minimum (0..13); changed policies
+                        require a new output root
+  --max-objects MAX_OBJECTS
+                        override scene maximum (0..13)
+  --asset-sampling {unique,with_replacement}, --class-sampling {unique,with_replacement}
+                        sample 13 size-specific assets; replacement permits
+                        repeated asset_ids
+  --reference REFERENCE
+  --out OUT
+  --training-project TRAINING_PROJECT
+                        prepare this project for training after collection;
+                        does not start training
+  --run-config RUN_CONFIG
+                        YAML run target with trials and optional variants;
+                        explicit CLI values override it
+  --trials TRIALS       cumulative physical layouts; generates trials times
+                        variants images
+  --count COUNT         cumulative exact image count; the final layout may
+                        have fewer variants
+  --seed SEED
+  --variants VARIANTS   images per physical layout (default: run config value,
+                        otherwise 1)
+  --shard-size SHARD_SIZE
+  --workers WORKERS
+usage: robot1-score-centers [-h] --data DATA --bag BAG --receipts RECEIPTS
+                            --out OUT [--support-plane-z-m SUPPORT_PLANE_Z_M]
+                            [--support-plane-source SUPPORT_PLANE_SOURCE]
+                            [--config CONFIG]
+
+Score C++ ROS predicted-mask centers against held-out synthetic objects. Fits
+receive predicted shape/polygon, replay depth/K/TF and an explicit synthetic
+support-plane contract. Ground-truth masks/centers and size-specific asset IDs
+are used only after fitting, for matching, error measurement and coverage.
+
+options:
+  -h, --help            show this help message and exit
+  --data DATA
+  --bag BAG
+  --receipts RECEIPTS
+  --out OUT
+  --support-plane-z-m SUPPORT_PLANE_Z_M
+                        Explicit z=0 m for immutable legacy synthetic datasets
+                        only
+  --support-plane-source SUPPORT_PLANE_SOURCE
+                        Legacy data requires
+                        legacy_robot1_synthetic_work_surface
+  --config CONFIG

@@ -1,0 +1,232 @@
+{
+  "all_arrays_and_metadata_exactly_equal": true,
+  "backend": "egl",
+  "checked_utc": "2026-12-01T16:25:33.093252+00:00",
+  "clean_workers": 2,
+  "commands": {
+    "clean": [
+      "/home/jelly/workspace/robot/.venv-mujoco/bin/python",
+      "-m",
+      "robot1.dataset",
+      "--camera",
+      "/tmp/robot1-mujoco-recovery-pcyl8x1s/camera.json",
+      "--scene",
+      "configs/scene_mujoco.json",
+      "--allow-example",
+      "--noisy-depth",
+      "--count",
+      "6",
+      "--shard-size",
+      "2",
+      "--variants",
+      "2",
+      "--seed",
+      "20261201",
+      "--out",
+      "/tmp/robot1-mujoco-recovery-pcyl8x1s/clean",
+      "--workers",
+      "2"
+    ],
+    "interrupted": [
+      "/home/jelly/workspace/robot/.venv-mujoco/bin/python",
+      "-m",
+      "robot1.dataset",
+      "--camera",
+      "/tmp/robot1-mujoco-recovery-pcyl8x1s/camera.json",
+      "--scene",
+      "configs/scene_mujoco.json",
+      "--allow-example",
+      "--noisy-depth",
+      "--count",
+      "6",
+      "--shard-size",
+      "2",
+      "--variants",
+      "2",
+      "--seed",
+      "20261201",
+      "--out",
+      "/tmp/robot1-mujoco-recovery-pcyl8x1s/resumed",
+      "--workers",
+      "2"
+    ],
+    "resumed": [
+      "/home/jelly/workspace/robot/.venv-mujoco/bin/python",
+      "-m",
+      "robot1.dataset",
+      "--camera",
+      "/tmp/robot1-mujoco-recovery-pcyl8x1s/camera.json",
+      "--scene",
+      "configs/scene_mujoco.json",
+      "--allow-example",
+      "--noisy-depth",
+      "--count",
+      "6",
+      "--shard-size",
+      "2",
+      "--variants",
+      "2",
+      "--seed",
+      "20261201",
+      "--out",
+      "/tmp/robot1-mujoco-recovery-pcyl8x1s/resumed",
+      "--workers",
+      "1",
+      "--verify-existing"
+    ]
+  },
+  "committed_archives_preserved": {
+    "shards/shard-000000000-000000002/samples.zip": {
+      "inode": 927413,
+      "mtime_ns": 1796142322707164444,
+      "sha256": "4d87d5c243607da7ba205b4094ce64cad912f39ad5219fcf1a166744700eb4fe"
+    },
+    "shards/shard-000000002-000000004/samples.zip": {
+      "inode": 927415,
+      "mtime_ns": 1796142322950993263,
+      "sha256": "b7f416e3c6def28b53a2708d2f94d3de49bf104464071e6532fa278810249ac2"
+    }
+  },
+  "committed_shards": 3,
+  "compared_layers": [
+    "RGB uint8",
+    "ideal axial depth float32 m",
+    "noisy depth float32 m",
+    "instance mask uint16",
+    "all sample metadata"
+  ],
+  "count": 6,
+  "decoded_sample_sha256": {
+    "ideal": "f7947cd91584b6dacf3d617c810cddff51bf9e4a457d69092acff6c7f4e3b709",
+    "noisy": "3b0bc0ea8e68acdf871476f97ebd9b11a40e3a31e800d04a30b49be69eae19f2"
+  },
+  "engine": "MuJoCo 4.0.1",
+  "fixture_archives_retained": false,
+  "fixture_camera": {
+    "K_rect": [
+      232.8014445875,
+      0,
+      159.5,
+      0,
+      234.4580158225,
+      89.5,
+      0,
+      0,
+      1
+    ],
+    "acquisition_method": "backend_recovery_regression",
+    "calibration_status": "simulation_only_unmeasured",
+    "coeffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cx": 159.5,
+    "cy": 89.5,
+    "description": "Synthetic reduced-resolution recovery fixture; no device calibration.",
+    "distortion_model": "none",
+    "fps": 30,
+    "fx": 232.8014445875,
+    "fy": 234.4580158225,
+    "height": 180,
+    "model": "D435i",
+    "nominal_rgb_fov_deg": [
+      69.0,
+      42.0
+    ],
+    "notes": "Raw RGB values are placeholders for an ideal pinhole. Device-specific distortion, serial number and depth scale are unknown.",
+    "raw_color": {
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cx": 159.5,
+      "cy": 89.5,
+      "distortion_model": "none",
+      "fx": 232.8014445875,
+      "fy": 234.4580158225,
+      "height": 180,
+      "width": 320
+    },
+    "schema": 1,
+    "source": "example",
+    "specification_url": "https://www.realsenseai.com/products/depth-camera-d435i/",
+    "width": 320
+  },
+  "fixture_scene": {
+    "backend": "mujoco",
+    "clearance_m": 0.15,
+    "edge_margin_m": 0.006,
+    "geometry_profile": "source_stl",
+    "height_max_m": 1.25,
+    "height_min_m": 0.85,
+    "max_objects": 6,
+    "min_objects": 4,
+    "mount_status": "simulation_assumption",
+    "mujoco_gl": "egl",
+    "mujoco_version": "4.0.1",
+    "noisy_depth": true,
+    "object_gap_m": 0.004,
+    "robot_max_height_m": 0.7,
+    "sticker_probability": 1.0
+  },
+  "interrupted_partial_archive_diagnostics": [
+    {
+      "bytes": 32835,
+      "error": "File is not a zip file",
+      "incomplete_shard": true,
+      "path": "shards/.pending-axa_i_ot/samples.zip",
+      "sha256": "dd83f88b5434134bd348a970a572c017bf903a63c39ddca5de28742c071dbd77",
+      "valid_zip": false
+    }
+  ],
+  "interrupted_returncode": -9,
+  "interrupted_workers": 2,
+  "interruption_scope": "parent only",
+  "interruption_sequence": [
+    "SIGSTOP immediately at partial observation",
+    "parent SIGKILL",
+    "group SIGCONT"
+  ],
+  "interruption_signal": "SIGKILL",
+  "killed_worker_lock_release_wait_seconds": 0.052363536990014836,
+  "manifest_sha256": "ea75ace3be01a30559b24d0a86b93f5629e691345e8962249ab4811eee57a063",
+  "observation": {
+    "committed_archives": [
+      "shards/shard-000000000-000000002/samples.zip",
+      "shards/shard-000000002-000000004/samples.zip"
+    ],
+    "partial_archives": [
+      {
+        "bytes": 26854,
+        "path": "shards/.pending-axa_i_ot/samples.zip"
+      }
+    ]
+  },
+  "passed": true,
+  "physical_validation": false,
+  "renderer_runtime": {
+    "numpy": "2.5.5",
+    "opencv": "4.14.0"
+  },
+  "renderer_sha256": {
+    "mj_backend.py": "0d504c2013f60623597bff6161d5e21cc020594a59f3a6ad90803031c3fc3b87",
+    "raster.c": "fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655",
+    "raster.py": "a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984",
+    "render.py": "2218c2011ad52c9d161f25046c6fd2f751cecab4ce667e9ffc543ffe1b02f40d"
+  },
+  "resumed_workers": 1,
+  "seconds": 12.827609575993847,
+  "shard_size": 2,
+  "stale_pending_directories_after_resume": 0,
+  "unique_scenes": 3,
+  "unpublished_archives_after_kill": [
+    "shards/.pending-axa_i_ot/samples.zip"
+  ],
+  "variants": 2
+}

@@ -1,0 +1,15 @@
+COMMAND /usr/bin/python3 -B -m robot1.mount --camera config/example_camera.json --points /tmp/robot1-user-part-dvmh5c1l/mount-doc-example.json --allow-example
+EXIT 1
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/jelly/workspace/robot/src/robot1/robot1/mount.py", line 195, in <module>
+    main()
+  File "/home/jelly/workspace/robot/src/robot1/robot1/mount.py", line 181, in main
+    result = fit(profile, measured["xy_m"], measured["pixel_uv"], a.max_rms_px,
+  File "/home/jelly/workspace/robot/src/robot1/robot1/mount.py", line 160, in fit
+    raise ValueError("Camera is not above the work surface looking down")
+ValueError: Camera is not above the work surface looking down

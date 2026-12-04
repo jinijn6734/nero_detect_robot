@@ -1,0 +1,37 @@
+live PNGs: /tmp/robot1-train-paths-bglw0i6g/yaml-live/images (0 already committed)
+committed [0, 1)
+saved /tmp/robot1-train-paths-bglw0i6g/yaml-live/images/000000000.png
+committed [1, 2)
+saved /tmp/robot1-train-paths-bglw0i6g/yaml-live/images/000000001.png
+archive_bytes: 228568
+archive_bytes_per_new_sample: 114284.0
+committed_images: 2
+estimates:
+  '100000':
+    archive_bytes: 11428400000
+    seconds: 101987.51314892434
+  '1000000':
+    archive_bytes: 114284000000
+    seconds: 1019875.1314892434
+  '500000':
+    archive_bytes: 57142000000
+    seconds: 509937.5657446217
+generated_this_run: 2
+images_per_second: 0.9805121912716694
+manifest_compatibility: null
+manifest_sha256: 3a8c429412b51731525506a6ef2bd787c18cd0b0c136cda000b77762d312bd61
+max_worker_peak_rss_kib: 360244
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: e0862c0420674f86c3cbebc4551a922105ede6d8ec4ee51cab1091ebe10c1c2a
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: 3f9bac84ff6639d8b1125bab2a556f656e2330e07506e9fe662c2e065fa76fdd
+seconds: 2.0397502629784867
+shards: 2
+target: 2
+unique_scenes: 1
+workers: 1

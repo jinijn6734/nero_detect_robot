@@ -1,0 +1,24 @@
+{
+  "bytes": 7116759,
+  "instances_by_class": {
+    "B1": 8,
+    "B2": 8,
+    "B3": 8,
+    "B4": 8,
+    "B5": 10,
+    "B6": 12,
+    "C1": 8,
+    "C2": 9,
+    "C3": 13,
+    "C4": 11,
+    "H1": 8,
+    "H2": 10,
+    "H3": 10
+  },
+  "manifest_sha256": "4b737ca982abc76c86b7374c7b93a27fc4a4c7b41a8fc0d1cc6066058b0ac1fb",
+  "sha256": "aaee8bf60269c8f92abae8e6342b401720cdda0f9e5aa0d20d5a3924de1ebcfa",
+  "start": 25,
+  "stop": 50,
+  "worker_peak_rss_kib": 135048,
+  "worker_seconds": 3.9874747570138425
+}

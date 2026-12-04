@@ -1,0 +1,45 @@
+# Main owns this service and atomically interlocks RESERVE with rotation.
+# READINESS_CHECK is read-only: never reserve, rotate, release or change occupancy.
+uint8 RESERVE=0
+uint8 VALIDATE_ENTRY=1
+uint8 READINESS_CHECK=2
+uint8 operation
+string request_id
+string task_id
+string object_instance_id
+# Shape B/C/H, separate from any simulation asset ID.
+string geometry_id
+string geometry_profile
+string input_slot_id
+string handling_label "UNKNOWN"
+float64 lease_sec
+string station_id
+string coordinator_epoch
+string coordinator_boot_id
+string participant_boot_id
+uint64 index_seq
+uint64 view_seq
+string calibration_id
+string observation_id
+string reservation_token
+---
+uint8 ACCEPTED=0
+uint8 SLOT_UNKNOWN=1
+uint8 INPUT_OCCUPIED=2
+uint8 ALREADY_RESERVED=3
+uint8 INVALID_REQUEST=4
+uint8 TASK_EXISTS=5
+uint8 RECHECK_REQUIRED=6
+uint8 ID_CONFLICT=7
+uint8 CONTEXT_STALE=8
+uint8 NOT_READY=9
+bool accepted
+uint8 code
+string detail
+string reservation_token
+builtin_interfaces/Time expires_at
+pbl_interfaces/HandoffRecord handoff
+# RESERVE/VALIDATE_ENTRY additionally require all three to be true.
+bool rotation_locked
+bool turntable_stopped
+bool support_stopped

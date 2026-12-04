@@ -1,0 +1,63 @@
+{
+  "dataset": "output/datasets/mujoco/live_bw_demo",
+  "display": "offscreen",
+  "engine": "MuJoCo",
+  "execution": "native MuJoCo mj_forward, mj_step, real EGL rendering after stepping from archived scene seeds",
+  "mujoco_version": "4.0.1",
+  "passed": true,
+  "samples": [
+    {
+      "dt_s": 0.002,
+      "engine_time_s": 0.5000000000000003,
+      "max_geom_displacement_m": 0.0,
+      "mj_steps": 250,
+      "object_depth_matches_archive": true,
+      "objects": 5,
+      "published_png_matches_archive": true,
+      "sample_id": 0
+    },
+    {
+      "dt_s": 0.002,
+      "engine_time_s": 0.5000000000000003,
+      "max_geom_displacement_m": 0.0,
+      "mj_steps": 250,
+      "object_depth_matches_archive": true,
+      "objects": 4,
+      "published_png_matches_archive": true,
+      "sample_id": 1
+    },
+    {
+      "dt_s": 0.002,
+      "engine_time_s": 0.5000000000000003,
+      "max_geom_displacement_m": 0.0,
+      "mj_steps": 250,
+      "object_depth_matches_archive": true,
+      "objects": 5,
+      "published_png_matches_archive": true,
+      "sample_id": 2
+    },
+    {
+      "dt_s": 0.002,
+      "engine_time_s": 0.5000000000000003,
+      "max_geom_displacement_m": 0.0,
+      "mj_steps": 250,
+      "object_depth_matches_archive": true,
+      "objects": 6,
+      "published_png_matches_archive": true,
+      "sample_id": 3
+    },
+    {
+      "dt_s": 0.002,
+      "engine_time_s": 0.5000000000000003,
+      "max_geom_displacement_m": 0.0,
+      "mj_steps": 250,
+      "object_depth_matches_archive": true,
+      "objects": 6,
+      "published_png_matches_archive": true,
+      "sample_id": 4
+    }
+  ],
+  "scene_config": "config/scene_mujoco.json",
+  "total_engine_steps": 1250,
+  "verified_utc": "2026-12-02T14:57:06.610684+00:00"
+}

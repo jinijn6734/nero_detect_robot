@@ -1,0 +1,39 @@
+-- Found ament_cmake: 1.3.15 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/pbl-handoff-colcon/build/pbl_handoff
+Built target ament_cmake_python_copy_pbl_handoff
+running egg_info
+writing pbl_handoff.egg-info/PKG-INFO
+writing dependency_links to pbl_handoff.egg-info/dependency_links.txt
+writing top-level names to pbl_handoff.egg-info/top_level.txt
+reading manifest file 'pbl_handoff.egg-info/SOURCES.txt'
+writing manifest file 'pbl_handoff.egg-info/SOURCES.txt'
+Built target ament_cmake_python_build_pbl_handoff_egg
+-- Install configuration: ""
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/environment/pythonpath.sh
+-- Installing: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/environment/pythonpath.dsv
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/local/lib/python3.10/dist-packages/pbl_handoff-0.1.0-py3.10.egg-info
+-- Installing: /tmp/pbl-handoff-colcon/install/pbl_handoff/local/lib/python3.10/dist-packages/pbl_handoff-0.1.0-py3.10.egg-info/dependency_links.txt
+-- Installing: /tmp/pbl-handoff-colcon/install/pbl_handoff/local/lib/python3.10/dist-packages/pbl_handoff-0.1.0-py3.10.egg-info/top_level.txt
+-- Installing: /tmp/pbl-handoff-colcon/install/pbl_handoff/local/lib/python3.10/dist-packages/pbl_handoff-0.1.0-py3.10.egg-info/PKG-INFO
+-- Installing: /tmp/pbl-handoff-colcon/install/pbl_handoff/local/lib/python3.10/dist-packages/pbl_handoff-0.1.0-py3.10.egg-info/SOURCES.txt
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/local/lib/python3.10/dist-packages/pbl_handoff
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/local/lib/python3.10/dist-packages/pbl_handoff/state.py
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/local/lib/python3.10/dist-packages/pbl_handoff/__init__.py
+Listing '/tmp/pbl-handoff-colcon/install/pbl_handoff/local/lib/python3.10/dist-packages/pbl_handoff'...
+-- Installing: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/ament_index/resource_index/package_run_dependencies/pbl_handoff
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/ament_index/resource_index/parent_prefix_path/pbl_handoff
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/environment/ament_prefix_path.sh
+-- Installing: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/environment/ament_prefix_path.dsv
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/environment/path.sh
+-- Installing: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/environment/path.dsv
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/local_setup.bash
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/local_setup.sh
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/local_setup.zsh
+-- Installing: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/local_setup.dsv
+-- Installing: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/package.dsv
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/ament_index/resource_index/packages/pbl_handoff
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/cmake/pbl_handoffConfig.cmake
+-- Up-to-date: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/cmake/pbl_handoffConfig-version.cmake
+-- Installing: /tmp/pbl-handoff-colcon/install/pbl_handoff/share/pbl_handoff/package.xml

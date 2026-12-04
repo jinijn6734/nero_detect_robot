@@ -1,0 +1,44 @@
+Built target ament_cmake_python_copy_pbl_perception
+running egg_info
+writing pbl_perception.egg-info/PKG-INFO
+writing dependency_links to pbl_perception.egg-info/dependency_links.txt
+writing top-level names to pbl_perception.egg-info/top_level.txt
+reading manifest file 'pbl_perception.egg-info/SOURCES.txt'
+writing manifest file 'pbl_perception.egg-info/SOURCES.txt'
+Built target ament_cmake_python_build_pbl_perception_egg
+-- Install configuration: ""
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/environment/pythonpath.sh
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/environment/pythonpath.dsv
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/pbl_perception-0.1.0-py3.10.egg-info
+-- Installing: /tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/pbl_perception-0.1.0-py3.10.egg-info/dependency_links.txt
+-- Installing: /tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/pbl_perception-0.1.0-py3.10.egg-info/top_level.txt
+-- Installing: /tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/pbl_perception-0.1.0-py3.10.egg-info/PKG-INFO
+-- Installing: /tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/pbl_perception-0.1.0-py3.10.egg-info/SOURCES.txt
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/pbl_perception
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/pbl_perception/profiles.py
+-- Installing: /tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/pbl_perception/node.py
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/pbl_perception/__init__.py
+Listing '/tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/pbl_perception'...
+Compiling '/tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/pbl_perception/node.py'...
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/robot1/__init__.py
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/local/lib/python3.10/dist-packages/robot1/center.py
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/lib/pbl_perception/center_node
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/lib/pbl_perception/make_dimensions_profile
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/config
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/config/source_stl_dimensions.json
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/config/center.yaml
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/ament_index/resource_index/package_run_dependencies/pbl_perception
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/ament_index/resource_index/parent_prefix_path/pbl_perception
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/environment/ament_prefix_path.sh
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/environment/ament_prefix_path.dsv
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/environment/path.sh
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/environment/path.dsv
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/local_setup.bash
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/local_setup.sh
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/local_setup.zsh
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/local_setup.dsv
+-- Installing: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/package.dsv
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/ament_index/resource_index/packages/pbl_perception
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/cmake/pbl_perceptionConfig.cmake
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/cmake/pbl_perceptionConfig-version.cmake
+-- Up-to-date: /tmp/pbl-center-colcon/install/pbl_perception/share/pbl_perception/package.xml

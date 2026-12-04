@@ -1,0 +1,13 @@
+# Software preflight only. No physical driver/tool/TCP/path is installed here.
+nero_handoff:
+  ros__parameters:
+    action_name: /pbl/robot1/pick_to_inspection
+    reserve_service: /pbl/inspection/reserve_input
+    capture_service: /pbl/inspection/capture_observation
+    cell_state_topic: /pbl/cell/state
+    status_topic: /pbl/robot1/handoff
+    # Leave empty until the measured camera/TF/TCP profile is recorded.
+    calibration_id: ""
+    service_timeout_sec: 2.0
+    snapshot_timeout_sec: 2.0
+    observation_max_age_sec: 0.5

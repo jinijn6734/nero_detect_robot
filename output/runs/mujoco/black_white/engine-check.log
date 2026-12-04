@@ -1,0 +1,84 @@
+MuJoCo 4.0.1 RGB/depth/geom-ID smoke passed: 0.8999999 m
+{
+  "backend": {
+    "name": "mujoco",
+    "implementation_version": 2,
+    "engine_version_required": "4.0.1",
+    "gl_backend": "egl",
+    "depth": "Renderer_metric_optical_axial_Z",
+    "image_origin": "top_left_pixel_center",
+    "stickers": "existing_mask_clipped_top_plane_RGB_composite"
+  },
+  "camera_source": "example",
+  "xml_written": true,
+  "runtime_rendered": true,
+  "seed": 0,
+  "appearance_seed": 1,
+  "physical_validation": false,
+  "engine_version": "4.0.1",
+  "geometry_checks_passed": true,
+  "geometry_checks": [
+    {
+      "geometry_id": "H3",
+      "checked_interior_pixels": 3462,
+      "fraction_inside_source_body_aabb": 1.0,
+      "top_plane_pixels": 3317,
+      "top_height_error_p95_m": 1.415749431021851e-07
+    },
+    {
+      "geometry_id": "B1",
+      "checked_interior_pixels": 2415,
+      "fraction_inside_source_body_aabb": 1.0,
+      "top_plane_pixels": 2294,
+      "top_height_error_p95_m": 2.606312032860103e-08
+    },
+    {
+      "geometry_id": "B4",
+      "checked_interior_pixels": 3871,
+      "fraction_inside_source_body_aabb": 1.0,
+      "top_plane_pixels": 3389,
+      "top_height_error_p95_m": 2.3843249086219487e-07
+    },
+    {
+      "geometry_id": "H2",
+      "checked_interior_pixels": 2566,
+      "fraction_inside_source_body_aabb": 1.0,
+      "top_plane_pixels": 2453,
+      "top_height_error_p95_m": 2.198060393698853e-07
+    },
+    {
+      "geometry_id": "B3",
+      "checked_interior_pixels": 3264,
+      "fraction_inside_source_body_aabb": 1.0,
+      "top_plane_pixels": 3101,
+      "top_height_error_p95_m": 1.1161959134753374e-08
+    }
+  ],
+  "same_engine_silhouette_checks": [
+    {
+      "instance_id": 1,
+      "visible_pixels": 3747,
+      "unoccluded_pixels": 3747
+    },
+    {
+      "instance_id": 2,
+      "visible_pixels": 2686,
+      "unoccluded_pixels": 2686
+    },
+    {
+      "instance_id": 3,
+      "visible_pixels": 4217,
+      "unoccluded_pixels": 4217
+    },
+    {
+      "instance_id": 4,
+      "visible_pixels": 2811,
+      "unoccluded_pixels": 2811
+    },
+    {
+      "instance_id": 5,
+      "visible_pixels": 3591,
+      "unoccluded_pixels": 3591
+    }
+  ]
+}

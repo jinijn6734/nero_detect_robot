@@ -1,0 +1,5 @@
+path: "/home/jelly/workspace/robot/output/datasets/mujoco/train_bw_20261203/segment"
+train: images/train
+val: images/val
+test: images/test
+names: ["B1", "B2", "B3", "B4", "B5", "B6", "C1", "C2", "C3", "C4", "H1", "H2", "H3"]

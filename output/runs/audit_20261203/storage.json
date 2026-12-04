@@ -1,0 +1,272 @@
+{
+  "created_utc": "2026-12-03T11:35:53.813899+00:00",
+  "scope": {
+    "read_only_originals": true,
+    "production_edits": false,
+    "new_test_files": false,
+    "training_run": false,
+    "notes": "Original live_bw has an active exclusive writer; do not stop it or invoke another writer during audit. Main investigation stable prefix is [0,2333); inventory is a later moving snapshot."
+  },
+  "active_live_writer": {
+    "exclusive_writer_lock_held": true,
+    "snapshot_records_count": 2396,
+    "snapshot_last_stop": 2396
+  },
+  "inventory": [
+    {
+      "root": "output/datasets/d435i_nominal/qa100",
+      "manifest_sha256": "4b737ca982abc76c86b7374c7b93a27fc4a4c7b41a8fc0d1cc6066058b0ac1fb",
+      "backend": "cpu",
+      "body_policy": null,
+      "master_seed": 20261202,
+      "variants": 1,
+      "shard_size": 25,
+      "committed_count": 100,
+      "archive_bytes": 28527573,
+      "shards": 4
+    },
+    {
+      "root": "output/datasets/mujoco/final_eval_seed20261203/data",
+      "manifest_sha256": "05b30060243a0aa35ecbecf057f9554d838eb7b4ff23832b2caa05f68bd62d9e",
+      "backend": "mujoco",
+      "body_policy": null,
+      "master_seed": 20261203,
+      "variants": 1,
+      "shard_size": 20,
+      "committed_count": 100,
+      "archive_bytes": 29042430,
+      "shards": 5
+    },
+    {
+      "root": "output/datasets/mujoco/generated",
+      "manifest_sha256": "f116afbeb45dd01419684a273923773361ff5f08a38c9f0372695b71ec6bae85",
+      "backend": "mujoco",
+      "body_policy": null,
+      "master_seed": 20261202,
+      "variants": 5,
+      "shard_size": 20,
+      "committed_count": 500,
+      "archive_bytes": 144327839,
+      "shards": 25
+    },
+    {
+      "root": "output/datasets/mujoco/live_bw",
+      "manifest_sha256": "d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc",
+      "backend": "mujoco",
+      "body_policy": "black_white_v1",
+      "master_seed": 20261202,
+      "variants": 10,
+      "shard_size": 1,
+      "committed_count": 2396,
+      "archive_bytes": 687733279,
+      "shards": 2396
+    },
+    {
+      "root": "output/datasets/mujoco/live_bw_demo",
+      "manifest_sha256": "a1af609b3e319294a9d693b0522f88eb365c97515e339dbc0555d86cde17cd5c",
+      "backend": "mujoco",
+      "body_policy": "black_white_v1",
+      "master_seed": 20261202,
+      "variants": 1,
+      "shard_size": 1,
+      "committed_count": 5,
+      "archive_bytes": 1560372,
+      "shards": 5
+    },
+    {
+      "root": "output/datasets/mujoco/live_bw_verified",
+      "manifest_sha256": "3c92c4887e0fdb5c2530fa96fe0bb38b5a89143f62a096ece5d19c9e763f30e9",
+      "backend": "mujoco",
+      "body_policy": "black_white_v1",
+      "master_seed": 20261202,
+      "variants": 2,
+      "shard_size": 1,
+      "committed_count": 6,
+      "archive_bytes": 1857030,
+      "shards": 6
+    },
+    {
+      "root": "output/datasets/mujoco/qa100",
+      "manifest_sha256": "19e269f2d4f1374f7cbeee5f76a72b7e99f8023bd89a41dc48b5e5a1410ec675",
+      "backend": "mujoco",
+      "body_policy": null,
+      "master_seed": 20261202,
+      "variants": 2,
+      "shard_size": 20,
+      "committed_count": 100,
+      "archive_bytes": 29227560,
+      "shards": 5
+    },
+    {
+      "root": "output/datasets/mujoco/qa100-before-floor-fix",
+      "manifest_sha256": "56a03dc44366fa722c54a66421706182ed66649ddd20d1ded1ba501533bf3bf9",
+      "backend": "mujoco",
+      "body_policy": null,
+      "master_seed": 20261202,
+      "variants": 2,
+      "shard_size": 20,
+      "committed_count": 100,
+      "archive_bytes": 31272727,
+      "shards": 5
+    },
+    {
+      "root": "output/datasets/mujoco/qa100_bw",
+      "manifest_sha256": "706f6f285b4b15a6bfadad83f182cf970fc31f0f5488680ab189505e7a011516",
+      "backend": "mujoco",
+      "body_policy": "black_white_v1",
+      "master_seed": 20261202,
+      "variants": 2,
+      "shard_size": 20,
+      "committed_count": 100,
+      "archive_bytes": 29045828,
+      "shards": 5
+    },
+    {
+      "root": "output/datasets/qa100",
+      "manifest_sha256": "19c6b85ee319dd01d964020855cf471c355baa67466142616b86bcfd80bbc12d",
+      "backend": "cpu",
+      "body_policy": null,
+      "master_seed": 20261201,
+      "variants": 2,
+      "shard_size": 25,
+      "committed_count": 100,
+      "archive_bytes": 14106836,
+      "shards": 4
+    }
+  ],
+  "stable_prefix": {
+    "start": 0,
+    "stop": 2333,
+    "full_scenes": 233,
+    "partial_scene_id": 233,
+    "partial_scene_variants": 3,
+    "manifest_sha256": "d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc",
+    "seed": 20261202,
+    "variants": 10,
+    "shard_size": 1,
+    "archive_bytes": 669245922,
+    "png_bytes": 470526295,
+    "receipt_bytes": 2146443,
+    "logical_total_bytes": 1141918660,
+    "logical_total_bytes_per_image": 489463.63480497216,
+    "split_images": {
+      "test": 260,
+      "train": 1843,
+      "val": 230
+    },
+    "split_scenes": {
+      "test": 26,
+      "train": 185,
+      "val": 23
+    }
+  },
+  "exact_probe_outputs": {
+    "readme_command": {
+      "resolved_count": 20,
+      "resolved_variants": 1,
+      "stored_variants": 10,
+      "result": "ValueError: manifest differs; only the exact reviewed legacy-color source changes are compatible; use a new output root",
+      "note": "Read-only construction/check of manifests. The actual command during current activity would first fail the writer lock."
+    },
+    "generator_provenance": {
+      "fingerprinted_sources": [
+        "mj_backend.py",
+        "paths.py",
+        "raster.c",
+        "raster.py",
+        "render.py"
+      ],
+      "untracked_source": "src/robot1/robot1/dataset.py",
+      "mutation": "In-memory seed_for wrapper routes all domains to original(master, domain+\"-revised\", index), then build_manifest again.",
+      "manifest_unchanged": true,
+      "compatibility_accepted": true,
+      "sample_0_before": {
+        "seed": 14253761983829960506,
+        "appearance_seed": 11896243632206999411,
+        "split": "test"
+      },
+      "sample_0_after": {
+        "seed": 7663446724092095249,
+        "appearance_seed": 11689029239356616011,
+        "split": "train"
+      },
+      "originals_mutated": false
+    },
+    "report_race": {
+      "fixture": "TemporaryDirectory copy of live_bw_demo manifest and first committed shard; actual no-op live.run_live target1; monkeypatch LiveRun.close acquires fresh writer lock and copies its second valid shard before final report.",
+      "generation_target": 1,
+      "generation_committed": 1,
+      "live_report_target": 1,
+      "live_report_committed": 2,
+      "live_status": "complete",
+      "actual_count": 2,
+      "originals_mutated": false
+    },
+    "object_range": {
+      "scene": "CPU config/scene.json clone in memory, min_objects=max_objects=1, config/example_camera.json, seed20261202, no output dataset created",
+      "renderer_count_range": [
+        1,
+        1
+      ],
+      "actual_object_count": 1,
+      "dataset_validation": "ValueError: visible instance ids disagree with object records",
+      "render_and_validate_elapsed_seconds": 6.6548413099953905
+    }
+  },
+  "historical_measurements": {
+    "live_2000": {
+      "source": "output/datasets/mujoco/live_bw/generation-1796230957209310348.json",
+      "images": 2000,
+      "physical_scenes": 200,
+      "seconds": 6862.337779093999,
+      "images_per_second": 0.29144586937894074,
+      "archive_bytes_per_sample": 286876.9135,
+      "viewer_source": "output/datasets/mujoco/live_bw/live-1796230958115737492.json",
+      "displayed_count": 2000,
+      "minimum_simulation_steps": 498,
+      "maximum_static_position_change_m": 0,
+      "maximum_static_rotation_change": 0
+    },
+    "bw_headless_100": {
+      "source": "output/datasets/mujoco/qa100_bw/generation-1796223057256733680.json",
+      "workers": 3,
+      "seconds": 25.73222753900336,
+      "images_per_second": 3.8861773567183806,
+      "archive_bytes_per_sample": 290458.28
+    }
+  },
+  "scale_estimates": {
+    "note": "Linear extrapolation from historical small runs and stable-prefix logical file sizes; excludes filesystem allocation, new QA/export, model training and free-space reserve.",
+    "images": {
+      "100000": {
+        "live_seconds": 343116.88895469997,
+        "headless_bw_three_worker_seconds": 25732.22753900336,
+        "live_logical_bytes": 48946363480,
+        "headless_archive_bytes": 29045828000,
+        "live_files": 300000,
+        "live_shard_directories": 100000,
+        "headless_shard20_files": 10000
+      },
+      "500000": {
+        "live_seconds": 1715584.4447734999,
+        "headless_bw_three_worker_seconds": 128661.1376950168,
+        "live_logical_bytes": 244731817402,
+        "headless_archive_bytes": 145229140000,
+        "live_files": 1500000,
+        "live_shard_directories": 500000,
+        "headless_shard20_files": 50000
+      },
+      "1000000": {
+        "live_seconds": 3431168.8895469997,
+        "headless_bw_three_worker_seconds": 257322.2753900336,
+        "live_logical_bytes": 489463634805,
+        "headless_archive_bytes": 290458280000,
+        "live_files": 3000000,
+        "live_shard_directories": 1000000,
+        "headless_shard20_files": 100000
+      }
+    }
+  },
+  "not_executed_followup_command": "bash src/robot1/scripts/prepare_mujoco.sh live --count 3000 --variants 10 --seed 20261202 --shard-size 1 --workers 1 --out output/datasets/mujoco/live_bw",
+  "followup_precondition": "Use after the existing writer has ended. 3000 is a cumulative target (300 physical layouts); if the dataset already exceeds it, choose a larger target. No generation started by the audit."
+}

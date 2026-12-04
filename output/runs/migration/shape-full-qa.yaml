@@ -1,0 +1,11 @@
+all_13_assets_claimed: false
+complete_shape_coverage_each_split: true
+full_three_shape_qa: true
+images: 6
+passed: true
+seed: 291
+source_assets_missing:
+- B5
+- C4
+- H1
+source_assets_observed: 10

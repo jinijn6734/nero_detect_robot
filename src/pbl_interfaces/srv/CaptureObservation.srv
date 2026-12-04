@@ -1,0 +1,61 @@
+# NERO client -> main capture server, after confirmed bottom-view stop.
+# Same capture_request_id + identical request returns the stored result.
+# A deliberate retake uses a new capture_request_id and larger attempt_seq.
+# READINESS_CHECK never acquires a frame, writes a file or changes reservation/state.
+# It uses attempt_seq=0, empty stopped_at/not_before and echoes the exact context.
+uint8 CAPTURE=0
+uint8 READINESS_CHECK=1
+uint8 operation
+string task_id
+string object_instance_id
+string capture_request_id
+uint32 attempt_seq
+string coordinator_epoch
+string coordinator_boot_id
+string participant_boot_id
+string input_slot_id
+string station_id
+uint64 index_seq
+uint64 view_seq
+string reservation_token
+string calibration_id
+string view_role
+builtin_interfaces/Time stopped_at
+builtin_interfaces/Time not_before
+---
+uint8 OK=0
+uint8 FAILED=1
+uint8 ID_CONFLICT=2
+uint8 CONTEXT_STALE=3
+uint8 NOT_READY=4
+uint8 code
+string detail
+# Echo the exact request context. Consumers must compare it before proceeding.
+uint8 operation
+string task_id
+string object_instance_id
+string capture_request_id
+uint32 attempt_seq
+string coordinator_epoch
+string coordinator_boot_id
+string participant_boot_id
+string input_slot_id
+string station_id
+uint64 index_seq
+uint64 view_seq
+string reservation_token
+string calibration_id
+string view_role
+std_msgs/Header image_header
+bool turntable_stopped
+bool support_stopped
+# Readiness reports camera profile and durable storage availability separately.
+bool camera_ready
+bool storage_ready
+bool saved
+string saved_uri
+bool bottom_visible
+# DETECTED / NOT_PRESENT / UNREADABLE. NOT_PRESENT can be a valid observation.
+string label_observation
+# N / H / F / UNKNOWN. Never infer N from NOT_PRESENT.
+string handling_label

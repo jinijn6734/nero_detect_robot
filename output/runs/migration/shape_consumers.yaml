@@ -1,0 +1,31 @@
+checked_at_kst: '2026-12-04T01:56:43.892373+09:00'
+syntax_files: 5
+inline_checks:
+- prediction_B_C_H_accept
+- prediction_legacy_missing_name_and_id_mismatch_reject
+- manifest_and_explicit_legacy_plane_contracts
+- durable_new_shape_idempotency_and_preserved_legacy_terminal_no_replay
+- legacy_record_publishes_hold_without_reinterpreting_asset_or_reusing_clear
+not_executed:
+- model_training
+- learned_3_class_replay
+- hardware_motion
+- full_colcon_build
+cpp_syntax_exit: 0
+actual_legacy_13class_onnx_rejected: true
+scorer_consumer_input: handcrafted_GT_polygons_and_3_shape_names_not_learned_predictions
+scorer_consumer_counts:
+  frames: 3
+  ground_truth_instances: 12
+  predictions: 12
+  predicted_valid_centers: 12
+  matched_same_class_mask_iou50: 12
+  matched_valid_centers: 12
+  empty_ground_truth_frames: 0
+  empty_frames_with_predictions: 0
+  predictions_on_empty_frames: 0
+  nonempty_frames_without_predictions: 0
+  unmatched_predictions: 0
+  missed_ground_truth_instances: 0
+legacy_13class_receipt_rejected: true
+final_source_syntax_files: 5

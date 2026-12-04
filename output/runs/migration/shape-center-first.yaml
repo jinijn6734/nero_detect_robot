@@ -1,0 +1,130 @@
+manifest_sha256: 706f6f285b4b15a6bfadad83f182cf970fc31f0f5488680ab189505e7a011516
+images: 100
+instances: 506
+input_masks: synthetic_ground_truth
+input_ids: synthetic_shape_ground_truth
+depth: ideal_axial_m
+dimensions_source: rgbd_shape_fit_verified_support_plane
+support_plane_mode: legacy_robot1_synthetic_work_surface_z0
+support_plane_z_m: 0.0
+quality_gate_scope: estimator configuration; not measured physical accuracy
+occlusion_limit: A straight occlusion can form a smaller valid rectangle; fit agreement
+  cannot prove full visibility.
+camera_source: example
+rejected_by_reason: {}
+center_error_mm:
+  count: 506
+  mean: 0.15744011768595662
+  median: 0.15283879803332912
+  p95: 0.3106211368890439
+  maximum: 0.4226375889076154
+center_error_mm_by_class:
+  B:
+    count: 222
+    mean: 0.15345208294644172
+    median: 0.1485763735792778
+    p95: 0.3101569714948479
+    maximum: 0.4226375889076154
+  C:
+    count: 170
+    mean: 0.16426142735874252
+    median: 0.16506266820165585
+    p95: 0.3170925339179768
+    maximum: 0.34097054426826057
+  H:
+    count: 114
+    mean: 0.15503416214033125
+    median: 0.14387485880077538
+    p95: 0.30617479191874303
+    maximum: 0.41760663560052663
+center_error_mm_by_asset:
+  B1:
+    count: 36
+    mean: 0.1640301396361787
+    median: 0.14169639579145987
+    p95: 0.34716196115822656
+    maximum: 0.4226375889076154
+  B2:
+    count: 22
+    mean: 0.14310181046274056
+    median: 0.13651631130779754
+    p95: 0.23772392354323327
+    maximum: 0.23926890195905173
+  B3:
+    count: 40
+    mean: 0.11951405575478154
+    median: 0.10043464298611109
+    p95: 0.2951980355077378
+    maximum: 0.32189151419794937
+  B4:
+    count: 36
+    mean: 0.1422586980755368
+    median: 0.1394041286387565
+    p95: 0.32581864935620153
+    maximum: 0.32688163109035806
+  B5:
+    count: 40
+    mean: 0.18631608357285512
+    median: 0.21308486385550665
+    p95: 0.2754695543777632
+    maximum: 0.3102655689851128
+  B6:
+    count: 48
+    mean: 0.15955247610838633
+    median: 0.1750172426108234
+    p95: 0.27101800172627427
+    maximum: 0.29971225846751526
+  C1:
+    count: 42
+    mean: 0.17914523986127243
+    median: 0.16199050401460088
+    p95: 0.3319141085476879
+    maximum: 0.34097054426826057
+  C2:
+    count: 40
+    mean: 0.18038967531505265
+    median: 0.1878382276692953
+    p95: 0.2876353184169011
+    maximum: 0.3261778674537566
+  C3:
+    count: 44
+    mean: 0.18209166789869669
+    median: 0.17527777756821072
+    p95: 0.3170925339179768
+    maximum: 0.33054310208128673
+  C4:
+    count: 44
+    mean: 0.11756186765154614
+    median: 0.10598661357296221
+    p95: 0.23427688358687082
+    maximum: 0.26546075727777746
+  H1:
+    count: 36
+    mean: 0.19041207188433332
+    median: 0.18098266534238078
+    p95: 0.35909944595269006
+    maximum: 0.41760663560052663
+  H2:
+    count: 42
+    mean: 0.16496312907916993
+    median: 0.16869960254362504
+    p95: 0.28907741502758283
+    maximum: 0.30371678628531135
+  H3:
+    count: 36
+    mean: 0.10807245763435062
+    median: 0.12061873511666588
+    p95: 0.18489151221925312
+    maximum: 0.198603255977407
+max_axis_dimension_error_mm:
+  count: 506
+  mean: 0.402130627518786
+  median: 0.3032982349395752
+  p95: 0.9413932380577111
+  maximum: 1.1449750833451704
+yaw_error_deg_modulo_shape_symmetry:
+  count: 336
+  mean: 0.07490876536560527
+  median: 0.0379934837217455
+  p95: 0.23843864204481274
+  maximum: 0.8147314836758612
