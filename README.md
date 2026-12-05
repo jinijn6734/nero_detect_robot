@@ -25,6 +25,38 @@ git ls-files -ci --exclude-standard
 
 이미 추적 중인 파일에는 새 ignore 규칙이 자동 적용되지 않는다. 두 번째 명령에 라이브러리 경로가 나오면 **그 경로만** 추적 대상에서 해제하고 실제 파일은 보존한다. 데이터·모델을 함께 올릴 때의 LFS 설정은 라이브러리 제외와 별개다. 현재 데이터 전체를 올리려면 첫 `git add` 전에 [Git LFS 추적 설정](https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage)을 적용한다. LFS를 사용한 저장소를 받은 사람은 Git LFS 설치 후 clone한 저장소에서 `git lfs pull`로 실물 파일을 받는다.
 
+### 데이터·가중치 push에서 HTTP 500이 발생한 경우
+
+2026-12-05 실제 조회에서 origin은 `jinijn6734/nero_detect_robot`, 원격 main은 첫 commit `5cc3c22`, 로컬 main은 `cfc440c`였다. 최신 두 commit은 미전송이다. `Everything up-to-date` 문구 대신 원격SHA로 성공 여부를 판정한다. 미전송 고유blob은원시2.61GiB/loose저장2.27GiB이고100MiB초과단일파일은없다. 실제전송pack은미측정이므로HTTP500의서버원인을확정하지않는다. [GitHub는한번push에2GiB제한](https://docs.github.com/en/get-started/using-git/troubleshooting-the-2-gb-push-limit)을두므로데이터·가중치를LFS로분리하는것을권한다.
+
+기존원본을보존하면서아직원격에없는main의commit만변환한다. 로컬commit SHA는바뀌고 `.gitattributes`가생성된다. 기존공개commit은범위에서제외하므로현재확인된상태에서는일반push를사용한다. `.git`삭제·새repo생성·force push·`--everything`은필요없다. `git lfs track`을추가하는것만으로이미commit된바이너리가변환되지는않는다.
+
+아래는사용자의일반WSL터미널에서실행할복구명령이다. 각단계가성공한뒤다음으로진행한다. 변경중인학습/수집파일이있으면먼저안정된상태에서확인한다. 현재Codex세션은`.git`읽기전용이어서이력변환/commit/push를대신실행하지않았다.
+
+```bash
+cd ~/workspace/robot
+# 이번 진단 문서만 먼저 저장. 다른 수정이 있다면 따로 확인한다.
+git add -- README.md 시행착오.md output/runs/migration/git-push-http500.yaml
+git commit -m "Document Git LFS upload recovery"
+git status --short
+# status가 비어 있을 때 계속. 작업 파일 덮어쓰기 질문에는 동의하지 않는다.
+git lfs install --local
+git fetch origin
+git merge-base --is-ancestor origin/main main
+# 앞 명령 성공 시, 원격에 없는 commit의 바이너리만 LFS로 전환
+git lfs migrate import \
+  --include-ref=refs/heads/main \
+  --exclude-ref=refs/remotes/origin/main \
+  --include="*.png,*.jpg,*.jpeg,*.zip,*.pt,*.pth,*.onnx,*.npy,*.npz,*.db3,*.mcap"
+git lfs ls-files | head -n 5
+git push -u origin main
+# 두 출력의 SHA가 같으면 원격 main 반영 완료
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
+```
+
+읽기감사상LFS대상은고유약2.58GiB이며일반Git의남은원시blob은약37.70MiB(+포인터약1.15MiB+tree/commit)로줄어들예정이다. 이는변환전예상이며실제전송완료수치가아니다. 계정의LFS사용량은다른repo와합산되며Free/Pro의기본포함량은저장10GiB·월다운로드10GiB다. [할당량·과금](https://docs.github.com/en/billing/concepts/product-billing/git-lfs)을확인하며예산이나유료설정은자동변경하지않는다. 이후native clone은`git lfs pull`까지필요하다. 임시pack1.02GiB의정체/활성writer는미확인이므로삭제하지않았다.
+
 [구현·설정·실행 안내서 PDF](output/docs/robot1-implementation-guide.pdf) · [편집 가능한 Markdown](output/docs/robot1-implementation-guide.md)
 
 [프로젝트 전체 시행착오·작업 이력](시행착오.md)에는 요구사항 변경, 실패와 수정, 실행·검증 결과, 앞으로 진행할 작업을 누적 기록한다.

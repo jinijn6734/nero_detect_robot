@@ -1,0 +1,32 @@
+observed_at_kst: '2026-12-05T17:35:39.434233+09:00'
+origin: https://github.com/jinijn6734/nero_detect_robot.git
+local_head: cfc440cb50c29704645cd9367fac75664c8023d9
+remote_main_via_github_api: 5cc3c22ff25ead5db5ee41217ff33ab9d3e67288
+unpushed_commits:
+- cfc440c yolo datasets and weight update.(2026.12.05)
+- 54ab1fc main update
+git_directory_writable: false
+vscode_push:
+  observed_log: /home/jelly/.vscode-server/data/logs/20261205T171846/exthost1/vscode.git/Git.log
+  timestamp: '2026-12-05 17:25:22.262'
+  duration_ms: 241092
+  error: RPC failed; HTTP 500; unexpected disconnect; remote hung up; Everything up-to-date
+  successful_remote_update: false
+read_only_blob_audit:
+  unpushed_blob_count: 16080
+  unpushed_raw_bytes: 2805867173
+  unpushed_loose_disk_bytes: 2432274354
+  actual_push_pack_bytes: null
+  blobs_above_100MiB: 0
+  largest_blob_bytes: 64622592
+  lfs_pointers_found: 0
+  lfs_candidate_unique_bytes: 2766331802
+  remaining_regular_git_bytes: 39535371
+  estimated_pointer_bytes: 1207111
+proposed_lfs_patterns: '*.png,*.jpg,*.jpeg,*.zip,*.pt,*.pth,*.onnx,*.npy,*.npz,*.db3,*.mcap'
+scope: only unpublished commits on main, excluding refs/remotes/origin/main; preserve
+  existing remote history
+executed_migration: false
+executed_push: false
+diagnosis: large ordinary-Git upload is the leading cause; actual HTTP 500 server
+  cause and pack bytes not established
