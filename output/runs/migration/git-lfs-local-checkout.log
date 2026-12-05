@@ -1,0 +1,53 @@
+Error updating the git index:
+Error cleaning LFS object: open /home/jelly/workspace/robot/.git/lfs/tmp/1052484394: read-only file system
+error: packet write failed: Broken pipe
+error: external filter 'git-lfs filter-process' failed
+fatal: assets/reference/KakaoTalk_20261201_002435153.png: clean filter 'lfs' failed
+
+Checking out LFS objects: 100% (33117/33117), 7.5 GB | 58 MB/s, done.
+Unable to log panic to /home/jelly/workspace/robot/.git/lfs/logs: mkdir /home/jelly/workspace/robot/.git/lfs/logs: read-only file system
+
+git-lfs/3.0.2 (GitHub; linux amd64; go 1.18.1)
+git version 2.34.1
+
+$ git-lfs checkout
+Error updating the git index:
+Error cleaning LFS object: open /home/jelly/workspace/robot/.git/lfs/tmp/1052484394: read-only file system
+error: packet write failed: Broken pipe
+error: external filter 'git-lfs filter-process' failed
+fatal: assets/reference/KakaoTalk_20261201_002435153.png: clean filter 'lfs' failed
+
+
+exit status 128
+
+Current time in UTC: 
+2026-12-05 09:19:03
+
+ENV:
+LocalWorkingDir=/home/jelly/workspace/robot
+LocalGitDir=/home/jelly/workspace/robot/.git
+LocalGitStorageDir=/home/jelly/workspace/robot/.git
+LocalMediaDir=/home/jelly/workspace/robot/.git/lfs/objects
+LocalReferenceDirs=
+TempDir=/home/jelly/workspace/robot/.git/lfs/tmp
+ConcurrentTransfers=8
+TusTransfers=false
+BasicTransfersOnly=false
+SkipDownloadErrors=false
+FetchRecentAlways=false
+FetchRecentRefsDays=7
+FetchRecentCommitsDays=0
+FetchRecentRefsIncludeRemotes=true
+PruneOffsetDays=3
+PruneVerifyRemoteAlways=false
+PruneRemoteName=origin
+LfsStorageDir=/home/jelly/workspace/robot/.git/lfs
+AccessDownload=basic
+AccessUpload=basic
+DownloadTransfers=basic,lfs-standalone-file,ssh
+UploadTransfers=basic,lfs-standalone-file,ssh
+GIT_EXEC_PATH=/usr/lib/git-core
+GIT_PAGER=cat
+
+Client IP addresses:
+Error getting network interface: route ip+net: netlinkrib: operation not permitted

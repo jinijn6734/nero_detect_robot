@@ -30,3 +30,22 @@ executed_migration: false
 executed_push: false
 diagnosis: large ordinary-Git upload is the leading cause; actual HTTP 500 server
   cause and pack bytes not established
+dataset_exclusion_restore:
+  tracked_lfs_paths_checked: 33098
+  dataset_lfs_paths_checked: 32539
+  remaining_pointer_files: []
+  missing_or_wrong_size: []
+  sample_sha256_verified:
+    output/runs/mujoco/train_16e640/weights/best.pt: fd1ac0312331895a31b5b2cca824d66348addc2cf449ab718c6c9cead0a81bb4
+    output/datasets/mujoco/live_bw/shards/shard-000000000-000000001/samples.zip: ca067e4a5dc85b2a7ea352b896f96f284aa1e56a9aad1817b8916e694b8dff10
+    assets/stickers/N1.png: 6803a12cc328f3f360ff0ba9569a12030530a0d122fa7981eeff41ddc76a9d3c
+  runtime_source_hashes_unchanged: true
+  index_refresh: failed_read_only
+  reset: failed_read_only
+  head_unchanged: 4330ce9a841b8c55b2f7850e85bda76b490db098
+  checked_git_modes:
+  - '100644'
+  - '100755'
+  remote_main_after_checkout: 4330ce9a841b8c55b2f7850e85bda76b490db098
+  remote_updated_during_task: true
+  history_scope_confirmation_pending: true

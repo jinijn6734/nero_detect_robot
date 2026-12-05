@@ -1,5 +1,7 @@
 # Install dependencies from config/requirements and output/docs/dependencies.md.
-# Keep source, reference assets, datasets, weights and calibration eligible.
+# Keep source, reference assets, weights and calibration eligible.
+# Collected/generated datasets stay local and are transferred separately.
+/output/datasets/
 
 # Python environments and downloaded/installed libraries.
 .venv*/

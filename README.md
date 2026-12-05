@@ -13,7 +13,7 @@
 | ROS 인식·인계·replay | ROS 2 Humble, `package.xml` 의존성, 외부 YOLO C++/ONNX Runtime 설치본 → 직접 colcon 빌드 |
 | 실물 카메라·NERO | 실제 장치에 맞는 RealSense·AgileX 드라이버와 보정. 설치 안내에서 별도로 확인 |
 
-`.gitignore`는 `.venv*`, `.runtime`, `.cache`, 설치 라이브러리, wheel/deb, 빌드 결과와 자격증명을 제외한다. **소스·원본 자료·데이터·가중치·보정·문서는 포함 대상**이다. 학습/수집/ROS 노드는 설치만으로 시작되지 않으며 사용자가 실행한다. 이미 준비된 다른 장비의 venv나 `install/`을 복사하지 말고 새 장비에서 다시 설치·빌드한다.
+`.gitignore`는 `.venv*`, `.runtime`, `.cache`, 설치 라이브러리, wheel/deb, 빌드 결과와 자격증명을 제외한다. **소스·원본 자료·가중치·보정·문서는 포함 대상이며 `output/datasets/`는 Git에서 제외**한다. 원본·prepared·train/val/test·current 링크를 포함한 데이터셋은 로컬에 보존하고 native Ubuntu로 별도 전송한다. 학습/수집/ROS 노드는 설치만으로 시작되지 않으며 사용자가 실행한다. 이미 준비된 다른 장비의 venv나 `install/`을 복사하지 말고 새 장비에서 다시 설치·빌드한다.
 
 업로드 전 프로젝트 루트에서 아래 읽기 명령으로 확인한다.
 
@@ -23,39 +23,21 @@ git status --short
 git ls-files -ci --exclude-standard
 ```
 
-이미 추적 중인 파일에는 새 ignore 규칙이 자동 적용되지 않는다. 두 번째 명령에 라이브러리 경로가 나오면 **그 경로만** 추적 대상에서 해제하고 실제 파일은 보존한다. 데이터·모델을 함께 올릴 때의 LFS 설정은 라이브러리 제외와 별개다. 현재 데이터 전체를 올리려면 첫 `git add` 전에 [Git LFS 추적 설정](https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage)을 적용한다. LFS를 사용한 저장소를 받은 사람은 Git LFS 설치 후 clone한 저장소에서 `git lfs pull`로 실물 파일을 받는다.
+이미 추적된 데이터셋은 `.gitignore`를 추가하는 것만으로 이전 commit에서 빠지지 않는다. 사용자 최신 결정은 데이터셋을 GitHub에 올리지 않는 것이다. 기존 가중치·bag·이미지 자료의 LFS 설정은 유지하며, 이를 받은 사람은 `git lfs pull`로 해당 원본을 받는다. 데이터셋은 별도 전송 후 기존 prepare 절차로 현재 장비의 절대 경로를 갱신한다.
 
-### 데이터·가중치 push에서 HTTP 500이 발생한 경우
+### 데이터셋 제외와 현재 Git 상태
 
-2026-12-05 실제 조회에서 origin은 `jinijn6734/nero_detect_robot`, 원격 main은 첫 commit `5cc3c22`, 로컬 main은 `cfc440c`였다. 최신 두 commit은 미전송이다. `Everything up-to-date` 문구 대신 원격SHA로 성공 여부를 판정한다. 미전송 고유blob은원시2.61GiB/loose저장2.27GiB이고100MiB초과단일파일은없다. 실제전송pack은미측정이므로HTTP500의서버원인을확정하지않는다. [GitHub는한번push에2GiB제한](https://docs.github.com/en/get-started/using-git/troubleshooting-the-2-gb-push-limit)을두므로데이터·가중치를LFS로분리하는것을권한다.
+현재 업로드 정책은 `output/datasets/` 전체 제외다. `.gitignore`에 반영했으며 원본·prepared·학습 분할과 current 링크는 로컬에 보존한다. 이미 추적된 파일은 ignore만으로 index에서 빠지지 않으므로 별도 추적 해제가 필요하다.
 
-기존원본을보존하면서아직원격에없는main의commit만변환한다. 로컬commit SHA는바뀌고 `.gitattributes`가생성된다. 기존공개commit은범위에서제외하므로현재확인된상태에서는일반push를사용한다. `.git`삭제·새repo생성·force push·`--everything`은필요없다. `git lfs track`을추가하는것만으로이미commit된바이너리가변환되지는않는다.
+2026-12-05 이번 확인 도중 기존 push가 완료되어 GitHub main이 `4330ce9a841b8c55b2f7850e85bda76b490db098`로 갱신됐다. 이제 뒤의4개commit은원격에도있다. 따라서앞서원격이첫commit일때안내했던reset후일반push절차는현재상태에그대로사용하지않는다. 기존이력을보존하고datasets추적만해제할지,첫commit이후이력까지교체할지는사용자확인대상이다. `.git`삭제·reset --hard·git clean은사용하지않는다.
 
-아래는사용자의일반WSL터미널에서실행할복구명령이다. 각단계가성공한뒤다음으로진행한다. 변경중인학습/수집파일이있으면먼저안정된상태에서확인한다. 현재Codex세션은`.git`읽기전용이어서이력변환/commit/push를대신실행하지않았다.
+LFS 변환 후 이미지·모델이 pointer로 남은 것을 확인해 로컬cache에서 `git lfs checkout`을 실행했다. 현재HEAD의LFS33,098경로를확인하여잔여pointer0/크기불일치0,대표모델·원본shard·스티커의SHA일치를확인했다. dataset관련LFS경로는32,539개다. 복원은다운로드없는로컬파일복사이며,이세션의`.git`읽기전용으로index갱신및mixedreset은실패했다. 실제관측은 [복원기록](output/runs/migration/git-push-http500.yaml)과 [시행착오](시행착오.md)에남겼다.
 
-```bash
-cd ~/workspace/robot
-# 이번 진단 문서만 먼저 저장. 다른 수정이 있다면 따로 확인한다.
-git add -- README.md 시행착오.md output/runs/migration/git-push-http500.yaml
-git commit -m "Document Git LFS upload recovery"
-git status --short
-# status가 비어 있을 때 계속. 작업 파일 덮어쓰기 질문에는 동의하지 않는다.
-git lfs install --local
-git fetch origin
-git merge-base --is-ancestor origin/main main
-# 앞 명령 성공 시, 원격에 없는 commit의 바이너리만 LFS로 전환
-git lfs migrate import \
-  --include-ref=refs/heads/main \
-  --exclude-ref=refs/remotes/origin/main \
-  --include="*.png,*.jpg,*.jpeg,*.zip,*.pt,*.pth,*.onnx,*.npy,*.npz,*.db3,*.mcap"
-git lfs ls-files | head -n 5
-git push -u origin main
-# 두 출력의 SHA가 같으면 원격 main 반영 완료
-git rev-parse HEAD
-git ls-remote origin refs/heads/main
-```
+HEAD기준dataset제외대상은61,200경로다. 남는일반Git약12.9MiB와고유LFS약478.7MiB는가중치·bag·실행결과등이다. 따라서dataset제외만으로모델전송까지없어지는것은아니다. 기존로컬Git/LFS cache는임의로삭제하지않으며,서버에이미올라간LFS객체의할당량정리도현재작업에서수행하지않았다.
 
-읽기감사상LFS대상은고유약2.58GiB이며일반Git의남은원시blob은약37.70MiB(+포인터약1.15MiB+tree/commit)로줄어들예정이다. 이는변환전예상이며실제전송완료수치가아니다. 계정의LFS사용량은다른repo와합산되며Free/Pro의기본포함량은저장10GiB·월다운로드10GiB다. [할당량·과금](https://docs.github.com/en/billing/concepts/product-billing/git-lfs)을확인하며예산이나유료설정은자동변경하지않는다. 이후native clone은`git lfs pull`까지필요하다. 임시pack1.02GiB의정체/활성writer는미확인이므로삭제하지않았다.
+### GitHub 업데이트 방식
+
+로컬파일저장과commit은로컬작업이며 **push가성공한뒤GitHub main에반영**된다. 처음조회에서는첫commit에머물렀지만이번확인도중기존push가완료되어최신commit반영을확인했다. 별도자동push프로그램이나저장시자동업로드hook은추가하지않았다. 이후업데이트는프로젝트루트에서 `git add -A` → `git commit -m "변경 설명"` → `git push` 순서로한다. datasets는ignore로제외되며source/config/model변경중원하는내용을staged목록에서확인한다.
 
 [구현·설정·실행 안내서 PDF](output/docs/robot1-implementation-guide.pdf) · [편집 가능한 Markdown](output/docs/robot1-implementation-guide.md)
 
