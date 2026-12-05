@@ -1,0 +1,101 @@
+class_names:
+- B
+- C
+- H
+class_schema: robot1-shape-v1
+counts:
+  test: 418
+  train: 3031
+  val: 380
+created_at_utc: '2026-12-04T17:51:41.471974+00:00'
+dataset_content_sha256: ff2d4d3712e27c91275951c4faf4faed9ae193998ed5af2b3860d48f90a2cc3e
+duplicates: 2
+duplicates_by_source:
+  /home/jelly/workspace/robot/output/datasets/mujoco/live_bw: 2
+export_version: robot1-accumulated-v1-preserve-split-rgb-label-dedup
+included_sources:
+- captured_at_utc: '2026-12-04T09:02:45.790016+00:00'
+  counts:
+    test:
+      images: 10
+      instances: 54
+      instances_by_class:
+        B: 20
+        C: 16
+        H: 18
+    train:
+      images: 80
+      instances: 404
+      instances_by_class:
+        B: 180
+        C: 134
+        H: 90
+    val:
+      images: 10
+      instances: 48
+      instances_by_class:
+        B: 22
+        C: 20
+        H: 6
+  export: /home/jelly/workspace/robot/output/datasets/prepared/collection-c604ce99ae63e2b74829
+  fingerprint:
+    content_sha256: de1d638ab2b3ed72ea4fc837969bd0c50f07db0743ffef1cd77cf299932840f2
+    export_sha256: b1b8f8cab6e74a0b3cf449177caf538f2fe8885fbf815aff6b7e6c576b7d2be7
+    provenance_sha256: null
+    source_snapshot_sha256: a9d95f402982137c8c01be8d49ad6cf090a5d307b1ff59ca644c25bcbc65cfca
+  manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+  samples: 100
+  source_root: /home/jelly/workspace/robot/output/datasets/mujoco/collection
+  unique_scenes: 50
+- captured_at_utc: '2026-12-03T16:54:25.484527+00:00'
+  counts:
+    test:
+      images: 410
+      instances: 2020
+      instances_by_class:
+        B: 920
+        C: 640
+        H: 460
+    train:
+      images: 2951
+      instances: 15035
+      instances_by_class:
+        B: 6773
+        C: 4911
+        H: 3351
+    val:
+      images: 370
+      instances: 1880
+      instances_by_class:
+        B: 840
+        C: 610
+        H: 430
+  export: /home/jelly/workspace/robot/output/datasets/prepared/live_bw-7f287adb009d587a9d0a
+  fingerprint:
+    content_sha256: d84969790266b94cabcf9b2e5e2aa20de998593cb7c9981b4eef44040e32206a
+    export_sha256: 764ec284758f6ee23ba65e7d64db19bada187b820761b9f630994b52cbafe780
+    provenance_sha256: null
+    source_snapshot_sha256: 3773964ae7413e261284bfde15d69643077c32bb655b7a0fc88764327c2a1f5b
+  manifest_sha256: d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc
+  samples: 3731
+  source_root: /home/jelly/workspace/robot/output/datasets/mujoco/live_bw
+  unique_scenes: 374
+instances: 19431
+instances_by_class_by_split:
+  test:
+    B: 938
+    C: 652
+    H: 474
+  train:
+    B: 6953
+    C: 5045
+    H: 3441
+  val:
+    B: 862
+    C: 630
+    H: 436
+source_snapshot_file: source_snapshot.yaml
+source_snapshot_sha256: de25f0500058e5decaff098d90d67e8ed6584c14df300213887bb4deac62b76e
+task: segment
+union_sha256: 7544e8b5cec460a4283d072e7d703ce0f6e5ea92dacf0e0572fa89b1d0472c5e
+unique_scenes: 374

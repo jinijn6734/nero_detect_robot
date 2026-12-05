@@ -13,7 +13,7 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 import yaml
 
-from .center import estimate
+from .center import DIMENSION_MEASURE_AXES, estimate, geometry_errors
 from .dataset import (atomic_yaml, file_hash, iter_samples, manifest_id, read_manifest,
                       metadata_path, read_metadata, yaml_bytes)
 from .replay import DEPTH, INFO, prediction_shape, read_inference_config
@@ -43,9 +43,9 @@ def support_plane(manifest, args):
 
 def stats(values):
     if not values:
-        return {"count": 0, "mean": None, "median": None, "p95": None, "maximum": None}
+        return {"count": 0, "mean": None, "median": None, "p95": None, "minimum": None, "maximum": None}
     return dict(count=len(values), mean=float(np.mean(values)), median=float(np.median(values)),
-                p95=float(np.percentile(values, 95)), maximum=float(np.max(values)))
+                p95=float(np.percentile(values, 95)), minimum=float(np.min(values)), maximum=float(np.max(values)))
 
 
 def read_bag(path):
@@ -114,7 +114,11 @@ def score(args):
                      empty_ground_truth_frames=0, empty_frames_with_predictions=0,
                      predictions_on_empty_frames=0, nonempty_frames_without_predictions=0)
     rejected, matched_rejected, errors, ious, frame_reports = Counter(), Counter(), [], [], []
+    dimension_errors, yaw_errors = [], []
+    center_axis_errors = {axis: [] for axis in ("x", "y", "z")}
+    dimension_axis_errors = {name: {axis: [] for axis in DIMENSION_MEASURE_AXES[name]} for name in SHAPE_CLASSES}
     asset_truths, asset_matches, asset_valid_centers = Counter(), Counter(), Counter()
+    class_truths, class_matches, class_valid_centers = Counter(), Counter(), Counter()
     for idx, (sample_id, receipt) in enumerate(zip(ids, receipts)):
         message = DetectionArray()
         set_message_fields(message, receipt)
@@ -141,6 +145,7 @@ def score(args):
             raise ValueError("Replay calibration/grid differs from the selected synthetic sample")
         truths = meta["objects"]
         asset_truths.update(truth["asset_id"] for truth in truths)
+        class_truths.update(truth["class_name"] for truth in truths)
         predictions, masks = [], []
         for detection in message.detections:
             # Reject old or ambiguous decoder vocabularies for the entire run.
@@ -185,17 +190,26 @@ def score(args):
                 prediction, truth = predictions[p], truths[g]
                 totals["matched_same_class_mask_iou50"] += 1
                 asset_matches[truth["asset_id"]] += 1
+                class_matches[truth["class_name"]] += 1
                 ious.append(float(overlaps[p, g]))
                 prediction.update(matched_gt_instance_id=truth["instance_id"],
                                   matched_gt_asset_id=truth["asset_id"], mask_iou=float(overlaps[p, g]))
                 result = prediction["estimate"]
                 if result["valid"]:
-                    delta = np.asarray(result["center_world_m"]) - truth["center_world_m"]
-                    error_mm = float(np.linalg.norm(delta) * 1000)
-                    errors.append(error_mm)
-                    prediction["center_error_mm"] = error_mm
+                    measured = geometry_errors(result, truth)
+                    prediction.update(measured)
+                    errors.append(measured["center_error_mm"])
+                    for axis, value in zip(center_axis_errors, measured["center_error_xyz_mm"]):
+                        center_axis_errors[axis].append(value)
+                    if "max_axis_dimension_error_mm" in measured:
+                        dimension_errors.append(measured["max_axis_dimension_error_mm"])
+                        for axis, value in measured["dimension_error_mm"].items():
+                            dimension_axis_errors[truth["class_name"]][axis].append(value)
+                    if "yaw_error_deg_modulo_shape_symmetry" in measured:
+                        yaw_errors.append(measured["yaw_error_deg_modulo_shape_symmetry"])
                     totals["matched_valid_centers"] += 1
                     asset_valid_centers[truth["asset_id"]] += 1
+                    class_valid_centers[truth["class_name"]] += 1
                 else:
                     matched_rejected[result["reason"]] += 1
         totals["ground_truth_instances"] += len(truths)
@@ -224,6 +238,11 @@ def score(args):
                   camera_source=manifest["camera"]["source"],
                   masks="predicted_C++_yolo_ros_DetectionArray_polygons", ids="predicted_3_shape_classes_B_C_H",
                   ground_truth_asset_role="coverage_and_postfit_matching_only",
+                  coverage_by_class={name: dict(ground_truth_instances=class_truths[name],
+                      matched_same_class_mask_iou50=class_matches[name],
+                      matched_valid_centers=class_valid_centers[name],
+                      valid_center_coverage_fraction=class_valid_centers[name] / class_truths[name]
+                          if class_truths[name] else None) for name in SHAPE_CLASSES},
                   coverage_by_asset={asset: dict(ground_truth_instances=asset_truths[asset],
                       matched_same_class_mask_iou50=asset_matches[asset],
                       matched_valid_centers=asset_valid_centers[asset]) for asset in ASSET_IDS},
@@ -231,6 +250,14 @@ def score(args):
                   matching="one_to_one_same_class_polygon_mask_IoU>=0.5; applied_after_center_fitting",
                   counts=dict(totals), rejected_all_predictions=dict(rejected), rejected_matched_predictions=dict(matched_rejected),
                   matched_center_error_mm=stats(errors), matched_mask_iou=stats(ious),
+                  matched_center_axis_error_mm={axis: dict(signed=stats(values), absolute=stats(np.abs(values).tolist()))
+                                               for axis, values in center_axis_errors.items()},
+                  dimension_measure_axes=DIMENSION_MEASURE_AXES,
+                  matched_dimension_error_mm_by_class={name: {
+                      axis: dict(signed=stats(values), absolute=stats(np.abs(values).tolist()))
+                      for axis, values in axes.items()} for name, axes in dimension_axis_errors.items()},
+                  matched_max_axis_dimension_error_mm=stats(dimension_errors),
+                  matched_yaw_error_deg_modulo_shape_symmetry=stats(yaw_errors),
                   detection_coverage_fraction=totals["matched_same_class_mask_iou50"] / totals["ground_truth_instances"]
                       if totals["ground_truth_instances"] else None,
                   valid_center_coverage_fraction=totals["matched_valid_centers"] / totals["ground_truth_instances"]

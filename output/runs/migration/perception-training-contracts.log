@@ -1,0 +1,19 @@
+src/robot1/robot1/learning.py syntax OK
+src/robot1/robot1/training_data.py syntax OK
+output/datasets/collections.yaml SHA256 unchanged a0221a195bfad0feb3a482e6ce341299a9fe77af8b1a27b69edd10c6a1e17249
+output/datasets/current/source_snapshot.yaml SHA256 unchanged de25f0500058e5decaff098d90d67e8ed6584c14df300213887bb4deac62b76e
+output/datasets/current/export.yaml SHA256 unchanged 1a78a8cfab3b3022aef50f35d28436a8d5202c8b10030d1a7b676d51bc111666
+output/runs/mujoco/train-4/training.yaml SHA256 unchanged 9fec529e4092ddcf7aee29b1f02fbc8f898a1cc1b0d031c278977bdd80129cc9
+output/datasets/current unchanged -> prepared/accumulated-shape-7544e8b5cec460a4283d
+output/datasets/handling_current unchanged -> prepared/accumulated-handling-5f10c4406479497ca4f1
+installed ultralytics: 8.4.226 /home/jelly/.local/lib/python3.10/site-packages/ultralytics
+engine/trainer.py:619: self.stop = (time.time() - self.train_time_start) > (self.args.time * 3600)
+engine/trainer.py:681: self.stop |= self.stopper(epoch + 1, self.fitness) or final_epoch
+engine/trainer.py:695: self.epochs = self.args.epochs = math.ceil(self.args.time * 3600 / mean_epoch_time)
+utils/metrics.py:926: i = smooth(f1_curve.mean(0), 0.1).argmax() if nc else 0  # max F1 index
+utils/metrics.py:1177: self.speed = {"preprocess": 0.0, "inference": 0.0, "loss": 0.0, "postprocess": 0.0}
+utils/metrics.py:1438: self.speed = {"preprocess": 0.0, "inference": 0.0, "loss": 0.0, "postprocess": 0.0}
+utils/metrics.py:1549: self.speed = {"preprocess": 0.0, "inference": 0.0, "loss": 0.0, "postprocess": 0.0}
+utils/metrics.py:1781: self.speed = {"preprocess": 0.0, "inference": 0.0, "loss": 0.0, "postprocess": 0.0}
+engine/validator.py:362: self.speed = dict(zip(self.speed.keys(), (x.t / self.num_images * 1e3 for x in dt)))
+No actual train, evaluation, data publication, install or weight writes executed.

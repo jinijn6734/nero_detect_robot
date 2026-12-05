@@ -1,0 +1,23 @@
+usage: robot1-learning predict [-h] --project-root PROJECT_ROOT --image IMAGE
+                               --shape-model SHAPE_MODEL
+                               [--label-model LABEL_MODEL] --out OUT
+                               [--device DEVICE] [--conf CONF]
+                               [--label-conf LABEL_CONF] [--imgsz IMGSZ]
+                               [--label-imgsz LABEL_IMGSZ]
+
+options:
+  -h, --help            show this help message and exit
+  --project-root PROJECT_ROOT
+  --image IMAGE
+  --shape-model SHAPE_MODEL
+                        Local B/C/H segmentation .pt
+  --label-model LABEL_MODEL
+                        Local N/H/F detection .pt; absent ->
+                        UNKNOWN/model_not_ready
+  --out OUT             New output directory for annotated.png and
+                        predictions.yaml
+  --device DEVICE
+  --conf CONF
+  --label-conf LABEL_CONF
+  --imgsz IMGSZ
+  --label-imgsz LABEL_IMGSZ

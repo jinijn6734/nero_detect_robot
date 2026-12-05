@@ -1,0 +1,67 @@
+class_names:
+- N
+- H
+- F
+class_schema: robot1-handling-v1
+counts:
+  test: 48
+  train: 374
+  val: 42
+created_at_utc: '2026-12-04T17:52:06.058068+00:00'
+dataset_content_sha256: e2eb0bff5014c98f0720e45440195a323540b72ef8beb581efc8e64451be85ae
+duplicates: 0
+duplicates_by_source: {}
+export_version: robot1-accumulated-v1-preserve-split-rgb-label-dedup
+included_sources:
+- captured_at_utc: '2026-12-04T17:51:44.180233+00:00'
+  counts:
+    test:
+      images: 48
+      instances: 48
+      instances_by_class:
+        F: 17
+        H: 14
+        N: 17
+    train:
+      images: 374
+      instances: 374
+      instances_by_class:
+        F: 134
+        H: 129
+        N: 111
+    val:
+      images: 42
+      instances: 42
+      instances_by_class:
+        F: 20
+        H: 11
+        N: 11
+  export: /home/jelly/workspace/robot/output/datasets/prepared/handling-collection-80b98874f634d7ad4e55
+  fingerprint:
+    content_sha256: 22feb8f5204fd92e700d94d6611c958ab2b9a6a1416343af547640ebd8837ec3
+    export_sha256: 2fbc6244094615bef7c0b2cd6a7f1a402df7f9f61b81e8eea538cbcfcff53f94
+    provenance_sha256: 7f844b83d970853effaaa9e4471b5fab4eacf34deca0bb5f53d79261333d4d35
+    source_snapshot_sha256: c3965afcba217ebee8e39c6ea56efdc158c5c3b1f20e73d80f184b882f130ab7
+  manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+  samples: 100
+  source_root: /home/jelly/workspace/robot/output/datasets/mujoco/collection
+  unique_scenes: 50
+instances: 464
+instances_by_class_by_split:
+  test:
+    F: 17
+    H: 14
+    N: 17
+  train:
+    F: 134
+    H: 129
+    N: 111
+  val:
+    F: 20
+    H: 11
+    N: 11
+source_snapshot_file: source_snapshot.yaml
+source_snapshot_sha256: 856b7e1d9f9f544bf9273dcf15f5c969fd5c489add9c247b2f2907bfb2186353
+task: detect
+union_sha256: 5f10c4406479497ca4f100431f13f9d254ae76f5e9440f5fe1ed0276b9c262bb
+unique_scenes: 50

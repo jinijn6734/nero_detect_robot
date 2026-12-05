@@ -1,0 +1,6 @@
+REJECT output/runs/d435i_nominal/train_24e640/weights/best.onnx Expected a B/C/H three-class segmentation ONNX; legacy 13-asset checkpoints require retraining
+REJECT output/runs/mujoco/train_16e640/weights/best.onnx Expected a B/C/H three-class segmentation ONNX; legacy 13-asset checkpoints require retraining
+REJECT output/runs/mujoco/train_smoke_4e640/weights/best.onnx Expected a B/C/H three-class segmentation ONNX; legacy 13-asset checkpoints require retraining
+REJECT output/runs/train_pilot/weights/best.onnx Expected a B/C/H three-class segmentation ONNX; legacy 13-asset checkpoints require retraining
+REJECT output/runs/train_smoke/weights/best.onnx Expected a B/C/H three-class segmentation ONNX; legacy 13-asset checkpoints require retraining
+Existing legacy ONNX models rejected; no completed 3-class ONNX available for positive runtime inference.

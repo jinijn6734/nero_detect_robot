@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Start B/C/H training. Edit TRAIN_PARAMS at the top of robot1/learning.py.
+# --dry-run resolves the existing current without publishing a dataset/best link.
+# --data PATH explicitly selects an immutable baseline; current stays selected.
 set -euo pipefail
 
 project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd -P)"

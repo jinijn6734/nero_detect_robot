@@ -21,7 +21,12 @@ def intersection_over_union(boxes, candidates):
 
 
 def compare(args):
-    from .learning import class_names, sha256, load_yolo
+    from .learning import class_names, sha256, load_yolo, configure_runtime_paths
+
+    root = getattr(args, "project_root", None) or Path(__file__).resolve().parents[3]
+    if not (root / "src/robot1/package.xml").is_file():
+        raise ValueError("Provide --project-root pointing to the Robot1 workspace")
+    configure_runtime_paths(root.resolve(strict=True))
 
     config = read_inference_config(args.config)
     model = load_yolo(args.weights)
@@ -41,7 +46,8 @@ def compare(args):
         if stamp["sec"] * 10**9 + stamp["nanosec"] != 10**9 + round(idx * 10**9 / bag["fps"]):
             raise ValueError("DetectionArray timestamp differs from replay sample")
         img = args.images / f"{sample_id:09d}.png"
-        pt = model.predict(img, imgsz=640, rect=False, device="cpu", verbose=False,
+        pt = model.predict(img, imgsz=[config["input"]["height"], config["input"]["width"]],
+                           rect=False, device="cpu", verbose=False,
                            conf=config["inference"]["threshold"], iou=config["inference"]["iou"])[0]
         detections = msg["detections"] or []
         for detection in detections:
@@ -89,6 +95,7 @@ def compare(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--project-root", type=Path, help="Required outside the source checkout")
     for name in ("weights", "bag", "receipts", "images", "config", "out"):
         p.add_argument("--" + name, required=True, type=Path)
     compare(p.parse_args())

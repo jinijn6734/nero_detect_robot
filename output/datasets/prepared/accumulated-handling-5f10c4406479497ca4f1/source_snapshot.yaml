@@ -1,0 +1,43 @@
+duplicates: 0
+duplicates_by_source: {}
+format: robot1-accumulated-source-snapshot-v1
+policy: robot1-accumulated-v1-preserve-split-rgb-label-dedup
+scene_identity: master seed + scene_id; conservative across renderer revisions
+sources:
+- captured_at_utc: '2026-12-04T17:51:44.180233+00:00'
+  counts:
+    test:
+      images: 48
+      instances: 48
+      instances_by_class:
+        F: 17
+        H: 14
+        N: 17
+    train:
+      images: 374
+      instances: 374
+      instances_by_class:
+        F: 134
+        H: 129
+        N: 111
+    val:
+      images: 42
+      instances: 42
+      instances_by_class:
+        F: 20
+        H: 11
+        N: 11
+  export: /home/jelly/workspace/robot/output/datasets/prepared/handling-collection-80b98874f634d7ad4e55
+  fingerprint:
+    content_sha256: 22feb8f5204fd92e700d94d6611c958ab2b9a6a1416343af547640ebd8837ec3
+    export_sha256: 2fbc6244094615bef7c0b2cd6a7f1a402df7f9f61b81e8eea538cbcfcff53f94
+    provenance_sha256: 7f844b83d970853effaaa9e4471b5fab4eacf34deca0bb5f53d79261333d4d35
+    source_snapshot_sha256: c3965afcba217ebee8e39c6ea56efdc158c5c3b1f20e73d80f184b882f130ab7
+  manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+  samples: 100
+  source_root: /home/jelly/workspace/robot/output/datasets/mujoco/collection
+  unique_scenes: 50
+split_policy: preserve every original split; reject shared RGB/layout crossing splits
+target: handling
+union_sha256: 5f10c4406479497ca4f100431f13f9d254ae76f5e9440f5fe1ed0276b9c262bb
+unique_scenes: 50

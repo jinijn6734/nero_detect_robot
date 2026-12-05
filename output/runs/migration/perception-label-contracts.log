@@ -1,0 +1,36 @@
+syntax AST: PASS
+explicit top identity + unobserved bottom + idempotency: PASS
+capture same id different face : rejected: capture_request_id reused with different identity, face or request context
+capture same id different object : rejected: capture_request_id reused with different identity, face or request context
+stale attempt : rejected: new capture_request_id requires a larger attempt_seq for this face
+epoch change : rejected: object task/epoch/boot context changed; explicit reconciliation required
+old acquisition timestamp : rejected: new face observation is not newer than the stored acquisition time
+missing association : rejected: association_evidence must be an explicit nonempty string
+source SHA mismatch : rejected: capture image_sha256 differs from the actual source RGB file
+absence without manual proof : rejected: face_observation requires source: manual_review and manually_confirmed: true
+opposite-face contradictory labels: UNKNOWN/conflict PASS
+explicit manual absence / occlusion / unreadable distinctions: PASS
+zero detections never imply absence; same-face historical contradiction preserved: PASS
+fractional ROI : rejected: ROI bounds must be integer source-image coordinates
+ROI original bbox exact offset + bit-identical mask pixels: PASS
+label crop source-coordinate ownership and UNKNOWN: PASS
+Existing unchanged GT records 506 accepted 464
+original crop long-side pixels {'count': 464, 'min': 64.0, 'p05': 73.15, 'median': 90.0, 'p95': 115.84999999999997, 'max': 128.0}
+original label short-side pixels {'count': 464, 'min': 30.0, 'p05': 32.150000000000006, 'median': 43.0, 'p95': 55.0, 'max': 58.0}
+original visible label pixels {'count': 464, 'min': 801.0, 'p05': 858.75, 'median': 1116.0, 'p95': 1674.0499999999995, 'max': 1972.0}
+hypothetical letterbox input 224 label short-side pixels {'count': 464, 'min': 78.9090909090909, 'p05': 86.98666666666666, 'median': 102.61044176706827, 'p95': 136.48407782954231, 'max': 149.33333333333334}
+hypothetical letterbox input 320 label short-side pixels {'count': 464, 'min': 112.72727272727273, 'p05': 124.26666666666667, 'median': 146.5863453815261, 'p95': 194.9772540422033, 'max': 213.33333333333334}
+hypothetical letterbox input 640 label short-side pixels {'count': 464, 'min': 225.45454545454547, 'p05': 248.53333333333333, 'median': 293.1726907630522, 'p95': 389.9545080844066, 'max': 426.6666666666667}
+No learned NHF model: size comparison is geometry only, no accuracy/speed claim; default640 unchanged
+All in-memory contracts PASS; no ledger/context fixture files written
+actual CPU file inference: recognition-4 objects= 6 roi= [0, 0, 1280, 720] label_size= 640
+shape timings ms= {'call_wall_ms': 5395.409611000105, 'preprocess_ms': 1.2211889998070546, 'inference_ms': 61.92688000010094, 'postprocess_ms': 127.69892699998309}
+frame pipeline wall ms= 5428.412482999192 load+hash ms= 1599.25708100036
+scope: cold file call, no NHF model or physical/ROS inference; completion_verified=false
+actual CPU file inference: recognition-5 objects= 3 roi= [400, 200, 800, 450] label_size= 320
+shape timings ms= {'call_wall_ms': 1180.4211090002354, 'preprocess_ms': 1.1742620008590166, 'inference_ms': 61.148455999500584, 'postprocess_ms': 2.1889180006837705}
+frame pipeline wall ms= 1183.375705999424 load+hash ms= 1535.6473289994028
+scope: cold file call, no NHF model or physical/ROS inference; completion_verified=false
+Actual full/ROI file outputs source coordinates and UNKNOWN: PASS
+Final three source AST syntax: PASS
+Malformed pre-existing ledger mappings/lists: rejected PASS

@@ -1,0 +1,122 @@
+accepted_scenes_by_split:
+  test: 5
+  train: 40
+  val: 5
+class_names:
+- N
+- H
+- F
+class_schema: robot1-handling-v1
+complete_class_coverage_by_split: true
+counts:
+  test: 48
+  train: 374
+  val: 42
+excluded_by_reason:
+  other_instance_sticker_in_crop: 22
+  sticker_truncated_by_instance_mask: 20
+excluded_by_reason_by_split:
+  test:
+    other_instance_sticker_in_crop: 2
+    sticker_truncated_by_instance_mask: 4
+  train:
+    other_instance_sticker_in_crop: 16
+    sticker_truncated_by_instance_mask: 14
+  val:
+    other_instance_sticker_in_crop: 4
+    sticker_truncated_by_instance_mask: 2
+excluded_objects: 42
+export_version: robot1-handling-export-v1
+exporter_sha256: 871b20cce704e9407b9573a243d634fe43035b87d909a7c0770f1c2f49d86c67
+handling_contract_sha256: a35baa0dbe3509dfc42a732107db96faf3d3dc3b1fdb24aca47b6dc2f2f2ad62
+instances: 464
+instances_by_class_by_split:
+  test:
+    F: 17
+    H: 14
+    N: 17
+  train:
+    F: 134
+    H: 129
+    N: 111
+  val:
+    F: 20
+    H: 11
+    N: 11
+manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+missing_classes_by_split:
+  test: []
+  train: []
+  val: []
+negative_images_by_split:
+  test: 0
+  train: 0
+  val: 0
+provenance_file: provenance.yaml
+provenance_sha256: 7f844b83d970853effaaa9e4471b5fab4eacf34deca0bb5f53d79261333d4d35
+require_complete: false
+sample_validation_checks: 100
+source_images_by_split:
+  test: 10
+  train: 80
+  val: 10
+source_objects: 506
+source_objects_by_split:
+  test: 54
+  train: 404
+  val: 48
+source_renderer_sha256:
+  mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+source_sample_range:
+- 0
+- 100
+source_scenes_by_split:
+  test: 5
+  train: 40
+  val: 5
+source_shard_sha256_checks: 100
+source_snapshot_file: source_snapshot.yaml
+source_snapshot_sha256: c3965afcba217ebee8e39c6ea56efdc158c5c3b1f20e73d80f184b882f130ab7
+task: detect
+training_targets:
+  bbox: exclusive tight bounds of visible sticker pixels, translated into original
+    RGB crop coordinates
+  class_id_meaning: 0=N, 1=H, 2=F; handling families independent of B/C/H object shape
+  class_schema: robot1-handling-v1
+  crop_background: original RGB retained without masking or resizing
+  crop_padding_px: 8
+  design_ids:
+  - N1
+  - N2
+  - N3
+  - N4
+  - N5
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  minimum_sticker_pixels: 64
+  minimum_sticker_side_px: 8
+  negative_policy: 'explicit label_design_id: null only; ambiguous or unreadable stickers
+    are excluded'
+  other_instance_policy: exclude crops containing another instance's sticker or ambiguous
+    overlapping instance
+  projection: render.Renderer._sticker top-plane quad; 1/16-pixel raster intersected
+    with original instance mask
+  split_policy: unchanged source scene/sample split, including all appearance variants
+  sticker_side_m: 0.035
+  task: handling_sticker_detection_on_original_object_crop
+  truncated_sticker_policy: exclude any sticker pixels clipped by the image or instance
+    mask
+  unknown_policy: runtime fallback only; no fourth training class

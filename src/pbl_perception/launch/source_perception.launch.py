@@ -27,6 +27,10 @@ def _setup(context):
     params = file_arg("center_config")
     camera = file_arg("camera_profile", optional=True)
     yolo = file_arg("yolo_config", optional=True)
+    if yolo:
+        # Apply the same actual-model guard as offline replay before starting YOLO.
+        from robot1.replay import read_inference_config
+        read_inference_config(yolo)
     depth_unit = value("depth_unit_m")
     if depth_unit and (not math.isfinite(float(depth_unit)) or float(depth_unit) <= 0):
         raise ValueError("depth_unit_m must be verified finite positive meters per native ROS count")

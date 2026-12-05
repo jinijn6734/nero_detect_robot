@@ -1,0 +1,4 @@
+PASS in-memory stored capture replay equality and object/face/request conflicts
+PASS source ordering: early replay before model load/predict; ledger commit before completed result
+PASS evaluate auto project-root and workspace YOLO/Matplotlib paths
+No fixture, user ledger, model evaluation, training or device execution

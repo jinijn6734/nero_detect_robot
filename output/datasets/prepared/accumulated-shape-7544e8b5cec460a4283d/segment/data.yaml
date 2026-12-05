@@ -1,0 +1,8 @@
+names:
+- B
+- C
+- H
+path: /home/jelly/workspace/robot/output/datasets/prepared/accumulated-shape-7544e8b5cec460a4283d/segment
+test: images/test
+train: images/train
+val: images/val

@@ -1,0 +1,3 @@
+PASS real generated ROS messages -> CenterNode._make_array -> CDR roundtrip {'B': 5, 'C': 5, 'H': 4}
+PASS legacy class / mismatched class id / wrong mask grid / wrong CameraInfo / stale input rejection
+Scope: offline function calls with synthetic GT masks; no DDS, camera, learned-mask or physical accuracy verification.

@@ -1,0 +1,3 @@
+PASS saved observation is invariant after bottom-face conflict; current_object separately reports UNKNOWN/conflict
+PASS changed object/epoch/attempt under same capture rejected; predict/evaluate direct-file project root
+PASS all project Python AST; no model training/evaluation, camera or ledger fixture

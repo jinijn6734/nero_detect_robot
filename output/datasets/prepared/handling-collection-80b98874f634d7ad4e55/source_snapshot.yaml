@@ -1,0 +1,4864 @@
+archive_bytes: 28796440
+captured_at_utc: '2026-12-04T17:51:44.180233+00:00'
+format: robot1-export-source-snapshot-v1
+manifest:
+  asset_ids:
+  - B1
+  - B2
+  - B3
+  - B4
+  - B5
+  - B6
+  - C1
+  - C2
+  - C3
+  - C4
+  - H1
+  - H2
+  - H3
+  assets_sha256:
+    VIsion_Test_Worktable_ASM.STL: d186f45d7c892265406361575334177156849cbd9b935868c37f046809226b9c
+    objects/B1.stl: 872103679a69f36f15a93d4c16bf4c83cddde306f3bc58cc8ae96f0a08ae656d
+    objects/B2.stl: 01a727fe97e8c991974bfd20b71e1a4bfaab287b728489c0fc390d9c5d58a2b6
+    objects/B3.stl: f405089a6bde58eb21ef18ecf06144288b2d90500876052321c583b652218889
+    objects/B4.stl: 0010bf6de2133e962e0a0e7371eefb0cac4888777d79fffc89f9eac2e1bf0ac2
+    objects/B5.stl: 8d23e74561d4bca22303024432873593fa0fa2f1742e2990ca24a5eba9ffdfa6
+    objects/B6.stl: 995aa41cf41abe0679ed1fa29f7ff2393178dea8928716cfb359422979d1cd6b
+    objects/C1.stl: c32664b4c5a79a467ac921e1ee54c0ac7bba103b2d567ae189f795c4270aaeec
+    objects/C2.stl: 580ca0bc77647e8510e01e3748e73b393a59bf6bb63d3d0b7fa64705c5957749
+    objects/C3.stl: b73e7e08b59d39abe5edaa72cb7973b670ff7a4a127900f55e704e6b141a72c4
+    objects/C4.stl: 83bf9811fac41653f740b7ab799e5c084c72cb816930d446d2131e98b6f90aa8
+    objects/H1.stl: 2c5fb102fc71a01458bfa0f6ae4a310a9eabe3cddf5134c5f6fdbc1f52e4c875
+    objects/H2.stl: af113fab00d54d84052167d3e1d63d67e41f1fcf37ba77e9f2ffea44e78aec14
+    objects/H3.stl: 5dcd3d0dc521b88120f626f600cfc091f1e759262e050fbddfeff9a04d3e7316
+    pallet/pallet_full_300x200.stl: a7eeef86355e0e81b12d1d63cdf3b97a594efc0a00c5e4963f698976edd158ab
+    pallet/print_A_left.stl: c98ae99d4b521da362d0abbd69c5aa8fb7ab4d75935365c2ad6a15a673a15bb9
+    pallet/print_B_right.stl: 721e280810716efaf33dbbe9880e0d6c241f0ca1da8c8905f3a42cac2aef2ed4
+    stickers/F1.png: 71bc199af0f8e5aeeb47b04f6cc80f4c0a9a6afdc46612a1c4e9d453d606d86f
+    stickers/F2.png: c667d1f704b58bcd575774513036c85e861cd310d7993deb88e447bca0ebb4d4
+    stickers/F3.png: 1f7cebb4cde15d2302eb4b3763fffb5912deadc2b87a67840de35372e3594014
+    stickers/F4.png: be42083f5ac18f9a0533031eb2a28bf557a0f20825da54128bef982541480609
+    stickers/F5.png: 96316cbe58888e11a1955d4a6fffa90d666792129883a59a0ed9df5adf95381d
+    stickers/H1.png: 3786850b286e8bc840120f021171a9d07ff6da80307b83cb35c6c22463c668e6
+    stickers/H2.png: 31ae14ea0a54e9f3dd5092a4bd5b70a32190e724d4971756ed90305350aad149
+    stickers/H3.png: a5acebaf3a5a9b4eadf6aa99fc3386e690107ca5e0b39a0e7a6a2f8ac0686aaf
+    stickers/H4.png: 7806945d545ff207c93446d27386fca34172909eec7be7e0f25bd8716eb5818e
+    stickers/H5.png: 37ff8e62521f7da6df86a25f6221681939c2f5ad3ae4f6bc6e83df5cea9accb5
+    stickers/N1.png: 6803a12cc328f3f360ff0ba9569a12030530a0d122fa7981eeff41ddc76a9d3c
+    stickers/N2.png: ddb9ff9b8880ae1cd03bac54d24eed95fed0e0893aab7b2114ca5303a22fd435
+    stickers/N3.png: 6b2a0cc9e51f6ff0460c19b37bf7070de428233d2dafa3d3ef7cf1f87330fcbe
+    stickers/N4.png: 1e60f5e75ac2be3231988aa93389ef687bad2d33b4c836e22ca0ac999bb3b1e6
+    stickers/N5.png: d796a2519a6a355d5b23ee5858fb8579e48c0157d909c10142d799d6dc18f6fd
+  body_material_contract:
+    assignment: independent_per_instance_equal_probability
+    illumination: neutral_base_reflectance_before_lighting_and_exposure
+    palette_rgb:
+      black:
+      - 24
+      - 24
+      - 24
+      white:
+      - 230
+      - 230
+      - 230
+    policy: black_white_v1
+  camera:
+    K_rect:
+    - 931.20577835
+    - 0.0
+    - 639.5
+    - 0.0
+    - 937.83206329
+    - 359.5
+    - 0.0
+    - 0.0
+    - 1.0
+    acquisition_method: nominal_rgb_fov
+    calibration_status: simulation_only_unmeasured
+    coeffs:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    cx: 639.5
+    cy: 359.5
+    description: Proposed rectified pinhole simulation at 1280x720. The published
+      nominal RGB FOV is assumed to hold at this 16:9 mode; principal point is centered.
+      No camera was connected.
+    distortion_model: none
+    fps: 30
+    fx: 931.20577835
+    fy: 937.83206329
+    height: 720
+    model: D435i
+    nominal_rgb_fov_deg:
+    - 69.0
+    - 42.0
+    notes: Raw RGB values are placeholders for an ideal pinhole. Device-specific distortion,
+      serial number and depth scale are unknown.
+    raw_color:
+      coeffs:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      cx: 639.5
+      cy: 359.5
+      distortion_model: none
+      fx: 931.20577835
+      fy: 937.83206329
+      height: 720
+      width: 1280
+    schema: 1
+    source: example
+    specification_url: https://www.realsenseai.com/products/depth-camera-d435i/
+    width: 1280
+  class_schema: robot1-shape-v1
+  classes:
+  - B
+  - C
+  - H
+  format: robot1-rgbd-v2
+  generation_policy:
+    asset_sampling: unique
+    class_schema: robot1-shape-v1
+    object_count_range:
+    - 4
+    - 6
+    scene_policy: upright_xy_yaw_asset_sampling_v1
+    source_sha256:
+      sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+      seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+    version: robot1-generation-v3
+  renderer_backend:
+    depth: Renderer_metric_optical_axial_Z
+    engine_version_required: 4.0.1
+    gl_backend: egl
+    image_origin: top_left_pixel_center
+    implementation_version: 2
+    name: mujoco
+    stickers: existing_mask_clipped_top_plane_RGB_composite
+  renderer_runtime:
+    numpy: 2.5.5
+    opencv: 4.14.0
+  renderer_sha256:
+    mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+    paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+    raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+    raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+    render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+    taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+  scene:
+    backend: mujoco
+    body_color_policy: black_white_v1
+    clearance_m: 0.15
+    edge_margin_m: 0.006
+    geometry_profile: source_stl
+    height_max_m: 1.25
+    height_min_m: 0.85
+    max_objects: 6
+    min_objects: 4
+    mount_status: simulation_assumption
+    mujoco_gl: egl
+    mujoco_version: 4.0.1
+    object_gap_m: 0.004
+    robot_max_height_m: 0.7
+    sticker_probability: 1.0
+    support_plane_source: synthetic_work_surface
+    support_plane_verified: true
+    support_plane_z_m: 0.0
+  seed: 20261202
+  shard_size: 1
+  variants: 2
+manifest_file_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+manifest_path: manifest.yaml
+manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+sample_range:
+- 0
+- 100
+samples: 100
+shard_count: 100
+shards:
+- archive: shards/shard-000000000-000000001/samples.zip
+  bytes: 302895
+  receipt:
+    bytes: 302895
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      C1: 1
+      C2: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: cdc166759f8619dd2f6bbb7e97c9a45fa3fe258fd252c02df15b91646e471448
+    start: 0
+    stop: 1
+    worker_peak_rss_kib: 347220
+    worker_seconds: 3.0227647539577447
+  receipt_file_sha256: e3ad749dc98cfb5f2b4237c2a6ec550ce5641c0b313f6345b9f6d6d359b8db33
+  receipt_path: shards/shard-000000000-000000001/receipt.yaml
+  sha256: cdc166759f8619dd2f6bbb7e97c9a45fa3fe258fd252c02df15b91646e471448
+  start: 0
+  stop: 1
+- archive: shards/shard-000000001-000000002/samples.zip
+  bytes: 282538
+  receipt:
+    bytes: 282538
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      C1: 1
+      C2: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 39f3919e8393be84b196ede040e3a6d88b44cf14416be3de517a02c888b70ad2
+    start: 1
+    stop: 2
+    worker_peak_rss_kib: 373908
+    worker_seconds: 3.124809761007782
+  receipt_file_sha256: d398e199960061daf5aa8abb7276898b1d609918ca27399bdc8fc8dc74af79f8
+  receipt_path: shards/shard-000000001-000000002/receipt.yaml
+  sha256: 39f3919e8393be84b196ede040e3a6d88b44cf14416be3de517a02c888b70ad2
+  start: 1
+  stop: 2
+- archive: shards/shard-000000002-000000003/samples.zip
+  bytes: 303459
+  receipt:
+    bytes: 303459
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B3: 1
+      B4: 1
+      C2: 1
+    instances_by_class:
+      B: 3
+      C: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 12840c18e472af3f9effc7ee4227da8a23f36e4b6a3c9fd300a5c7c969b7c5d2
+    start: 2
+    stop: 3
+    worker_peak_rss_kib: 396120
+    worker_seconds: 3.38366303301882
+  receipt_file_sha256: 42cd6f51c8aade805bd0bc507dc16565990f55b5ad256e92112ca26427e104c2
+  receipt_path: shards/shard-000000002-000000003/receipt.yaml
+  sha256: 12840c18e472af3f9effc7ee4227da8a23f36e4b6a3c9fd300a5c7c969b7c5d2
+  start: 2
+  stop: 3
+- archive: shards/shard-000000003-000000004/samples.zip
+  bytes: 338914
+  receipt:
+    bytes: 338914
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B3: 1
+      B4: 1
+      C2: 1
+    instances_by_class:
+      B: 3
+      C: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: d03c9b991c2bfc419f38c5f31535aed36d921e5a4984666afb43113c2358d1bb
+    start: 3
+    stop: 4
+    worker_peak_rss_kib: 414312
+    worker_seconds: 1.343130593013484
+  receipt_file_sha256: ee951e5d9f4b1cb517cd45f719de7322c3ca28eb1dd6cef15077414253306ef7
+  receipt_path: shards/shard-000000003-000000004/receipt.yaml
+  sha256: d03c9b991c2bfc419f38c5f31535aed36d921e5a4984666afb43113c2358d1bb
+  start: 3
+  stop: 4
+- archive: shards/shard-000000004-000000005/samples.zip
+  bytes: 318952
+  receipt:
+    bytes: 318952
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B2: 1
+      B3: 1
+      C2: 1
+      C3: 1
+    instances_by_class:
+      B: 3
+      C: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 760c712bae34288ebbfbd9dc8a558abb8c4ef9cec245bf5783ab20ca045a9d8b
+    start: 4
+    stop: 5
+    worker_peak_rss_kib: 431468
+    worker_seconds: 1.9666374090011232
+  receipt_file_sha256: ac5e08505558906c331a588e4e3322c6f853be7a0f1ea5509ce08b70cb21be7f
+  receipt_path: shards/shard-000000004-000000005/receipt.yaml
+  sha256: 760c712bae34288ebbfbd9dc8a558abb8c4ef9cec245bf5783ab20ca045a9d8b
+  start: 4
+  stop: 5
+- archive: shards/shard-000000005-000000006/samples.zip
+  bytes: 290947
+  receipt:
+    bytes: 290947
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B2: 1
+      B3: 1
+      C2: 1
+      C3: 1
+    instances_by_class:
+      B: 3
+      C: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 2e7de1392acc2e1e82c1b604cf6178393df4e7c6a7c7908ed808ae9d799474f5
+    start: 5
+    stop: 6
+    worker_peak_rss_kib: 456024
+    worker_seconds: 2.124845863028895
+  receipt_file_sha256: 58b99f74ab51de3f64ab2ad8766ad28103e1a44a3b5889587b1e5f7d81adcdac
+  receipt_path: shards/shard-000000005-000000006/receipt.yaml
+  sha256: 2e7de1392acc2e1e82c1b604cf6178393df4e7c6a7c7908ed808ae9d799474f5
+  start: 5
+  stop: 6
+- archive: shards/shard-000000006-000000007/samples.zip
+  bytes: 269514
+  receipt:
+    bytes: 269514
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B6: 1
+      C4: 1
+      H1: 1
+      H2: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 3
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 2f27f4e56fe909c25ccb91753f0599d1368b6a05c5ea74b87724f210337cd9b0
+    start: 6
+    stop: 7
+    worker_peak_rss_kib: 464136
+    worker_seconds: 1.1941592509974726
+  receipt_file_sha256: 0eb5aed1c8f539f686f859a0b673c1ff5f7998af59da2023a6c785918766ed1a
+  receipt_path: shards/shard-000000006-000000007/receipt.yaml
+  sha256: 2f27f4e56fe909c25ccb91753f0599d1368b6a05c5ea74b87724f210337cd9b0
+  start: 6
+  stop: 7
+- archive: shards/shard-000000007-000000008/samples.zip
+  bytes: 261790
+  receipt:
+    bytes: 261790
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B6: 1
+      C4: 1
+      H1: 1
+      H2: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 3
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 26996d70c9027e84187ee5a60a374ffec01b1e99aaff0b41b773e1d74cecc91d
+    start: 7
+    stop: 8
+    worker_peak_rss_kib: 464136
+    worker_seconds: 1.5390212990459986
+  receipt_file_sha256: 2f56662f0ed9117ef76f6420f51fcbaa2777b591059ac41a6352cb980f5a0b1b
+  receipt_path: shards/shard-000000007-000000008/receipt.yaml
+  sha256: 26996d70c9027e84187ee5a60a374ffec01b1e99aaff0b41b773e1d74cecc91d
+  start: 7
+  stop: 8
+- archive: shards/shard-000000008-000000009/samples.zip
+  bytes: 323712
+  receipt:
+    bytes: 323712
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B3: 1
+      B4: 1
+      B5: 1
+      C3: 1
+      C4: 1
+    instances_by_class:
+      B: 4
+      C: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: f7a97a1cfba2aa44377483d5a867bf89d9bbf4f00a75aef444142c16c9018dfb
+    start: 8
+    stop: 9
+    worker_peak_rss_kib: 464136
+    worker_seconds: 1.3155257949838415
+  receipt_file_sha256: 63776f76883ea4f8148272eaabbbca6ed4f3d4c05f1c8480335469cf267a8034
+  receipt_path: shards/shard-000000008-000000009/receipt.yaml
+  sha256: f7a97a1cfba2aa44377483d5a867bf89d9bbf4f00a75aef444142c16c9018dfb
+  start: 8
+  stop: 9
+- archive: shards/shard-000000009-000000010/samples.zip
+  bytes: 295774
+  receipt:
+    bytes: 295774
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B3: 1
+      B4: 1
+      B5: 1
+      C3: 1
+      C4: 1
+    instances_by_class:
+      B: 4
+      C: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: c45fd06d38c39c01d240a3559095970c8a853517e57592f6890f521e1d7b8194
+    start: 9
+    stop: 10
+    worker_peak_rss_kib: 464136
+    worker_seconds: 1.272503457032144
+  receipt_file_sha256: a3b401e95abb3a674a14f1a0545be5ccc09423b1f8d421af4ad2ad5d8c8ef171
+  receipt_path: shards/shard-000000009-000000010/receipt.yaml
+  sha256: c45fd06d38c39c01d240a3559095970c8a853517e57592f6890f521e1d7b8194
+  start: 9
+  stop: 10
+- archive: shards/shard-000000010-000000011/samples.zip
+  bytes: 272007
+  receipt:
+    bytes: 272007
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B5: 1
+      B6: 1
+      C1: 1
+      C4: 1
+      H2: 1
+    instances_by_class:
+      B: 3
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: f6ae4fa89a364500b63e963d6aa977353220472ffeb686d31fe3a2fc8900a4ab
+    start: 10
+    stop: 11
+    worker_peak_rss_kib: 464136
+    worker_seconds: 1.5725703510106541
+  receipt_file_sha256: a12155c70858935fcece3f1dcdb0ccde0d341c7ebacd0ca3419def998ad15f93
+  receipt_path: shards/shard-000000010-000000011/receipt.yaml
+  sha256: f6ae4fa89a364500b63e963d6aa977353220472ffeb686d31fe3a2fc8900a4ab
+  start: 10
+  stop: 11
+- archive: shards/shard-000000011-000000012/samples.zip
+  bytes: 258876
+  receipt:
+    bytes: 258876
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B5: 1
+      B6: 1
+      C1: 1
+      C4: 1
+      H2: 1
+    instances_by_class:
+      B: 3
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 3e31d08e6a75d57d6fb96810067e3e7b1a5d5a56c318f0a79971016edbd8313e
+    start: 11
+    stop: 12
+    worker_peak_rss_kib: 464136
+    worker_seconds: 1.5844326329533942
+  receipt_file_sha256: fd98683fe399494ca8bd95fccfe997ae2efa19e8f3e1c3dedadae2db5640c9ac
+  receipt_path: shards/shard-000000011-000000012/receipt.yaml
+  sha256: 3e31d08e6a75d57d6fb96810067e3e7b1a5d5a56c318f0a79971016edbd8313e
+  start: 11
+  stop: 12
+- archive: shards/shard-000000012-000000013/samples.zip
+  bytes: 284899
+  receipt:
+    bytes: 284899
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B3: 1
+      B4: 1
+      B5: 1
+      C1: 1
+      C3: 1
+    instances_by_class:
+      B: 4
+      C: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 1cb28eff875f7bf5253edad55a6a3159f2e300de3eb5eb305b007ad3ff191c92
+    start: 12
+    stop: 13
+    worker_peak_rss_kib: 464136
+    worker_seconds: 1.2380955719854683
+  receipt_file_sha256: d1d4e3433b8997b6141ab4b08647d613cc31237b48fff3a24fe933feafbb1168
+  receipt_path: shards/shard-000000012-000000013/receipt.yaml
+  sha256: 1cb28eff875f7bf5253edad55a6a3159f2e300de3eb5eb305b007ad3ff191c92
+  start: 12
+  stop: 13
+- archive: shards/shard-000000013-000000014/samples.zip
+  bytes: 269882
+  receipt:
+    bytes: 269882
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B3: 1
+      B4: 1
+      B5: 1
+      C1: 1
+      C3: 1
+    instances_by_class:
+      B: 4
+      C: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 4f2a43019ea344adf7ea49ac4f3c196815067bdc639000d1a961ce6fa31ab162
+    start: 13
+    stop: 14
+    worker_peak_rss_kib: 464136
+    worker_seconds: 1.2002328390371986
+  receipt_file_sha256: 1c33f661d34c5ffd6fe88a32ac91f3833917eab9a01fa32706f96ea2cdd6c5fe
+  receipt_path: shards/shard-000000013-000000014/receipt.yaml
+  sha256: 4f2a43019ea344adf7ea49ac4f3c196815067bdc639000d1a961ce6fa31ab162
+  start: 13
+  stop: 14
+- archive: shards/shard-000000014-000000015/samples.zip
+  bytes: 244799
+  receipt:
+    bytes: 244799
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B5: 1
+      C2: 1
+      H1: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 2854d621b49d943477a280843cfca702afaaa4368fa52ded6a0401ba29b9c6bb
+    start: 14
+    stop: 15
+    worker_peak_rss_kib: 464136
+    worker_seconds: 1.3995000299764797
+  receipt_file_sha256: 2285e1bad3d4486072989a9c29d04eb6c5b52043b2b6489d9931e6f0d9bf639a
+  receipt_path: shards/shard-000000014-000000015/receipt.yaml
+  sha256: 2854d621b49d943477a280843cfca702afaaa4368fa52ded6a0401ba29b9c6bb
+  start: 14
+  stop: 15
+- archive: shards/shard-000000015-000000016/samples.zip
+  bytes: 305701
+  receipt:
+    bytes: 305701
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B5: 1
+      C2: 1
+      H1: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: a2b0aec3c444ddba1b381c7c82009a9d2456e81ba7eea1c7a2911c8c132a0339
+    start: 15
+    stop: 16
+    worker_peak_rss_kib: 495944
+    worker_seconds: 1.1617118139984086
+  receipt_file_sha256: 2a168785f2af43edb9c01b384518ba55ddb8897a070d2fb69bcd6846b0656972
+  receipt_path: shards/shard-000000015-000000016/receipt.yaml
+  sha256: a2b0aec3c444ddba1b381c7c82009a9d2456e81ba7eea1c7a2911c8c132a0339
+  start: 15
+  stop: 16
+- archive: shards/shard-000000016-000000017/samples.zip
+  bytes: 297913
+  receipt:
+    bytes: 297913
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B4: 1
+      C1: 1
+      C2: 1
+      C4: 1
+    instances_by_class:
+      B: 2
+      C: 3
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 941b2201df8dc3b5d13adfa1ccf8a4282034d25ef0e1f1ca4fe8f1ca4f7943a7
+    start: 16
+    stop: 17
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.7023827730445191
+  receipt_file_sha256: 863675282a6b7d7fdee262551df8b45b5c3ab080dd7887a8f2480186bc9bcb87
+  receipt_path: shards/shard-000000016-000000017/receipt.yaml
+  sha256: 941b2201df8dc3b5d13adfa1ccf8a4282034d25ef0e1f1ca4fe8f1ca4f7943a7
+  start: 16
+  stop: 17
+- archive: shards/shard-000000017-000000018/samples.zip
+  bytes: 290513
+  receipt:
+    bytes: 290513
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B4: 1
+      C1: 1
+      C2: 1
+      C4: 1
+    instances_by_class:
+      B: 2
+      C: 3
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 8410a83d84f85885db11077d18c2791112e6a094347ec947ee292d66e37ead7f
+    start: 17
+    stop: 18
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.4298468769993633
+  receipt_file_sha256: 5561555300425dc0cae1473b5b5fbe07b6babf0918bb1c5e33c5b8e3b2517335
+  receipt_path: shards/shard-000000017-000000018/receipt.yaml
+  sha256: 8410a83d84f85885db11077d18c2791112e6a094347ec947ee292d66e37ead7f
+  start: 17
+  stop: 18
+- archive: shards/shard-000000018-000000019/samples.zip
+  bytes: 272247
+  receipt:
+    bytes: 272247
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B6: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 2
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: bfde5f0af97a51418a092ad65d59611a29bf7a4a34d774200ac5a996cdbc3993
+    start: 18
+    stop: 19
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.1639006399782375
+  receipt_file_sha256: 900b2c747f9c2de7e2a2f7156b2b577bbcc06d4107a468cd43513f63079bbe4f
+  receipt_path: shards/shard-000000018-000000019/receipt.yaml
+  sha256: bfde5f0af97a51418a092ad65d59611a29bf7a4a34d774200ac5a996cdbc3993
+  start: 18
+  stop: 19
+- archive: shards/shard-000000019-000000020/samples.zip
+  bytes: 282009
+  receipt:
+    bytes: 282009
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B6: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 2
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: f956a20fa5e0ca6febeddbaee50593308a4bf468452cdd4e427cbc064d81bc97
+    start: 19
+    stop: 20
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.459036433021538
+  receipt_file_sha256: d87a66c721bb64afae5fa333add571f22fb27e8e200aafc4694e5457f1886cb9
+  receipt_path: shards/shard-000000019-000000020/receipt.yaml
+  sha256: f956a20fa5e0ca6febeddbaee50593308a4bf468452cdd4e427cbc064d81bc97
+  start: 19
+  stop: 20
+- archive: shards/shard-000000020-000000021/samples.zip
+  bytes: 278433
+  receipt:
+    bytes: 278433
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B5: 1
+      B6: 1
+      C1: 1
+      H2: 1
+      H3: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 7feed40dfa1b4ca3a8f3db6742e7db7ed8868ca81c30efa402933b770bcdfc2b
+    start: 20
+    stop: 21
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.0907545820227824
+  receipt_file_sha256: 150b2c85920c8d2ded953b52d94d9e00f91c8cfbc029d0c7b4d00820a1856eb9
+  receipt_path: shards/shard-000000020-000000021/receipt.yaml
+  sha256: 7feed40dfa1b4ca3a8f3db6742e7db7ed8868ca81c30efa402933b770bcdfc2b
+  start: 20
+  stop: 21
+- archive: shards/shard-000000021-000000022/samples.zip
+  bytes: 286155
+  receipt:
+    bytes: 286155
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B5: 1
+      B6: 1
+      C1: 1
+      H2: 1
+      H3: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 9888fa982a354c00641f9e89326053b600fd6a80d72c67a3dba02f99d0c286f6
+    start: 21
+    stop: 22
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.4132324590464123
+  receipt_file_sha256: 3cd059492200b9b59e80acf53bc4688202ceeaff91886635ba63694a45e2cc02
+  receipt_path: shards/shard-000000021-000000022/receipt.yaml
+  sha256: 9888fa982a354c00641f9e89326053b600fd6a80d72c67a3dba02f99d0c286f6
+  start: 21
+  stop: 22
+- archive: shards/shard-000000022-000000023/samples.zip
+  bytes: 266671
+  receipt:
+    bytes: 266671
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      B5: 1
+      C2: 1
+      C4: 1
+      H2: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: f2b9dc7d3d5e3c40f1604a696e89112823e4d97abfdd6fc2820cf266b103b0b3
+    start: 22
+    stop: 23
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.1366935090045445
+  receipt_file_sha256: a1c79bbbfb6ab776bcd246d7366d344f0bda722043ba5005cea61874dd206452
+  receipt_path: shards/shard-000000022-000000023/receipt.yaml
+  sha256: f2b9dc7d3d5e3c40f1604a696e89112823e4d97abfdd6fc2820cf266b103b0b3
+  start: 22
+  stop: 23
+- archive: shards/shard-000000023-000000024/samples.zip
+  bytes: 256037
+  receipt:
+    bytes: 256037
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      B5: 1
+      C2: 1
+      C4: 1
+      H2: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 0c904f406aece40082831067996962767eb75d491595ffb9548e258de156898b
+    start: 23
+    stop: 24
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.6389969030278735
+  receipt_file_sha256: 25cc6c74046177bd38cb4e8196bdf678bf6da56be22798339bfc9284e8b16709
+  receipt_path: shards/shard-000000023-000000024/receipt.yaml
+  sha256: 0c904f406aece40082831067996962767eb75d491595ffb9548e258de156898b
+  start: 23
+  stop: 24
+- archive: shards/shard-000000024-000000025/samples.zip
+  bytes: 285925
+  receipt:
+    bytes: 285925
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B3: 1
+      B5: 1
+      B6: 1
+      C3: 1
+      C4: 1
+    instances_by_class:
+      B: 4
+      C: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 7c409e27049fdc7077bcde551584deca38e086c63880dcd381807e03ec8fd04b
+    start: 24
+    stop: 25
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.3962241359986365
+  receipt_file_sha256: 85979555c97f7580360abb240cb2568c9a0e3a092e72c4784228bf101bb71c96
+  receipt_path: shards/shard-000000024-000000025/receipt.yaml
+  sha256: 7c409e27049fdc7077bcde551584deca38e086c63880dcd381807e03ec8fd04b
+  start: 24
+  stop: 25
+- archive: shards/shard-000000025-000000026/samples.zip
+  bytes: 324556
+  receipt:
+    bytes: 324556
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B3: 1
+      B5: 1
+      B6: 1
+      C3: 1
+      C4: 1
+    instances_by_class:
+      B: 4
+      C: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: eece797df7fe927feb72fdd21cf6694805d046d34c753e065671ff690340b4cd
+    start: 25
+    stop: 26
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.1238970729755238
+  receipt_file_sha256: ca62fc51ed7178a409c6576eb2beba4de07c81bb99289b7bafe6715f75d6e1c2
+  receipt_path: shards/shard-000000025-000000026/receipt.yaml
+  sha256: eece797df7fe927feb72fdd21cf6694805d046d34c753e065671ff690340b4cd
+  start: 25
+  stop: 26
+- archive: shards/shard-000000026-000000027/samples.zip
+  bytes: 298517
+  receipt:
+    bytes: 298517
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B6: 1
+      C1: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 4c7f4e57f7f2ebd1376432d0295c088292c11d032466cd7c5ad989d39db3bbe1
+    start: 26
+    stop: 27
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.5605818879557773
+  receipt_file_sha256: b3298f3572ac1d42a07a6763985a3c4a39cfaa5c53e8f51d3067ba56e388cf33
+  receipt_path: shards/shard-000000026-000000027/receipt.yaml
+  sha256: 4c7f4e57f7f2ebd1376432d0295c088292c11d032466cd7c5ad989d39db3bbe1
+  start: 26
+  stop: 27
+- archive: shards/shard-000000027-000000028/samples.zip
+  bytes: 282133
+  receipt:
+    bytes: 282133
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B6: 1
+      C1: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 5bcba897c32914ea689d22319e950ec291337636476e0fc95457d706190a3db7
+    start: 27
+    stop: 28
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.260485673963558
+  receipt_file_sha256: 2c38ed3b161d22056f33393e4c26488d794a2caaa6c38c57dd1ef66f0af66832
+  receipt_path: shards/shard-000000027-000000028/receipt.yaml
+  sha256: 5bcba897c32914ea689d22319e950ec291337636476e0fc95457d706190a3db7
+  start: 27
+  stop: 28
+- archive: shards/shard-000000028-000000029/samples.zip
+  bytes: 304862
+  receipt:
+    bytes: 304862
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B3: 1
+      B4: 1
+      C2: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: ab4958123f9aca0f3a6340e594840cc654f363e187f6bef6012392decc34ffc5
+    start: 28
+    stop: 29
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.2651682560099289
+  receipt_file_sha256: 880b6892aef6b34d5b3015e6b2d49e1a962f55ace2bb173b7d58ffe4e5f330f2
+  receipt_path: shards/shard-000000028-000000029/receipt.yaml
+  sha256: ab4958123f9aca0f3a6340e594840cc654f363e187f6bef6012392decc34ffc5
+  start: 28
+  stop: 29
+- archive: shards/shard-000000029-000000030/samples.zip
+  bytes: 327134
+  receipt:
+    bytes: 327134
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B3: 1
+      B4: 1
+      C2: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: eda16cf255e86966b9bd505e04203da7e886bce06846c5fd0d6c9c2f788a72d7
+    start: 29
+    stop: 30
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.1433267669635825
+  receipt_file_sha256: 76d29806aa2844413cb5bee9d2db821e7376178c208d6657afebadce6752e9a4
+  receipt_path: shards/shard-000000029-000000030/receipt.yaml
+  sha256: eda16cf255e86966b9bd505e04203da7e886bce06846c5fd0d6c9c2f788a72d7
+  start: 29
+  stop: 30
+- archive: shards/shard-000000030-000000031/samples.zip
+  bytes: 288275
+  receipt:
+    bytes: 288275
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B6: 1
+      C1: 1
+      H1: 1
+      H2: 1
+      H3: 1
+    instances_by_class:
+      B: 1
+      C: 1
+      H: 3
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: c1fb0c5576a4ddd55add26f5346940372e1fa7e53793f356334fc6c854636999
+    start: 30
+    stop: 31
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.2888107710168697
+  receipt_file_sha256: f700e1056dd8cdaea01cc5a48e7b50e7f1df68607427f0fa1d872ac45dedb6b3
+  receipt_path: shards/shard-000000030-000000031/receipt.yaml
+  sha256: c1fb0c5576a4ddd55add26f5346940372e1fa7e53793f356334fc6c854636999
+  start: 30
+  stop: 31
+- archive: shards/shard-000000031-000000032/samples.zip
+  bytes: 280358
+  receipt:
+    bytes: 280358
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B6: 1
+      C1: 1
+      H1: 1
+      H2: 1
+      H3: 1
+    instances_by_class:
+      B: 1
+      C: 1
+      H: 3
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 1c30d5ffd2ceb58ede47f51f3e8890012b821899713faa31eda8f7b07e1f50d2
+    start: 31
+    stop: 32
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.2490919349947944
+  receipt_file_sha256: d56903b29d2f4324b7b2cc0bef5b3ff4bef0ddce42c01fc2595d7e4beeb1bf83
+  receipt_path: shards/shard-000000031-000000032/receipt.yaml
+  sha256: 1c30d5ffd2ceb58ede47f51f3e8890012b821899713faa31eda8f7b07e1f50d2
+  start: 31
+  stop: 32
+- archive: shards/shard-000000032-000000033/samples.zip
+  bytes: 318595
+  receipt:
+    bytes: 318595
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      B5: 1
+      B6: 1
+      C4: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 0b16b5c8cbc4f38e1223386cf0a1100654d43d40eb74050b13ed5ca1867b1f87
+    start: 32
+    stop: 33
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.10989017697284
+  receipt_file_sha256: 599413887ec6d69dcb625acf759eb08e86bcb68a77803511b67709a748e100ea
+  receipt_path: shards/shard-000000032-000000033/receipt.yaml
+  sha256: 0b16b5c8cbc4f38e1223386cf0a1100654d43d40eb74050b13ed5ca1867b1f87
+  start: 32
+  stop: 33
+- archive: shards/shard-000000033-000000034/samples.zip
+  bytes: 306378
+  receipt:
+    bytes: 306378
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      B5: 1
+      B6: 1
+      C4: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 4b2de92f148aee3d2a910e7585caa95f4fc1d84206783a244cf286f1a1e0d696
+    start: 33
+    stop: 34
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.396535917010624
+  receipt_file_sha256: 881c1a0f58f0acaa1055ce0ed11f644a591768d87e9506008f48c53b2e1d51c3
+  receipt_path: shards/shard-000000033-000000034/receipt.yaml
+  sha256: 4b2de92f148aee3d2a910e7585caa95f4fc1d84206783a244cf286f1a1e0d696
+  start: 33
+  stop: 34
+- archive: shards/shard-000000034-000000035/samples.zip
+  bytes: 300330
+  receipt:
+    bytes: 300330
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B5: 1
+      C2: 1
+      C3: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 3
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 0579c53574b28891ae411d40f4f3242166e09eaa62d6eec3fba295f40bc56af2
+    start: 34
+    stop: 35
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.1816933099762537
+  receipt_file_sha256: cee267e4fe184b239c37cea9a4b68dfdfbd9a35cc6501c3e32db83bb84f9d9ff
+  receipt_path: shards/shard-000000034-000000035/receipt.yaml
+  sha256: 0579c53574b28891ae411d40f4f3242166e09eaa62d6eec3fba295f40bc56af2
+  start: 34
+  stop: 35
+- archive: shards/shard-000000035-000000036/samples.zip
+  bytes: 281134
+  receipt:
+    bytes: 281134
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B5: 1
+      C2: 1
+      C3: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 3
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 6ee8b0d686ec255a3a22c0315c66003b383fe009ce04ba86c8bd286e6ff13c0d
+    start: 35
+    stop: 36
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.4010054310201667
+  receipt_file_sha256: 4989aa2af1b5a639d7a6c61f471fbd2434fc7347ced462bfc7465ae30ca7e68c
+  receipt_path: shards/shard-000000035-000000036/receipt.yaml
+  sha256: 6ee8b0d686ec255a3a22c0315c66003b383fe009ce04ba86c8bd286e6ff13c0d
+  start: 35
+  stop: 36
+- archive: shards/shard-000000036-000000037/samples.zip
+  bytes: 283838
+  receipt:
+    bytes: 283838
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      C1: 1
+      C3: 1
+      H3: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: e531ff18aff68371ae7f1642ffd948a77346af4643921b14b31baa638ff20a2b
+    start: 36
+    stop: 37
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.103371626988519
+  receipt_file_sha256: 840f43c7e3ffd23226735bb597738e7d4a38b539ddc4013e639e2e1b7d3c917f
+  receipt_path: shards/shard-000000036-000000037/receipt.yaml
+  sha256: e531ff18aff68371ae7f1642ffd948a77346af4643921b14b31baa638ff20a2b
+  start: 36
+  stop: 37
+- archive: shards/shard-000000037-000000038/samples.zip
+  bytes: 251641
+  receipt:
+    bytes: 251641
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      C1: 1
+      C3: 1
+      H3: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: c4fc4e9145490fca16969e4bf53a6728fd72ba40e33450a51d9b2968b233ddc4
+    start: 37
+    stop: 38
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.4117098489659838
+  receipt_file_sha256: f9efaca58313a6264742a761ca6a96e694ac941c4cc47a856fa96d4b2865abf9
+  receipt_path: shards/shard-000000037-000000038/receipt.yaml
+  sha256: c4fc4e9145490fca16969e4bf53a6728fd72ba40e33450a51d9b2968b233ddc4
+  start: 37
+  stop: 38
+- archive: shards/shard-000000038-000000039/samples.zip
+  bytes: 231912
+  receipt:
+    bytes: 231912
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B5: 1
+      C2: 1
+      C3: 1
+      C4: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 3
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 5af1f8b8f51ce9a2c2dd73c66f23f8febfa0446fe5b78e78476358f05ff82e5f
+    start: 38
+    stop: 39
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.1063317409716547
+  receipt_file_sha256: 094b9914d752b71fda5b15851c164b9b6718d98dfc94e89ffb01c59ae2537420
+  receipt_path: shards/shard-000000038-000000039/receipt.yaml
+  sha256: 5af1f8b8f51ce9a2c2dd73c66f23f8febfa0446fe5b78e78476358f05ff82e5f
+  start: 38
+  stop: 39
+- archive: shards/shard-000000039-000000040/samples.zip
+  bytes: 271505
+  receipt:
+    bytes: 271505
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B5: 1
+      C2: 1
+      C3: 1
+      C4: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 3
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 8faa17fd92413d5cd14660baf585397dfc69900ce26035fdcdf6e511b5a92c6a
+    start: 39
+    stop: 40
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.3450165709946305
+  receipt_file_sha256: e394b69413fd768d13d1ea2fd0ada65fb855fe51701229e1818789b040b2ad2a
+  receipt_path: shards/shard-000000039-000000040/receipt.yaml
+  sha256: 8faa17fd92413d5cd14660baf585397dfc69900ce26035fdcdf6e511b5a92c6a
+  start: 39
+  stop: 40
+- archive: shards/shard-000000040-000000041/samples.zip
+  bytes: 288451
+  receipt:
+    bytes: 288451
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B4: 1
+      B6: 1
+      C1: 1
+      C4: 1
+    instances_by_class:
+      B: 3
+      C: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 878962cc030867bc055092428f9249803f994067d6c74439ac243cb2afa05b01
+    start: 40
+    stop: 41
+    worker_peak_rss_kib: 504500
+    worker_seconds: 1.2386609539971687
+  receipt_file_sha256: d547582361d29a0e84084b57ae9599cd868d6cb9bc1d3ce87177735d73e9e7c5
+  receipt_path: shards/shard-000000040-000000041/receipt.yaml
+  sha256: 878962cc030867bc055092428f9249803f994067d6c74439ac243cb2afa05b01
+  start: 40
+  stop: 41
+- archive: shards/shard-000000041-000000042/samples.zip
+  bytes: 280387
+  receipt:
+    bytes: 280387
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B4: 1
+      B6: 1
+      C1: 1
+      C4: 1
+    instances_by_class:
+      B: 3
+      C: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 4db80f70175186bfd460c33cb59590aeed95c5250e93f1f9111acebf1094f00d
+    start: 41
+    stop: 42
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.1476382490363903
+  receipt_file_sha256: 31fdfb638bb739f8ed2f0834d932542dbfbeaeec8a6a420fa65edf3e33d4001f
+  receipt_path: shards/shard-000000041-000000042/receipt.yaml
+  sha256: 4db80f70175186bfd460c33cb59590aeed95c5250e93f1f9111acebf1094f00d
+  start: 41
+  stop: 42
+- archive: shards/shard-000000042-000000043/samples.zip
+  bytes: 309893
+  receipt:
+    bytes: 309893
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B6: 1
+      C1: 1
+      C3: 1
+      H3: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 00a9e1975e193edab85706eb870b6730df8011a0772f161d05e68381318eacb2
+    start: 42
+    stop: 43
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.4225664249970578
+  receipt_file_sha256: 783646483ad128c29d693cb069dfd9b98234f1b634665646fd78bef0f60b3453
+  receipt_path: shards/shard-000000042-000000043/receipt.yaml
+  sha256: 00a9e1975e193edab85706eb870b6730df8011a0772f161d05e68381318eacb2
+  start: 42
+  stop: 43
+- archive: shards/shard-000000043-000000044/samples.zip
+  bytes: 289296
+  receipt:
+    bytes: 289296
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B6: 1
+      C1: 1
+      C3: 1
+      H3: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 8e8ee6bbb7120277d7e3d69f4c0dc791d96798032a47ffcd43c0ed0e30ec8caa
+    start: 43
+    stop: 44
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.0757851579692215
+  receipt_file_sha256: f68bc52c8786e66b5cc762b74e9aedfe2f41bb003f617a42c93f62af58254811
+  receipt_path: shards/shard-000000043-000000044/receipt.yaml
+  sha256: 8e8ee6bbb7120277d7e3d69f4c0dc791d96798032a47ffcd43c0ed0e30ec8caa
+  start: 43
+  stop: 44
+- archive: shards/shard-000000044-000000045/samples.zip
+  bytes: 331550
+  receipt:
+    bytes: 331550
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      B6: 1
+      C1: 1
+      H1: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: a7dc5c6d1bd17336a5906f8eaef85e068c6dffcb416629f168b20ddc01c33217
+    start: 44
+    stop: 45
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.4565535999718122
+  receipt_file_sha256: 425a67299166b9c22018a25f968b79baea8cc94b77e68d69309f4fb25210a573
+  receipt_path: shards/shard-000000044-000000045/receipt.yaml
+  sha256: a7dc5c6d1bd17336a5906f8eaef85e068c6dffcb416629f168b20ddc01c33217
+  start: 44
+  stop: 45
+- archive: shards/shard-000000045-000000046/samples.zip
+  bytes: 297119
+  receipt:
+    bytes: 297119
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      B6: 1
+      C1: 1
+      H1: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 9ff4a42c13f20a5070aae3df049b83c59c9605944366dec1dcc8e7a0a9c5617e
+    start: 45
+    stop: 46
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.0712643190054223
+  receipt_file_sha256: 3e9b073a8b7b0546aae636c887054d528509fbc473a8dbc1e4c2cbf84e5fcc54
+  receipt_path: shards/shard-000000045-000000046/receipt.yaml
+  sha256: 9ff4a42c13f20a5070aae3df049b83c59c9605944366dec1dcc8e7a0a9c5617e
+  start: 45
+  stop: 46
+- archive: shards/shard-000000046-000000047/samples.zip
+  bytes: 304259
+  receipt:
+    bytes: 304259
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      C1: 1
+      C2: 1
+      C3: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 3
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: cf86685896d572d6e74b21425c603fff87b9d3d8605833c73c2381f2ed741230
+    start: 46
+    stop: 47
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.454405107011553
+  receipt_file_sha256: 1afe38fd3add93a682b3ac8ae96f36764f63c7268d7254d2b1eb1d59023c3ad0
+  receipt_path: shards/shard-000000046-000000047/receipt.yaml
+  sha256: cf86685896d572d6e74b21425c603fff87b9d3d8605833c73c2381f2ed741230
+  start: 46
+  stop: 47
+- archive: shards/shard-000000047-000000048/samples.zip
+  bytes: 343617
+  receipt:
+    bytes: 343617
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      C1: 1
+      C2: 1
+      C3: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 3
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 62053083cf6ea900034709abbf3deae665191fc741310e17e244e9fc08be94de
+    start: 47
+    stop: 48
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.1067052599973977
+  receipt_file_sha256: b4758fa3f8b7cb508f31e33f324caeab8f98813de974fd6a72b621aa80faf9b9
+  receipt_path: shards/shard-000000047-000000048/receipt.yaml
+  sha256: 62053083cf6ea900034709abbf3deae665191fc741310e17e244e9fc08be94de
+  start: 47
+  stop: 48
+- archive: shards/shard-000000048-000000049/samples.zip
+  bytes: 317123
+  receipt:
+    bytes: 317123
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B6: 1
+      C1: 1
+      C2: 1
+      H1: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 8694354579675aa30e188ec9cab11ec6531af73b056bc6609c0db339770155d7
+    start: 48
+    stop: 49
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.1530161100090481
+  receipt_file_sha256: fd40ff7342b0c7a39bcd54e514a1e8e040c2f494e9fea9e1ac3d4aa98ed15a31
+  receipt_path: shards/shard-000000048-000000049/receipt.yaml
+  sha256: 8694354579675aa30e188ec9cab11ec6531af73b056bc6609c0db339770155d7
+  start: 48
+  stop: 49
+- archive: shards/shard-000000049-000000050/samples.zip
+  bytes: 288783
+  receipt:
+    bytes: 288783
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B6: 1
+      C1: 1
+      C2: 1
+      H1: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 80d87ce299399a0d5508f07c7e3b0c4cd860608b0c952d29170165abdeedbaa1
+    start: 49
+    stop: 50
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.2028954310226254
+  receipt_file_sha256: 1127ff37e1eb94a8a1126e524ac2c4ac4e381f613710d22cf06d2cf233efaa4a
+  receipt_path: shards/shard-000000049-000000050/receipt.yaml
+  sha256: 80d87ce299399a0d5508f07c7e3b0c4cd860608b0c952d29170165abdeedbaa1
+  start: 49
+  stop: 50
+- archive: shards/shard-000000050-000000051/samples.zip
+  bytes: 263197
+  receipt:
+    bytes: 263197
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B3: 1
+      B4: 1
+      C3: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 3
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 5791e4e7fa39b6ff0ae9fbfbe63fcf201a00a07200ec6c49d937b1dc77575a03
+    start: 50
+    stop: 51
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.1486686760326847
+  receipt_file_sha256: 5963b1eae8a47f207cc8d472f9411208d3c1735df8368260359fb1b5e05e1ad3
+  receipt_path: shards/shard-000000050-000000051/receipt.yaml
+  sha256: 5791e4e7fa39b6ff0ae9fbfbe63fcf201a00a07200ec6c49d937b1dc77575a03
+  start: 50
+  stop: 51
+- archive: shards/shard-000000051-000000052/samples.zip
+  bytes: 234009
+  receipt:
+    bytes: 234009
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B3: 1
+      B4: 1
+      C3: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 3
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 5a51480211f0139d51615e141e00726b4fa741fbc4bea13e09cfdf3bbb037e27
+    start: 51
+    stop: 52
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.3941975660272874
+  receipt_file_sha256: 1c27fc5b51a9fcf2f1ed4e0525940e126826e4b40bb8a0e0401c499da6b05562
+  receipt_path: shards/shard-000000051-000000052/receipt.yaml
+  sha256: 5a51480211f0139d51615e141e00726b4fa741fbc4bea13e09cfdf3bbb037e27
+  start: 51
+  stop: 52
+- archive: shards/shard-000000052-000000053/samples.zip
+  bytes: 289096
+  receipt:
+    bytes: 289096
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B4: 1
+      B6: 1
+      C2: 1
+      H1: 1
+      H3: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 57ff7a000a4170b334336eaad9643e156bea65f0f6870c39067feb1b6eda09f9
+    start: 52
+    stop: 53
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.140037999022752
+  receipt_file_sha256: 59bcb49985d265261729449c47a8b14ec1c9fade60d8c17643da44ea458262d3
+  receipt_path: shards/shard-000000052-000000053/receipt.yaml
+  sha256: 57ff7a000a4170b334336eaad9643e156bea65f0f6870c39067feb1b6eda09f9
+  start: 52
+  stop: 53
+- archive: shards/shard-000000053-000000054/samples.zip
+  bytes: 266508
+  receipt:
+    bytes: 266508
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B4: 1
+      B6: 1
+      C2: 1
+      H1: 1
+      H3: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: e81e2a1570c4bcf85b3b8e09012ff49ee1e28fa023cf6eb957051dc38ac1af31
+    start: 53
+    stop: 54
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.364787747967057
+  receipt_file_sha256: 9f6b53090930369f79aafb4082a741ed4e4bf290733fca49b1a8d53c9f056414
+  receipt_path: shards/shard-000000053-000000054/receipt.yaml
+  sha256: e81e2a1570c4bcf85b3b8e09012ff49ee1e28fa023cf6eb957051dc38ac1af31
+  start: 53
+  stop: 54
+- archive: shards/shard-000000054-000000055/samples.zip
+  bytes: 292578
+  receipt:
+    bytes: 292578
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B5: 1
+      B6: 1
+      C2: 1
+      C3: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 1b3415d6473ae47caed5d9f1cc9e74c14830a2f6181422e1f9ec1b97cbcfadce
+    start: 54
+    stop: 55
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.0575476469821297
+  receipt_file_sha256: 96f13a06c584c01b1daec55615befbdecda3f05ecf77ff00fff3f60e30ce0068
+  receipt_path: shards/shard-000000054-000000055/receipt.yaml
+  sha256: 1b3415d6473ae47caed5d9f1cc9e74c14830a2f6181422e1f9ec1b97cbcfadce
+  start: 54
+  stop: 55
+- archive: shards/shard-000000055-000000056/samples.zip
+  bytes: 300364
+  receipt:
+    bytes: 300364
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B5: 1
+      B6: 1
+      C2: 1
+      C3: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: f90e70985fa84e29eae0f6f5a2dd52087f82b419c201f518925ea9e5c9b4e837
+    start: 55
+    stop: 56
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.000998781004455
+  receipt_file_sha256: c169f19d09b178f3cc41166c9bbeb8596aa66fa98a346ce0468de3cba76a648f
+  receipt_path: shards/shard-000000055-000000056/receipt.yaml
+  sha256: f90e70985fa84e29eae0f6f5a2dd52087f82b419c201f518925ea9e5c9b4e837
+  start: 55
+  stop: 56
+- archive: shards/shard-000000056-000000057/samples.zip
+  bytes: 254654
+  receipt:
+    bytes: 254654
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B5: 1
+      C4: 1
+      H1: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 8543aff2db563c2cf6068f18ec1477b3ece09aaf5ed47bf90ffc36e27af0f9ba
+    start: 56
+    stop: 57
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.0006229489808902
+  receipt_file_sha256: 39dd4b75f307586df3c3f651407198e43738dde89a0421aa0c51075797bf71c1
+  receipt_path: shards/shard-000000056-000000057/receipt.yaml
+  sha256: 8543aff2db563c2cf6068f18ec1477b3ece09aaf5ed47bf90ffc36e27af0f9ba
+  start: 56
+  stop: 57
+- archive: shards/shard-000000057-000000058/samples.zip
+  bytes: 280403
+  receipt:
+    bytes: 280403
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B5: 1
+      C4: 1
+      H1: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: ba03668107a1588f07d8a30cf832bd746f58b90fcfbd9b712f87cadb00e0aeea
+    start: 57
+    stop: 58
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.2973364740028046
+  receipt_file_sha256: 03574a1d5fa216f560e865c2b89df0908d48797959551fbb4deb08d475d67dfa
+  receipt_path: shards/shard-000000057-000000058/receipt.yaml
+  sha256: ba03668107a1588f07d8a30cf832bd746f58b90fcfbd9b712f87cadb00e0aeea
+  start: 57
+  stop: 58
+- archive: shards/shard-000000058-000000059/samples.zip
+  bytes: 290854
+  receipt:
+    bytes: 290854
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B6: 1
+      C2: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: adb8d0c0ac93c699ee294ad2f9950fe966909322d5f98d4ca3937361755f179c
+    start: 58
+    stop: 59
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.3621141200419515
+  receipt_file_sha256: f183a8011dd682eaa40fe8135c01ff7a93b53098c8172ca07b6fb27ac51da92b
+  receipt_path: shards/shard-000000058-000000059/receipt.yaml
+  sha256: adb8d0c0ac93c699ee294ad2f9950fe966909322d5f98d4ca3937361755f179c
+  start: 58
+  stop: 59
+- archive: shards/shard-000000059-000000060/samples.zip
+  bytes: 254360
+  receipt:
+    bytes: 254360
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B6: 1
+      C2: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 67e56a52617272100ef68e6e1fca2144509a456d3f433facc6c89d999ccacf9e
+    start: 59
+    stop: 60
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.192742059007287
+  receipt_file_sha256: f7c76aa4f0009c7b8fdf219a4466ddd291160f8d8565eb518290a45288a51b7d
+  receipt_path: shards/shard-000000059-000000060/receipt.yaml
+  sha256: 67e56a52617272100ef68e6e1fca2144509a456d3f433facc6c89d999ccacf9e
+  start: 59
+  stop: 60
+- archive: shards/shard-000000060-000000061/samples.zip
+  bytes: 275478
+  receipt:
+    bytes: 275478
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B4: 1
+      C1: 1
+      C4: 1
+      H1: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 98823f8f177e51b1d7ff3813d03d5c52f1e45b8950abe1a82a55a5116b57f0db
+    start: 60
+    stop: 61
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.5904908860102296
+  receipt_file_sha256: 0ba49bd3b1f4400d36d7242a98d70e7b0ddb3b8afed6f603422d8fac3bf9cba6
+  receipt_path: shards/shard-000000060-000000061/receipt.yaml
+  sha256: 98823f8f177e51b1d7ff3813d03d5c52f1e45b8950abe1a82a55a5116b57f0db
+  start: 60
+  stop: 61
+- archive: shards/shard-000000061-000000062/samples.zip
+  bytes: 265573
+  receipt:
+    bytes: 265573
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B4: 1
+      C1: 1
+      C4: 1
+      H1: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 9fecadb3521252038c77cfa0ff60efbcda5f1915137570d7249b1b4270b0bd1d
+    start: 61
+    stop: 62
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.159384100988973
+  receipt_file_sha256: fa940e421dc934b1d984292cb1fbc382295a7030d36a3cc20f7e52e50ec32c6d
+  receipt_path: shards/shard-000000061-000000062/receipt.yaml
+  sha256: 9fecadb3521252038c77cfa0ff60efbcda5f1915137570d7249b1b4270b0bd1d
+  start: 61
+  stop: 62
+- archive: shards/shard-000000062-000000063/samples.zip
+  bytes: 276270
+  receipt:
+    bytes: 276270
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B3: 1
+      B6: 1
+      C1: 1
+      H2: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 0c25b49e70991be06942715c75d87872e785689643dde44c4495e56c2f2f9273
+    start: 62
+    stop: 63
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.2391138469683938
+  receipt_file_sha256: 94ab9d4b29368fbe9e2601b7f0355fa2545b29453dd019a659542dcb84784582
+  receipt_path: shards/shard-000000062-000000063/receipt.yaml
+  sha256: 0c25b49e70991be06942715c75d87872e785689643dde44c4495e56c2f2f9273
+  start: 62
+  stop: 63
+- archive: shards/shard-000000063-000000064/samples.zip
+  bytes: 312553
+  receipt:
+    bytes: 312553
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B3: 1
+      B6: 1
+      C1: 1
+      H2: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: ebed7727fb08567a65c4d6767ba626a2495e32954f395d1c7126581bb50110b3
+    start: 63
+    stop: 64
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.2757104559568688
+  receipt_file_sha256: a3b6bc38f14d4ee7f6357bbc25c20bc7850aed24a32e13a5cf166997a1857484
+  receipt_path: shards/shard-000000063-000000064/receipt.yaml
+  sha256: ebed7727fb08567a65c4d6767ba626a2495e32954f395d1c7126581bb50110b3
+  start: 63
+  stop: 64
+- archive: shards/shard-000000064-000000065/samples.zip
+  bytes: 353368
+  receipt:
+    bytes: 353368
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      C2: 1
+      C3: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 70d76e6d3c894eb1a9990d3aafdb50b78f7bbd4499c5f9d30a7adcec496cc9c9
+    start: 64
+    stop: 65
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.2203149269917049
+  receipt_file_sha256: c63486ef462fc4e37a83b1a53ac74ac3426a3c3d236838c879e9faa66607f3da
+  receipt_path: shards/shard-000000064-000000065/receipt.yaml
+  sha256: 70d76e6d3c894eb1a9990d3aafdb50b78f7bbd4499c5f9d30a7adcec496cc9c9
+  start: 64
+  stop: 65
+- archive: shards/shard-000000065-000000066/samples.zip
+  bytes: 273610
+  receipt:
+    bytes: 273610
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      C2: 1
+      C3: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 7170c57cd55b2808254c626d3004cf70dfe3d0feb9fc597ba64e771ea5fa3105
+    start: 65
+    stop: 66
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.3591880759922788
+  receipt_file_sha256: 9d14813a1ae27c786b698fa8a4ecb0d2311dd3d396d823eea0fd00c309378f66
+  receipt_path: shards/shard-000000065-000000066/receipt.yaml
+  sha256: 7170c57cd55b2808254c626d3004cf70dfe3d0feb9fc597ba64e771ea5fa3105
+  start: 65
+  stop: 66
+- archive: shards/shard-000000066-000000067/samples.zip
+  bytes: 304727
+  receipt:
+    bytes: 304727
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B3: 1
+      B5: 1
+      C2: 1
+      C3: 1
+      H3: 1
+    instances_by_class:
+      B: 3
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 0690e8f1f8df4527c8ab93047ec4264b7ac7a3b69b79a3f41c93e585ce41f024
+    start: 66
+    stop: 67
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.1406753140036017
+  receipt_file_sha256: 4ea99de8c860eb6428571df4225bef054d1a3f8bb25ffc5beb5cb9df408af747
+  receipt_path: shards/shard-000000066-000000067/receipt.yaml
+  sha256: 0690e8f1f8df4527c8ab93047ec4264b7ac7a3b69b79a3f41c93e585ce41f024
+  start: 66
+  stop: 67
+- archive: shards/shard-000000067-000000068/samples.zip
+  bytes: 304041
+  receipt:
+    bytes: 304041
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B3: 1
+      B5: 1
+      C2: 1
+      C3: 1
+      H3: 1
+    instances_by_class:
+      B: 3
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 413741465eb8d852e3531ef9030d87cae918052e4b0153bebb38f8a5ed591488
+    start: 67
+    stop: 68
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.356538655993063
+  receipt_file_sha256: 78f2e99c6b191622a7b3eee7d5088378570b4ab8c5ab515c4cc7e38ec65653aa
+  receipt_path: shards/shard-000000067-000000068/receipt.yaml
+  sha256: 413741465eb8d852e3531ef9030d87cae918052e4b0153bebb38f8a5ed591488
+  start: 67
+  stop: 68
+- archive: shards/shard-000000068-000000069/samples.zip
+  bytes: 294956
+  receipt:
+    bytes: 294956
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B5: 1
+      C1: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 4a973c19d90061632fa46da53608392a8b5c1c3f89a759be75d1069656d3cab1
+    start: 68
+    stop: 69
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.0631951660034247
+  receipt_file_sha256: 80ba756b6dd5a705dcf43fb39137af00742b68d4a31d0de00a949d0b0a093956
+  receipt_path: shards/shard-000000068-000000069/receipt.yaml
+  sha256: 4a973c19d90061632fa46da53608392a8b5c1c3f89a759be75d1069656d3cab1
+  start: 68
+  stop: 69
+- archive: shards/shard-000000069-000000070/samples.zip
+  bytes: 261622
+  receipt:
+    bytes: 261622
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B5: 1
+      C1: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: a876dcd7db4e0189ac7f8d5e926bfc4a068c4191aae57172c6a1edd1a07105ef
+    start: 69
+    stop: 70
+    worker_peak_rss_kib: 517144
+    worker_seconds: 1.3770344909862615
+  receipt_file_sha256: ae47724b23ac37b6e564560de36bb65e52fcfbfe7e7d8194f59f8de347f54588
+  receipt_path: shards/shard-000000069-000000070/receipt.yaml
+  sha256: a876dcd7db4e0189ac7f8d5e926bfc4a068c4191aae57172c6a1edd1a07105ef
+  start: 69
+  stop: 70
+- archive: shards/shard-000000070-000000071/samples.zip
+  bytes: 257521
+  receipt:
+    bytes: 257521
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B5: 1
+      C3: 1
+      H2: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: d073b688c8562303632599fe103111b3990227aaad1b65e9372f72f0a7657aa7
+    start: 70
+    stop: 71
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.0810440689674579
+  receipt_file_sha256: cd2996ce7c781fb274ccd29d96c00c2535a356aceabbd2611a6d45969122041c
+  receipt_path: shards/shard-000000070-000000071/receipt.yaml
+  sha256: d073b688c8562303632599fe103111b3990227aaad1b65e9372f72f0a7657aa7
+  start: 70
+  stop: 71
+- archive: shards/shard-000000071-000000072/samples.zip
+  bytes: 316050
+  receipt:
+    bytes: 316050
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B5: 1
+      C3: 1
+      H2: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 42ac6d1efcf1135843a8da32165096de094aba8d64686ff721ab2a7e2c93428e
+    start: 71
+    stop: 72
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.3559631499811076
+  receipt_file_sha256: c06b510900ffb2918c3fe45ba0f843f652110f952d8215efe56c8fe59ceceb2f
+  receipt_path: shards/shard-000000071-000000072/receipt.yaml
+  sha256: 42ac6d1efcf1135843a8da32165096de094aba8d64686ff721ab2a7e2c93428e
+  start: 71
+  stop: 72
+- archive: shards/shard-000000072-000000073/samples.zip
+  bytes: 299786
+  receipt:
+    bytes: 299786
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B4: 1
+      C1: 1
+      C3: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 3
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: ca0195bd3739efdbb95d230dd39f4b23d2ea014e172c777c3ca258d904719a19
+    start: 72
+    stop: 73
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.1209726619999856
+  receipt_file_sha256: 5e05804b0ee9fe08aa1fd1411cb95c76930348c7db1c41cc8710a5cc5d765f02
+  receipt_path: shards/shard-000000072-000000073/receipt.yaml
+  sha256: ca0195bd3739efdbb95d230dd39f4b23d2ea014e172c777c3ca258d904719a19
+  start: 72
+  stop: 73
+- archive: shards/shard-000000073-000000074/samples.zip
+  bytes: 331998
+  receipt:
+    bytes: 331998
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      B4: 1
+      C1: 1
+      C3: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 3
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 70799b4620547bf2b3d6f9ea953bf1c053fdd0da87d454251e0344f70b62d172
+    start: 73
+    stop: 74
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.374174206983298
+  receipt_file_sha256: 2ac90e382b647da041698a3d85c60506eb063066447d2cc6da667c83ecf5b0a5
+  receipt_path: shards/shard-000000073-000000074/receipt.yaml
+  sha256: 70799b4620547bf2b3d6f9ea953bf1c053fdd0da87d454251e0344f70b62d172
+  start: 73
+  stop: 74
+- archive: shards/shard-000000074-000000075/samples.zip
+  bytes: 327115
+  receipt:
+    bytes: 327115
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B4: 1
+      B6: 1
+      C3: 1
+      C4: 1
+      H1: 1
+    instances_by_class:
+      B: 3
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: e62b60395734cf2b5a1b5c23fe4c7eaf99c5b163b40407fad80feee7ceffdb66
+    start: 74
+    stop: 75
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.061053022975102
+  receipt_file_sha256: df8ebc0a350ba37bc3cb294d44e1ed3ca25abfb6d89391eaa136ef0c3d5e22fe
+  receipt_path: shards/shard-000000074-000000075/receipt.yaml
+  sha256: e62b60395734cf2b5a1b5c23fe4c7eaf99c5b163b40407fad80feee7ceffdb66
+  start: 74
+  stop: 75
+- archive: shards/shard-000000075-000000076/samples.zip
+  bytes: 261751
+  receipt:
+    bytes: 261751
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B4: 1
+      B6: 1
+      C3: 1
+      C4: 1
+      H1: 1
+    instances_by_class:
+      B: 3
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 56b9a85d26dfb52b3a5a578738b13414387a7947367b5f725cd273fdb342103f
+    start: 75
+    stop: 76
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.3072865170543082
+  receipt_file_sha256: c297ab58c9737d9a5c0eb5527df0c889a29629cd856af44337cf77779b288313
+  receipt_path: shards/shard-000000075-000000076/receipt.yaml
+  sha256: 56b9a85d26dfb52b3a5a578738b13414387a7947367b5f725cd273fdb342103f
+  start: 75
+  stop: 76
+- archive: shards/shard-000000076-000000077/samples.zip
+  bytes: 245024
+  receipt:
+    bytes: 245024
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B2: 1
+      B3: 1
+      B4: 1
+    instances_by_class:
+      B: 4
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 5592ccd18a6f2ee522f639babee5fb88fd0d8a562ae22b9c8402f61f09d3e1cf
+    start: 76
+    stop: 77
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.1028439710498787
+  receipt_file_sha256: b6e074cf57bc8715cbe43ee5caee4305c1d6a48ac1809b3747bbc0bcb4980f20
+  receipt_path: shards/shard-000000076-000000077/receipt.yaml
+  sha256: 5592ccd18a6f2ee522f639babee5fb88fd0d8a562ae22b9c8402f61f09d3e1cf
+  start: 76
+  stop: 77
+- archive: shards/shard-000000077-000000078/samples.zip
+  bytes: 252784
+  receipt:
+    bytes: 252784
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B2: 1
+      B3: 1
+      B4: 1
+    instances_by_class:
+      B: 4
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: bb9938ecb06a87bf560fe65419daee48d6ce2596475a7a1dda9fb15448b9c903
+    start: 77
+    stop: 78
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.4472165839979425
+  receipt_file_sha256: d0eea16e4271bc6cb45506358c5df6a8e0ef097da69e31479a1c5876b95a5cbf
+  receipt_path: shards/shard-000000077-000000078/receipt.yaml
+  sha256: bb9938ecb06a87bf560fe65419daee48d6ce2596475a7a1dda9fb15448b9c903
+  start: 77
+  stop: 78
+- archive: shards/shard-000000078-000000079/samples.zip
+  bytes: 305817
+  receipt:
+    bytes: 305817
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      B6: 1
+      C2: 1
+      H2: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 39548953a485af7b2c971495f608ea42b5b6d6709bd83952979a264fa91ec393
+    start: 78
+    stop: 79
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.1049690009676851
+  receipt_file_sha256: fa0d8427be43649870a7e31ecc0d1c9c28810e1b0c8ab08030d744f8165c4996
+  receipt_path: shards/shard-000000078-000000079/receipt.yaml
+  sha256: 39548953a485af7b2c971495f608ea42b5b6d6709bd83952979a264fa91ec393
+  start: 78
+  stop: 79
+- archive: shards/shard-000000079-000000080/samples.zip
+  bytes: 273458
+  receipt:
+    bytes: 273458
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      B6: 1
+      C2: 1
+      H2: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 1088b42868846c048af8f3784d3a1b75305d8466a5afaf13e39171b3e76a6b8b
+    start: 79
+    stop: 80
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.4949637909885496
+  receipt_file_sha256: 1f2f16e86dbca4180cd286988010b2499221b5e344f3dc5630452852aacf355e
+  receipt_path: shards/shard-000000079-000000080/receipt.yaml
+  sha256: 1088b42868846c048af8f3784d3a1b75305d8466a5afaf13e39171b3e76a6b8b
+  start: 79
+  stop: 80
+- archive: shards/shard-000000080-000000081/samples.zip
+  bytes: 278954
+  receipt:
+    bytes: 278954
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B5: 1
+      B6: 1
+      C3: 1
+    instances_by_class:
+      B: 3
+      C: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 517cd7dbed106bc0078e02a2a75bf25459e0c0d314c880a9a1295dc69e961ef8
+    start: 80
+    stop: 81
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.151645461039152
+  receipt_file_sha256: a85e39ccdbcad24b847b8025292d15ecc91dc292d06d6d93f20b0dbdb11806ce
+  receipt_path: shards/shard-000000080-000000081/receipt.yaml
+  sha256: 517cd7dbed106bc0078e02a2a75bf25459e0c0d314c880a9a1295dc69e961ef8
+  start: 80
+  stop: 81
+- archive: shards/shard-000000081-000000082/samples.zip
+  bytes: 254119
+  receipt:
+    bytes: 254119
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B5: 1
+      B6: 1
+      C3: 1
+    instances_by_class:
+      B: 3
+      C: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 252841583c42997b028ec85f1ffc91f8ac8537574a9fdc5e46abe23fa9a8d011
+    start: 81
+    stop: 82
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.2574739080155268
+  receipt_file_sha256: c8b8dc2e75b7cac58e7b9633ea75636634fdade4b77a404ac88f6cffba880267
+  receipt_path: shards/shard-000000081-000000082/receipt.yaml
+  sha256: 252841583c42997b028ec85f1ffc91f8ac8537574a9fdc5e46abe23fa9a8d011
+  start: 81
+  stop: 82
+- archive: shards/shard-000000082-000000083/samples.zip
+  bytes: 264264
+  receipt:
+    bytes: 264264
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B5: 1
+      C1: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 451138876dd8b1bb14c25bbe5ab0844a099e365228fa39da3a8f5090af033601
+    start: 82
+    stop: 83
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.1101936209597625
+  receipt_file_sha256: e2130ae58512eeadd27bd8deb551f43421e965b16f064eab91700d54a5c63d6d
+  receipt_path: shards/shard-000000082-000000083/receipt.yaml
+  sha256: 451138876dd8b1bb14c25bbe5ab0844a099e365228fa39da3a8f5090af033601
+  start: 82
+  stop: 83
+- archive: shards/shard-000000083-000000084/samples.zip
+  bytes: 277160
+  receipt:
+    bytes: 277160
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B5: 1
+      C1: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 2
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 9ffe55f35d0633c57702e8853c0b9e62af051bd386a4d992319f843e64b69d92
+    start: 83
+    stop: 84
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.3198110520024784
+  receipt_file_sha256: c6ecbc6abcb2001fbb18719943c668aac09b2dd5e606734f37b1e36e82d42b38
+  receipt_path: shards/shard-000000083-000000084/receipt.yaml
+  sha256: 9ffe55f35d0633c57702e8853c0b9e62af051bd386a4d992319f843e64b69d92
+  start: 83
+  stop: 84
+- archive: shards/shard-000000084-000000085/samples.zip
+  bytes: 330588
+  receipt:
+    bytes: 330588
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      B5: 1
+      C1: 1
+      C3: 1
+      C4: 1
+    instances_by_class:
+      B: 2
+      C: 3
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: c8573eb5a05fe62b52b035fa8ca86d4f967e1482a3de8e4b19b7cf5e07084c4a
+    start: 84
+    stop: 85
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.138977833034005
+  receipt_file_sha256: 3f9a92c8e67e2d3fd2fef66a0af40085476c143108441ef2ed8ea68092676d20
+  receipt_path: shards/shard-000000084-000000085/receipt.yaml
+  sha256: c8573eb5a05fe62b52b035fa8ca86d4f967e1482a3de8e4b19b7cf5e07084c4a
+  start: 84
+  stop: 85
+- archive: shards/shard-000000085-000000086/samples.zip
+  bytes: 297874
+  receipt:
+    bytes: 297874
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B4: 1
+      B5: 1
+      C1: 1
+      C3: 1
+      C4: 1
+    instances_by_class:
+      B: 2
+      C: 3
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: e5fdd9561d315793bd7e1693ed01e8af86179d5013f7d934d7670a67e0cc8079
+    start: 85
+    stop: 86
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.2680998840369284
+  receipt_file_sha256: 43f9f5e4690a49f90739f9ab3852e6122722580f94a546b6f52751edce90c8de
+  receipt_path: shards/shard-000000085-000000086/receipt.yaml
+  sha256: e5fdd9561d315793bd7e1693ed01e8af86179d5013f7d934d7670a67e0cc8079
+  start: 85
+  stop: 86
+- archive: shards/shard-000000086-000000087/samples.zip
+  bytes: 267935
+  receipt:
+    bytes: 267935
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B6: 1
+      C2: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 5c09f8d67d19037f6cc366b6ed5cd1b9651abab14a75ad927907f12d1b8863b2
+    start: 86
+    stop: 87
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.2421817870344967
+  receipt_file_sha256: 31bea923a63946734beb1200a75796130a48abb340db3d6d28d323baf8f5be17
+  receipt_path: shards/shard-000000086-000000087/receipt.yaml
+  sha256: 5c09f8d67d19037f6cc366b6ed5cd1b9651abab14a75ad927907f12d1b8863b2
+  start: 86
+  stop: 87
+- archive: shards/shard-000000087-000000088/samples.zip
+  bytes: 323558
+  receipt:
+    bytes: 323558
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B6: 1
+      C2: 1
+      H1: 1
+      H2: 1
+    instances_by_class:
+      B: 1
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 1424523a79c3bed12966e811c4e80636742a210e2c3eccfa4a37778a744c2945
+    start: 87
+    stop: 88
+    worker_peak_rss_kib: 517436
+    worker_seconds: 1.3765872499789111
+  receipt_file_sha256: 2032951b75bc49e441f88f75d86d016c24750c0be39cb8426f9ccc1d847f15a1
+  receipt_path: shards/shard-000000087-000000088/receipt.yaml
+  sha256: 1424523a79c3bed12966e811c4e80636742a210e2c3eccfa4a37778a744c2945
+  start: 87
+  stop: 88
+- archive: shards/shard-000000088-000000089/samples.zip
+  bytes: 271541
+  receipt:
+    bytes: 271541
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      C1: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: f4ff66bd0d9f406fff59976d25e3beef1c09332f7b894c3b86850ac58726356c
+    start: 88
+    stop: 89
+    worker_peak_rss_kib: 517580
+    worker_seconds: 1.5137404800043441
+  receipt_file_sha256: 4861a38d50e7785a74014056ec264eed59a1cd4f6c9021f4e36a50c0cc2b6922
+  receipt_path: shards/shard-000000088-000000089/receipt.yaml
+  sha256: f4ff66bd0d9f406fff59976d25e3beef1c09332f7b894c3b86850ac58726356c
+  start: 88
+  stop: 89
+- archive: shards/shard-000000089-000000090/samples.zip
+  bytes: 290027
+  receipt:
+    bytes: 290027
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      C1: 1
+      C4: 1
+      H3: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: ba231b0afbb1b0b5f2ed941fdbe2cb3850b21a2ae022886cae252d46aaf8c6c7
+    start: 89
+    stop: 90
+    worker_peak_rss_kib: 518220
+    worker_seconds: 1.2891035180073231
+  receipt_file_sha256: 91054839430b61841304c875f072cffc88585eb1a0f8185c14d39a1cfa21d7be
+  receipt_path: shards/shard-000000089-000000090/receipt.yaml
+  sha256: ba231b0afbb1b0b5f2ed941fdbe2cb3850b21a2ae022886cae252d46aaf8c6c7
+  start: 89
+  stop: 90
+- archive: shards/shard-000000090-000000091/samples.zip
+  bytes: 294160
+  receipt:
+    bytes: 294160
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      C1: 1
+      C3: 1
+      H2: 1
+      H3: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 84e483fb795c61fb1d31a442bfa6983d5233985d82a9223608bfcd1df03e8906
+    start: 90
+    stop: 91
+    worker_peak_rss_kib: 518344
+    worker_seconds: 1.1755172099801712
+  receipt_file_sha256: 9cc253db9d5a7a14abdaa032a78a52acd63ee3479eae5ed71067c741d53912df
+  receipt_path: shards/shard-000000090-000000091/receipt.yaml
+  sha256: 84e483fb795c61fb1d31a442bfa6983d5233985d82a9223608bfcd1df03e8906
+  start: 90
+  stop: 91
+- archive: shards/shard-000000091-000000092/samples.zip
+  bytes: 315751
+  receipt:
+    bytes: 315751
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B2: 1
+      C1: 1
+      C3: 1
+      H2: 1
+      H3: 1
+    instances_by_class:
+      B: 1
+      C: 2
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 6dacb9ef882a50744029bea02cc96a66beb38e7d00cff39a4db6dbef55ac39e5
+    start: 91
+    stop: 92
+    worker_peak_rss_kib: 518344
+    worker_seconds: 1.4505901109660044
+  receipt_file_sha256: b73dac7d7930c86f384c543f6869d995dd50e6ed8c8daa5b1bf9a15d6d06878f
+  receipt_path: shards/shard-000000091-000000092/receipt.yaml
+  sha256: 6dacb9ef882a50744029bea02cc96a66beb38e7d00cff39a4db6dbef55ac39e5
+  start: 91
+  stop: 92
+- archive: shards/shard-000000092-000000093/samples.zip
+  bytes: 289169
+  receipt:
+    bytes: 289169
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B2: 1
+      B6: 1
+      C2: 1
+      C4: 1
+      H2: 1
+    instances_by_class:
+      B: 3
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: bdbd49875fd1ad0054d4f503d587d9da53e2bc15baac67d12690cd8d4fdc53ce
+    start: 92
+    stop: 93
+    worker_peak_rss_kib: 518344
+    worker_seconds: 1.1021385689964518
+  receipt_file_sha256: 645dbeb70f18b6f967c97d2fa835fb741416a8feacaeb02e0000d57b032568ca
+  receipt_path: shards/shard-000000092-000000093/receipt.yaml
+  sha256: bdbd49875fd1ad0054d4f503d587d9da53e2bc15baac67d12690cd8d4fdc53ce
+  start: 92
+  stop: 93
+- archive: shards/shard-000000093-000000094/samples.zip
+  bytes: 316771
+  receipt:
+    bytes: 316771
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B1: 1
+      B2: 1
+      B6: 1
+      C2: 1
+      C4: 1
+      H2: 1
+    instances_by_class:
+      B: 3
+      C: 2
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: f57ed1564cea4343b0a90751215130e2d71a292fdbfe32ff65a42cb7c7c1bd43
+    start: 93
+    stop: 94
+    worker_peak_rss_kib: 518344
+    worker_seconds: 1.4356337700155564
+  receipt_file_sha256: be8995b837988a44432afb66f44996f9af2452dd93870de80d49237978b765f3
+  receipt_path: shards/shard-000000093-000000094/receipt.yaml
+  sha256: f57ed1564cea4343b0a90751215130e2d71a292fdbfe32ff65a42cb7c7c1bd43
+  start: 93
+  stop: 94
+- archive: shards/shard-000000094-000000095/samples.zip
+  bytes: 243803
+  receipt:
+    bytes: 243803
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B5: 1
+      B6: 1
+      C3: 1
+      H2: 1
+      H3: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 693175ee22363bfb11e767d9cccc76db7decced6996f2e31498118f8e5ed295d
+    start: 94
+    stop: 95
+    worker_peak_rss_kib: 518344
+    worker_seconds: 1.0784877120167948
+  receipt_file_sha256: 364c985e8930791029a46beb9ce6a51f99dea0f45e40474dffa88fd6aeac0d6c
+  receipt_path: shards/shard-000000094-000000095/receipt.yaml
+  sha256: 693175ee22363bfb11e767d9cccc76db7decced6996f2e31498118f8e5ed295d
+  start: 94
+  stop: 95
+- archive: shards/shard-000000095-000000096/samples.zip
+  bytes: 275002
+  receipt:
+    bytes: 275002
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B3: 1
+      B5: 1
+      B6: 1
+      C3: 1
+      H2: 1
+      H3: 1
+    instances_by_class:
+      B: 3
+      C: 1
+      H: 2
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 273c778648301a6aea7afeb1f1cd0ee58c8a3c186de9c038e9d38be1bf04d9bc
+    start: 95
+    stop: 96
+    worker_peak_rss_kib: 518344
+    worker_seconds: 1.4042195149813779
+  receipt_file_sha256: ccf2eb4c9a26e7bbd04273860791c17c037b3356e8fcf05b4655b0e33208bdfe
+  receipt_path: shards/shard-000000095-000000096/receipt.yaml
+  sha256: 273c778648301a6aea7afeb1f1cd0ee58c8a3c186de9c038e9d38be1bf04d9bc
+  start: 95
+  stop: 96
+- archive: shards/shard-000000096-000000097/samples.zip
+  bytes: 279253
+  receipt:
+    bytes: 279253
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B5: 1
+      B6: 1
+      C3: 1
+      H1: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 7e1168eeb4d2c170a1c7e709f140e987fc200fa3c8521b515d83777d5b05537b
+    start: 96
+    stop: 97
+    worker_peak_rss_kib: 518344
+    worker_seconds: 1.0495836319751106
+  receipt_file_sha256: 3e50a8b84c1843dafd5f47e8b3a24f85489d77c09b43a0daff9c637bb343b488
+  receipt_path: shards/shard-000000096-000000097/receipt.yaml
+  sha256: 7e1168eeb4d2c170a1c7e709f140e987fc200fa3c8521b515d83777d5b05537b
+  start: 96
+  stop: 97
+- archive: shards/shard-000000097-000000098/samples.zip
+  bytes: 312970
+  receipt:
+    bytes: 312970
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B5: 1
+      B6: 1
+      C3: 1
+      H1: 1
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 1
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 8dd122ec53c96d6c5e8e3f6af6b13b3df902816c5f9f037b7b33339e3f58d9b7
+    start: 97
+    stop: 98
+    worker_peak_rss_kib: 518344
+    worker_seconds: 1.3907773229875602
+  receipt_file_sha256: c583c4c974d12d325e33dd9125f10e6883befe67389e37a6c7eec852a44eb24a
+  receipt_path: shards/shard-000000097-000000098/receipt.yaml
+  sha256: 8dd122ec53c96d6c5e8e3f6af6b13b3df902816c5f9f037b7b33339e3f58d9b7
+  start: 97
+  stop: 98
+- archive: shards/shard-000000098-000000099/samples.zip
+  bytes: 291350
+  receipt:
+    bytes: 291350
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B6: 1
+      C2: 1
+      C3: 1
+      C4: 1
+    instances_by_class:
+      B: 1
+      C: 3
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 485982bc2020fc09bd73e37c2eb9f702bd6e2450f4604cae52d0754ee7c5039d
+    start: 98
+    stop: 99
+    worker_peak_rss_kib: 518344
+    worker_seconds: 1.0887905179988593
+  receipt_file_sha256: 75ce83979dc32c0409973e120635bd75daae4b09405280420227f85516e0070f
+  receipt_path: shards/shard-000000098-000000099/receipt.yaml
+  sha256: 485982bc2020fc09bd73e37c2eb9f702bd6e2450f4604cae52d0754ee7c5039d
+  start: 98
+  stop: 99
+- archive: shards/shard-000000099-000000100/samples.zip
+  bytes: 260458
+  receipt:
+    bytes: 260458
+    class_schema: robot1-shape-v1
+    generation_policy:
+      asset_sampling: unique
+      class_schema: robot1-shape-v1
+      object_count_range:
+      - 4
+      - 6
+      scene_policy: upright_xy_yaw_asset_sampling_v1
+      source_sha256:
+        sample_keys: d1e5ec1b5685e9bd4c09ecd6d085db75cb42fd39afa32b4142144f828b0aaecb
+        seed_for: ec1e2834b6029c59b4f288aeea93d5054f2a9e33a372edca202ae1465ebb1c06
+      version: robot1-generation-v3
+    instances_by_asset:
+      B6: 1
+      C2: 1
+      C3: 1
+      C4: 1
+    instances_by_class:
+      B: 1
+      C: 3
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    renderer_runtime:
+      numpy: 2.5.5
+      opencv: 4.14.0
+    renderer_sha256:
+      mj_backend.py: 5d372ad171d5862ca57eea0693e8e67fa043fb906257459ba9a2abde53f0a367
+      paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+      raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+      raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+      render.py: 2b7c9778b0dcae844dd4c178c685d8216fbc99012a8c5d991e6e444ea96ef8f7
+      taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+    sha256: 5d15e1a4b0dfe4a618cf811dd70be13fa2c6cb9cb8cda896fc3e8727c70cc471
+    start: 99
+    stop: 100
+    worker_peak_rss_kib: 518344
+    worker_seconds: 1.3881076339748688
+  receipt_file_sha256: 5986f9bdfdc95294e510f064037dda8f70c3e75c356f5b80de21981bf5444a76
+  receipt_path: shards/shard-000000099-000000100/receipt.yaml
+  sha256: 5d15e1a4b0dfe4a618cf811dd70be13fa2c6cb9cb8cda896fc3e8727c70cc471
+  start: 99
+  stop: 100
+source_root: /home/jelly/workspace/robot/output/datasets/mujoco/collection

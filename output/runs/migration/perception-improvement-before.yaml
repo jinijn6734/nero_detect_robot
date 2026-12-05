@@ -1,0 +1,91 @@
+time_kst: '2026-12-05T03:46:53.770995+09:00'
+root: /home/jelly/workspace/robot
+files:
+  output/datasets/current:
+    symlink: prepared/accumulated-shape-7544e8b5cec460a4283d
+    resolved: /home/jelly/workspace/robot/output/datasets/prepared/accumulated-shape-7544e8b5cec460a4283d
+  output/datasets/handling_current:
+    symlink: prepared/accumulated-handling-5f10c4406479497ca4f1
+    resolved: /home/jelly/workspace/robot/output/datasets/prepared/accumulated-handling-5f10c4406479497ca4f1
+  output/datasets/mujoco/live_bw/manifest.json:
+    bytes: 6196
+    sha256: d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc
+  output/datasets/mujoco/collection/manifest.yaml:
+    bytes: 5898
+    sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+  output/runs/mujoco/train_16e640/weights/best.pt:
+    bytes: 5979684
+    sha256: fd1ac0312331895a31b5b2cca824d66348addc2cf449ab718c6c9cead0a81bb4
+  output/runs/mujoco/train-4/results.csv:
+    bytes: 850226
+    sha256: 603e1cdf5f4e1d713ccf83841906befd87fbd86b3d8d831f147a0884187ab7e9
+  output/runs/mujoco/train-4/args.yaml:
+    bytes: 1915
+    sha256: 6104e108bb03a3b4f109b5987e38c337dfb9fd6eb7eb76af080e4a4e54b21c73
+  output/runs/mujoco/train-4/training.yaml:
+    bytes: 2025
+    sha256: 9fec529e4092ddcf7aee29b1f02fbc8f898a1cc1b0d031c278977bdd80129cc9
+source_paths:
+- src/pbl_handoff/launch/handoff.launch.py
+- src/pbl_handoff/package.xml
+- src/pbl_handoff/pbl_handoff/__init__.py
+- src/pbl_handoff/pbl_handoff/node.py
+- src/pbl_handoff/pbl_handoff/runtime.py
+- src/pbl_handoff/resource/pbl_handoff
+- src/pbl_handoff/setup.cfg
+- src/pbl_handoff/setup.py
+- src/pbl_interfaces/CMakeLists.txt
+- src/pbl_interfaces/action/PickToInspection.action
+- src/pbl_interfaces/msg/CellState.msg
+- src/pbl_interfaces/msg/HandoffRecord.msg
+- src/pbl_interfaces/msg/ObjectEstimate.msg
+- src/pbl_interfaces/msg/ObjectEstimateArray.msg
+- src/pbl_interfaces/package.xml
+- src/pbl_interfaces/srv/CaptureObservation.srv
+- src/pbl_interfaces/srv/ReserveInput.srv
+- src/pbl_perception/config/center.yaml
+- src/pbl_perception/config/source_stl_dimensions.yaml
+- src/pbl_perception/launch/source_perception.launch.py
+- src/pbl_perception/package.xml
+- src/pbl_perception/pbl_perception/__init__.py
+- src/pbl_perception/pbl_perception/node.py
+- src/pbl_perception/pbl_perception/profiles.py
+- src/pbl_perception/resource/pbl_perception
+- src/pbl_perception/setup.cfg
+- src/pbl_perception/setup.py
+- src/pbl_replay/CMakeLists.txt
+- src/pbl_replay/package.xml
+- src/pbl_replay/src/check_replay.cpp
+- src/robot1/package.xml
+- src/robot1/resource/robot1
+- src/robot1/robot1/__init__.py
+- src/robot1/robot1/assets.py
+- src/robot1/robot1/benchmark.py
+- src/robot1/robot1/camera.py
+- src/robot1/robot1/camera_adapter.py
+- src/robot1/robot1/center.py
+- src/robot1/robot1/compare_ros.py
+- src/robot1/robot1/dataset.py
+- src/robot1/robot1/export.py
+- src/robot1/robot1/handling.py
+- src/robot1/robot1/import_camera_info.py
+- src/robot1/robot1/learning.py
+- src/robot1/robot1/live.py
+- src/robot1/robot1/live_view.py
+- src/robot1/robot1/mj_backend.py
+- src/robot1/robot1/mount.py
+- src/robot1/robot1/paths.py
+- src/robot1/robot1/qa.py
+- src/robot1/robot1/raster.c
+- src/robot1/robot1/raster.py
+- src/robot1/robot1/recognition.py
+- src/robot1/robot1/render.py
+- src/robot1/robot1/replay.py
+- src/robot1/robot1/score_centers.py
+- src/robot1/robot1/taxonomy.py
+- src/robot1/robot1/training_data.py
+- src/robot1/scripts/check_dependencies.py
+- src/robot1/scripts/prepare_mujoco.sh
+- src/robot1/scripts/train.sh
+- src/robot1/setup.cfg
+- src/robot1/setup.py

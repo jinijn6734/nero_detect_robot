@@ -1,0 +1,7 @@
+Starting >>> robot1
+Finished <<< robot1 [3.42s]
+Starting >>> pbl_perception
+[Processing: pbl_perception]
+Finished <<< pbl_perception [31.1s]
+
+Summary: 2 packages finished [37.6s]

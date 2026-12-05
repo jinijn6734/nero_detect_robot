@@ -1,0 +1,8 @@
+names:
+- N
+- H
+- F
+path: /home/jelly/workspace/robot/output/datasets/prepared/accumulated-handling-5f10c4406479497ca4f1
+test: images/test
+train: images/train
+val: images/val

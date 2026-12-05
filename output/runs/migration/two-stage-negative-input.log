@@ -1,0 +1,11 @@
+usage: - [-h] --camera CAMERA [--allow-example] [--verify-existing]
+         [--noisy-depth] [--scene SCENE] [--min-objects MIN_OBJECTS]
+         [--max-objects MAX_OBJECTS]
+         [--sticker-probability STICKER_PROBABILITY]
+         [--asset-sampling {unique,with_replacement}] [--reference REFERENCE]
+         --out OUT [--training-project TRAINING_PROJECT]
+         [--run-config RUN_CONFIG] [--trials TRIALS | --count COUNT]
+         [--seed SEED] [--variants VARIANTS] [--shard-size SHARD_SIZE]
+         [--workers WORKERS]
+-: error: the following arguments are required: --camera
+PASS: parser with required camera; probability0/0.7/1; reject -0.1/1.1/NaN/Inf; no collection generated

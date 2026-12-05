@@ -34,14 +34,16 @@ bash src/robot1/scripts/prepare_mujoco.sh live --trials 20 --variants 1 \
 | 학습·추론 class_id/class_name | 0/B 직육면체, 1/C 원기둥, 2/H 육각기둥 | YOLO label, 모델 metadata, ROS decoder |
 | 합성 asset_id | B1–B6/C1–C4/H1–H3 | STL·크기·질량 등 자산 선택과 GT 평가 |
 | instance_id | 영상 내 물체별 양수 ID | mask·라벨·depth 대응, 같은 형태끼리도 개별 분리 |
-| label_design_id | 스티커 외관 ID | 외관 변형·출처 기록. 현재 YOLO 목표에 포함하지 않음 |
-| handling_label | N/H/F/UNKNOWN | 후속 별도 라벨 판독. 현재 추론은 UNKNOWN 유지 |
+| label_design_id | 스티커 외관 ID 15개 | 외관 변형·출처 기록, 검증된 handling export에서 N/H/F와 연결 |
+| handling_label | N/H/F/UNKNOWN | 별도 crop detection. UNKNOWN은 학습 class가 아닌 추론 상태 |
 
 원본 13개 STL과 배치·카메라·조명·스티커 시뮬레이션을 유지한다. 크기가 달라도 같은 형태는 같은 class다. 기존 데이터의 13개 class 이름은 읽기 시 `asset_id`로 보존하고 B/C/H로 명시 변환하며 원본 파일은 수정하지 않는다. 새 수집은 `robot1-rgbd-v2`이며 과거 root에 이어 쓰지 않는다.
 
 ## 수집 완료 데이터의 학습 경로
 
-`prepare_mujoco.sh live|generate`는 종료 시 커밋된 샤드를 `output/datasets/prepared/<수집명>-<지문>/`로 export한다. 최신 사용 가능 snapshot을 `output/datasets/current` 링크로 공개한다. 기존 3,731장은 RGB·mask·split·18,935개 instance를 유지해 3클래스로 변환한다. 학습 분할은 train 2,951·val 370·test 410장이다. 수집 종료가 학습 시작을 의미하지 않는다.
+`prepare_mujoco.sh live|generate`는 종료 시 커밋된 샤드를 수집본별로 export하고 `collections.yaml`에 등록한 뒤 **누적 snapshot**을 준비한다. `current`는 B/C/H 물체 데이터, `handling_current`는 확인된 N/H/F crop 데이터다. 같은 수집 root의 옛 snapshot을 중복 합산하지 않으며, 별도 root의 새 수집분은 추가한다. 기존 split·보수적 seed/scene 그룹을 유지하고 같은 RGB/정답은 중복 제거한다. 독립 eval/QA를 자동 편입하지 않는다.
+
+실제 물체 누적은3,829장(train3,031/val380/test418),19,431인스턴스다. 기존3,731+신규100에서동일2장을제거했다. 라벨crop은현행100장에서464개(train374/val42/test48)를준비했다. 이전renderer의라벨정답은확인전까지NOT_READY로구분하며물체학습에는기존자료를모두쓴다. 수집종료는학습을시작하지않는다.
 
 ```bash
 bash src/robot1/scripts/prepare_mujoco.sh live --trials 50
@@ -56,9 +58,9 @@ bash src/robot1/scripts/prepare_mujoco.sh live --trials 100 --out output/dataset
 bash src/robot1/scripts/train.sh --prepare output/datasets/mujoco/collection --prepare-only
 ```
 
-prepare는 원본 writer lock 안에서 샤드·receipt·지문을 고정하며 같은 snapshot은 재사용한다. train/val에 영상·인스턴스가 없는 경우 export는 남기되 current는 바꾸지 않는다. 학습은 실제 snapshot 절대경로를 확정한 뒤 진행하므로 추가 수집과 섞이지 않는다. snapshot 지문에는 class schema도 포함된다.
+prepare는 원본 writer lock 안에서 샤드·receipt·지문을 고정하며 같은 snapshot은 재사용한다. 새 작은 배치에 val이 없어도 기존 누적분에 합칠 수 있다. 합친 결과의 train/val이 부족하거나 split 충돌·변조가 있으면 current를 교체하지 않는다. 학습은 누적 snapshot 절대경로를 확정한 뒤 진행하므로 추가 수집과 섞이지 않는다.
 
-학습 설정 원본은 `src/robot1/robot1/learning.py` 최상단 `TRAIN_PARAMS`다. 현재 값은640·mask_ratio1·AutoBatch(-1)·500epoch·time12h·workers0이며 시간 제한이 epoch 설정보다 우선한다. ROS 없이 기본 `/usr/bin/python3`로 파일을 직접 실행할 수 있다. 첫3클래스 학습은 `initial_model`의 기존 로컬 가중치에서 시작하고 클래스 출력층을 재구성한다. 이 초기 가중치는 3클래스 완료모델이 아니다. 정상 완료된 B/C/H 모델부터 `output/runs/mujoco/best.pt`가 자동 갱신된다. 실패·중단 학습은 그 링크를 교체하지 않는다. `data=`/`model=` 직접 지정은 계약 검사를 통과해야 한다.
+학습 설정 원본은 `learning.py` 상단 `TRAIN_PARAMS`와 라벨 작업의 차이만 둔 `HANDLING_TRAIN_PARAMS`다. 기본은640·mask_ratio1·batch=-1·최대500epoch·time=None·patience30·workers0·고정seed다. ROS 없이 `/usr/bin/python3`로 직접 실행하며 `--target handling`으로 라벨 작업을 선택한다. 정상 완료된 모델만 task별 `output/runs/mujoco/best.pt`, `output/runs/handling/best.pt`로 승격한다. 실패·중단 모델을 완료 warm start로 자동 선택하지 않는다.
 
 ## 100장 검증
 

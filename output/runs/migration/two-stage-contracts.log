@@ -1,0 +1,11 @@
+PASS: UNKNOWN/no detection/low confidence/ambiguous/ownership; crop to source coordinates
+PASS: unfinished checkpoint rejected for completed warm start
+PASS: accumulate100+20=120; older20 snapshot never replaces100; repeated registration idempotent
+PASS: cross-split RGB duplicate rejected; existing current retained
+PASS: registered source mutation rejected; current retained
+PASS: JSON writes blocked; single temporary input directory removed
+ACTUAL SHAPE COUNTS {'train': {'images': 3031, 'instances': 15439, 'instances_by_class': {'B': 6953, 'C': 5045, 'H': 3441}}, 'val': {'images': 380, 'instances': 1928, 'instances_by_class': {'B': 862, 'C': 630, 'H': 436}}}
+ACTUAL HANDLING COUNTS {'train': {'images': 374, 'instances': 374, 'instances_by_class': {'N': 111, 'H': 129, 'F': 134}}, 'val': {'images': 42, 'instances': 42, 'instances_by_class': {'N': 11, 'H': 11, 'F': 20}}}
+PASS: corrupt known old collection cannot silently reduce selection: Known collection has no valid prepared export; refusing to shrink accumulated data: /tmp/robot1-two-stage-shrink-ky4wtj0r/output/datasets/prepared/live_bw-broken: while parsing a f
+AST PASS six changed/new modules
+PASS: same raw sample progress prefers newer corrected annotations; smaller raw progress never wins

@@ -1,0 +1,7 @@
+SOURCE_INSTALL_MATCH learning
+SOURCE_INSTALL_MATCH dataset
+SOURCE_INSTALL_MATCH export
+SOURCE_INSTALL_MATCH handling
+SOURCE_INSTALL_MATCH recognition
+SOURCE_INSTALL_MATCH training_data
+INSTALL /home/jelly/workspace/robot/output/colcon/install/robot1/lib/python3.10/site-packages/robot1

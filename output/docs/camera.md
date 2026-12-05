@@ -1,5 +1,8 @@
 # 실제 D435i와 상부 마운트
 
+현재 설치 방식은 고정 카메라 **Eye-to-Hand**다. 좌표 경로는 native depth optical→RGB optical→work_surface→NERO base이며 마지막 두 변환은 실측·관측시각 TF로 연결한다. 현재는 native→RGB 변환 및 camera→work_surface 보정 도구를 재사용한다. 측정되지 않은 NERO base/TCP 변환은 만들지 않으며, 기하 중심을 바로 TCP 목표로 보내지 않는다. 기울여 잡은 물체의 top/bottom 라벨 관측과 지지평면 기반 공급 기하 추정은 별도 입력 조건이다.
+
+
 경로는 저장소 루트 기준이다. 일반 Python 예시는 `PYTHONPATH="$PWD/src/robot1"`를 사용하고, ROS 예시는 underlay·overlay를 source한 뒤 이 소스 경로를 기존 `PYTHONPATH`에 추가한다. `기존 실행 발췌`는 보존된 결과를 설명하는 명령이며, 새 실행에서는 출력 경로를 새로 정한다. 이미 존재하는 YOLO export·bag 경로는 재사용하지 않는다.
 
 합성 카메라와 실물 어댑터는 같은 장치 프로필에서 보정 RGB의 해상도, 초점거리, 주점, 광학 프레임을 읽는다. 640×480 예제에 들어 있는 숫자는 합성 시험값이다. 1280×720 본생성에는 해당 해상도로 스트리밍한 실제 D435i 프로필이 필요하다.

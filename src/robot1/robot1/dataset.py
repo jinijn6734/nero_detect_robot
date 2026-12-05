@@ -535,6 +535,9 @@ def generate(args, *, on_ready=None, on_commit=None, on_finish=None):
     if sampling is not None:
         scene["asset_sampling"] = sampling
         scene.pop("class_sampling", None)
+    sticker_probability = getattr(args, "sticker_probability", None)
+    if sticker_probability is not None:
+        scene["sticker_probability"] = sticker_probability
     if args.noisy_depth:
         scene["noisy_depth"] = True
     camera = load_camera(args.camera, allow_example=args.allow_example)
@@ -625,6 +628,8 @@ def generation_parser(description=__doc__):
     parser.add_argument("--min-objects", type=int,
                         help="override scene minimum (0..13); changed policies require a new output root")
     parser.add_argument("--max-objects", type=int, help="override scene maximum (0..13)")
+    parser.add_argument("--sticker-probability", type=float,
+                        help="0..1 probability of a sticker; use a new root when changing this policy")
     parser.add_argument("--asset-sampling", "--class-sampling", dest="asset_sampling",
                         choices=("unique", "with_replacement"),
                         help="sample 13 size-specific assets; replacement permits repeated asset_ids")
@@ -649,6 +654,9 @@ def generation_parser(description=__doc__):
 
 def normalize_generation_args(args):
     """Resolve mutable run targets without adding them to the dataset manifest."""
+    probability = getattr(args, "sticker_probability", None)
+    if probability is not None and (not math.isfinite(probability) or not 0 <= probability <= 1):
+        raise ValueError("--sticker-probability must be finite and in [0,1]")
     config = {}
     path = getattr(args, "run_config", None)
     if path is not None:

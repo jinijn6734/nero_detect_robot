@@ -1,0 +1,147 @@
+schema: robot1-two-stage-prediction-v1
+status: completed
+purpose: offline_file_inference
+deployment_readiness: not_assessed
+created_at_utc: '2026-12-04T18:52:23.770467+00:00'
+image: /home/jelly/workspace/robot/output/datasets/prepared/collection-c604ce99ae63e2b74829/segment/images/train/000000006.png
+image_sha256: 88adb53f81c6c42e6d3e075cefc8804fffcfb269075943e980fe53582b06f0b8
+image_width: 1280
+image_height: 720
+coordinate_grid: source_rgb
+coordinate_convention: xyxy_pixels_with_exclusive_upper_bounds
+shape_schema: robot1-shape-v1
+shape_classes:
+- B
+- C
+- H
+handling_schema: robot1-handling-v1
+handling_classes:
+- N
+- H
+- F
+shape_model:
+  path: /home/jelly/workspace/robot/output/runs/mujoco/train-4/weights/best.pt
+  sha256: b6b14ee3ff84eae2516ff3d8ddd07029ee5489c4d0dea8d28bd19ed9bbf5a309
+  task: segment
+  checkpoint_epoch: 1327
+  checkpoint_finalized: false
+  training_completion_verified: false
+  diagnostic_only: true
+label_model: null
+label_model_status: model_not_ready
+conf: 0.25
+label_conf: 0.5
+label_candidate_conf: 0.001
+min_label_mask_overlap: 0.8
+crop_padding_pixels: 8
+imgsz: 640
+label_imgsz: 320
+shape_roi_source_xyxy:
+- 400
+- 200
+- 800
+- 450
+roi_used: true
+roi_policy: original pixels; shape boxes and masks translated exactly to source RGB;
+  handling crops use source RGB
+device: cpu
+object_count: 3
+objects:
+- detection_index: 0
+  shape_class_id: 0
+  shape_class: B
+  shape_confidence: 0.8336232304573059
+  bbox_source_xyxy:
+  - 753.5144348144531
+  - 289.3733367919922
+  - 775.0238342285156
+  - 310.42774200439453
+  crop_source_xyxy:
+  - 745
+  - 281
+  - 784
+  - 319
+  mask_pixel_count: 345
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: model_not_ready
+  label_reason: label_model_not_configured
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 1
+  shape_class_id: 1
+  shape_class: C
+  shape_confidence: 0.6801786422729492
+  bbox_source_xyxy:
+  - 765.4903259277344
+  - 323.0416793823242
+  - 788.2491149902344
+  - 347.5150604248047
+  crop_source_xyxy:
+  - 757
+  - 315
+  - 797
+  - 356
+  mask_pixel_count: 428
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: model_not_ready
+  label_reason: label_model_not_configured
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 2
+  shape_class_id: 1
+  shape_class: C
+  shape_confidence: 0.2569575309753418
+  bbox_source_xyxy:
+  - 571.3836669921875
+  - 275.22461700439453
+  - 593.2192230224609
+  - 296.8923873901367
+  crop_source_xyxy:
+  - 563
+  - 267
+  - 602
+  - 305
+  mask_pixel_count: 392
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: model_not_ready
+  label_reason: label_model_not_configured
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+annotated_image: annotated.png
+timings:
+  unit: milliseconds
+  shape:
+    call_wall_ms: 1180.4211090002354
+    preprocess_ms: 1.1742620008590166
+    inference_ms: 61.148455999500584
+    postprocess_ms: 2.1889180006837705
+  handling:
+  - detection_index: 0
+    crop_preparation_ms: 0.06542899973283056
+    model_status: model_not_ready
+  - detection_index: 1
+    crop_preparation_ms: 0.035569999454310164
+    model_status: model_not_ready
+  - detection_index: 2
+    crop_preparation_ms: 0.023630000214325264
+    model_status: model_not_ready
+  scope: single offline frame; cold first calls include predictor setup; no warmup
+    or camera/ROS latency
+  ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+    excluded Python crop/ownership/caption and model loading
+  input_preparation_ms: 17.41229800063593
+  model_load_and_sha256_ms: 1535.6473289994028
+  shape_source_grid_postprocess_ms: 0.7194490008259891
+  frame_pipeline_wall_ms: 1183.375705999424

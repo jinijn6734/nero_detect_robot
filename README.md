@@ -1,6 +1,6 @@
 # Robot 1 · 작업대 상부 RGB-D 인식
 
-상부 카메라 아래의 500 × 350 mm 상판에 정지한 물체 4–6개를 놓고 B/C/H 3가지 형태를 인스턴스 분할한다. B1–B6/C1–C4/H1–H3은 크기가 다른 13개 STL 자산이다. 35 mm 스티커 15종은 제공된 스티커 PDF에서 가져와 물체 ID와 독립적으로 윗면에 배정한다. N/H/F 판독은 후속 단계다. [설계 원문](assets/reference/IC_PBL_Robot1_Design_20261201.pdf)
+상부 카메라 아래의 500 × 350 mm 상판에 정지한 물체 4–6개를 놓고 B/C/H 3가지 형태를 인스턴스 분할한다. B1–B6/C1–C4/H1–H3은 크기가 다른 13개 STL 자산이다. 35 mm 스티커 15종은 제공된 스티커 PDF에서 가져와 물체 ID와 독립적으로 윗면에 배정한다. 별도 N/H/F 검출의 학습·파일 추론 경로가 있으며 라벨 모델 학습은 사용자 실행 단계다. [설계 원문](assets/reference/IC_PBL_Robot1_Design_20261201.pdf)
 
 ## 처음 사용하는 순서
 
@@ -163,7 +163,7 @@ bash src/robot1/scripts/prepare_mujoco.sh live \
 
 **[src/robot1/robot1/learning.py](src/robot1/robot1/learning.py) 파일 최상단의 `TRAIN_PARAMS`**가 학습 설정 원본이다. `train.sh`는 이 소스를 직접 실행하므로 값을 고친 뒤 같은 명령을 실행하면 된다. 설치된 `ros2 run robot1 ...` 명령을 사용할 때는 소스 수정 후 직접 `colcon build --packages-select robot1`과 overlay source가 필요하다. 중복 설정이던 `config/train.yaml`은 제거했다.
 
-설치된 Ultralytics **8.4.208의 segmentation 학습·검증 옵션 86개와 초기화 경로 1개**를 상단에 모았다. `epochs`, `batch`, `imgsz`, `optimizer`, `lr0`, `lrf`, `momentum`, `weight_decay`, warmup, loss, 증강, mask, 장치와 검증 설정을 설명 주석과 함께 수정할 수 있다. `optimizer="auto"`이면 상류가 학습률을 다시 선택하므로 직접 조절할 때는 `AdamW`나 `SGD` 등 optimizer를 명시한다.
+현재 기본 학습 Python의 Ultralytics는 **8.4.226**이다. 설치 버전의 segmentation 학습·검증 옵션과 초기화 경로를 상단에 모았다. `epochs`, `batch`, `imgsz`, `optimizer`, `lr0`, `lrf`, `momentum`, `weight_decay`, warmup, loss, 증강, mask, 장치와 검증 설정을 설명 주석과 함께 수정할 수 있다. `optimizer="auto"`이면 상류가 학습률을 다시 선택하므로 직접 조절할 때는 `AdamW`나 `SGD` 등 optimizer를 명시한다.
 
 ```python
 # learning.py 최상단 TRAIN_PARAMS 안의 해당 항목을 수정하는 예
@@ -206,7 +206,7 @@ bash src/robot1/scripts/train.sh
 
 파일 실행은 소스 위치로 프로젝트 루트를 찾고 같은 패키지의 상대 import를 연결한다. 임의 sys.path 삽입이나 ROS 설정에 의존하지 않는다. `python -m robot1.learning configured-train ...`과 설치 console 명령도 유지하며, 설치본은 명시 `--project-root`를 받는다. 새 VS Code JSON 설정 파일은 만들지 않았다.
 
-우선순위는 `TRAIN_PARAMS` → 사용자가 명시한 `--config 경로.yaml` → 명령줄 `key=value`다. 별도 YAML은 선택 사항이며 프로젝트에 설정 사본을 만들지 않는다. 과거 `robot1.learning train` 진입점도 같은 설정·완료 처리로 연결했다.
+우선순위는 `TRAIN_PARAMS` → `--target handling`일 때만 `HANDLING_TRAIN_PARAMS`의 작업별 차이 → 명시 `--config 경로.yaml` → 명령줄 `key=value`다. 두 설정 블록은 같은 learning.py 상단에 있다. 별도 YAML은 선택 사항이며 프로젝트에 설정 사본을 만들지 않는다. 과거 `robot1.learning train` 진입점도 같은 설정·완료 처리로 연결했다.
 
 ## 수집 → 학습 경로 자동 연결
 
@@ -220,12 +220,17 @@ bash src/robot1/scripts/train.sh
 | 용도 | 고정 경로와 동작 |
 | --- | --- |
 | 새 수집 원본 | `output/datasets/mujoco/collection` — RGB-D·mask·GT 보존. `--out`으로 다른 root 지정 가능 |
-| 학습용 export | `output/datasets/prepared/<수집명>-<snapshot지문>/` — 같은 snapshot은 재사용, 새 수집분은 새 snapshot |
-| 현재 학습 데이터 | `output/datasets/current/segment/data.yaml` — 준비된 snapshot을 가리키는 링크 |
+| 수집본별 export | `output/datasets/prepared/<수집명>-<snapshot지문>/` — 같은 snapshot은 재사용, 새 수집분은 새 snapshot |
+| 현재 물체 학습 데이터 | `output/datasets/current/segment/data.yaml` — 등록된 수집본을 모두 합친 불변 snapshot |
+| 현재 라벨 학습 데이터 | `output/datasets/handling_current/data.yaml` — 확인된 N/H/F crop 정답의 누적 snapshot |
+| 수집본 등록 기록 | `output/datasets/collections.yaml` — 수집 root별 task와 최신 export. 수집 종료/prepare가 자동 갱신 |
 | 현재 가중치 | `output/runs/mujoco/best.pt` — B/C/H 학습이 정상 완료된 뒤 생성·갱신. 첫 학습 전에는 없음 |
-| 학습 결과 | `output/runs/mujoco/train`, `train2`, … — 기존 결과를 덮어쓰지 않음 |
+| 라벨 가중치 | `output/runs/handling/best.pt` — N/H/F detect 학습이 정상 완료된 뒤 갱신 |
+| 학습 결과 | 물체 `output/runs/mujoco/train*`, 라벨 `output/runs/handling/train*` — 이전 결과를 덮어쓰지 않음 |
 
-기존 흑백 3,731장의 RGB·split·mask를 재사용해 B/C/H 라벨로 변환하고 `current`에 연결한다(train 2,951·val 370·test 410). **3클래스 학습을 아직 실행하지 않아 완료 `best.pt`는 없다.** 최초 학습만 `initial_model`에 지정된 기존 가중치를 이용해 출력층을 3클래스로 재구성한다. 이후 정상 학습 완료 시 `best.pt` 링크가 자동 갱신된다. 이후 파일 경로를 매번 수정할 필요가 없다. 수집 snapshot에 train/val 영상과 라벨이 부족하면 준비 결과에 이유를 표시하고 이전 학습 데이터를 유지한다. 빈 장면 전용 자료를 단독 학습본으로 자동 교체하지 않는다. 3가지 형태 coverage, 크기가 다른 13개 자산 coverage, 실물 성능은 각각 확인한다.
+**current는 누적 3,829장(train 3,031 / val 380 / test 418)**이다. 기존 3,731장과 신규 100장을 합치고 같은 RGB·정답 2장을 제거했다. 같은 수집 root의 작은 옛 snapshot으로 후퇴하지 않으며, 새 수집 root가 추가되면 누적한다. 같은 배치의 변형은 기존 split을 유지하고 독립 eval/QA 자료는 자동 편입하지 않는다. train/val이 부족한 새 배치도 기존 누적분에 기여할 수 있으며, 충분성은 합친 결과에서 판단한다. 누적 장수에는 val/test도 포함하며 이들을 train으로 옮기지 않는다.
+
+완료된 3클래스 모델이 없으면 `initial_model`로 출력층을 재구성한다. 정상 학습 완료 후 각 task의 `best.pt`가 자동 갱신된다. 현재 물체 학습 시도는 있지만 완료 승격은 없고, N/H/F 학습은 아직 시작하지 않았다. 라벨용 464개 crop(train 374 / val 42 / test 48)은 현행 renderer를 확인한 100장에서 추출했다. 잘림 20개와 다른 물체의 스티커가 포함된 22개는 제외했다. 이전 3,731장의 라벨 GT는 당시 투영 규칙을 검증하기 전까지 NOT_READY이며, 물체 학습에서는 전부 재사용한다.
 
 학습 시작 시 데이터·가중치의 실제 경로를 확정해 이후 수집의 링크 갱신이 진행 중 학습에 영향을 주지 않는다. 중복 학습은 잠금으로 거절하고 실패·중단된 학습은 `best.pt`를 교체하지 않는다. 수동으로 수정한 설정·override도 검사한다.
 
@@ -234,19 +239,65 @@ bash src/robot1/scripts/train.sh
 bash src/robot1/scripts/train.sh --dry-run
 # 이미 수집한 경로를 다시 준비만 하기
 bash src/robot1/scripts/train.sh --prepare output/datasets/mujoco/collection --prepare-only
-# 사용자가 학습 시작: learning.py 최상단 TRAIN_PARAMS + key=value override
-bash src/robot1/scripts/train.sh epochs=100 batch=8 device=0
+# 사용자가 100 epoch 이내 학습 시작: 시간 모드를 명시적으로 해제
+bash src/robot1/scripts/train.sh epochs=100 time=null batch=8 device=0
 ```
 
-YOLO11n-seg 기반3클래스·640입력·현재 mask_ratio=1·resume=false 경로다. 현재 편집된 값은 epochs=500/time=12h/batch=-1/device="cuda"/workers=0/cache="ram"/랜덤seed다. 자동 worker 표식이 아닌 -1은 기본0으로 수정했으며 음수 입력은 명확히 거절한다. 이전100epoch/batch8 dry-run 성공은 당시 설정의 기록이다. `LEARN_PY`는 torch/Ultralytics가 설치된 Python을 지정하며 기본값은 `/usr/bin/python3`다. ROS Python과 MuJoCo Python을 섞지 않는다. 이 작업에서는 학습을 시작하지 않았다.
+학습 기본값은 **epochs=500, time=None, patience=30, seed=20261202**다. 500epoch 이내에서 검증 fitness가 30epoch 개선되지 않으면 종료한다. 이번 초기 개선값은 batch=-1(AutoBatch), device="cuda", workers=0, cache="ram", mask_ratio=1이다. AutoBatch의 실제 배치·GPU 메모리는 사용자가 학습을 시작할 때 결정된다. 시간 기준 학습은 `time=12`처럼 명시하면 epoch 상한을 대신하므로 시작 요약에서 확인한다. `--dry-run`은 target·누적 데이터 규모·초기화 방식·종료 기준을 출력한다. `LEARN_PY` 기본은 `/usr/bin/python3`이며 ROS source/build는 필요 없다. 실제 학습은 사용자가 시작한다.
+
+```bash
+# 학습 없이 두 작업 설정 확인
+bash src/robot1/scripts/train.sh --dry-run
+bash src/robot1/scripts/train.sh --target handling --dry-run
+# 사용자가 각 학습을 시작할 때 실행
+bash src/robot1/scripts/train.sh
+bash src/robot1/scripts/train.sh --target handling
+```
+
+첫 라벨 학습은 설치된 YOLO11n detect 구조에 기존 로컬 checkpoint의 호환 가중치만 옮겨 시작한다. N/H/F 학습 완료 모델이 아니며, 실제 학습 중 N/H/F 출력층을 만든다. 라벨 detection에는 mask_ratio/overlap_mask를 전달하지 않는다. 현재 라벨 crop은 모두 스티커 양성이다. 미부착 사례는 새 수집 root에서 `--sticker-probability`를 낮춰 수집하고 실제 영상에서도 확인해야 한다. 아래 0.7은 수집 비율 예시이며 검증된 최적값이 아니다. 이 수집이나 학습은 자동 실행하지 않았다.
+
+```bash
+# 사용자가 미부착 사례를 함께 수집할 때: 기존 root의 정책은 바꾸지 않음
+bash src/robot1/scripts/prepare_mujoco.sh live --trials 50 --sticker-probability 0.7 \
+  --out output/datasets/mujoco/collection_mixed_labels
+```
+
+## 데이터 선택과 한 변수씩 비교
+
+기본 명령은 누적 `current`를 사용한다. `--data`를 명시하면 해당 불변 데이터만 사용하며 current를 바꾸지 않는다. 시작 출력에는 절대경로·세 split 장수·클래스별 인스턴스·장면 그룹·실제 초기 가중치·최종 설정·종료조건이 포함된다. 장면 그룹은 seed/scene ID의 보수적 묶음이며 실측 독립 배치 수로 표시하지 않는다.
+
+```bash
+# 학습 없는 선택 확인
+bash src/robot1/scripts/train.sh --dry-run
+bash src/robot1/scripts/train.sh --data output/datasets/prepared/live_bw-7f287adb009d587a9d0a/segment/data.yaml --dry-run
+# 사용자가 위 baseline 학습을 시작할 때
+bash src/robot1/scripts/train.sh --data output/datasets/prepared/live_bw-7f287adb009d587a9d0a/segment/data.yaml
+# 별도 라벨 학습: 실제 N/H/F 완료 모델은 아직 없음
+bash src/robot1/scripts/train.sh --target handling
+```
+
+mask_ratio=1/2/4는 같은 데이터·seed·입력640으로 비교하고, 입력크기 비교는 mask_ratio=1을 고정한다. 각 실험에서 기존 run을 덮어쓰지 않는다. 세부 실험·평가·ROI·양면 관측 방법은 [학습 및 인식 문서](output/docs/mujoco-learning.md#현재-개선과-사용자-실행-순서)에 모았다.
 
 ## Segmentation·중심점·취급 라벨의 구분
 
-현재 `segment/labels/*.txt`의 class ID는 **0=B 직육면체, 1=C 원기둥, 2=H 육각기둥**이다. B1…H3은 크기·높이가 다른 13개 STL의 `asset_id`이며 학습 클래스가 아니다. segmentation 학습의 `cls_loss`는 이 형상 분류이며 N/H/F 판독이 아니다. 스티커 `label_design_id`는 영상 외관과 원본 메타데이터에 남지만 YOLO 학습 class로 export하지 않는다.
+현재 `segment/labels/*.txt`의 class ID는 **0=B 직육면체, 1=C 원기둥, 2=H 육각기둥**이다. B1…H3은 크기·높이가 다른13개STL의`asset_id`다. 별도 handling export는 스티커외관15개를취급N/H/F로연결하고crop 안의라벨bbox를정답으로쓴다. UNKNOWN은추론시판정상태이며네번째학습class가아니다. 알려진미부착crop은빈정답파일로학습하고가려져판정불가능한GT는제외한다.
 
 1. 현재 학습: **3가지 형태 + 물체별 mask**.
 2. 중심점: 예측 mask와 보정된 RGB 광축 깊이·치수·TF로 기존 기하 코드를 실행. 3D 중심과 bbox/mask 평균·파지 TCP는 구분한다. 치수를 class에서 조회하지 않고 확인된 지지평면 위의 깊이와 윤곽으로 추정한다.
-3. 후속 학습: 물체와 연결한 스티커 영역의 **N/H/F 판독**. 전용 데이터·관측 품질 판정이 필요하며 현재 UNKNOWN을 N으로 바꾸지 않는다.
+3. 라벨 학습·파일 추론 경로: 물체와 연결한 스티커 영역의 **N/H/F 판독**. 모델부재·미검출·낮은신뢰도·복수후보·다른물체에속한후보는UNKNOWN이다. 모델부재를미부착으로단정하지않고YAML의label_status/reason으로구분한다.
+
+## 물체 bbox에 라벨 상태 표시
+
+파일 추론은 B/C/H segmentation → 원본 RGB 물체 crop → N/H/F detection → 원본 mask 소유권 검사 순서다. 표시 예시는 `B | label: F (0.92)` 또는 `B | label: UNKNOWN`이다. 결과는 새 출력 경로의 `annotated.png`와 `predictions.yaml`에 저장한다. 아래는 기존 미완료 3클래스 checkpoint로 표시 경로를 확인하는 명령이며, 모델 성능 평가나 실물 승인용이 아니다. 기존 출력 경로는 덮어쓰지 않으므로 새 이름을 쓴다.
+
+```bash
+/usr/bin/python3 src/robot1/robot1/learning.py predict \
+  --image output/datasets/prepared/collection-c604ce99ae63e2b74829/segment/images/train/000000006.png \
+  --shape-model output/runs/mujoco/train-4/weights/best.pt \
+  --out output/runs/mujoco/my_prediction --device cpu
+```
+
+라벨 모델을 생략하면 모든 물체의 취급 라벨은 UNKNOWN/model_not_ready다. 두 학습 완료 후에는 `--shape-model output/runs/mujoco/best.pt --label-model output/runs/handling/best.pt`로 판독한다. [실제 UNKNOWN 표시](output/runs/mujoco/recognition-3/annotated.png)는 물체 추론 6개·라벨 모델 부재 결과다. 양성 N/H/F 전체 추론은 학습 후 검증한다. ROS 실시간 상태 topic/ONNX 연결은 이번 파일 추론 구현에 포함하지 않았으며 기존 ROS 메시지의 B/C/H 필드는 유지했다.
 
 YOLO26은 `-seg`, `-cls`, `-pose` 등 **작업별 모델**을 제공한다. 기본 segmentation 모델이 임의의 중심 keypoint와 별도 취급 속성을 동시에 출력하지는 않는다. 현 시뮬레이션의 RGB-D·instance mask·중심 GT는 계속 사용할 수 있고, 취급 판독 학습은 별도 목표로 구성한다. 현재 가중치를 자동으로 YOLO26으로 교체하지 않았다. [공식 지원 작업](https://docs.ultralytics.com/models/yolo26) · [segmentation 출력](https://docs.ultralytics.com/tasks/segment)
 

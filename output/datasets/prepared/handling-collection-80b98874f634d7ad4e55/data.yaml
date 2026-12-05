@@ -1,0 +1,8 @@
+names:
+- N
+- H
+- F
+path: /home/jelly/workspace/robot/output/datasets/prepared/handling-collection-80b98874f634d7ad4e55
+test: images/test
+train: images/train
+val: images/val

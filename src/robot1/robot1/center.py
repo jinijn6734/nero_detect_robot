@@ -11,6 +11,11 @@ from .taxonomy import ASSET_IDS, SHAPE_CLASSES
 
 
 DIMENSIONS_SOURCE = "rgbd_shape_fit_verified_support_plane"
+DIMENSION_MEASURE_AXES = {
+    "B": {"length": 0, "width": 1, "height": 2},
+    "C": {"diameter": 0, "height": 2},
+    "H": {"across_flats": 0, "across_corners": 1, "height": 2},
+}
 
 
 def _reject(reason):
@@ -213,6 +218,31 @@ def estimate(depth_m, instance_mask, k_rect, T_work_from_camera, class_name, dim
                 top_plane_points=int(plane.sum()))
 
 
+def geometry_errors(result, truth):
+    """Compare a completed fit with GT; no reference value enters estimation."""
+    delta = (np.asarray(result["center_world_m"]) - truth["center_world_m"]) * 1000
+    measured = dict(center_error_mm=float(np.linalg.norm(delta)), center_error_xyz_mm=delta.tolist())
+    if "dimensions_m" in truth:
+        dimensions = np.asarray(truth["dimensions_m"], dtype=float).copy()
+        if result["class_name"] == "B":
+            dimensions[:2] = np.sort(dimensions[:2])[::-1]
+        delta = (np.asarray(result["dimensions_m"]) - dimensions) * 1000
+        measured["max_axis_dimension_error_mm"] = float(np.max(abs(delta)))
+        measured["dimension_error_mm"] = {name: float(delta[axis]) for name, axis in
+                                           DIMENSION_MEASURE_AXES[result["class_name"]].items()}
+    if result["yaw_rad"] is not None:
+        truth_yaw = truth["yaw_rad"]
+        if (result["class_name"] == "B" and "dimensions_m" in truth
+                and truth["dimensions_m"][1] > truth["dimensions_m"][0]):
+            # B yaw follows the fitted long axis, not the source asset's X axis.
+            truth_yaw += np.pi / 2
+        period = result["yaw_period_rad"]
+        delta = result["yaw_rad"] - truth_yaw
+        measured["yaw_error_deg_modulo_shape_symmetry"] = float(abs(
+            np.rad2deg((delta + period / 2) % period - period / 2)))
+    return measured
+
+
 def evaluate(data, reference):
     from .dataset import iter_samples, read_manifest, manifest_id
     manifest = read_manifest(data)
@@ -233,7 +263,11 @@ def evaluate(data, reference):
     yaws = []
     per_class = {name: [] for name in SHAPE_CLASSES}
     per_asset = {name: [] for name in ASSET_IDS}
+    class_totals, asset_totals = Counter(), Counter()
+    class_rejections = {name: Counter() for name in SHAPE_CLASSES}
     dimension_errors = []
+    center_axis_errors = {axis: [] for axis in ("x", "y", "z")}
+    dimension_axis_errors = {name: {axis: [] for axis in DIMENSION_MEASURE_AXES[name]} for name in SHAPE_CLASSES}
     images = 0
     for _, depth, mask, meta in iter_samples(data):
         images += 1
@@ -242,43 +276,58 @@ def evaluate(data, reference):
             name = truth["class_name"]
             if name in ASSET_IDS:
                 name = name[0]
+            class_totals[name] += 1
+            asset_totals[asset] += 1
             result = estimate(depth, mask == truth["instance_id"], meta["K_rect"],
                               meta["T_work_from_camera"], name, support_plane_z_m=support)
             if not result["valid"]:
                 reasons[result["reason"]] += 1
+                class_rejections[name][result["reason"]] += 1
                 continue
-            delta = np.array(result["center_world_m"]) - truth["center_world_m"]
-            error = float(np.linalg.norm(delta)*1000)
+            measured = geometry_errors(result, truth)
+            error = measured["center_error_mm"]
             errors.append(error)
+            for axis, value in zip(center_axis_errors, measured["center_error_xyz_mm"]):
+                center_axis_errors[axis].append(value)
             per_class[name].append(error)
             if asset in per_asset:
                 per_asset[asset].append(error)
-            if "dimensions_m" in truth:
-                truth_dimensions = np.asarray(truth["dimensions_m"], dtype=float).copy()
-                if name == "B":
-                    truth_dimensions[:2] = np.sort(truth_dimensions[:2])[::-1]
-                dimension_errors.append(float(np.max(abs(np.asarray(result["dimensions_m"])
-                                                        - truth_dimensions))*1000))
-            if result["yaw_rad"] is not None:
-                period = result["yaw_period_rad"]
-                delta_yaw = result["yaw_rad"] - truth["yaw_rad"]
-                yaws.append(abs(np.rad2deg((delta_yaw+period/2) % period - period/2)))
+            if "max_axis_dimension_error_mm" in measured:
+                dimension_errors.append(measured["max_axis_dimension_error_mm"])
+                for axis, value in measured["dimension_error_mm"].items():
+                    dimension_axis_errors[name][axis].append(value)
+            if "yaw_error_deg_modulo_shape_symmetry" in measured:
+                yaws.append(measured["yaw_error_deg_modulo_shape_symmetry"])
     if not images:
         raise ValueError("No committed samples found")
     def stats(values):
         if not values:
             return {"count": 0}
         return dict(count=len(values), mean=float(np.mean(values)), median=float(np.median(values)),
-                    p95=float(np.percentile(values, 95)), maximum=float(np.max(values)))
-    return dict(manifest_sha256=manifest_id(manifest), images=images, instances=len(errors)+sum(reasons.values()),
+                    p95=float(np.percentile(values, 95)), minimum=float(np.min(values)), maximum=float(np.max(values)))
+    instances = len(errors) + sum(reasons.values())
+    def coverage(total, valid):
+        return dict(ground_truth_instances=total, valid_centers=valid,
+                    valid_center_fraction=valid / total if total else None)
+    return dict(manifest_sha256=manifest_id(manifest), images=images, instances=instances,
+                valid_centers=len(errors), valid_center_fraction=len(errors) / instances if instances else None,
+                coverage_by_class={name: coverage(class_totals[name], len(per_class[name])) for name in SHAPE_CLASSES},
+                coverage_by_asset={name: coverage(asset_totals[name], len(per_asset[name])) for name in ASSET_IDS},
                 input_masks="synthetic_ground_truth", input_ids="synthetic_shape_ground_truth",
                 depth="ideal_axial_m", dimensions_source=DIMENSIONS_SOURCE,
                 support_plane_mode=support_mode, support_plane_z_m=support,
                 quality_gate_scope="estimator configuration; not measured physical accuracy",
                 occlusion_limit="A straight occlusion can form a smaller valid rectangle; fit agreement cannot prove full visibility.",
                 camera_source=manifest["camera"]["source"], rejected_by_reason=dict(reasons),
+                rejected_by_reason_and_class={name: dict(counts) for name, counts in class_rejections.items()},
                 center_error_mm=stats(errors), center_error_mm_by_class={k: stats(v) for k,v in per_class.items()},
                 center_error_mm_by_asset={k: stats(v) for k,v in per_asset.items()},
+                center_axis_error_mm={axis: dict(signed=stats(values), absolute=stats(np.abs(values).tolist()))
+                                      for axis, values in center_axis_errors.items()},
+                dimension_measure_axes=DIMENSION_MEASURE_AXES,
+                dimension_error_mm_by_class={name: {
+                    axis: dict(signed=stats(values), absolute=stats(np.abs(values).tolist()))
+                    for axis, values in axes.items()} for name, axes in dimension_axis_errors.items()},
                 max_axis_dimension_error_mm=stats(dimension_errors),
                 yaw_error_deg_modulo_shape_symmetry=stats(yaws))
 

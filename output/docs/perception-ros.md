@@ -1,6 +1,6 @@
 # B/C/H segmentation과 깊이 기반 중심 추정
 
-현재 계약은 `robot1-shape-v1`, 공용 ROS 패키지는 `pbl_interfaces` **0.4.0**이다. 아래 과거 13규격 모델의 수치는 이번 3클래스 모델 성능이 아니다. 3클래스 학습·새 ONNX·학습 마스크를 통한 replay는 아직 실행하지 않았다.
+현재 계약은 `robot1-shape-v1`, 공용 ROS 패키지는 `pbl_interfaces` **0.4.0**이다. 아래 과거 13규격 모델의 수치는 이번 3클래스 모델 성능이 아니다. 3클래스 사용자 학습 시도와 파일 추론은 있으나, 정상 완료모델의 새 ONNX·ROS replay는 아직 없다.
 
 ## 현재 처리 경로
 
@@ -16,7 +16,7 @@
 | dimensions | 관측 윗면 윤곽의 폭·지름·대변거리와 top Z−support Z로 추정 |
 | yaw | B는 직사각π/근정사각π/2 대칭, H는π/3, C는 관측 불가(NaN) |
 
-`ObjectEstimate`는 치수 출처 `dimensions_source`, `observed_to_fit_area`, `outline_resolution_m`, `yaw_period_rad`를 함께 전달한다. `observed_to_prior_area`는 구계약 필드로 NaN을 보낸다. NaN 또는 `valid=false`인 결과를 로봇 목표로 사용하지 않는다. `geometry_id`는 B/C/H이며, handoff의 `geometry_profile`은 `rgbd_shape_fit_verified_support_plane:<관측·보정·지지평면 식별자>`로 연결한다.
+`ObjectEstimate`는 치수 출처 `dimensions_source`, `observed_to_fit_area`, `outline_resolution_m`, `yaw_period_rad`를 함께 전달한다. `observed_to_prior_area`는 구계약 필드로 NaN을 보낸다. `valid=false`인 결과의 좌표는 사용하지 않는다. C의 비관측 yaw NaN은 정상 중심·치수를 무효화하지 않으며, yaw가 필요한 후속 작업은 별도로 판단한다. `geometry_id`는 B/C/H이며, handoff의 `geometry_profile`은 `rgbd_shape_fit_verified_support_plane:<관측·보정·지지평면 식별자>`로 연결한다.
 
 마스크 잘림·분리, 깊이 부족, 약한/기울어진 윗면, 윤곽 피팅 불일치는 거절한다. 형상 피팅만으로 모든 가림을 식별할 수는 없으며 특히 다른 물체가 가려 남은 사각형은 실제보다 작게 측정될 수 있다. 이 한계와 실측 깊이오차 검증 전에는 NERO 실물 경로의 NOT_READY를 해제하지 않는다. 설정의 품질 문턱은 소프트웨어 기준이며 실물 운전 수용오차가 아니다.
 
@@ -25,9 +25,11 @@
 프로젝트 루트의 ROS 전용 터미널에서 실행한다. source와 build를 sh로 감싸지 않는다.
 
 ```bash
+unset PYTHONHOME PYTHONPATH
+export PYTHONNOUSERSITE=1
 source /opt/ros/humble/setup.bash
-source /home/jelly/workspace/avsim-assignment/ros2_ws/install/setup.bash
-colcon build --packages-up-to pbl_perception --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3 -DBUILD_TESTING=OFF
+source "${ROBOT1_YOLO_SETUP:-../avsim-assignment/ros2_ws/install/setup.bash}"
+PYTHONPATH="/usr/lib/python3/dist-packages:$PYTHONPATH" /usr/bin/colcon build --packages-up-to pbl_perception
 source output/colcon/install/setup.bash
 # 입력 대기만 시작. 실제 지지평면이 미확인인 기본값은 center invalid.
 ros2 launch pbl_perception source_perception.launch.py \
@@ -36,7 +38,46 @@ ros2 launch pbl_perception source_perception.launch.py \
 
 확인된 합성 작업면을 사용할 때만 `support_plane_verified:=true support_plane_z_m:=0.0 support_plane_source:=synthetic_work_surface`를 지정한다. 실물은 측정한 평면 Z와 보정 ID가 필요하다. `camera_profile`·`depth_unit_m`은 실제 native depth adapter 입력, `yolo_config`는 3클래스 ONNX용 YOLO 설정이다. `dimensions_profile`은 중심 prior로 더 이상 받지 않으며 비어 있지 않으면 거절한다. `source_stl_dimensions.yaml`과 `make_dimensions_profile`은 합성 자산 치수 감사 도구로만 유지한다.
 
-Python 모델 검사·ONNX 설정 생성은 기존 torch/ONNX가 설치된 학습 Python, ROS 소비는 Humble Python을 사용한다. `robot1.replay config`와 C++ replay는 실제 모델 metadata의 B/C/H 순서를 검사하여 이전13출력 모델을 거절한다. 기존13모델은 현재 중심 launch용 모델로 사용하지 않는다.
+Python 모델 검사·ONNX 설정 생성은 기존 torch/ONNX가 설치된 학습 Python, ROS 소비는 Humble Python을 사용한다. `robot1.replay config`·인식 launch·C++ replay는 실제 모델 metadata의 B/C/H 순서를 검사하여 이전13출력 모델을 거절한다. launch는 저장 계약의 모델 SHA와 실제 ONNX 입력 격자도 대조한다. Python ONNX는 모델 메타데이터 읽기에 필요하며 현재 전역 설치를 재사용한다. config의 입력 크기는640 고정 대신 실제 정적 ONNX의 H/W로 만든다. 기존13모델은 현재 중심 launch용 모델로 사용하지 않는다.
+
+## 파일 라벨 관측과 ROS 경계
+
+현재 공용 타입0.4.0은 변경하지 않았다. `ObjectEstimateArray`는 기하 관측이고 N/H/F로 class_name을 덮지 않는다. `CaptureObservation`에는 기존 object_instance_id·task/capture ID·epoch/boot/index/view·calibration·image header·view_role와 라벨 상태가 있다. 최초 top/bottom의 영속 면 식별자와 label confidence는 공용 타입에 없으므로 파일 원장의 필드를 임의로 wire 계약에 끼워 넣지 않는다.
+
+| 로컬 인식 정보 | 현재 연결 상태 | 팀 합의 대상 |
+| --- | --- | --- |
+| BCH geometry·원본 mask/depth·관측시각 | 기존 yolo_msgs→center_node→ObjectEstimateArray 재사용 | 기존 publisher 소유권·보정 |
+| object_id + original_top/original_bottom | 명시 연결한 파일 predict 원장 | CaptureObservation의 object_instance_id와 face 매핑을 메인·NERO가 합의 |
+| N/H/F confidence·미부착/가림/미판독/충돌 | 로컬 YAML에 구분 | 기존 DETECTED/NOT_PRESENT/UNREADABLE과의 변환 및 confidence 전달 방식 |
+| 양면 완료 판정 | face별 상태와 둘 다 관측했는지 파일 기록 | main capture 소유자의 새 프레임/저장/가시성 완료 정책 |
+
+회전 영상에 공급 상면용 중심 estimator를 적용하지 않는다. 원래 면의 label 관측과 지지평면 위 물체의 기하 추정은 입력 조건이 다르다. 현재 원장을 만든 것으로 ROS 라벨 실시간 통합이나 자동 NERO 촬영 완료를 주장하지 않는다.
+
+완료된 B/C/H ONNX가 준비된 후 사용자가 실행할 ROS 입력 경로는 다음과 같다. 이 프로젝트에 지금 존재하는 ONNX5개는 모두 legacy 클래스여서 guard가 거절한다.
+
+```bash
+# 학습용 기본 Python에서 실제 완료 모델의 export 후 설정 생성
+PYTHONPATH="$PWD/src/robot1" /usr/bin/python3 -B -m robot1.replay config \
+  --model "$SHAPE_ONNX" --out output/runs/mujoco/yolo-shape.yaml
+# 위 절의 source/build/source를 마친 ROS 터미널. 실제 보정 ID/측정값을 지정.
+ros2 launch pbl_perception source_perception.launch.py \
+  yolo_config:="$PWD/output/runs/mujoco/yolo-shape.yaml" \
+  calibration_source:="$CALIBRATION_ID" \
+  support_plane_verified:=true support_plane_z_m:="$SUPPORT_Z_M" \
+  support_plane_source:="$SUPPORT_CALIBRATION_ID"
+```
+
+launch는 중심/선택한YOLO만 시작하며 카메라 드라이버와 TF 생산자가 별도로 필요하다. native 카메라 adapter를 함께 시작할 때는 측정된 `camera_profile`·실제16UC1 단위를 명시한다. 장치와 모델이 없으면 기본 입력 대기/NOT_READY이며 이 예시를 실제 실행 완료로 기록하지 않는다.
+
+사용자가 준비한 bag의 예측을 평가할 때 실제 기존 CLI는 다음과 같다.
+
+```bash
+ros2 run pbl_replay check_replay "$RGBD_BAG" "$YOLO_CONFIG" "$DETECTIONS_YAML"
+ros2 run robot1 robot1-score-centers --data "$RAW_DATASET" --bag "$RGBD_BAG" \
+  --receipts "$DETECTIONS_YAML" --config "$YOLO_CONFIG" --out "$CENTER_SCORE_YAML"
+```
+
+첫 명령은 C++ YOLO·bag 입출력이며 center_node를 함께 실행하지 않는다. 두 번째는 그 예측 polygon·bag depth/K/TF를 기존 estimator에 넣는 오프라인 평가다. 정상빈프레임·빈프레임오탐·물체있음0검출, 클래스별GT/예측/매칭/valid분모, Mask IoU·중심XYZ·치수·yaw오차를 구분한다. 실제 토픽 중심 노드와 별도 PC DDS 인수는 후속이다.
 
 ## 과거 실행 증거 — 13규격 클래스·STL prior 당시 결과
 

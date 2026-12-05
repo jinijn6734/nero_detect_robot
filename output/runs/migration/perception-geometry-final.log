@@ -1,0 +1,216 @@
+AST_PARSE_PASS src/robot1/robot1/center.py
+AST_PARSE_PASS src/robot1/robot1/score_centers.py
+AST_PARSE_PASS src/robot1/robot1/camera.py
+AST_PARSE_PASS src/robot1/robot1/camera_adapter.py
+AST_PARSE_PASS src/robot1/robot1/mount.py
+score_empty_and_signed_statistics_PASS
+images: 3
+instances: 14
+valid_centers: 14
+valid_center_fraction: 1.0
+coverage_by_class:
+  B:
+    ground_truth_instances: 5
+    valid_centers: 5
+    valid_center_fraction: 1.0
+  C:
+    ground_truth_instances: 5
+    valid_centers: 5
+    valid_center_fraction: 1.0
+  H:
+    ground_truth_instances: 4
+    valid_centers: 4
+    valid_center_fraction: 1.0
+center_error_mm:
+  count: 14
+  mean: 0.2113527064541923
+  median: 0.21022302888101302
+  p95: 0.41760574788105603
+  minimum: 0.026396082665250512
+  maximum: 0.41760574788105603
+center_axis_error_mm:
+  x:
+    signed:
+      count: 14
+      mean: 0.005084747724192524
+      median: 0.005729303455468543
+      p95: 0.27779167196233107
+      minimum: -0.39940725148321365
+      maximum: 0.30079825857362574
+    absolute:
+      count: 14
+      mean: 0.17254977634785607
+      median: 0.1352095875749859
+      p95: 0.39940725148321365
+      minimum: 0.005729303455468543
+      maximum: 0.39940725148321365
+  y:
+    signed:
+      count: 14
+      mean: -0.06698787749032396
+      median: -0.08416503002391107
+      p95: 0.06934709796082913
+      minimum: -0.2028163604936295
+      maximum: 0.16931295073790986
+    absolute:
+      count: 14
+      mean: 0.09560953647598613
+      median: 0.11429028478654457
+      p95: 0.2028163604936295
+      minimum: 0.015519331080862675
+      maximum: 0.2028163604936295
+  z:
+    signed:
+      count: 14
+      mean: -0.0050125719167413195
+      median: -0.004226398788220731
+      p95: 1.3357558500265432e-05
+      minimum: -0.010476421163960192
+      maximum: 1.3357558500265432e-05
+    absolute:
+      count: 14
+      mean: 0.005016388362027109
+      median: 0.004226398788220731
+      p95: 0.008931777891710638
+      minimum: 1.3357558500265432e-05
+      maximum: 0.010476421163960192
+dimension_error_mm_by_class:
+  B:
+    length:
+      signed:
+        count: 5
+        mean: 0.12593716382980347
+        median: 0.11460483074188232
+        p95: 0.2284020185470581
+        minimum: 0.04687905311584473
+        maximum: 0.240229070186615
+      absolute:
+        count: 5
+        mean: 0.12593716382980347
+        median: 0.11460483074188232
+        p95: 0.2284020185470581
+        minimum: 0.04687905311584473
+        maximum: 0.240229070186615
+    width:
+      signed:
+        count: 5
+        mean: 0.3042757511138916
+        median: 0.2584420144557953
+        p95: 0.4573404788970947
+        minimum: 0.13149529695510864
+        maximum: 0.4712343215942383
+      absolute:
+        count: 5
+        mean: 0.3042757511138916
+        median: 0.2584420144557953
+        p95: 0.4573404788970947
+        minimum: 0.13149529695510864
+        maximum: 0.4712343215942383
+    height:
+      signed:
+        count: 5
+        mean: -0.01144543122320596
+        median: -0.007028378633922028
+        p95: -0.006522920678132815
+        minimum: -0.020952842327920385
+        maximum: -0.006522920678132815
+      absolute:
+        count: 5
+        mean: 0.01144543122320596
+        median: 0.007028378633922028
+        p95: 0.02000229262192066
+        minimum: 0.006522920678132815
+        maximum: 0.020952842327920385
+  C:
+    diameter:
+      signed:
+        count: 5
+        mean: -0.7599188666106704
+        median: -0.79695892329959
+        p95: -0.6924954891237636
+        minimum: -0.820685508206645
+        maximum: -0.6924954891237636
+      absolute:
+        count: 5
+        mean: 0.7599188666106704
+        median: 0.79695892329959
+        p95: 0.815940191225234
+        minimum: 0.6924954891237636
+        maximum: 0.820685508206645
+    height:
+      signed:
+        count: 5
+        mean: -0.0043303336324407304
+        median: -0.00479950324332179
+        p95: 2.6715117000530864e-05
+        minimum: -0.008452797576441462
+        maximum: 2.6715117000530864e-05
+      absolute:
+        count: 5
+        mean: 0.004351705726041155
+        median: 0.00479950324332179
+        p95: 0.008452797576441462
+        minimum: 2.6715117000530864e-05
+        maximum: 0.008452797576441462
+  H:
+    across_flats:
+      signed:
+        count: 4
+        mean: 0.14909417281674597
+        median: 0.14909417281674595
+        p95: 0.2601870683795193
+        minimum: 0.038001277253972565
+        maximum: 0.2601870683795193
+      absolute:
+        count: 4
+        mean: 0.14909417281674597
+        median: 0.14909417281674595
+        p95: 0.2601870683795193
+        minimum: 0.038001277253972565
+        maximum: 0.2601870683795193
+    across_corners:
+      signed:
+        count: 4
+        mean: 0.17215660218760853
+        median: 0.1721566021876085
+        p95: 0.3004377960661442
+        minimum: 0.04387540830907283
+        maximum: 0.3004377960661442
+      absolute:
+        count: 4
+        mean: 0.17215660218760853
+        median: 0.1721566021876085
+        p95: 0.3004377960661442
+        minimum: 0.04387540830907283
+        maximum: 0.3004377960661442
+    height:
+      signed:
+        count: 4
+        mean: -0.015368297347630872
+        median: -0.015368297347630872
+        p95: -0.014861589297955613
+        minimum: -0.01587500539730613
+        maximum: -0.014861589297955613
+      absolute:
+        count: 4
+        mean: 0.015368297347630872
+        median: 0.015368297347630872
+        p95: 0.01587500539730613
+        minimum: 0.014861589297955613
+        maximum: 0.01587500539730613
+max_axis_dimension_error_mm:
+  count: 14
+  mean: 0.43279985802906895
+  median: 0.35110145208733234
+  p95: 0.8052632280170592
+  minimum: 0.04387540830907283
+  maximum: 0.820685508206645
+yaw_error_deg_modulo_shape_symmetry:
+  count: 9
+  mean: 0.06761493491657207
+  median: 0.03473599151122397
+  p95: 0.22956565114959346
+  minimum: 0.0007746839668158735
+  maximum: 0.22956565114959346
+rejected_by_reason: {}
+

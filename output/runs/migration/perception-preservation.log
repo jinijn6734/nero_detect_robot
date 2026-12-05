@@ -1,0 +1,5 @@
+PASS raw manifests, initial weights, train-4 CSV/args/status and current symlinks unchanged
+PASS no added source files or own test directories; five standard packages retained
+Documentation existing/missing local links: [['output/docs/robot1-implementation-guide.md', '../../assets/reference/IC-PBL_기말팀프로젝트%20%281%29.pdf'], ['output/docs/robot1-implementation-guide.md', '../../assets/reference/협동로봇설계%282026%29_11%20%281%29.pdf'], ['output/docs/robot1-implementation-guide.md', '../../assets/reference/협동로봇설계%282026%29_12.pdf']]
+AGENTS link: agents.md
+PASS URL-decoded local document targets exist; earlier three percent-encoded names were parser false positives.

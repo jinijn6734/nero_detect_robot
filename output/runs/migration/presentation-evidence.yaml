@@ -1,0 +1,262 @@
+recorded_at: '2026-12-05T02:08:03.099900+09:00'
+scope: PPT evidence and design discussion; no training or inference; no model/config
+  changes
+source_archive: output/datasets/mujoco/collection/shards/shard-000000006-000000007/samples.zip
+source_archive_sha256: 2f27f4e56fe909c25ccb91753f0599d1368b6a05c5ea74b87724f210337cd9b0
+sample_id: 6
+split: train
+selection: first train sample containing all three shapes and all three handling-label
+  families; illustration only
+raw_rgb_resolution:
+- 1280
+- 720
+ground_truth_layers:
+- RGB
+- instance mask
+- bounding boxes
+- ideal RGB optical Z depth
+- label_design_id metadata
+label_training_exported: false
+crop_sources:
+- instance_id: 2
+  shape: B
+  label_design_gt: N4
+  crop_xyxy:
+  - 698
+  - 219
+  - 789
+  - 290
+- instance_id: 4
+  shape: H
+  label_design_gt: H3
+  crop_xyxy:
+  - 455
+  - 417
+  - 537
+  - 497
+- instance_id: 1
+  shape: C
+  label_design_gt: F5
+  crop_xyxy:
+  - 537
+  - 255
+  - 632
+  - 350
+center_checks_with_GT_inputs:
+- instance_id: 1
+  shape: C
+  sticker_design_gt: F5
+  fit:
+    valid: true
+    class_name: C
+    center_world_m:
+    - -0.05729232310336136
+    - 0.05855970246967642
+    - 0.022499225380532208
+    center_camera_m:
+    - -0.05729232310336136
+    - -0.05855970246967642
+    - 0.9741455946802606
+    yaw_rad: null
+    top_height_m: 0.044998450761064415
+    dimensions_m:
+    - 0.07909848409430215
+    - 0.07909848409430215
+    - 0.044998450761064415
+    dimensions_source: rgbd_shape_fit_verified_support_plane
+    support_plane_z_m: 0.0
+    support_widths_m:
+    - 0.07909848409430215
+    observed_to_fit_area: 1.0007137100124994
+    observed_to_prior_area: null
+    outline_resolution_m: 0.0010219550713943442
+    yaw_period_rad: null
+    outline_fit_residual_p95_m: 0.0004647292785918369
+    top_plane_residual_rms_m: 5.4544626980575075e-05
+    top_plane_points: 4621
+- instance_id: 2
+  shape: B
+  sticker_design_gt: N4
+  fit:
+    valid: true
+    class_name: B
+    center_world_m:
+    - 0.10735183954238892
+    - 0.1093672513961792
+    - 0.019993190530478776
+    center_camera_m:
+    - 0.10735183954238892
+    - -0.1093672513961792
+    - 0.976651629530314
+    yaw_rad: 3.023735699582719
+    top_height_m: 0.03998638106095755
+    dimensions_m:
+    - 0.07015111297369003
+    - 0.04528927057981491
+    - 0.03998638106095755
+    dimensions_source: rgbd_shape_fit_verified_support_plane
+    support_plane_z_m: 0.0
+    support_widths_m:
+    - 0.04528927057981491
+    - 0.07015111297369003
+    observed_to_fit_area: 0.9646060410975209
+    observed_to_prior_area: null
+    outline_resolution_m: 0.001027333935919063
+    yaw_period_rad: 3.141592653589793
+    outline_fit_residual_p95_m: 0.0009592740989775703
+    top_plane_residual_rms_m: 0.0001736057986696823
+    top_plane_points: 2909
+- instance_id: 3
+  shape: H
+  sticker_design_gt: N5
+  fit:
+    valid: true
+    class_name: H
+    center_world_m:
+    - 0.061620610338681624
+    - 0.015503184890781712
+    - 0.04499962799315601
+    center_camera_m:
+    - 0.061620610338681624
+    - -0.015503184890781712
+    - 0.9516451920676368
+    yaw_rad: 1.0210176124166828
+    top_height_m: 0.08999925598631202
+    dimensions_m:
+    - 0.06902625741768713
+    - 0.07970465660250814
+    - 0.08999925598631202
+    dimensions_source: rgbd_shape_fit_verified_support_plane
+    support_plane_z_m: 0.0
+    support_widths_m:
+    - 0.06906579475444113
+    - 0.06896028099502124
+    - 0.06905269650359898
+    observed_to_fit_area: 0.9751653603502738
+    observed_to_prior_area: null
+    outline_resolution_m: 0.000973626673644632
+    yaw_period_rad: 1.0471975511965976
+    outline_fit_residual_p95_m: 0.0008310818660313679
+    top_plane_residual_rms_m: 3.7902608020366955e-05
+    top_plane_points: 4159
+- instance_id: 4
+  shape: H
+  sticker_design_gt: H3
+  fit:
+    valid: true
+    class_name: H
+    center_world_m:
+    - -0.1474671758220264
+    - -0.09801595537642982
+    - 0.0349941734271477
+    center_camera_m:
+    - -0.1474671758220264
+    - 0.09801595537642982
+    - 0.9616506466336451
+    yaw_rad: 0.8290313946973066
+    top_height_m: 0.0699883468542954
+    dimensions_m:
+    - 0.05225361521844283
+    - 0.06033727762499819
+    - 0.0699883468542954
+    dimensions_source: rgbd_shape_fit_verified_support_plane
+    support_plane_z_m: 0.0
+    support_widths_m:
+    - 0.05243426931710643
+    - 0.052070814740516454
+    - 0.052255761597705605
+    observed_to_fit_area: 0.9679467867117312
+    observed_to_prior_area: null
+    outline_resolution_m: 0.0009949905409237067
+    yaw_period_rad: 1.0471975511965976
+    outline_fit_residual_p95_m: 0.0008940435533201177
+    top_plane_residual_rms_m: 0.0001494071658687767
+    top_plane_points: 2285
+- instance_id: 5
+  shape: B
+  sticker_design_gt: N2
+  fit:
+    valid: true
+    class_name: B
+    center_world_m:
+    - 0.13553383946418762
+    - -0.11352206021547318
+    - 0.05499414991445868
+    center_camera_m:
+    - 0.13553383946418762
+    - 0.11352206021547318
+    - 0.9416506701463341
+    yaw_rad: 0.9756561893064448
+    top_height_m: 0.10998829982891736
+    dimensions_m:
+    - 0.060457129031419754
+    - 0.05999648943543434
+    - 0.10998829982891736
+    dimensions_source: rgbd_shape_fit_verified_support_plane
+    support_plane_z_m: 0.0
+    support_widths_m:
+    - 0.05999648943543434
+    - 0.060457129031419754
+    observed_to_fit_area: 0.9748595414950242
+    observed_to_prior_area: null
+    outline_resolution_m: 0.0009520894480477308
+    yaw_period_rad: 1.5707963267948966
+    outline_fit_residual_p95_m: 0.0007331692874476434
+    top_plane_residual_rms_m: 0.00015848876789232208
+    top_plane_points: 3772
+- instance_id: 6
+  shape: H
+  sticker_design_gt: F5
+  fit:
+    valid: true
+    class_name: H
+    center_world_m:
+    - 0.15457899334307626
+    - 0.02766570695645445
+    - 0.02499544555022026
+    center_camera_m:
+    - 0.15457899334307626
+    - -0.02766570695645445
+    - 0.9716493745105725
+    yaw_rad: 0.8203047484373349
+    top_height_m: 0.04999089110044052
+    dimensions_m:
+    - 0.06222178687557093
+    - 0.0718475308041408
+    - 0.04999089110044052
+    dimensions_source: rgbd_shape_fit_verified_support_plane
+    support_plane_z_m: 0.0
+    support_widths_m:
+    - 0.06224270220512715
+    - 0.06201001159205032
+    - 0.062412646829535304
+    observed_to_fit_area: 0.9712440219985045
+    observed_to_prior_area: null
+    outline_resolution_m: 0.001016495193003926
+    yaw_period_rad: 1.0471975511965976
+    outline_fit_residual_p95_m: 0.000931616544835371
+    top_plane_residual_rms_m: 0.0001388848782208122
+    top_plane_points: 3087
+training_csv: output/runs/mujoco/train-4/results.csv
+training_csv_sha256: 603e1cdf5f4e1d713ccf83841906befd87fbd86b3d8d831f147a0884187ab7e9
+training_record_status: in_progress
+epoch_rows: 4829
+last_epoch: 4829
+last_elapsed_seconds: 15316.2
+best_val_mask_map50_95: 0.31263
+best_val_mask_epoch: 911
+last_val_mask_map50_95: 0.17051
+outputs:
+- output/docs/perception-evidence.png
+- output/docs/perception-system-proposal.png
+- output/docs/training-diagnostics.png
+sources:
+- https://docs.ultralytics.com/tasks/segment/
+- https://docs.ultralytics.com/modes/train/
+- https://docs.ultralytics.com/models/yolo11/
+limitations:
+- No real-camera or robot result
+- No N/H/F trained detector yet
+- GT visualizations are not YOLO predictions
+- Architecture is a proposal awaiting discussion
+- Existing data/weights/run receipts unchanged

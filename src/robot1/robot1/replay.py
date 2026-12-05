@@ -32,7 +32,8 @@ def onnx_shape_contract(model):
     except ImportError as exc:
         raise RuntimeError("Run replay config with the existing learning Python that provides onnx") from exc
 
-    graph = onnx.load(str(model), load_external_data=False)
+    model_bytes = Path(model).read_bytes()
+    graph = onnx.load_model_from_string(model_bytes)
     metadata = {item.key: item.value for item in graph.metadata_props}
     try:
         names = ast.literal_eval(metadata["names"])
@@ -44,18 +45,36 @@ def onnx_shape_contract(model):
             raise ValueError("wrong names or task")
     except (KeyError, TypeError, ValueError, SyntaxError) as exc:
         raise ValueError("Expected a B/C/H three-class segmentation ONNX; legacy 13-asset checkpoints require retraining") from exc
+    inputs = graph.graph.input
+    if len(inputs) != 1:
+        raise ValueError("Expected one static NCHW RGB ONNX input")
+    dimensions = [dim.dim_value for dim in inputs[0].type.tensor_type.shape.dim]
+    if (len(dimensions) != 4 or dimensions[:2] != [1, 3]
+            or any(size <= 0 or size % 32 for size in dimensions[2:])):
+        raise ValueError("ROS decoder requires static [1,3,H,W] input with H/W multiples of 32")
     return dict(class_schema=CLASS_SCHEMA, class_names=list(SHAPE_CLASSES),
-                model_sha256=sha256(Path(model).read_bytes()).hexdigest())
+                input_height=dimensions[2], input_width=dimensions[3],
+                model_sha256=sha256(model_bytes).hexdigest())
 
 
 def read_inference_config(path):
     document = yaml.safe_load(Path(path).read_text())
-    config = document["/yolo/yolo_node"]["ros__parameters"]["detection"]
+    try:
+        config = document["/yolo/yolo_node"]["ros__parameters"]["detection"]
+        model = Path(config["model"]["path"])
+        if (config["model"]["type"] != "segment" or not model.is_absolute()
+                or model.suffix != ".onnx" or not model.is_file()):
+            raise ValueError("Expected an absolute local segmentation ONNX path")
+    except (TypeError, KeyError) as exc:
+        raise ValueError("Missing /yolo/yolo_node detection model configuration") from exc
+    actual = onnx_shape_contract(model)
     contract = document.get("/pbl_replay_check", {}).get("ros__parameters", {})
     if (contract.get("class_schema") != CLASS_SCHEMA
             or contract.get("class_names") != list(SHAPE_CLASSES)
-            or contract.get("model_sha256") != sha256(Path(config["model"]["path"]).read_bytes()).hexdigest()):
+            or contract.get("model_sha256") != actual["model_sha256"]):
         raise ValueError("Missing or stale B/C/H ONNX contract; regenerate the config with robot1.replay config")
+    if config.get("input") != {"width": actual["input_width"], "height": actual["input_height"]}:
+        raise ValueError("YOLO input grid differs from the actual ONNX; regenerate the config")
     return config
 
 
@@ -73,7 +92,8 @@ def yolo_config(args):
         "detection": {"plugin": "yolo_ros/DetectionPlugin", "cameras": ["cam0"],
                       "model": {"type": "segment", "path": str(model), "repo": "", "filename": ""},
                       "inference": {"threshold": args.threshold, "iou": 0.45},
-                      "provider": "cpu", "device": "cpu", "cpu": {"n_threads": 4}, "input": {"width": 640, "height": 640}},
+                      "provider": "cpu", "device": "cpu", "cpu": {"n_threads": 4},
+                      "input": {"width": contract["input_width"], "height": contract["input_height"]}},
         "debug": {"plugin": "yolo_ros/DebugPlugin", "cameras": ["cam0"]},
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

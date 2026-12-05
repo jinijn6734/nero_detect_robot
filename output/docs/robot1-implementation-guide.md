@@ -2,7 +2,7 @@
 
 3가지 형태(B/C/H)와 13개 크기별 자산을 분리한 데이터·ROS 인계 계약
 
-갱신 기준: 2026-12-04 · 명령은 실제 프로젝트 루트에서 실행 · 최신 운영 원본: 이 Markdown · 같은 이름의 PDF는 2026-12-03 배포 기록
+갱신 기준: 2026-12-05 · 명령은 실제 프로젝트 루트에서 실행 · 최신 운영 원본: 이 Markdown · 같은 이름의 PDF는 2026-12-03 배포 기록
 
 ## 현재 최우선 정정 — 형태와 자산의 분리
 
@@ -11,10 +11,10 @@
 | 계층 | 현재 계약 |
 | --- | --- |
 | 시뮬레이션 | 13개 STL·기존 RGB/배치 재사용, asset_id와 형태 class 분리 |
-| 학습 | class_id 0/B·1/C·2/H, N/H/F 별도 후속. 현재 3클래스 학습 미실행 |
+| 학습 | class_id 0/B·1/C·2/H, 별도 N/H/F detect. 사용자 학습 시도는 있으나 완료 best 승격 없음 |
 | 중심·치수 | 관측 mask+RGB optical Z+TF+확인된 지지평면. CAD prior 입력 거절 |
 | 가중치 | 기존13출력 모델은 initial_model으로만 사용. 완료3출력 best는 아직 없음 |
-| 수집→학습 | 종료시 immutable prepared snapshot·current 갱신, train.sh 수동 시작·best 자동 선택 |
+| 수집→학습 | 종료시 누적 immutable snapshot·current 갱신. 현재3,829장, 명시3,731장 baseline 선택 가능. 사용자 학습 시작 |
 | 저장·패키지 | 새 YAML, legacy JSON readonly, test 소스 제거, Python3패키지 ament_python·인터페이스/C++ ament_cmake |
 | ROS | 공용0.4.0. 이전13모델·빈class name·다른class순서 거절, 실물 NERO는 NOT_READY |
 
@@ -26,7 +26,7 @@
 
 이 프로젝트는 상부 RGB-D 카메라가 500 × 350 mm 작업면의 정지 물체 4–6개를 관측하는 조건을 구현했다. YOLO는 **B 직육면체/C 원기둥/H 육각기둥 3가지 형태를 인스턴스 분할**한다. B1–B6/C1–C4/H1–H3은 치수가 다른13개 STL 자산이며 학습 클래스가 아니다. 3D 기하 중심과 치수는 관측 마스크·깊이·보정·확인된 지지평면으로 추정하고 클래스별 STL 치수를 대입하지 않는다. 검사대에 물체를 넘길 때 필요한 메시지와 오프라인 상태 로직도 구현했다.
 
-현재 새 데이터는 **검정·흰색 본체의 MuJoCo 수집 3,731장과 학습 데이터 준비**까지 진행했다. 고정 100장 QA도 별도로 통과했다. 이전 다색 데이터에서는 합성 생성 → QA → 소규모 학습 → FP32 ONNX → C++ ROS replay → 중심 평가를 연결했다. NERO action 서버의 사전 확인과 영속 상태 저장은 로컬 구현되어 있다. 실제 로봇 제어, 파지 자세/TCP 계산과 메인 예약·촬영 서버는 후속 연결이다. 취급 라벨 N/H/F도 아직 학습하지 않는다. 윗면의 35 mm 스티커 15종은 물체 ID와 독립적으로 배정한다. 형상 ID H1–H3과 취급 라벨 H는 서로 다르다.
+현재 `current`는 **기존3,731+추가100−동일RGB/정답2=3,829장**이며 train3,031/val380/test418이다. 라벨은 검증 가능한100장에서464crop을 별도로 준비했다. 아래 과거 실행 수치는 당시 조건을 함께 읽는다. 고정 100장 QA도 별도로 통과했다. 이전 다색 데이터에서는 합성 생성 → QA → 소규모 학습 → FP32 ONNX → C++ ROS replay → 중심 평가를 연결했다. NERO action 서버의 사전 확인과 영속 상태 저장은 로컬 구현되어 있다. 실제 로봇 제어, 파지 자세/TCP 계산과 메인 예약·촬영 서버는 후속 연결이다. 취급 라벨 N/H/F도 아직 학습하지 않는다. 윗면의 35 mm 스티커 15종은 물체 ID와 독립적으로 배정한다. 형상 ID H1–H3과 취급 라벨 H는 서로 다르다.
 
 | 현재 상태 | 확인한 내용 |
 | --- | --- |
@@ -40,7 +40,7 @@
 | ROS 통합 로컬 확인 (2026-12-04) | 5패키지 빌드41.0초, 인터페이스0.3.0·인계34/34·중심20/20·camera13/13·manifest5/5, 실제 같은프로세스 action과 실패주입. 실물 이송은 NOT_READY |
 | 실물·운영 미검증 | 실제 D435i 보정·깊이·설치 높이, 실물 인식/중심, 로봇·그리퍼·인계 성공률, 별도 프로세스 DDS 통신, 10만 장 이상 본생성 |
 
-새 흑백 데이터의 학습·ONNX·ROS는 아직 다시 실행하지 않았다. 모델 성능 수치는 **COLOR legacy·미실측 공칭 카메라·원본 STL·이상적 합성 깊이**의 결과이며, 낮은 coverage와 조건부 중심 오차를 함께 보고한다. 실물 정확도와 안전한 설치 높이는 현장 검증 항목이다.
+사용자의 흑백3클래스 학습 시도와 파일 추론은 있으나, 정상 완료모델의 새 ONNX·ROS 예측 검증은 아직 없다. 모델 성능 수치는 **COLOR legacy·미실측 공칭 카메라·원본 STL·이상적 합성 깊이**의 결과이며, 낮은 coverage와 조건부 중심 오차를 함께 보고한다. 실물 정확도와 안전한 설치 높이는 현장 검증 항목이다.
 
 기준 증거: [새 흑백 100장 QA](../datasets/mujoco/qa100_bw/qa/report.json), [새 저장 RGB PNG](../datasets/mujoco/live_bw_demo/images/000000000.png), [COLOR legacy 학습·최종 평가](../runs/mujoco/learning-verification.json), [이전 독립 test](../runs/mujoco/final_eval_seed20261203/test640.json), [이전 중심 평가](../runs/mujoco/final_eval_seed20261203/gt_centers.json).
 
@@ -78,7 +78,7 @@ robot/
 | `qa.py`, `export.py` | 정합·투영·누수·seed 재현 검증, YOLO detect/segment 라벨과 YAML 생성 |
 | `camera.py`, `import_camera_info.py` | SDK 캡처 또는 실제 CameraInfo 파일로 내부보정 프로필 생성 |
 | `camera_adapter.py`, `mount.py` | native depth XYZ→RGB optical Z 변환, 카메라 광학→작업면 외부보정 계산 |
-| `learning.py` | 13종 segmentation 학습, FP32 ONNX export와 원시 출력 비교, 고정 test 평가 |
+| `learning.py` | B/C/H segmentation·별도N/H/F detection 학습, FP32 ONNX export와 원시 출력 비교, 고정 test 평가 |
 | `replay.py`, `compare_ros.py` | RGB-D/CameraInfo/TF bag와 C++ 설정 생성, PT–C++ 예측 비교 |
 | `center.py`, `score_centers.py` | 마스크·깊이·형상으로 기하 중심 추정, GT 일대일 연결과 coverage/오차 평가 |
 | `benchmark.py` | worker 1개와 N개의 생성·검증·압축·저장 처리량 및 용량 측정 |
@@ -125,7 +125,7 @@ RGB는 uint8, depth는 **float32 광축 Z(m)**, instance mask는 uint16이다. �
 | 환경 | 실제 실행한 구성 | 사용하는 명령 |
 | --- | --- | --- |
 | 합성·MuJoCo | Python 3.12.16, MuJoCo 4.0.1, NumPy 2.5.5, OpenCV 4.14.0, SciPy 1.18.1 | `.venv-mujoco/bin/python` |
-| 학습·export | Python 3.10.12, PyTorch 2.14.1, Ultralytics 8.4.208, ONNX 1.20.1, Python ORT 1.23.2 | 기존 별도 학습 가상환경 |
+| 학습·export | Python 3.10.12, PyTorch 2.14.1, Ultralytics 8.4.226(사용자 site), ONNX/ORT | 기본 `/usr/bin/python3`, ROS와 별도 환경변수 |
 | ROS·CPU 도구 | `/usr/bin/python3` 3.10.12, NumPy 1.21.5, OpenCV 4.5.4, ROS 2 Humble | 시스템 Python와 `ros2` |
 | 실물 장치 | pyrealsense2, realsense2_camera는 이 실행 환경에 없음 | 현장 설치·연결 후 별도 검증 |
 
@@ -284,20 +284,21 @@ for rgb, depth_m, mask, meta in iter_samples(
     print(meta["sample_id"], rgb.shape, depth_m.dtype)
 ```
 
-YOLO export는 새 경로를 요구한다. `detect`와 `segment`의 RGB는 같은 파일시스템에서 hard link로 공유한다. 새 `data.yaml`은 최종 export 디렉토리의 절대 `path`와 상대 split 경로를 사용한다. 폴더를 옮기면 data.yaml의 `path`와 prepare 명령으로 새 snapshot을 준비한다. Export는 고정 샤드 목록을 사용하며 `--require-complete`로 세 split 각각 13종 포함을 확인할 수 있다. 보존된 manifest·receipt의 원래 경로와 해시는 과거 실행의 출처이며 임의로 다시 쓰지 않는다.
+YOLO export는 새 경로를 요구한다. `detect`와 `segment`의 RGB는 같은 파일시스템에서 hard link로 공유한다. 새 `data.yaml`은 최종 export 디렉토리의 절대 `path`와 상대 split 경로를 사용한다. 폴더를 옮기면 data.yaml의 `path`와 prepare 명령으로 새 snapshot을 준비한다. Export는 고정 샤드 목록을 사용하며 `--require-complete`로 세 split 각각 B/C/H 포함을 확인할 수 있다. 보존된 manifest·receipt의 원래 경로와 해시는 과거 실행의 출처이며 임의로 다시 쓰지 않는다.
 
 ### 수집한 3,731장의 학습 실행
 
-원본은 `output/datasets/mujoco/live_bw`이며, 저장된 전체 3,731장(ID 0–3730)을 `output/datasets/mujoco/train_bw_20261203`에 준비했다. 374개 물리 배치의 외관은 같은 split에 유지하며 마지막 배치는 저장된 1장까지 포함한다. train 2,951장·val 370장·test 410장이고 세 split 모두 13종을 포함한다. 인스턴스는 18,935개다. `source_snapshot.json`에는 한 번 고정한 원본 샤드 목록·범위·해시를 기록한다. 기존 2,000장 export는 `train_bw`에 보존했다. [학습 데이터 YAML](../datasets/mujoco/train_bw_20261203/segment/data.yaml) · [확인 기록](../datasets/mujoco/train_bw_20261203/readiness.json)
+원본 `output/datasets/mujoco/live_bw`의3,731장·374배치·18,935인스턴스를 B/C/H로 변환한 불변 baseline은 `output/datasets/prepared/live_bw-7f287adb009d587a9d0a/segment/data.yaml`이다. train2,951/val370/test410을 유지한다. 과거13클래스 `mujoco/train_bw_20261203`은 보존 기록이며 현재 학습에서 거절한다. 기본 `current`는 추가 수집분까지 합친3,829장이다.
 
 ```bash
-cd /home/jelly/workspace/robot
-bash src/robot1/scripts/train.sh
-# 필요하면 명령 뒤에서 설정을 변경한다.
-bash src/robot1/scripts/train.sh epochs=100 batch=8 device=0
+# 누적 데이터 확인; 학습하지 않음
+bash src/robot1/scripts/train.sh --dry-run
+# 기존3,731장 B/C/H baseline을 명시적으로 선택; current를 바꾸지 않음
+bash src/robot1/scripts/train.sh --data output/datasets/prepared/live_bw-7f287adb009d587a9d0a/segment/data.yaml --dry-run
+# 위 선택을 확인한 사용자가 --dry-run을 제거하면 학습 시작
 ```
 
-[learning.py 최상단 TRAIN_PARAMS](../../src/robot1/robot1/learning.py)은 3클래스 완료 best를 자동 선택한다. 첫 학습만 initial_model의 기존 가중치에서 3출력층을 재구성한다. YOLO11n-seg 기반이며 실제 학습값은 learning.py 최상단 TRAIN_PARAMS를 따른다. 현재640입력/mask_ratio1/500epoch/time12h/AutoBatch/workers0/CUDA 설정이고 시간 제한이 우선한다. 학습용 마스크는 현재640×640 격자다. 결과는 `output/runs/mujoco/train`, `train2`, …에 쓴다. 같은 이름의 결과가 있으면 Ultralytics가 새 번호를 붙인다. 학습 기본 Python은 `/usr/bin/python3`이며 현재 사용자 site의 라이브러리를 사용한다. ROS 없이 learning.py 직접 실행/F5와 train.sh가 같은 경로로 연결되며 LEARN_PY는 명시 override다. 실행 스크립트는 로컬 모델·설치 패키지와 시스템 DejaVu 폰트를 사용하며 기본 오프라인 모드와 자동 설치 비활성화를 적용한다. 이번 작업은 이미지·라벨·로더 확인까지 수행했으며 학습은 사용자가 실행한다.
+설정 원본은 [learning.py 최상단 TRAIN_PARAMS](../../src/robot1/robot1/learning.py)다. 초기 개선값은 `epochs=500, time=None, patience=30, imgsz=640, mask_ratio=1, batch=-1, workers=0`이다. 시간 모드는 별도 명시하며 epoch 상한과 혼동하지 않는다. 정상 완료된 같은 task의 best만 자동 warm start하고, 없으면 기존 로컬 초기 가중치로 출력층을 재구성한다. 진행 중 학습의 데이터/설정은 바꾸지 않는다. 직접 Python/F5·train.sh는 ROS 없이 실행하며 학습은 사용자가 시작한다. 상세 비교 절차와 평가 명령은 [학습 문서](mujoco-learning.md)를 따른다.
 
 기본 `segment/data.yaml`과 박스 검출용 `detect/data.yaml`에는 최종 디렉토리의 절대경로를 넣었다. 원본 RGB는 1280×720로 보존하고, 학습 로더에서 640×640으로 비율 유지·패딩한다. RGB-D·인스턴스 마스크·기하 중심은 원본 `live_bw/shards/`에 보존되어 있다.
 
@@ -569,12 +570,12 @@ python3 -m robot1.mount --camera config/calibration/d435i-1280.yaml \
 | 기능·실행 위치 | 소유자 | 현재 로컬 상태·확인 수단 | 외부 의존성 |
 | --- | --- | --- | --- |
 | native depth→RGB Z · robot1 camera_adapter | serial별 카메라 소유 PC | 실제 adapter 입력/출력의 인라인 좌표 검산, 누락 보정 NOT_READY | 실제 D435i serial/model/K/D/scale/extrinsics·pyrealsense2·driver |
-| 검출→중심 · pbl_perception center_node/launch | 카메라 처리 PC | 기존 생성 메시지/TF/중심 검사, 설치 launch. 중심은 기하 중심 | 실측 TF·13종 치수·원본 격자 mask, 실물 성능 |
+| 검출→중심 · pbl_perception center_node/launch | 카메라 처리 PC | 기존 생성 메시지/TF/중심 검사, 설치 launch. 중심은 기하 중심 | 실측 TF·지지평면·원본 격자 mask, 실물 성능 |
 | 공급→투입 action · pbl_handoff node | NERO 노트북 | action 사전 확인·고정 상태파일·새 boot/HOLD, 물리 동작 NOT_READY | 공식 NERO driver/MoveIt·실물 tool/TCP·검증된 경로 |
 | 예약·촬영 · pbl_interfaces | 메인 server / NERO client | 타입과 읽기 전용 준비 확인. 촬영 attempt/놓기/퇴피 증거 검사는 로컬 ledger | 메인 실제 서버·예약/회전금지 원자 상태·저장/가시성 판정 |
 | 원판·점유·검사·공급 신호 | 메인 노트북 / MKS | 통신 계약만 있음. 로컬 성공 서버 없음 | 센서 정지·index/view, 점유·epoch·복구 영속화 |
 | Panda·버퍼·적재 | MIO | 인수 계약·파지 제약만 제안 | Panda controller/FCI·말단구·실측 pose/점유 |
-| 학습·export · robot1 | 사용자 직접 실행 | 흑백 3,731장 baseline·기존 train.sh 재사용 | 사용자 학습, 고정 새 best의 ONNX/실물 평가 |
+| 학습·export · robot1 | 사용자 직접 실행 | 흑백3,731장 baseline·누적3,829장·기존 train.sh 재사용 | 사용자 학습, 고정 새 best의 ONNX/실물 평가 |
 
 메인은 전체 slot/회전/점유의 유일한 작성자이며 NERO는 관절·말단구의 유일한 제어자다. TF parent-child도 소유자 하나로 정한다. 메인 client가 선택한 `ObjectEstimateArray.source_header`, `header`, `calibration_source`, `dimensions_profile_sha256`, `ObjectEstimate.detection_index`와 `center_work_m`을 고정해 action 관측 문맥으로 전달한다. `observation_id`는 이 관측을 식별하는 메인 측 불변 ID이며 tracking/class ID와 다르다. `object_center`는 기하 중심으로 유지하고 밑면 중심·파지점·TCP 목표는 별도 측정 변환이 필요하다.
 
