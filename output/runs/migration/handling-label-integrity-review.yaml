@@ -1,0 +1,54 @@
+checked_at: '2026-12-10T01:32:07.854487+09:00'
+dataset: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-handling-5428dd7c4217eb802f25
+dataset_export_sha256: fc2f0aea28cde33b264eea5f3a802eec3bb730ae9a0338146929ea658502f8d7
+scope: Read-only synthetic annotation/crop integrity; no training, rendering or real-camera
+  accuracy measurement
+full_crop_check:
+  crops: 15488
+  source_frames: 6128
+  source_rgb_pixel_mismatches: 0
+  bbox_class_provenance_mismatches: 0
+  positive_crops: 4681
+  negative_crops: 10807
+  negative_explicit_absence_confirmed: 10807
+  positive_class_counts:
+    N: 1564
+    H: 1495
+    F: 1622
+projection_subset:
+  source_samples: 103
+  objects: 356
+  exported_crops: 236
+  mismatches: 0
+ownership_before:
+  positive_gt_boxes: 4681
+  rejected_gt_boxes: 586
+  scope: Exact GT bbox/mask, not model recall
+ownership_after:
+  policy: exclusive_foreground_share_v2
+  source_samples: 79
+  correct_owner_cases: 118
+  correct_owner_accepted: 118
+  wrong_owner_cases: 378
+  wrong_owner_accepted: 0
+  sampling: Uniform plus deliberately thin sticker scenes; not population accuracy
+remaining_quality_limits:
+  workshop_positive_crops: 4217
+  projected_min_area_rectangle_side_below_8px: 619
+  thin_by_split:
+    train: 527
+    val: 63
+    test: 29
+  example:
+    sample: 171
+    instance: 2
+    bbox_size_pixels:
+    - 22
+    - 33
+    projected_thickness_pixels: 1.321
+  mask_truncation_exclusions: 716
+  excluded_visible_at_least_99_percent: 209
+code:
+  recognition_sha256: 9378c38996069a6bfdcdea7944b9fc350f6e6ccbf65ee02645829bc14d1421c6
+data_modified: false
+real_accuracy_verified: false

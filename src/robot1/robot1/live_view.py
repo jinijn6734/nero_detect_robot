@@ -34,6 +34,11 @@ def _prepared_for_sample(builder, manifest, metadata):
         raise ValueError("live sample IDs/seeds disagree with the archived manifest")
     prepared = builder.prepare(metadata["seed"], metadata["appearance_seed"])
     expected = prepared["metadata"]
+    # Stable scenes were settled in the generation process, then archived as
+    # frozen render poses. Check their original draws and show those exact final
+    # poses; advancing a second physics simulation here would change the sample.
+    derived_pose_fields = {"T_work_from_object", "orientation_xyzw", "footprint_work_m",
+                           "center_world_m", "center_camera_m", "center_uv"} if builder.realsim else set()
     # Render-only measurements (visible pixels, bounds, engine version) are
     # additional saved fields. Every field prepared before rendering must match,
     # including camera transforms, instance IDs, object poses and raw materials.
@@ -43,10 +48,15 @@ def _prepared_for_sample(builder, manifest, metadata):
             if len(objects) != len(value):
                 raise ValueError("live sample object count differs from saved metadata")
             for actual, wanted in zip(objects, value):
-                if any(actual.get(field) != item for field, item in wanted.items()):
+                if any(actual.get(field) != item for field, item in wanted.items() if field not in derived_pose_fields):
                     raise ValueError("live sample object poses/materials differ from saved metadata")
         elif metadata.get(key) != value:
             raise ValueError(f"live sample {key} differs from saved metadata")
+    if builder.realsim:
+        import copy
+        if not metadata.get("settling", {}).get("passed") or any(not o.get("settled") for o in metadata["objects"]):
+            raise ValueError("live stable scene lacks completed settling evidence")
+        prepared["metadata"] = copy.deepcopy(metadata)
     return prepared
 
 
@@ -95,6 +105,7 @@ class LiveViewer:
             message = self._wait("ready", self.startup_timeout)
             self.engine_version = message["engine_version"]
             self.mode = message["mode"]
+            self.gl_renderer = message["gl_renderer"]
             return self
         except BaseException:
             child.close()
@@ -120,10 +131,8 @@ class LiveViewer:
         while time.monotonic() < deadline:
             if self._connection.poll(min(.05, max(0., deadline-time.monotonic()))):
                 message = self._receive()
-                if message["kind"] == "waiting_for_window" and kind == "displayed":
-                    # A minimized zero-size framebuffer pauses publication;
-                    # responsive GUI heartbeats keep this deliberate pause
-                    # distinct from a frozen renderer or a dead child.
+                if message["kind"] in ("waiting_for_window", "holding_sample") and kind == "displayed":
+                    # A minimized window or an explicit P hold pauses publication.
                     deadline = time.monotonic() + timeout
                     continue
                 if message["kind"] != kind:
@@ -203,7 +212,9 @@ def _viewer_process(connection, manifest, reference, fps, frame_seconds, parent_
         import mujoco as mj
         import cv2
         import numpy as np
+        from OpenGL import GL
         from .mj_backend import ENGINE_VERSION, SceneBuilder
+        from .workshop_light import integrate_panel, panel_light_ids, panel_state, quadrature_offsets
 
         if mj.__version__ != ENGINE_VERSION:
             raise RuntimeError(f"expected MuJoCo {ENGINE_VERSION}, found {mj.__version__}")
@@ -230,12 +241,14 @@ def _viewer_process(connection, manifest, reference, fps, frame_seconds, parent_
             Path(offscreen_preview).parent.mkdir(parents=True, exist_ok=True)
         else:
             glfw.make_context_current(window)
-            glfw.swap_interval(1)
+            # The event loop already paces to viewer_fps. Waiting for the
+            # compositor's vblank can stall the loop when the window is covered.
+            glfw.swap_interval(0)
 
         def render_context(model):
             result = mj.MjrContext(model, mj.mjtFontScale.mjFONTSCALE_150)
             if offscreen_preview is not None:
-                mj.mjr_resizeOffscreen(1100, 800, result)
+                mj.mjr_resizeOffscreen(max(1100, result.offWidth), max(800, result.offHeight), result)
                 mj.mjr_setBuffer(mj.mjtFramebuffer.mjFB_OFFSCREEN, result)
             return result
 
@@ -271,7 +284,7 @@ def _viewer_process(connection, manifest, reference, fps, frame_seconds, parent_
         context = render_context(model)
         camera, option = mj.MjvCamera(), mj.MjvOption()
         mj.mjv_defaultCamera(camera)
-        metadata = pending = saved_rgb = preview = None
+        metadata = pending = queued_sample = saved_rgb = preview = None
         preview_size = None
         first_shown = None
         waiting_notice = 0.
@@ -281,6 +294,44 @@ def _viewer_process(connection, manifest, reference, fps, frame_seconds, parent_
         static_positions = static_rotations = None
         position_change = rotation_change = 0.
         mouse = [0., 0.]
+        rig = panel_ids = panel_center = None
+        panel_offsets = readback = None
+        panel_seconds, panel_tick, panel_playing = 0., None, True
+        panel_excursion, drawn_frames = 0., 0
+        hold_sample = False
+
+        def render_viewport(viewport, width, height):
+            nonlocal readback
+            if rig is None:
+                mj.mjr_render(viewport, scene, context)
+                return
+            # Draw the sensor grid first, independent of window size. Both
+            # the orbit and fixed view use the collector's spatial integration.
+            ratio = min(builder.w/viewport.width, builder.h/viewport.height)
+            rw, rh = max(1, round(viewport.width*ratio)), max(1, round(viewport.height*ratio))
+            if camera.type == mj.mjtCamera.mjCAMERA_FIXED:
+                rw, rh = builder.w, builder.h
+            scale = metadata["lighting"]["rgb_supersample_axis"]
+            rect = mj.MjrRect(0, 0, rw*scale, rh*scale)
+            shape = (rect.height, rect.width, 3)
+            if readback is None or readback.shape != shape:
+                readback = np.empty(shape, np.uint8)
+
+            def draw():
+                mj.mjr_render(rect, scene, context)
+                mj.mjr_readPixels(readback, None, rect, context)
+                return readback
+
+            previous = context.currentBuffer
+            mj.mjr_setBuffer(mj.mjtFramebuffer.mjFB_OFFSCREEN, context)
+            try:
+                pixels = integrate_panel(scene, panel_ids, panel_offsets, draw)
+            finally:
+                mj.mjr_setBuffer(previous, context)
+            pixels = cv2.resize(pixels, (rw, rh), interpolation=cv2.INTER_AREA)
+            pixels = cv2.resize(pixels, (viewport.width, viewport.height), interpolation=cv2.INTER_LINEAR)
+            mj.mjr_rectangle(mj.MjrRect(0, 0, width, height), .02, .02, .02, 1.)
+            mj.mjr_drawPixels(pixels.ravel(), None, viewport, context)
 
         def fixed_camera():
             if metadata is not None:
@@ -295,12 +346,23 @@ def _viewer_process(connection, manifest, reference, fps, frame_seconds, parent_
                 camera.azimuth, camera.elevation = 90., -65.
 
         def key_callback(_window, key, _scancode, action, _mods):
+            nonlocal panel_playing, panel_seconds, panel_tick, hold_sample
             if action != glfw.PRESS:
                 return
             if key == glfw.KEY_ESCAPE:
                 glfw.set_window_should_close(window, True)
             elif metadata is not None:
-                if key in (glfw.KEY_C, glfw.KEY_R):
+                if key == glfw.KEY_P:
+                    hold_sample = not hold_sample
+                elif rig is not None and key == glfw.KEY_L:
+                    panel_playing, panel_tick = not panel_playing, None
+                elif rig is not None and key in (glfw.KEY_0, glfw.KEY_LEFT, glfw.KEY_RIGHT,
+                                                  glfw.KEY_LEFT_BRACKET, glfw.KEY_RIGHT_BRACKET):
+                    step = rig["period_s"]/16
+                    panel_seconds = (0. if key == glfw.KEY_0 else
+                                     panel_seconds + (step if key in (glfw.KEY_RIGHT, glfw.KEY_RIGHT_BRACKET) else -step))
+                    panel_playing, panel_tick = False, None
+                elif key in (glfw.KEY_C, glfw.KEY_R):
                     fixed_camera()
                 elif key in (glfw.KEY_O, glfw.KEY_SPACE):
                     if camera.type == mj.mjtCamera.mjCAMERA_FIXED:
@@ -350,11 +412,14 @@ def _viewer_process(connection, manifest, reference, fps, frame_seconds, parent_
                 message = connection.recv()
                 if message["kind"] == "close":
                     return
-                if message["kind"] != "sample" or pending is not None:
+                if message["kind"] != "sample" or pending is not None or queued_sample is not None:
                     raise RuntimeError("invalid live-view message or overlapping update")
+                queued_sample = message
+            if queued_sample is not None and not hold_sample:
+                message, queued_sample = queued_sample, None
                 candidate = message["metadata"]
                 prepared = _prepared_for_sample(builder, manifest, candidate)
-                new_model = mj.MjModel.from_xml_string(builder.xml(prepared))
+                new_model = builder.compile_model(mj, prepared)
                 if new_model.njnt or new_model.nv:
                     raise RuntimeError("live sample must contain welded static bodies only")
                 new_data = mj.MjData(new_model)
@@ -379,6 +444,14 @@ def _viewer_process(connection, manifest, reference, fps, frame_seconds, parent_
                 context.free()
                 context = scene = None
                 model, data, metadata = new_model, new_data, candidate
+                rig = metadata.get("lighting", {}).get("panel")
+                if rig is not None:
+                    panel_ids = panel_light_ids(mj, model)
+                    panel_offsets = quadrature_offsets(rig)
+                    if not np.allclose(
+                            data.light_xpos[panel_ids], panel_state(rig)[1], atol=1e-10, rtol=0):
+                        raise RuntimeError("live compiled panel differs from the archived shutter")
+                panel_seconds, panel_tick, panel_excursion, drawn_frames = 0., None, 0., 0
                 static_positions = data.geom_xpos.copy()
                 static_rotations = data.geom_xmat.copy()
                 position_change = rotation_change = 0.
@@ -409,9 +482,22 @@ def _viewer_process(connection, manifest, reference, fps, frame_seconds, parent_
                         raise RuntimeError("MuJoCo steps moved a static sample geometry")
                     accumulated = max(0., accumulated-step_count*model.opt.timestep)
                     simulation_steps += step_count
+                    if rig is not None:
+                        if panel_tick is not None and panel_playing:
+                            panel_seconds += now-panel_tick
+                        panel_tick = now
+                        _, positions = panel_state(rig, panel_seconds)
+                        model.light_pos[panel_ids] = positions
+                        mj.mj_camlight(model, data)
+                        panel_center = data.light_xpos[panel_ids].mean(axis=0)
+                        panel_excursion = max(panel_excursion, float(np.linalg.norm(
+                            panel_center-metadata["lighting"]["shutter_center_work_m"])))
+                    drawn_frames += 1
+                    panel_status = (f" - light {panel_seconds:+.2f} s {'play' if panel_playing else 'paused'}"
+                                    if rig is not None else "")
                     glfw.set_window_title(window, f"Robot 1 live - sample {metadata['sample_id']} "
                                           f"scene {metadata['scene_id']} variant {metadata['variant_id']} "
-                                          f"- simulation {data.time:.3f} s")
+                                          f"- simulation {data.time:.3f} s{panel_status}" + (" - HOLD" if hold_sample else ""))
                 viewport = mj.MjrRect(0, 0, width, height)
                 mj.mjr_rectangle(viewport, .02, .02, .02, 1.)
                 if metadata is not None and camera.type == mj.mjtCamera.mjCAMERA_FIXED:
@@ -420,17 +506,24 @@ def _viewer_process(connection, manifest, reference, fps, frame_seconds, parent_
                     viewport = mj.MjrRect((width-image_width)//2, (height-image_height)//2,
                                           image_width, image_height)
                 mj.mjv_updateScene(model, data, option, None, camera, mj.mjtCatBit.mjCAT_ALL, scene)
-                mj.mjr_render(viewport, scene, context)
+                render_viewport(viewport, width, height)
                 title = ("Waiting for a committed sample" if metadata is None else
                          f"Sample {metadata['sample_id']}  scene {metadata['scene_id']}  "
                          f"variant {metadata['variant_id']}  simulation {data.time:.3f} s\n" +
                          " ".join(obj["class_name"] for obj in metadata["objects"]))
+                if rig is not None:
+                    mode = "moving" if panel_playing else "paused"
+                    title += (f"\nPanel {mode}  {panel_seconds:+.2f} s from shutter"
+                              f"\nXYZ {panel_center[0]:+.2f}  {panel_center[1]:+.2f}  {panel_center[2]:.2f} m")
+                if hold_sample:
+                    title += "\nHolding this sample (P to continue)"
                 mj.mjr_overlay(mj.mjtFont.mjFONT_NORMAL, mj.mjtGridPos.mjGRID_TOPLEFT,
                                viewport, title, "", context)
+                controls = "C: camera   O: orbit   drag/wheel: view   P: hold sample   Esc: stop"
+                if rig is not None:
+                    controls += "\nL: play/pause light   Left/Right: step light   0: saved light"
                 mj.mjr_overlay(mj.mjtFont.mjFONT_NORMAL, mj.mjtGridPos.mjGRID_BOTTOMLEFT,
-                               viewport, "C: camera  O: orbit  left drag: rotate  right drag: pan  wheel: zoom\n"
-                               "Static objects; simulation clock running; inset: saved RGB. Esc: stop",
-                               "", context)
+                               viewport, controls, "", context)
                 if saved_rgb is not None and width >= 320 and height >= 240:
                     pw = min(360, width//3)
                     ph = max(1, round(pw*builder.h/builder.w))
@@ -449,12 +542,13 @@ def _viewer_process(connection, manifest, reference, fps, frame_seconds, parent_
                 now = time.monotonic()
                 if not ready:
                     connection.send(dict(kind="ready", engine_version=mj.__version__,
+                                         gl_renderer=GL.glGetString(GL.GL_RENDERER).decode(),
                                          mode="offscreen" if offscreen_preview is not None else "desktop"))
                     ready = True
                 if pending is not None:
                     if first_shown is None:
                         first_shown = now
-                    if now-first_shown >= frame_seconds:
+                    if not hold_sample and now-first_shown >= frame_seconds:
                         screenshot_path = (save_preview(width, height)
                                            if offscreen_preview is not None else None)
                         connection.send(dict(kind="displayed", sequence=pending["sequence"],
@@ -465,19 +559,34 @@ def _viewer_process(connection, manifest, reference, fps, frame_seconds, parent_
                                              simulation_timestep_seconds=float(model.opt.timestep),
                                              maximum_static_position_change_m=position_change,
                                              maximum_static_rotation_change=rotation_change,
+                                             panel_display=(dict(frames=drawn_frames,
+                                                 measured_display_fps=((drawn_frames-1)/(now-first_shown)
+                                                     if now > first_shown else None),
+                                                 seconds_from_shutter=panel_seconds,
+                                                 shutter_center_work_m=metadata["lighting"]["shutter_center_work_m"],
+                                                 last_center_work_m=panel_center.tolist(),
+                                                 max_distance_from_shutter_m=panel_excursion)
+                                                 if rig is not None else None),
                                              engine_version=mj.__version__,
                                              mode="offscreen" if offscreen_preview is not None else "desktop",
                                              screenshot_path=screenshot_path))
                         pending = None
+                if hold_sample and (pending is not None or queued_sample is not None) and now-waiting_notice >= 1.:
+                    connection.send(dict(kind="holding_sample"))
+                    waiting_notice = now
             else:
                 last_tick, accumulated = time.monotonic(), 0.
                 first_shown = None
-                if pending is not None and time.monotonic()-waiting_notice >= 1.:
+                panel_tick = None
+                drawn_frames = 0
+                if (pending is not None or queued_sample is not None) and time.monotonic()-waiting_notice >= 1.:
                     connection.send(dict(kind="waiting_for_window"))
                     waiting_notice = time.monotonic()
             # Events remain responsive between samples, during the minimum hold,
             # and while the main process is rendering/compressing another shard.
-            glfw.wait_events_timeout(max(.001, period-(time.monotonic()-began)))
+            deadline = began + period
+            while (remaining := deadline-time.monotonic()) > 0 and not glfw.window_should_close(window):
+                glfw.wait_events_timeout(remaining)
     except (EOFError, BrokenPipeError):
         pass
     except BaseException as exc:

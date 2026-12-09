@@ -37,7 +37,15 @@ def contact_tile(rgb, depth, mask, meta):
     h = meta["camera_height_m"]
     valid = np.isfinite(depth) & (depth > 0)
     relative = np.zeros(depth.shape, np.uint8)
-    relative[valid] = (np.clip((h - depth[valid] + 0.025) / 0.16, 0, 1) * 255).astype(np.uint8)
+    if meta.get("scene_policy") == "stable_support_realsim_v1":
+        v, u = np.nonzero(valid)
+        k = np.asarray(meta["K_rect"]).reshape(3, 3)
+        tf = np.asarray(meta["T_work_from_camera"])
+        rays_z = tf[2, 0]*(u-k[0, 2])/k[0, 0]+tf[2, 1]*(v-k[1, 2])/k[1, 1]+tf[2, 2]
+        height = depth[v, u]*rays_z+tf[2, 3]
+        relative[v, u] = (np.clip((height+.025)/.16, 0, 1)*255).astype(np.uint8)
+    else:
+        relative[valid] = (np.clip((h - depth[valid] + 0.025) / 0.16, 0, 1) * 255).astype(np.uint8)
     colored = cv2.applyColorMap(relative, cv2.COLORMAP_VIRIDIS)
     colored[~valid] = 0
     width = 256
@@ -72,13 +80,16 @@ def unoccluded_pixels(obj, cam_from_work, camera, renderer):
     return np.count_nonzero(ids)
 
 
-def check_geometry(depth, mask, meta, camera, scene):
+def check_geometry(depth, mask, meta, camera, scene, renderer=None):
     work_from_cam = np.asarray(meta["T_work_from_camera"])
     cam_from_work = np.asarray(meta["T_camera_from_work"])
     if (not np.allclose(work_from_cam @ cam_from_work, np.eye(4), atol=1e-7) or
             not np.allclose(meta["K_rect"], camera["K_rect"]) or
             abs(work_from_cam[2, 3] - meta["camera_height_m"]) > 1e-7):
         raise ValueError("inconsistent camera pose or calibration")
+    if scene.get("scene_policy") == "stable_support_realsim_v1":
+        check_stable_geometry(depth, mask, meta, camera, scene, renderer)
+        return
     footprints = []
     for obj in meta["objects"]:
         T = np.asarray(obj["T_work_from_object"])
@@ -115,6 +126,71 @@ def check_geometry(depth, mask, meta, camera, scene):
             raise ValueError("instance depth backprojects outside the object footprint")
 
 
+def check_stable_geometry(depth, mask, meta, camera, scene, renderer):
+    """Check frozen settled source meshes in world, camera and body frames."""
+    from scipy.spatial import ConvexHull
+    from scipy.spatial.transform import Rotation
+    from .render import footprint_gap
+    evidence = meta.get("settling", {})
+    settings = scene["settling"]
+    if (not evidence.get("passed") or evidence.get("physical_robot_validation") is not False
+            or evidence.get("maximum_linear_speed_m_s", float("inf")) > settings["linear_speed_max_m_s"]
+            or evidence.get("maximum_angular_speed_rad_s", float("inf")) > settings["angular_speed_max_rad_s"]
+            or evidence.get("maximum_penetration_m", float("inf")) > settings["penetration_max_m"]
+            or evidence.get("thresholds") != settings or not meta.get("simulation_only")
+            or meta.get("robot_clearance_status") != "unmeasured_not_evaluated"):
+        raise ValueError("stable scene lacks valid finite settling/simulation evidence")
+    supply = np.asarray(scene["supply_plate_size_m"])/2
+    center_roi = np.asarray(scene["object_center_roi_size_m"])/2
+    tolerance = settings["penetration_max_m"]
+    view = np.asarray(meta["T_camera_from_work"])
+    footprints = []
+    if renderer is None:
+        raise ValueError("source-mesh geometry checks require the selected renderer")
+    for obj in meta["objects"]:
+        pose = np.asarray(obj["T_work_from_object"])
+        rotation = pose[:3, :3]
+        if (not np.allclose(pose[3], [0, 0, 0, 1]) or not np.isfinite(pose).all()
+                or not np.allclose(rotation.T@rotation, np.eye(3), atol=1e-7)
+                or not np.isclose(np.linalg.det(rotation), 1)
+                or not np.allclose(Rotation.from_quat(obj["orientation_xyzw"]).as_matrix(), rotation, atol=1e-7)):
+            raise ValueError("stable source pose/quaternion is not a consistent rigid transform")
+        source = renderer.meshes[obj["asset_id"]].vertices.reshape(-1, 3)
+        center_source = (source.min(0)+source.max(0))/2
+        center = rotation@center_source + pose[:3, 3]
+        center_camera = _transform_points(center, view)
+        if (not np.allclose(obj["center_source_m"], center_source, atol=1e-7)
+                or not np.allclose(obj["center_world_m"], center, atol=1e-7)
+                or not np.allclose(obj["center_camera_m"], center_camera, atol=1e-7)
+                or not np.allclose(obj["dimensions_m"], np.ptp(source, axis=0), atol=1e-7)):
+            raise ValueError("stable geometric center/dimensions disagree with the source mesh")
+        world = source@rotation.T + pose[:3, 3]
+        footprint = cv2.convexHull(world[:, :2].astype(np.float32)).reshape(-1, 2)
+        if (not obj.get("settled") or obj.get("support_contact_count", 0) < 1
+                or abs(float(world[:, 2].min())) > settings["contact_height_max_m"]
+                or not np.allclose(obj["footprint_work_m"], footprint, atol=1e-7)
+                or np.any(abs(footprint) > supply-scene["edge_margin_m"]+tolerance)
+                or np.any(abs(center[:2]) > center_roi+tolerance)
+                or any(footprint_gap(footprint, other) < scene["object_gap_m"]-tolerance for other in footprints)):
+            raise ValueError("stable source contact/footprint/center ROI/gap is inconsistent")
+        footprints.append(footprint)
+        rows, columns = np.nonzero(cv2.erode((mask == obj["instance_id"]).astype(np.uint8), np.ones((3, 3), np.uint8)))
+        if len(rows) < 20:
+            raise ValueError("not enough visible interior pixels for stable mesh verification")
+        z = depth[rows, columns]
+        points = np.column_stack([(columns-camera["cx"])*z/camera["fx"],
+                                  (rows-camera["cy"])*z/camera["fy"], z])
+        world_points = _transform_points(points, np.asarray(meta["T_work_from_camera"]))
+        local = (world_points-pose[:3, 3])@rotation
+        hull = ConvexHull(np.unique(source, axis=0))
+        if np.max(local@hull.equations[:, :3].T+hull.equations[:, 3]) > tolerance:
+            raise ValueError("stable ideal depth backprojects outside the source convex mesh")
+
+
+def _transform_points(points, transform):
+    return np.asarray(points)@transform[:3, :3].T+transform[:3, 3]
+
+
 def audit(data, out, expected, ref, min_iou=0.98, *, boundary_only=False):
     if type(expected) is not int or expected < 1 or not 0 < min_iou <= 1:
         raise ValueError("expected count must be positive and minimum IoU in (0,1]")
@@ -133,6 +209,10 @@ def audit(data, out, expected, ref, min_iou=0.98, *, boundary_only=False):
     counts, splits, designs, asset_counts = Counter(), Counter(), Counter(), Counter()
     object_counts = Counter()
     body_colors = Counter()
+    stable_poses, stable_roles, stable_classes = Counter(), Counter(), Counter()
+    settling_seconds, settling_maximum_penetration = [], 0.
+    noisy_invalid_pixels = noisy_total_pixels = 0
+    noisy_samples = iter_samples(data, depth_key="noisy") if scene.get("noisy_depth") else None
     material = manifest.get("body_material_contract")
     height_min, height_max = float("inf"), 0.0
     poly_min, poly_sum, count = 1.0, 0.0, 0
@@ -151,7 +231,19 @@ def audit(data, out, expected, ref, min_iou=0.98, *, boundary_only=False):
             rgb, depth, mask, meta = sample
             if meta.get("body_material_contract") != material:
                 raise ValueError(f"sample {meta['sample_id']} uses a different body material policy")
-            check_geometry(depth, mask, meta, camera, scene)
+            check_geometry(depth, mask, meta, camera, scene, renderer)
+            if noisy_samples is not None:
+                noisy_sample = next(noisy_samples)
+                noisy = noisy_sample[1]
+                if (noisy_sample[3]["sample_id"] != meta["sample_id"] or noisy.shape != depth.shape
+                        or noisy.dtype != np.float32 or not np.isfinite(noisy).all() or np.any(noisy < 0)
+                        or np.any(noisy[depth <= 0] != 0)):
+                    raise ValueError("noisy depth layer differs from ideal RGB grid/invalid-depth convention")
+                noisy_invalid_pixels += int(np.count_nonzero(noisy == 0))
+                noisy_total_pixels += int(noisy.size)
+            if "settling" in meta:
+                settling_seconds.append(meta["settling"]["simulation_seconds"])
+                settling_maximum_penetration = max(settling_maximum_penetration, meta["settling"]["maximum_penetration_m"])
             idx, scene_id = meta["sample_id"], meta["scene_id"]
             if idx != images:
                 raise ValueError(f"sample sequence skipped or repeated {idx}")
@@ -159,7 +251,8 @@ def audit(data, out, expected, ref, min_iou=0.98, *, boundary_only=False):
             object_counts[len(meta["objects"])] += 1
             splits[meta["split"]] += 1
             h = meta["camera_height_m"]
-            if not lo <= h <= hi or h + 1e-10 < scene["robot_max_height_m"] + scene["clearance_m"]:
+            if not lo <= h <= hi or (scene.get("scene_policy") != "stable_support_realsim_v1" and
+                                    h + 1e-10 < scene["robot_max_height_m"] + scene["clearance_m"]):
                 raise ValueError(f"camera height outside scene constraints at {idx}")
             height_min, height_max = min(height_min, h), max(height_max, h)
             # Geometry equality includes mask and ideal depth, so a camera or pose
@@ -194,6 +287,9 @@ def audit(data, out, expected, ref, min_iou=0.98, *, boundary_only=False):
                 else:
                     area = unoccluded_pixels(obj, np.asarray(meta["T_camera_from_work"]), camera, renderer)
                 visible = obj["visible_pixels"] / area
+                if "visible_fraction" in obj and (obj["unoccluded_pixels"] != area or
+                                                     abs(obj["visible_fraction"]-visible) > 1e-8):
+                    raise ValueError("saved visibility disagrees with independent same-engine silhouette")
                 if visible > 1.00001:
                     raise ValueError("visible mask exceeds independently rendered full silhouette")
                 visible_min = min(visible_min, visible)
@@ -202,6 +298,10 @@ def audit(data, out, expected, ref, min_iou=0.98, *, boundary_only=False):
                 counts[obj["class_name"]] += 1
                 asset_counts[obj["asset_id"]] += 1
                 designs[str(obj.get("label_design_id"))] += 1
+                if "stable_pose_id" in obj:
+                    stable_poses[obj["stable_pose_id"]] += 1
+                    stable_roles[obj["stable_pose_role"]] += 1
+                    stable_classes[f"{obj['class_name']}/{obj['stable_pose_role']}"] += 1
                 count += 1
                 poly_min = min(poly_min, iou)
                 poly_sum += iou
@@ -219,6 +319,17 @@ def audit(data, out, expected, ref, min_iou=0.98, *, boundary_only=False):
             write_sheet(out, page, tiles)
     missing_classes = sorted(set(CLASSES) - set(counts))
     missing_splits = sorted({"train", "val", "test"} - set(splits))
+    missing_stable_classes = sorted({f"{shape}/{role}" for shape in CLASSES for role in
+                                    ("upright", "upside_down", "side")} - set(stable_classes))
+    if not boundary_only and scene.get("scene_policy") == "stable_support_realsim_v1":
+        if set(ASSET_IDS) - set(asset_counts) or missing_stable_classes:
+            raise ValueError(f"stable dataset coverage incomplete: assets={sorted(set(ASSET_IDS)-set(asset_counts))}, shape/poses={missing_stable_classes}")
+        if set(body_colors) != {"black", "white"}:
+            raise ValueError("stable dataset must include black and white instances")
+        if scene["sticker_probability"] < 1 and designs["None"] == 0:
+            raise ValueError("stable dataset must include bare objects under the configured sticker policy")
+        if scene["sticker_probability"] > 0 and sum(n for key, n in designs.items() if key != "None") == 0:
+            raise ValueError("stable dataset must include labeled objects under the configured sticker policy")
     if not boundary_only and missing_classes:
         raise ValueError("missing classes: " + str(set(CLASSES) - set(counts)))
     if not boundary_only and missing_splits:
@@ -255,6 +366,18 @@ def audit(data, out, expected, ref, min_iou=0.98, *, boundary_only=False):
                   shard_sha256_checks=len(records), contact_sheet_images=len(show))
     if material is not None:
         report.update(body_material_contract=material, instances_by_body_color=dict(body_colors))
+    if scene.get("scene_policy") == "stable_support_realsim_v1":
+        report.update(scene_policy=scene["scene_policy"], simulation_only=True,
+                      asset_coverage_required=not boundary_only,
+                      robot_clearance_status="unmeasured_not_evaluated",
+                      instances_by_stable_pose=dict(stable_poses), instances_by_stable_role=dict(stable_roles),
+                      instances_by_shape_and_stable_role=dict(stable_classes),
+                      missing_shape_and_stable_roles=missing_stable_classes,
+                      settling_seconds_range=[min(settling_seconds), max(settling_seconds)],
+                      maximum_settling_penetration_m=settling_maximum_penetration,
+                      noisy_depth_grid_checks=images if noisy_samples is not None else 0,
+                      noisy_depth_invalid_fraction=noisy_invalid_pixels/noisy_total_pixels if noisy_total_pixels else None,
+                      depth_noise_calibrated=False)
     atomic_yaml(out / "report.yaml", report)
     return report
 

@@ -1,0 +1,47 @@
+live PNGs: /tmp/nero-workshop-light.j5k0CE/live-paced/images (0 already committed)
+MuJoCo 4.0.1 viewer: offscreen (NVIDIA GeForce RTX 4050 Laptop GPU/PCIe/SSE2)
+committed [0, 1)
+saved /tmp/nero-workshop-light.j5k0CE/live-paced/images/000000000.png
+displayed sample 0: 528 MuJoCo simulation steps (1.056 s)
+committed [1, 2)
+saved /tmp/nero-workshop-light.j5k0CE/live-paced/images/000000001.png
+displayed sample 1: 516 MuJoCo simulation steps (1.032 s)
+archive_bytes: 4061643
+archive_bytes_per_new_sample: 2030821.5
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+committed_images: 2
+estimates:
+  '100000':
+    archive_bytes: 203082150000
+    seconds: 381469.59064997645
+  '1000000':
+    archive_bytes: 2030821500000
+    seconds: 3814695.9064997644
+  '500000':
+    archive_bytes: 1015410750000
+    seconds: 1907347.9532498822
+generated_this_run: 2
+images_per_second: 0.2621440933984083
+manifest_compatibility: null
+manifest_sha256: b607a4b8dfe431073f81b53c0913c7510eabed9a77f5c8d7aecd126710f83e72
+max_worker_peak_rss_kib: 552284
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 0a05806d3fd9a4888523cf09d9b539ae4e6f21b7de1951a015ba4fa78639565f
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+  workshop_light.py: c95e5c39b481f966c1476257f7674a9e9863b0a4c74e826409b41b6f731a445a
+seconds: 7.629391812999529
+shards: 2
+target: 2
+unique_scenes: 1
+workers: 1

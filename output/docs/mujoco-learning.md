@@ -43,7 +43,7 @@ $$
 L = \lambda_{\mathrm{cls}}L_{\mathrm{cls}} + \lambda_{\mathrm{box}}L_{\mathrm{CIoU}} + \lambda_{\mathrm{dfl}}L_{\mathrm{DFL}} + \lambda_{\mathrm{mask}}L_{\mathrm{mask}}.
 $$
 
-현재 초기화 대상으로 선택된 가중치는 완료 모델 train-8이다. 기존 시각 특징을 초기값으로 이용하되 `resume=False`로 새 학습 실행을 시작한다. 학습 완료 시 생성되는 각 run의 `weights/best.pt`는 비교 후보이며, 운영 기본 모델은 독립 평가 후 선택한다.
+현재 초기화 대상으로 선택된 가중치는 완료 모델 train-8이다. 기존 시각 특징을 초기값으로 이용하되 `resume=False`로 새 학습 실행을 시작한다. 학습 완료 시 생성되는 각 run의 `weights/best.pt`는 비교 후보이며, 최신 사용자 요청에 따라 정상 완료 후 task 기본 best.pt 링크도 해당 후보로 자동 갱신한다. 실물 독립 평가의 확인 상태는 자동 선택과 별도로 기록한다.
 
 MuJoCo는 물체의 안정 자세와 합성 영상을 생성하는 데 사용한다. 물리 엔진의 상태로부터 정답을 얻지만, YOLO 학습이 물리 엔진을 통과해 역전파하거나 동작 보상을 최적화하는 구조는 아니다. 이 방법의 범위는 물리 기반 합성 자료를 이용한 시각 지도학습이다.
 
@@ -109,11 +109,92 @@ D435 RGB → shape: B/C/H 검출·분할 → 원본 RGB 물체 crop
 
 이 직렬 구조에서는 shape가 놓친 물체를 label 단계가 복구할 수 없다. 유효한 물체 검출을 S, 해당 물체에 올바른 라벨을 연결한 사건을 L이라고 하면 전체 성공 확률은 `P(S ∩ L) = P(S) × P(L | S)`다. 이는 두 모델의 오류가 독립이라는 가정 없이 성립한다. 이 때문에 초기 검토에서는 shape 선행을 권했으나, 사용자는 label부터 확인하기로 결정하였다. 우선 GT crop으로 라벨 학습과 판독 성능을 분리해 확인하고, 전체 과정의 검증에서는 shape 미검출도 포함한다. shape 학습 완료는 label 학습의 기술적 선행 조건이 아니다.
 
+#### 코드 상단의 하이퍼파라미터 설정
+
+설정 원본은 `src/robot1/robot1/learning.py` 상단이다. `TRAIN_TARGET="handling"`이면 F5, 파일 직접 실행, 인자 없는 `train.sh`가 label을 선택하고, `"shape"`이면 형상을 선택한다. 명시한 `--target`이 이 기본값보다 우선한다. 데이터 준비 함수의 기본값은 shape를 유지해 수집 종료 후 shape와 handling을 모두 준비하며, `evaluate`·`select-model`의 기본 target도 이 학습 선택과 별개다.
+
+바로 아래 `AUTO_UPDATE_BEST=True`는 정상 학습 완료 후 기본 가중치 링크를 자동 갱신하는 선택값이다. 이 두 값은 실행 제어용 Python 설정이며 Ultralytics 학습 인자로 전달하지 않는다. optimizer·증강 등은 아래 두 dict에서 조정한다.
+
+`TRAIN_PARAMS`의 학습값은 두 모델이 공유한다. label 전용 차이는 바로 아래 `HANDLING_TRAIN_PARAMS`에 같은 key로 지정한다. 예를 들어 공통 `batch`를 바꾸면 두 모델에 적용되고, label에서만 batch를 줄이려면 `HANDLING_TRAIN_PARAMS`에 `"batch": 4`를 추가한다. 분할·클래스·완료 기록을 보호하는 마지막 계약값은 일반적인 튜닝 항목과 구분한다.
+
+| 설정 영역 | 상단에서 조정하는 항목 | 효과와 확인 사항 |
+| --- | --- | --- |
+| 학습 길이·입력 | `epochs`, `time`, `patience`, `batch`, `imgsz`, `fraction` | 반복·조기 종료·메모리·입력 크기. `time`이 있으면 epoch 상한보다 우선 |
+| 장치·재현성 | `device`, `workers`, `cache`, `seed`, `deterministic` | 장치와 로더, RAM·디스크 캐시, 난수 조건 |
+| 초기화·정밀도 | `pretrained`, `cls_remap`, `freeze`, `amp`, `compile`, `channels_last`, `multi_scale` | 초기 가중치·고정 층·정밀도와 계산 경로 |
+| 최적화 | `optimizer`, `lr0`, `lrf`, `momentum`, `weight_decay`, `cos_lr`, `warmup_epochs`, `warmup_momentum`, `warmup_bias_lr`, `nbs` | 학습률·감쇠·워밍업·누적 배치. `optimizer="auto"`는 일부 수동 학습률 설정을 다시 선택 |
+| 손실 | `box`, `cls`, `cls_pw`, `dfl`, `overlap_mask`, `mask_ratio` | bbox·클래스·거리 분포·마스크. 뒤 두 항목은 shape 전용 |
+| 색·기하 증강 | `hsv_h/s/v`, `degrees`, `translate`, `scale`, `shear`, `perspective`, `flipud`, `fliplr`, `bgr` | 영상 외관·좌표 변형. 스티커 외관과 위치 정답의 일치도 확인 |
+| 복합 증강 | `mosaic`, `close_mosaic`, `mixup`, `cutmix`, `copy_paste`, `copy_paste_mode`, `augmentations`, `rect` | 장면 혼합·붙여넣기·배치 구성. task와 설치 버전이 지원하는 경로만 사용 |
+| 학습 중 검증·기록 | `conf`, `iou`, `max_det`, `nms`, `tile`, `agnostic_nms`, `augment`, `plots`, `visualize`, `show_labels`, `show_conf`, `save_txt`, `save_conf`, `save_period`, `verbose` | validation 판정·시각화·저장. 별도 `evaluate`/`predict`/`preview`의 CLI 설정과 구분 |
+| 선택 기능 | `profile`, `quantize`, `distill_model`, `dis` | 프로파일·QAT·증류. 추가 의존성이나 teacher가 필요한 설정은 기본 비활성 |
+| 경로·고정 계약 | `model`, `initial_model`, `data`, `project`, `name` 및 블록 끝의 task 계약 | 자동 데이터·가중치 선택 경로. `resume=False`, `split=val`, 기존 run 보존 등은 유지 |
+
+수정 후에는 먼저 아래 dry-run으로 **실제로 적용된 options, target, data, 초기 모델**을 확인한다. 설정 편집만으로 학습이 시작되지는 않는다. 별도 YAML 기본값 사본을 만들지 않고 이 Python 파일을 원본으로 유지한다.
+
+```bash
+cd /home/polar/nero_system/nero_detect_robot
+bash src/robot1/scripts/train.sh --dry-run
+# 현재 TRAIN_TARGET=handling이면 label. 명시 target은 기본값보다 우선한다.
+bash src/robot1/scripts/train.sh --target shape --dry-run
+```
+
+#### 시뮬레이션 데이터 수집과 자동 연결
+
+현재 실물 참조 장면은 `config/scene_realsim.yaml`의 `workshop_panel_v3`다. 기존 MuJoCo 환경이 준비된 상태에서 아래 명령으로 3D 창을 보며 RGB·정답을 저장한다. `--scene`을 생략하면 종전 `scene_mujoco.yaml`을 사용하므로 현재 장면을 명시한다. 이 예시는 새 수집 경로와 seed로 **50개 배치 × 외관 2종 = RGB 100장**을 수집한다. `--frame-seconds 3`은 화면에서 관찰할 시간이며 저장 장수를 늘리는 인자가 아니다.
+
+```bash
+cd /home/polar/nero_system/nero_detect_robot
+bash src/robot1/scripts/prepare_mujoco.sh live \
+  --camera config/example_camera.yaml --scene config/scene_realsim.yaml \
+  --seed 20261210 --trials 50 --variants 2 --frame-seconds 3 \
+  --out output/datasets/mujoco/workshop_panel_v3_additional
+```
+
+이 명령은 `config/example_camera.yaml`의 예제 K를 사용하며 실측 카메라 보정 완료를 뜻하지 않는다. 현재 장면의 스티커 부착 확률은 0.5다. 수집량은 `config/generation.yaml`의 trials/variants로 관리할 수도 있으며 위 CLI 값이 우선한다. 창 없이 같은 자료를 생성하려면 위 live 명령에 `--no-viewer`를 추가한다. 기존 README의 NVIDIA/XWayland 환경변수는 해당 디스플레이 구성이 필요할 때만 사용한다. MuJoCo 환경이 없다면 기존 설치 절차를 먼저 따르며 이 수집 명령 자체가 자동 설치하지는 않는다.
+
+새 수집 경로에는 live가 원본 shard와 RGB PNG·B/C/H polygon·bbox를 저장한다. label 학습용 crop과 N/H/F bbox는 수집 종료 후 handling export에서 생성한다. 같은 root를 재개할 때는 seed·camera·scene·variants와 생성 코드를 유지하고, 추가 수집은 누적 `--trials` 목표만 늘린다. 예를 들어 50을 100으로 바꾸면 총 200장이 목표다. 기존 `workshop_panel_collection`은 500배치×13변형이므로 위 50×2 설정을 그 경로에 적용하지 않는다.
+
+자동 연결은 다음 순서로 동작한다.
+
+```text
+live/generate 종료 → 커밋된 원본 확인 → shape·handling 정답 export
+→ collections.yaml 등록 → 기존 자료와 합친 불변 snapshot 준비
+→ 검증을 통과한 current / handling_current 갱신 → 다음 학습에서 선택
+```
+
+`learning.py`의 소스 문자열을 수집마다 수정하는 방식은 아니다. 고정된 `data` 진입점이 가리키는 실제 데이터 경로를 바꾼다. shape는 `output/datasets/current/segment/data.yaml`, label은 `output/datasets/handling_current/data.yaml`을 읽는다. 이미 준비한 자료와 새 수집본을 누적하며, 같은 root의 이전 snapshot을 중복 합산하지 않는다.
+
+| 수집 상태 | 새 학습 데이터 반영 |
+| --- | --- |
+| 정상 완료 | 커밋된 원본으로 두 task 준비를 시도 |
+| 창 닫기·첫 Ctrl+C | 저장을 마친 원본으로 준비를 시도; 종료 코드 130이 남을 수 있음 |
+| 아직 수집 중 | 저장 중인 프레임이 current에 즉시 추가되지는 않음 |
+| 일반 예외·강제 종료 | 자동 준비를 보장하지 않음. 원인 해결 후 재개 또는 준비만 재실행 |
+| handling export 실패·양성 자료 부족 | shape만 갱신될 수 있으므로 handling의 `promoted`와 data를 별도로 확인 |
+
+종료 출력의 최상위 `promoted`는 shape 결과이고, label은 **`handling.promoted: true`와 해당 data 경로**를 확인한다. 단순히 종료 코드가 0이라는 이유로 두 task 모두 갱신됐다고 판단하지 않는다. 수집이 끝난 뒤 준비만 다시 해야 한다면 아래처럼 target을 shape로 명시한다. 이 준비 경로가 두 task를 차례로 처리한다.
+
+```bash
+bash src/robot1/scripts/train.sh --target shape \
+  --prepare output/datasets/mujoco/workshop_panel_v3_additional --prepare-only
+```
+
+수집 종료 후 최신 라벨 데이터를 확인하고 학습하는 기본 경로는 다음과 같다. 이 명령은 새 수집분을 반영하기 위해 `--data`를 생략한다. 실제 학습은 사용자가 실행한다.
+
+```bash
+readlink -f output/datasets/handling_current
+bash src/robot1/scripts/train.sh --target handling --dry-run
+nvidia-smi && bash src/robot1/scripts/train.sh --target handling
+```
+
+`--data`로 과거 snapshot을 지정하거나 아래 재현 예시처럼 경로를 변수에 저장한 경우에는 그 데이터가 고정된다. 이미 진행 중인 학습도 시작할 때 확정한 snapshot을 계속 사용한다. `--dry-run`은 현재 연결 상태를 검사하며 raw를 새로 export하지 않는다. 기본 실학습은 등록된 export를 누적하므로 raw 수집의 종료·준비가 먼저 완료되어야 한다. 학습용 파일의 생성·형식 검증과 영상에 대한 정답 정확성은 구분하며, crop·가림·무스티커 판정의 정합 검증을 별도로 수행한다.
+
 #### 공통 실행 환경과 경로 지정
 
 아래 명령은 현재 native Ubuntu 작업 경로 기준이다. 학습과 파일 추론은 ROS 실행 없이 사용할 수 있고, D435 미리보기에는 기존 ROS 카메라 드라이버가 필요하다. 기본 학습 Python은 `/usr/bin/python3`이며, 기본 설정은 `learning.py`의 `TRAIN_PARAMS`다. label은 `HANDLING_TRAIN_PARAMS`의 task·데이터·출력 경로 등을 덮어쓴다. 기본 학습 설정은 현재 `epochs=500`, `time=null`, `patience=30`, `batch=8`, `imgsz=640`, `device=cuda`다. 학습을 실행할 호스트의 CUDA 환경은 시작 전에 확인한다.
 
-이 절에서는 현재 준비된 두 데이터 링크를 절대 경로로 해석하여 **동일한 불변 snapshot을 학습과 평가에 사용**한다. `--data`를 지정하면 등록된 수집본의 자동 누적 선택을 건너뛰고 그 snapshot을 사용한다. 새 자료를 추가한 후 자동 누적을 이용하려면 기존 데이터 준비 절차를 따르거나 `--data`를 생략한 학습 경로를 사용하고, 실제 선택된 경로를 다시 기록한다.
+아래 shape/label의 상세 비교 예시는 현재 준비된 두 데이터 링크를 절대 경로로 해석하여 **동일한 불변 snapshot을 학습과 평가에 사용**한다. `--data`를 지정하면 등록된 수집본의 자동 누적 선택을 건너뛰고 그 snapshot을 사용한다. 새 자료를 계속 반영할 일반 실행에는 바로 위의 `--data` 없는 명령을 사용하고, 아래 고정 경로 예시는 비교 실험을 재현할 때 사용한다.
 
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
@@ -257,9 +338,32 @@ env -u PYTHONHOME -u PYTHONNOUSERSITE \
 
 실물 shape 평가는 물체 누락, B/C/H 혼동, 마스크 경계, 빈판 오탐을 나눠 확인한다. label 평가는 정답 crop의 판독 성능과 shape 예측 crop을 통한 전체 판독 성능을 나눠 확인한다. 현재 실물 정답이 없으므로 화면 관찰 결과를 mAP나 전체 성공률로 보고하지 않는다. 정량 평가에는 촬영 session을 분리한 실물 정답을 확보하고, 조정용 val과 최종 test를 구분한다.
 
-학습 후 생성된 `weights/best.pt`는 해당 run의 후보이고, task 루트의 `output/runs/mujoco/best.pt`와 `output/runs/handling/best.pt`는 선택된 기본 모델 링크다. 학습 완료만으로 두 링크가 바뀌지 않는다. 새 후보 확인에는 위처럼 `--shape-model`과 `--label-model`을 명시한다. 기본 모델로 승격할 때는 실물 독립 평가와 사전 합의한 문턱을 사용하는 기존 `evaluate` → `select-model` 절차를 따른다. 현재는 실물 평가 자료와 합격 기준이 없어 자동 선택 명령을 제시하지 않는다.
+학습 후 생성된 `weights/best.pt`는 해당 run의 후보이고, task 루트의 `output/runs/mujoco/best.pt`와 `output/runs/handling/best.pt`는 기본 모델 링크다. 최신 사용자 요청에 따라 코드 상단의 `AUTO_UPDATE_BEST=True`에서 **정상 완료한 task의 링크를 새 run으로 자동 갱신**한다. 클래스·최종화 상태·완료 기록을 확인한 뒤 링크만 바꾸며 이전 run의 파일은 보존한다. 중단·실패한 run은 링크를 바꾸지 않는다. 자동 선택 기록은 `training_completed_auto_selected`, `real_evaluation_verified: false`이며 최신 완료와 실물 성능 최고를 구분한다. `False`이면 자동 갱신을 끈다. 실물 평가에 근거한 선택은 기존 `evaluate` → `select-model`로 별도 기록할 수 있다.
+
+수집 종료 후 데이터 링크 갱신과 학습 종료 후 가중치 링크 갱신은 서로 다른 단계다. 실행 중인 학습과 이미 열린 preview는 모델을 자동 재로딩하지 않는다. 변경 전에 시작된 현재 handling/train은 이전 코드를 사용하므로 새 자동 갱신 동작이 소급 적용되지 않으며, 완료 후 별도 반영 확인이 필요하다. 새 코드로 시작하는 다음 run부터 자동 갱신된다.
 
 근거 소스는 [학습 설정·CLI·완료 판정](../../src/robot1/robot1/learning.py), [GT crop과 스티커 정답 export](../../src/robot1/robot1/export.py), [crop 좌표 정의](../../src/robot1/robot1/handling.py), [두 모델의 파일 추론](../../src/robot1/robot1/recognition.py), [카메라 미리보기](../../src/robot1/robot1/camera_preview.py), [학습 실행 스크립트](../../src/robot1/scripts/train.sh)다. 이 절은 해당 로컬 소스와 명령 형식을 대조한 결과이며, 새 학습·실물 성능 측정의 실행 기록은 아니다.
+
+#### 정답·crop 생성 정확성 검토
+
+사용자의 추가 검토 요청에 따라 현재 누적 label snapshot의 정답 생성과 crop 추출을 학습 준비 검사와 별도로 확인하였다. 검사 대상은 `accumulated-handling-5428dd7c4217eb802f25`이며 진행 중인 학습 데이터는 변경하지 않았다. 정답 파일의 존재뿐 아니라 원본 RGB와 내보낸 crop, 클래스와 원본 스티커 ID, 투영·가림 판정의 대응을 확인했다.
+
+| 검사 범위 | 관측 결과 |
+| --- | --- |
+| 누적 crop 15,488개와 원본 6,128프레임의 대응 | 모든 crop이 원본 RGB의 지정 사각 영역과 픽셀 단위 일치 |
+| YOLO bbox 범위·정규화 좌표·클래스·provenance | 대응 오류 0건; 누적본과 개별 export의 PNG·TXT도 일치 |
+| 무스티커 음성 10,807개 | 모두 원본에 `label_design_id: null`이 명시됨 |
+| 103개 원본·356개 객체의 투영·가림 복구 | 내보낸 236개 crop과 정답·제외 사유 불일치 0건 |
+| 기존 물체 소속 판정에 정확한 GT bbox와 GT mask 입력 | 양성 4,681개 중 586개 거절; 학습 정답과 추론 연결 규칙의 충돌 확인 |
+| 수정된 소속 판정, 같은 79개 원본의 선택 표본 | 올바른 정답 118/118 통과, 다른 물체 할당 0/378 통과 |
+
+기존 소속 판정은 스티커의 축 정렬 사각 bbox 전체 중 80% 이상이 물체 마스크에 들어가야 했다. 회전된 스티커는 bbox 모서리에 실제 스티커가 아닌 배경이 포함되므로, 정확한 정답도 거절될 수 있었다. 수정 후에는 bbox 중심이 해당 물체에만 속하는지 확인하고, bbox 안의 **물체 마스크 합집합 중 해당 물체에만 속하는 픽셀 비율**을 비교한다. 배경을 분모에서 제외하고 서로 겹친 마스크 픽셀은 소유 물체의 분자에서 제외한다. 판정 버전 `exclusive_foreground_share_v2`와 비율을 결과에 기록한다.
+
+118개 표본에는 얇은 측면 사례를 의도적으로 포함하였다. 이 표본의 통과율을 전체 분포의 성능으로 사용하지 않으며, 실제 YOLO bbox·mask의 오차나 D435 판독률은 아직 검증하지 않았다. 586/4,681 역시 정확한 정답 입력에 대한 기존 규칙의 거절 수이지 모델 전체 재현율의 상한은 아니다.
+
+좌표 정합과 별개로 판독 난도에 관한 품질 한계가 남아 있다. workshop 양성 4,217개 중 투영 quad의 최소 면적 회전 사각형 단변이 8px 미만인 사례가 619개(train 527/val 63/test 29)다. 현재 최소 크기 검사는 축 정렬 bbox의 짧은 변을 사용하므로 이러한 가는 투영도 통과한다. sample 171/instance 2는 bbox 22×33px지만 실제 투영 두께가 약 1.32px다. 이 수치는 정답 위치 오류가 아니라 시각 정보가 적은 학습 사례를 보여준다.
+
+반대로 스티커 완전 가시 조건은 엄격하다. 부분 손실로 제외된 716개 중 209개는 가시율이 99% 이상이며, sample 5123/instance 4는 1,601픽셀 중 한 픽셀 부족으로 제외됐다. 임의로 기준을 완화하거나 진행 중인 snapshot을 바꾸지 않고, 완료 후보를 투영 두께·자세·가림별로 나눠 평가해 필터 조정 여부를 판단한다. 현재 확인 범위에서는 좌표·crop 오염을 이유로 진행 중인 학습을 중단할 근거는 발견하지 않았다. 상세 검사 범위와 수치는 로컬 `output/runs/migration/handling-label-integrity-review.yaml`에 기록한다.
 
 ### 이번 단계에서 확인한 결과
 
@@ -318,20 +422,65 @@ RGB 검출이 부족한 장면에서는 같은 배치의 CV·depth 결과를 확
 이하의 기존 실행 절차·설정·수치는 작성 당시의 기록으로 보존하며, 이번 로컬 검증 상태나 최신 실행 명령으로 간주하지 않는다. 현행 수량·학습 설정·모델 선택·완료 범위는 위 연구보고와 해당 검증 시점의 소스를 기준으로 한다. 과거 실험 수치를 신규 모델의 성능으로 사용하지 않는다.
 
 
+실제 D435 미검출 보완은 [발표 피드백 반영 절차](dataset.md#발표-피드백-반영-합성-개선-우선)를 따른다. 실제 환경 재현·안정 자세 합성을 먼저 개선하고 소규모 사용자 학습 후 독립 실물 validation으로 비교한다. 실물 fine-tuning은 그 결과가 부족할 때 추가한다. 기존 train-5와 완료 train-8은 비교 기준으로 보존한다.
+
+현재 `workshop_panel_v3`은 매트 표면과 카메라 구도를 D435 사진에 맞추고, 실시간 조명과 데이터셋 셔터에 같은 광원 모델을 사용한다. 새 수집 경로는 `workshop_panel_collection`이다. 창에서 P로 배치를 유지하고 0으로 저장 당시의 조명을 볼 수 있다. 정확한 스티커·노출·센서 응답이 적용된 학습 영상은 우상단 PNG다. [실행 명령과 실물 대조 방법](dataset.md#재질조명화각-확인)
+
+## Sim-to-real 실행 순서
+
+2026-12-09 사용자 확정 목표는 **합성 데이터 학습 → D435 실물 비교 → 부족하면 CV·depth 대안 사용**이다. NERO 제어는 검출 결과를 확보한 뒤 진행한다. D435는 RGB-D 입력을 제공하며 YOLO는 연결된 PC에서 실행한다.
+
+1. `bash src/robot1/scripts/train.sh --target shape --dry-run`으로 현재 누적 데이터와 초기화 모델을 확인한다. 실제 학습은 사용자가 `--dry-run`을 제거해 시작한다. 신규 workshop 6,500장과 독립 빈 보드 200장을 포함하며 동일 배치의 외관 변형은 같은 split에 둔다.
+2. 새 run의 `weights/best.pt`를 `learning.py preview --shape-model <새 run의 weights/best.pt>`로 명시해 기존 train-8과 같은 D435 장면·해상도·confidence에서 비교한다. 한 개/여러 개, B/C/H, 검정/흰색, 가림, 빈 보드를 포함한다. 완료 시각만으로 기본 모델을 바꾸지 않는다.
+3. 현재 실물 정답 마스크는 없다. 첫 비교 영상을 보존하고, 독립 촬영 session에 B/C/H polygon 정답과 빈 보드 음성을 준비한다. 학습에 사용한 실물 session과 분리한다. 합성 test는 합성 성능이고 실물 배포 판단은 별도다.
+4. 실물 test가 준비되면 같은 데이터·설정으로 후보와 기존 모델을 각각 `evaluate`한다. mask mAP와 정해진 confidence에서의 물체 coverage, 빈 보드 오탐률을 비교한다. `select-model`은 사용자가 정한 문턱과 기존 모델 대비 비회귀를 통과해야 `best.pt`를 변경한다. test로 반복 튜닝하지 않고 조정에는 val을 쓴다.
+5. YOLO가 계속 물체를 놓치면 고정 카메라·명시 ROI에서 빈 보드와 현재 프레임의 깊이 차이로 UNKNOWN 후보를 찾는 CV·depth 경로를 사용한다. 이 경로의 위치는 관측 표면의 카메라 optical 좌표이며, B/C/H 판정·기하 중심·로봇 파지점은 별도로 확인해야 한다. 검정 표면의 깊이가 비면 후보도 놓칠 수 있으므로 실제 물체별 확인이 필요하다.
+
+실물 YOLO `data.yaml`에는 실제 자료를 확인한 뒤 다음 선언을 둔다. 선언만 추가해 합성 자료를 실물 평가로 바꾸지 않는다.
+
+```yaml
+evaluation:
+  domain: real
+  annotation_status: human_verified
+  split_unit: session
+```
+
+```bash
+# DATA는 실물 test가 포함된 YOLO data.yaml, CANDIDATE는 새 run의 완료 가중치다.
+/usr/bin/python3 src/robot1/robot1/learning.py evaluate --target shape \
+  --weights "$CANDIDATE" --data "$DATA" --device cpu --out candidate-real.yaml
+/usr/bin/python3 src/robot1/robot1/learning.py evaluate --target shape \
+  --weights output/runs/mujoco/best.pt --data "$DATA" --device cpu --out baseline-real.yaml
+# 문턱은 실제 사용 요구에 맞춰 먼저 정한다. 아래 값은 예시이며 실측 합격 기준이 아니다.
+/usr/bin/python3 src/robot1/robot1/learning.py select-model --target shape \
+  --evaluation candidate-real.yaml --baseline-evaluation baseline-real.yaml \
+  --min-map .5 --min-coverage .8 --max-negative-fp-rate .05
+```
+
+새 학습은 후보 receipt를 남기고 `best.pt`는 유지한다. preview의 기존 train-8은 `legacy_selection_unverified`이며 실물 검증 완료로 표시하지 않는다. `evaluate`는 입력 이미지·정답과 모델 SHA, train/val 중복 여부를 기록한다. 학습 초기화 선택과 배포 선택은 별개다. 합성/실물 비교 모두 실패 사례를 보존해 다음 합성 조명·구도·배치 조정에 사용한다. [Ultralytics 증강 옵션](https://docs.ultralytics.com/guides/yolo-data-augmentation/)
+
+## 학습 시작 전 대기와 Ctrl+C
+
+`train.sh`는 epoch를 시작하기 전에 등록된 수집본과 누적 데이터의 이미지·정답·해시를 확인하고 장면별 분할을 집계한다. 이때 Ctrl+C를 누르면 `yaml` 파서 또는 `scene_coverage`에서 `KeyboardInterrupt`가 출력될 수 있다. 이 로그는 그 위치에서 사용자가 실행을 중단했다는 의미다.
+
+현재는 `[학습 준비]`와 `[데이터 준비]`로 단계를 즉시 표시하고 이미지 500개마다 검사 개수를 갱신한다. YAML은 설치된 `CSafeLoader`를 우선 사용하며 C 로더가 없으면 기존 `SafeLoader`로 읽는다. 이미 검증한 동일 export의 중복 YAML 읽기만 줄였고 이미지·정답·분할·무결성 검사와 같은 수집본의 새 snapshot 탐색은 유지한다. 출력은 stderr로 보내 기존 stdout YAML 형식을 유지한다.
+
+이 장비의 같은 입력/cProfile 비교에서 수집본 선택은 84.477→44.4초, 별도 장면 집계는 8.836→2.077초였다. 수정 후 프로파일러 없이 전체 누적 준비는 형상 76.98초·라벨 4.59초에 끝났다. 형상 기본 실행은 이 데이터 검사를 거치므로 1분 이상 걸릴 수 있으며 표시되는 검사 개수가 늘어나면 진행 중이다. 이는 학습 epoch 속도 측정이 아니다. 기록은 [수정 전](../runs/migration/native-startup-before.log)·[수정 후](../runs/migration/native-startup-after.log)에 있다. `--dry-run`은 현재 선택본을 읽으며 일반 학습의 누적 준비 전체를 실행하지 않는다.
+
 ## 물체 학습부터 라벨 통합까지 진행 순서
 
 사용자 확정 순서는 **물체 학습 → 물체 결과 확인 → 라벨 데이터 보강·학습 → 같은 RGB에서 두 모델 통합 확인 → 고정 test 평가**다. 두 모델은 각각 정답으로 따로 학습하고, 추론할 때 물체→원본 crop→라벨 순서로 연결한다. 라벨 학습 crop은 검증된 합성 정답에서 만들며 앞단 모델의 오검출을 정답으로 쓰지 않는다. 학습은 모두 기본 Python으로 사용자가 직접 시작하고 ROS source/build는 필요 없다.
 
 | 단계 | 실행·산출물 | 다음 단계 전에 확인할 내용 |
 | --- | --- | --- |
-| 물체 B/C/H 학습 | `train.sh --target shape --dry-run` 후 같은 명령의 --dry-run을 제거. YOLO11n-seg, 정상 완료 `output/runs/mujoco/best.pt` | 누적3,829장 중 train3,031/val380/test418과3클래스 선택, time=null |
+| 물체 B/C/H 학습 | `train.sh --target shape --dry-run` 후 같은 명령의 --dry-run을 제거. YOLO11n-seg, 새 run의 `weights/best.pt` 후보 | 현재 누적 snapshot의 수량·분할과 B/C/H 3클래스 선택, time=null |
 | 물체 결과 확인 | 해당 run의 results.csv·학습 곡선·val_batch*_labels.jpg/val_batch*_pred.jpg | B/C/H별 누락·혼동, 물체 전체 mask 경계, 근접/동형 복수 분리, 작은 물체·검정 표면 실패 |
-| 라벨 데이터 보강 | 현재 handling_current의464crop(train374/val42/test48), 기존 수집/export 경로 재사용 | 현재 전부양성. 미부착·가림·작은 표시를 보강하고 불확실한 스티커 정답을 추정해 붙이지 않음 |
-| 라벨 N/H/F 학습 | `train.sh --target handling --dry-run` 후 학습. 별도YOLO11n detect, 정상 완료 `output/runs/handling/best.pt` | 스티커 위치와N/H/F, 미판독/오분류. UNKNOWN은학습클래스가아닌추론상태 |
+| 라벨 데이터 보강 | 현재 handling_current의 export.yaml 확인. MuJoCo settling/가시성을 반영한 새 NHF export 사용 | 양성·음성 수와 미부착·가림·작은 표시 확인. 불확실한 정답을 추정해 붙이지 않음 |
+| 라벨 N/H/F 학습 | `train.sh --target handling --dry-run` 후 학습. 별도YOLO11n detect, 새 run의 `weights/best.pt` 후보 | 스티커 위치와N/H/F, 미판독/오분류. UNKNOWN은학습클래스가아닌추론상태 |
 | 두 모델 연결 | 기존 learning.py predict에 --shape-model과 --label-model을 함께 지정 | 같은RGB의물체mask→원본crop→스티커소유권→bbox상태. 물체누락도최종실패분모에포함 |
 | 최종 평가 | 모델·입력크기·문턱을정한뒤 evaluate --target shape/handling | evaluate는test전용. 튜닝은학습val을사용하고test결과로반복선택하지않음 |
 
-첫 학습은현재기본640입력·mask_ratio1(물체)·최대500epoch/timeNone/patience30·AutoBatch로시작한다. 형태와라벨의weights/run은분리된다. 라벨320/224입력비교는640 baseline의판독결과를확인한뒤val로수행한다. 윗면데이터만으로아랫면회전영상까지검증됐다고하지않는다.
+첫 학습은 현재 기본 640입력·mask_ratio1(물체)·최대500epoch/timeNone/patience30·batch8로 시작한다. 완료 train-8도 batch8을 사용했으며, AutoBatch(-1)를 사용한 train-7은 GPU 메모리 부족으로 실패했다. 형태와 라벨의 weights/run은 분리된다. 라벨320/224입력 비교는640 baseline의 판독 결과를 확인한 뒤 val로 수행한다. 윗면 데이터만으로 아랫면 회전 영상까지 검증됐다고 하지 않는다.
 
 추가수집뒤current가이동할수있으므로실제로학습한run의`training.yaml`에있는`data`와`best`경로를보관한다. 최종평가는그불변snapshot과고정weights로실행한다. 기존예시의current/best링크는그실행의선택이그대로일때사용한다. 기하중심·치수는YOLO의추가학습class가아니라예측mask+depth+보정+지지평면으로계산하며,라벨과별개로해당깊이경로를확인한다.
 
@@ -343,31 +492,31 @@ RGB 검출이 부족한 장면에서는 같은 배치의 CV·depth 결과를 확
 
 | 단계 | 실제 구현 | 상태 |
 | --- | --- | --- |
-| 물체 데이터 누적 | training_data.py, 수집 종료/learning.py에서 호출 | 기존3,731+신규100−중복2=3,829장; train3,031/val380/test418 |
-| 라벨 정답 준비 | export.py의 export_handling, handling.py 공용 crop 계약 | 현재 renderer를 확인한100장→464crop; train374/val42/test48 |
+| 물체 데이터 누적 | training_data.py, 수집 종료/learning.py에서 호출 | 현재10,629장; train8,625/val976/test1,028; 빈 보드200장 포함 |
+| 라벨 정답 준비 | export.py의 export_handling, handling.py 공용 crop 계약 | 현재15,488crop; 양성4,681/음성10,807; train12,651/val1,494/test1,343 |
 | 학습 | learning.py의 TRAIN_PARAMS와 HANDLING_TRAIN_PARAMS | shape/handling 별도 task·schema·완료 best. 학습은 사용자 실행 |
 | 파일 추론·화면 표시 | recognition.py, learning.py predict 진입점 | 실제 shape 추론과 UNKNOWN 표시 확인. N/H/F 모델을 연결할 경로 구현 |
 | ROS/공정 연결 | 기존 pbl_perception·pbl_interfaces 유지 | 새 라벨 모델/ONNX 이후 별도 검증. 외부 메시지 class_name을 취급 라벨로 덮지 않음 |
 
-누적 선택은 수집 root별 최신 snapshot을 합치고 RGB·정답이 같은 중복만 제거한다. 같은 `seed+scene_id`의 보수적 그룹과 기존 split을 유지한다. 서로 다른 root에서 배치 생성 정책이 달라질 수 있으므로 이 그룹 수374를 실측한 고유 배치 수라고 단정하지 않는다. 독립 eval/QA는 자동 등록하지 않는다. 새 수집 root는 수집 종료 또는 명시 prepare에서 자동 등록된다. 누적 데이터가 준비되기 전에는 current를 작은 중간 snapshot으로 바꾸지 않는다.
+누적 선택은 수집 root별 최신 snapshot을 합치고 RGB·정답이 같은 중복만 제거한다. 같은 `seed+scene_id`의 보수적 그룹과 기존 split을 유지한다. 현재 shape 그룹은974개이며 서로 다른 root에서 배치 생성 정책이 달라질 수 있으므로 실측한 고유 배치 수라고 단정하지 않는다. 독립 eval/QA는 자동 등록하지 않는다. 새 수집 root는 수집 종료 또는 명시 prepare에서 자동 등록된다. 누적 데이터가 준비되기 전에는 current를 작은 중간 snapshot으로 바꾸지 않는다.
 
-라벨 정답은 실제 스티커 합성 규칙의35mm 투영 영역을 원본 instance mask로 잘라 복원한다. 현행 첫 sample5개에서 실제 `_sticker` painted pixel과 계산 영역이 일치했고13개STL의 top 높이도 대조했다. 506개 물체 중 잘림20·다른 스티커가 crop에 들어오는22개를 제외했다. 기존3,731장은 이전 renderer 원본을 확인하기 전 라벨 GT로 추정하지 않으며 **물체 학습에는 전부 포함**한다. 라벨 crop은 현재 모두 양성이므로 미부착·가림 실물 자료와 추가 수집이 필요하다.
+라벨 정답은 실제 스티커 합성 규칙의35mm 투영 영역을 원본 instance mask로 잘라 복원한다. 초기100장의 sample5개에서 `_sticker` painted pixel과 계산 영역을 대조했고506개 물체 중 잘림20·다른 스티커22개를 제외해 양성464개를 얻었다. 12/09의 v2는 MuJoCo settling 이후 실제 보이는 면과 깊이를 반영해 workshop의 양성4,217개·음성10,677개를 추가했다. realsim의130개 음성은 원본에서도 명시적 무스티커임을 확인해 유지했다. 기존3,731장은 이전 renderer 원본을 확인하기 전 라벨 GT로 추정하지 않으며 **물체 학습에는 전부 포함**한다. 실물 미부착·가림의 판독 성능은 별도로 확인한다.
 
-학습 기본값은 `epochs=500, time=None, patience=30, seed=20261202`로 수정했다. 최대500epoch 및 검증 fitness 기반 조기 종료를 사용하며, 이전12시간 무조건 반복 설정을 그대로 물려받지 않는다. label task는 설치된 YOLO11n detect 구조에 호환 가중치493/499항목을 옮기는 초기화만 dry-run으로 확인했다. 이 초기화가 N/H/F 학습 완료를 의미하지 않는다. 새 학습·라벨 모델 가중치 생성은 실행하지 않았다.
+학습 기본값은 `epochs=500, time=None, patience=30, seed=20261205`다. 최대500epoch 및 검증 fitness 기반 조기 종료를 사용하며, 이전12시간 무조건 반복 설정을 그대로 물려받지 않는다. label task는 설치된 YOLO11n detect 구조에 호환 가중치493/499항목을 옮기는 초기화만 dry-run으로 확인했다. 이 초기화가 N/H/F 학습 완료를 의미하지 않는다. 새 학습·라벨 모델 가중치 생성은 실행하지 않았다.
 
 실제 실행 명령은 [README의 학습·추론 안내](../../README.md#물체-bbox에-라벨-상태-표시)에 있다. [준비 로그](../runs/migration/two-stage-prepare.log), [물체 dry-run](../runs/migration/two-stage-shape-dry-run.log), [라벨 dry-run](../runs/migration/two-stage-handling-dry-run.log), [인라인 계약 확인](../runs/migration/two-stage-contracts.log), [빌드 로그](../runs/migration/two-stage-build.log)에 로컬 증거를 남겼다. 아래 학습 진단 그림은 수정 전 train-4의 이력이며, 수정 후 성능 측정으로 옮겨 쓰지 않는다.
 
 ## 현재 개선과 사용자 실행 순서
 
-초기 개선값은 `epochs=500, time=None, patience=30, imgsz=640, mask_ratio=1, batch=-1, workers=0`이다. 설치된 학습 Ultralytics8.4.226의 trainer는 시간 제한이 있으면 epoch 목표를 다시 계산한다. `time=None`이 epoch 모드이며, 시간 모드가 필요할 때만 `time=12`처럼 명시한다. 두 모드 모두 patience가 적용되며 patience=0은 조기 종료를 끈다. [공식 train 설정](https://docs.ultralytics.com/modes/train/)과 설치 trainer 소스를 대조했으며 모델은 YOLO11n 계열을 유지한다.
+현재 기본값은 `epochs=500, time=None, patience=30, imgsz=640, mask_ratio=1, batch=8, workers=0, seed=20261205`다. 현재 학습 Ultralytics는8.4.216이다. `time=None`이 epoch 모드이며, 시간 모드가 필요할 때만 `time=12`처럼 명시한다. 두 모드 모두 patience가 적용되며 patience=0은 조기 종료를 끈다. [공식 train 설정](https://docs.ultralytics.com/modes/train/)을 참고하며 모델은 YOLO11n 계열을 유지한다.
 
-누적 물체3,829장에는 B8,753/C6,327/H4,351 인스턴스가 있다. 보수적 seed/scene 그룹은 전체374개(train296/val37/test41), 클래스별 B368/C344/H292개다. val은 B37/C33/H27개 그룹이다. 13개 자산을 동일 확률로 선택하면 자산 수가6/4/3인 세 형태의 빈도가 같지 않은 것은 예상되는 결과다. 이를 이유로 기존 데이터를 삭제하거나 적은 클래스에 맞춰 버리지 않는다. 신규 데이터에서는 실제 운영의 클래스 구성과 검증셋 coverage를 확인한다.
+이전 누적 물체3,829장에는 B8,753/C6,327/H4,351 인스턴스가 있었다. 당시 보수적 seed/scene 그룹은 전체374개(train296/val37/test41), 클래스별 B368/C344/H292개였고 val은 B37/C33/H27개 그룹이었다. 현재는 신규 workshop과 빈 보드를 포함하므로 dry-run의 수량·분할을 사용한다. 13개 자산을 동일 확률로 선택하면 자산 수가6/4/3인 세 형태의 빈도가 같지 않은 것은 예상되는 결과다. 이를 이유로 기존 데이터를 삭제하거나 적은 클래스에 맞춰 버리지 않는다. 신규 데이터에서는 실제 운영의 클래스 구성과 검증셋 coverage를 확인한다.
 
 ```bash
 # 불변 baseline을 명시. --dry-run은 선택과 설정 확인만 한다.
-bash src/robot1/scripts/train.sh --data output/datasets/prepared/live_bw-7f287adb009d587a9d0a/segment/data.yaml --dry-run
+bash src/robot1/scripts/train.sh --target shape --data output/datasets/prepared/accumulated-shape-b204a58951b3f304eafe/segment/data.yaml --dry-run
 # 누적 데이터를 사용한 사용자 학습
-bash src/robot1/scripts/train.sh
+bash src/robot1/scripts/train.sh --target shape
 ```
 
 비교는 데이터·초기 가중치·seed·나머지 설정을 고정하고 한 변수만 바꾼다. 완료 best 자동선택은 평상시 warm start용이다. 비교 실험에서는 같은 완료 checkpoint를 `model=절대경로`로 명시한다. `initial_model`은 정상 완료 best가 없을 때만 사용되므로 완료 best가 생긴 뒤 비교 초기화를 강제하는 옵션으로 해석하지 않는다. 실행 중인 학습은 그대로 두고 다음 새 run부터 적용한다.
@@ -383,18 +532,18 @@ AutoBatch는 입력 해상도에 따라 실제 batch도 달라질 수 있다. �
 
 기존464crop의 최장변은64–128px(중앙90), 스티커 bbox 짧은변은30–58px(중앙43)이다. 320 입력으로 letterbox하면 이 스티커 짧은변은 면적 비율 기준 최소112.7px/중앙146.6px에 해당한다. 따라서 별도 YOLO11n detection을 재사용하고320을 우선 비교한다. 확대는 원본 정보를 늘리지 않으므로640 기본값을 검증 없이 최적값으로 보지 않는다. 현행 기본640은 유지하고, 실제 N/H/F 모델의 작은 표시 판독·미판독·시간을 비교한 뒤 선택한다.
 
-학습이 끝난 사용자가 실행할 평가 예시다. 아래 best 경로는 정상 완료 후에만 생긴다. 고정 test는 모델/문턱 선택 뒤 사용하며 test를 보며 반복 조정하지 않는다.
+학습이 끝난 사용자가 실행할 합성 평가 예시다. `SHAPE_WEIGHTS`, `HANDLING_WEIGHTS`에는 각 새 run의 `weights/best.pt`를 지정한다. 기본 best.pt 링크는 AUTO_UPDATE_BEST=True에서 정상 학습 완료로 갱신된다. 실물 평가 확인은 별도 evaluate → select-model로 기록한다. `SHAPE_DATA`, `HANDLING_DATA`는 해당 run의 training.yaml에 기록된 불변 data.yaml로 지정한다. 고정 test는 모델/문턱 선택 뒤 사용하며 test를 보며 반복 조정하지 않는다.
 
 ```bash
 /usr/bin/python3 -B src/robot1/robot1/learning.py evaluate --target shape \
-  --weights output/runs/mujoco/best.pt --data output/datasets/current/segment/data.yaml \
+  --weights "$SHAPE_WEIGHTS" --data "$SHAPE_DATA" \
   --imgsz 640 --out output/runs/mujoco/shape-evaluation.yaml
 /usr/bin/python3 -B src/robot1/robot1/learning.py evaluate --target handling \
-  --weights output/runs/handling/best.pt --data output/datasets/handling_current/data.yaml \
+  --weights "$HANDLING_WEIGHTS" --data "$HANDLING_DATA" \
   --imgsz 320 --out output/runs/handling/handling-evaluation.yaml
 /usr/bin/python3 -B src/robot1/robot1/learning.py predict \
   --image output/datasets/mujoco/collection/images/000000006.png \
-  --shape-model output/runs/mujoco/best.pt --label-model output/runs/handling/best.pt \
+  --shape-model "$SHAPE_WEIGHTS" --label-model "$HANDLING_WEIGHTS" \
   --label-imgsz 320 --out output/runs/mujoco/perception-output
 ```
 

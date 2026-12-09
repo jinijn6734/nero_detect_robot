@@ -1,0 +1,27 @@
+SafeLoader_seconds 6.947 bytes 4470282
+CSafeLoader_seconds 2.428 equal True
+select_sources_seconds 84.477 sources 2 rejected 0
+         147772407 function calls (146882468 primitive calls) in 84.462 seconds
+
+   Ordered by: cumulative time
+   List reduced from 352 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.025    0.025   84.463   84.463 training_data.py:343(_select_sources)
+        2    0.008    0.004   53.766   26.883 training_data.py:178(_source)
+       19    0.000    0.000   44.933    2.365 training_data.py:37(_read)
+       19    0.012    0.001   44.928    2.365 __init__.py:154(safe_load)
+       19    0.462    0.024   44.917    2.364 __init__.py:103(load)
+       19    0.001    0.000   44.415    2.338 constructor.py:47(get_single_data)
+       19    0.000    0.000   42.014    2.211 composer.py:29(get_single_node)
+       19    0.000    0.000   42.012    2.211 composer.py:50(compose_document)
+734791/19    0.994    0.000   42.011    2.211 composer.py:63(compose_node)
+ 60203/19    0.447    0.000   42.011    2.211 composer.py:117(compose_mapping_node)
+  622/122    0.031    0.000   41.857    0.343 composer.py:99(compose_sequence_node)
+        2    2.616    1.308   39.463   19.731 training_data.py:115(_inspect_data)
+  2025444    0.855    0.000   38.191    0.000 parser.py:94(check_event)
+  5491628    2.271    0.000   31.592    0.000 scanner.py:113(check_token)
+     3831   23.875    0.006   23.875    0.006 {imread}
+
+
+coverage_seconds 8.836 groups 374

@@ -4,17 +4,98 @@
 
 [Shape part·Label part 학습 및 실행 방법](output/docs/mujoco-learning.md#shape-part와-label-part의-학습실행-절차): 두 가중치의 역할과 분리 근거, 각 학습·평가 명령, 파일 추론 및 D435 결합 미리보기, 결과 해석을 정리했다.
 
-현재 사용자 실행 순서는 **label(N/H/F) 먼저**다. 준비된 GT 물체 crop을 사용하므로 신규 shape 학습을 기다릴 필요가 없다. 아래는 이번 dry-run에서 확인한 불변 데이터로 시작하는 명령이다. 학습 입력·초기화 검사는 통과했으며, 도구 실행 환경에서는 NVIDIA 드라이버 통신을 확인하지 못했다. 실제 학습 터미널에서 `nvidia-smi`가 성공하면 학습을 시작한다.
+현재 사용자 실행 순서는 **label(N/H/F) 먼저**다. 준비된 GT 물체 crop을 사용하므로 신규 shape 학습을 기다릴 필요가 없다. [learning.py 상단](src/robot1/robot1/learning.py)의 `TRAIN_TARGET`으로 기본 대상을, `TRAIN_PARAMS`로 두 모델의 공통 하이퍼파라미터를 설정한다. label에서만 다른 값은 `HANDLING_TRAIN_PARAMS`에 같은 key를 추가한다. 아래 명령은 수집 종료 후 준비된 최신 누적 라벨 데이터를 선택한다. 학습 입력·초기화 검사는 통과했으며, 도구 실행 환경에서는 NVIDIA 드라이버 통신을 확인하지 못했다. 실제 학습 터미널에서 `nvidia-smi`가 성공하면 학습을 시작한다.
 
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
-nvidia-smi && bash src/robot1/scripts/train.sh --target handling \
-  --data output/datasets/prepared/accumulated-handling-5428dd7c4217eb802f25/data.yaml
+nvidia-smi && bash src/robot1/scripts/train.sh --target handling
 ```
 
-출력은 `output/runs/handling/`의 새 run에 저장된다. 같은 명령에 `--dry-run`을 붙이면 학습 없이 입력을 다시 확인한다. 상세 평가·가중치 지정 방법은 위 문서의 Label part를 따른다.
+출력은 `output/runs/handling/`의 새 run에 저장된다. `bash src/robot1/scripts/train.sh --target handling --dry-run`으로 학습 없이 현재 입력을 확인한다. `TRAIN_TARGET="handling"`인 현재 설정에서는 F5 또는 인자 없는 `train.sh`도 label을 선택한다. 명시 `--target shape`는 항상 형상을 선택한다. 상세 설정·[현재 시뮬레이션 수집과 자동 연결](output/docs/mujoco-learning.md#시뮬레이션-데이터-수집과-자동-연결)·평가·가중치 지정 방법은 위 실행 문서를 따른다. 이전에 안내한 `--data ...accumulated-handling-5428...` 명령은 재현용 고정 snapshot이므로 새 수집분을 자동 반영하지 않는다.
 
-상부 카메라 아래의 500 × 350 mm 상판에 정지한 물체 4–6개를 놓고 B/C/H 3가지 형태를 인스턴스 분할한다. B1–B6/C1–C4/H1–H3은 크기가 다른 13개 STL 자산이다. 35 mm 스티커 15종은 제공된 스티커 PDF에서 가져와 물체 ID와 독립적으로 윗면에 배정한다. 별도 N/H/F 검출의 학습·파일 추론 경로가 있으며 라벨 모델 학습은 사용자 실행 단계다. [설계 원문](assets/reference/IC_PBL_Robot1_Design_20261201.pdf)
+`AUTO_UPDATE_BEST=True`이면 정상 학습 완료 후 task의 기본 best.pt 링크가 새 run을 가리킨다. 이전 run·가중치는 보존하고, 실패·중단이면 갱신하지 않는다. 최신 완료 모델 선택과 실물 성능 검증은 별도 상태로 기록한다. 변경 전에 시작된 현재 run에는 새 종료 동작이 소급 적용되지 않는다. [정답·crop 생성 검사와 소속 판정 수정](output/docs/mujoco-learning.md#정답crop-생성-정확성-검토)도 함께 기록했다.
+
+공급 영역의 물체를 B/C/H 3가지 형태로 인스턴스 분할한다. B1–B6/C1–C4/H1–H3은 크기가 다른 13개 STL 자산이다. 2026-12-06 발표 피드백을 반영한 새 합성 프로필은 명목 390×230 mm 공급 영역과 안정 자세를 사용한다. 보이는 매트와 작업대는 실제 D435 사진에 맞췄다. 종전 500×350 mm 장면·데이터·가중치는 비교 기준으로 보존한다. 별도 N/H/F 라벨 모델의 학습은 사용자 실행 단계다.
+
+## 2026-12-06 인식 시스템 재구축
+
+지정 PDF와 `robot1_perception_revision (1).md`를 반영했고 사용자가 **B/C/H 3클래스 유지·13종 CAD 자산 분리**를 확정했다. 실제 사진 대량 라벨링보다 **Real-to-Sim·안정 자세 합성 개선 → 작은 사용자 학습 → 독립 실물 평가**를 먼저 진행한다.
+
+| 경로 | 구현·확인 범위 |
+| --- | --- |
+| 합성 | `config/scene_realsim.yaml`: `workshop_panel_v3`의 면광원·주변광·사진 기반 매트 질감, 중력으로 정착한 13개 CAD 자산 |
+| 모델 진단 | 완료 train-5/M0와 train-8 보존. 동일 실물 RGB의 train-8 PT·ONNX·별도 C++ ROS 추론 대조. 판 위 3개는 여전히 미검출 |
+| 보조 후보 | preview/predict의 명시 `--candidate-roi` HSV 후보와 별도 depth 평면 제거. 모두 UNKNOWN, YOLO 검출·파지 승인과 분리 |
+| 보정·기하 | 기존 solvePnP A + 빈 판 RANSAC B + 실제 K/grid/frame/관측시각 TF 검증. B 안정 지지면 측정, 누운 C/H 모호성은 invalid |
+| 실물 입력 | 기존 realsense_ws 재사용. D435/D435i 신원 구분, adapter `--capture-out`으로 canonical RGB-D 한 쌍과 provenance 저장 |
+| 보류 | 실제 CameraInfo/외부 보정·실측 CAD/그리퍼/TCP·누운 C/H 자세·파지/운반 경로·새 학습·실물 개선 성능 |
+
+실행 경로 확인은 다섯 패키지 colcon 빌드, 학습 dry-run, 설치본 perception/YOLO 3D plugin 시작까지 통과했다. 두 관리자 순차 검토의 필수 지적은 반영했다.
+
+실제 D435 사진에 맞춘 장면에서 **천장등이 움직일 때 같은 물체의 그림자가 어떻게 변하는지** 볼 수 있다. 아래 명령은 50개 배치에서 외관을 두 번씩 바꿔 100장을 저장한다. 이전 `workshop_collection`에는 22장이 있으므로 새 경로를 사용한다.
+
+```bash
+env XDG_SESSION_TYPE=x11 PYGLFW_LIBRARY_VARIANT=x11 \
+  __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia \
+  bash src/robot1/scripts/prepare_mujoco.sh live \
+  --camera config/example_camera.yaml --scene config/scene_realsim.yaml \
+  --seed 20261206 --trials 50 --variants 2 --frame-seconds 3 \
+  --out output/datasets/mujoco/workshop_panel_collection
+```
+
+`live`와 `generate`는 **물체 정답도 자동 저장**한다. 한 프레임의 `images/000000000.png`에는 같은 번호의 `labels/000000000.txt`(보이는 물체별 외곽선)와 `labels_bbox/000000000.txt`(바운딩 박스)가 대응한다. 클래스는 0=B 직육면체, 1=C 원기둥, 2=H 육각기둥이다. 이미 수집한 폴더는 `bash src/robot1/scripts/prepare_mujoco.sh annotate --data output/datasets/mujoco/workshop_collection`으로 원본 샤드에서 정답을 복원한다. [실제 PNG 위에 표시한 정답](output/runs/perception/shape-annotations/ground-truth.png) · [정답 파일 형식과 학습 경로](output/docs/dataset.md#시뮬레이션-이미지의-정답-라벨)
+
+앞의 `env` 두 줄은 이 노트북의 RTX 4050으로 창을 여는 설정이다. 실제 데스크톱에서 24장 연속 저장·표시를 마쳤고 마지막 장면은 29.98 FPS였다. 기본 Wayland 내장 GPU에서는 재개 후 마지막 장면이 10.79 FPS였다. [실제 창 실행 기록](output/runs/perception/workshop-light/live-keyboard.yaml)
+
+**P**로 현재 배치를 잡아두면 물체는 그대로 있고 조명은 계속 움직인다. **L**은 조명 재생/일시정지, **← / →**는 궤적 한 단계 이동, **0**은 저장 PNG의 조명 시점으로 복귀한다. 작은 창은 실제 저장한 학습 RGB다. 같은 셔터 시점에서 24개 발광 위치를 합산하므로 광원의 높이·폭과 물체의 높이가 그림자의 길이와 반그림자를 결정한다. [실물과 렌더 비교](output/runs/perception/workshop-light/comparison.jpg) · [8초 조명 영상](output/runs/perception/workshop-light/moving-panel.mp4)
+
+640×480 예제 K의 화각은 약 55.0×42.6°다. 실제 사진의 매트 경계에 명목 폭 390 mm를 대응시킨 시뮬레이션 구도는 높이 약 644 mm, 기울기 약 4.2°다. 현장 치수·렌즈·조도는 미측정이다. 현재 광원 조건과 실제 장비에서 대응시킬 항목은 [데이터셋 안내](output/docs/dataset.md#재질조명화각-확인)에 있다.
+
+최종 v3 파일럿은 실제 RTX 4050에서 50개 배치·100장·336개 물체의 전체 QA를 통과했다. 0·50·99번의 RGB·깊이·마스크·메타데이터가 재생성과 일치했다. [검증 결과](output/runs/perception/workshop-light/report.yaml)
+
+앞선 v1 pilot의 split은86/2/12장이고 정합 확인용이다. 아래는 당시 학습 진입점 dry-run 기록이며 실제 학습은 시작하지 않았다.
+
+```bash
+bash src/robot1/scripts/train.sh --target shape \
+  --data output/datasets/prepared/realsim_pilot/segment/data.yaml \
+  model=output/runs/mujoco/train-5/weights/best.pt \
+  name=realsim-pilot epochs=30 patience=10 batch=2 cache=False --dry-run
+```
+
+[합성·실물 진행 순서](output/docs/dataset.md#발표-피드백-반영-합성-개선-우선) · [카메라 A/B·RGB-D 수집](output/docs/camera.md#발표-피드백-반영-보정-a와-평면-b) · [ROS/후보/기하 계약](output/docs/perception-ros.md) · [100장 QA](output/runs/perception/revision/report.yaml) · [작업 기록](시행착오.md)
+
+
+## 현재 장비에서 실행 (native Ubuntu)
+
+현재 루트는 `/home/polar/nero_system/nero_detect_robot`이며 Ubuntu 22.04.5 / ROS Humble / `/usr/bin/python3` 3.10.12를 사용한다. PATH의 `python3`는 별도 uv Python이므로 아래처럼 interpreter를 명시한다. YOLO 5.0.0은 형제 디렉터리 `realsense_ws/install`에서 재사용한다. 아래 명령은 노드를 시작하지 않고 환경 등록·빌드만 수행한다.
+
+```bash
+cd /home/polar/nero_system/nero_detect_robot
+unset PYTHONHOME PYTHONPATH
+export PYTHONNOUSERSITE=1
+source /opt/ros/humble/setup.bash
+export ROBOT1_YOLO_SETUP=/home/polar/nero_system/realsense_ws/install/local_setup.bash
+source "$ROBOT1_YOLO_SETUP"
+/usr/bin/colcon list
+/usr/bin/colcon build --cmake-clean-cache
+source output/colcon/install/local_setup.bash
+```
+
+`check_dependencies.py`는 현재 형제 `realsense_ws/install`을 검사한다. AVSim 추가 진단은 `--avsim-root`를 명시했을 때만 수행한다. [현재 장비 환경과 확인 결과](output/docs/dependencies.md#현재-native-장비)를 먼저 읽고, 아래 WSL 당시 기록은 과거 근거로 사용한다.
+
+학습 시작 전에는 누적 데이터 검사가 실행된다. `[학습 준비]`와 `[데이터 준비] ... 500/3031`처럼 단계와 검사 개수가 표시되는 동안 기다리면 된다. 이 단계의 `KeyboardInterrupt`는 Ctrl+C로 중단한 기록이다. [준비 과정과 시간 측정](output/docs/mujoco-learning.md#학습-시작-전-대기와-ctrlc)
+
+실제 학습의 폰트 초기화 오류는 사용자 Matplotlib를 설치 목록의 **3.10.9**로 맞춰 수정했다. 형상·라벨 데이터 초기화와 결과 그래프 PNG 저장까지 확인했으며 JSON 금지 규칙은 유지한다. [오류 원인과 수정 확인](output/docs/dependencies.md#실제-학습의-폰트-초기화-확인)
+
+12/05의 형상 3,829장과 라벨 464개는 당시 준비 수량이다. 이후 workshop 6,500장과 빈 보드 자료를 추가했으므로 현재 수량·분할은 아래 dry-run 출력과 각 `current`의 `export.yaml`을 확인한다. 기존 배포 링크는 train-8이며 신규 workshop 자료를 학습한 결과가 아니다. 학습은 최신 정상 완료 모델로 초기화하고, 학습이 끝나도 배포 링크를 바꾸지 않는다. 새 후보는 명시 `--shape-model`로 D435에서 확인한 뒤 실물 정답 평가를 거쳐 선택한다. [합성 학습 → 실물 비교 순서](output/docs/mujoco-learning.md#sim-to-real-실행-순서)
+
+```bash
+# 학습 준비 확인. 실제 학습은 --dry-run을 제거해 사용자가 시작한다.
+bash src/robot1/scripts/train.sh --target shape --dry-run
+bash src/robot1/scripts/train.sh --target handling --dry-run
+```
+
+이전 WSL의 raw·immutable export와 완료 학습 receipt는 원래 경로 기록을 보존한다. 현재 학습은 새 `current`/`handling_current`와 native registry를 사용한다. **동일한 기존 raw에 `--prepare`를 다시 주면 옛 export 이름과 충돌할 수 있으므로 현재 학습은 위 기본 선택 명령을 사용한다.** 새 수집으로 snapshot 내용이 바뀌면 기존 수집 종료 후 prepare 경로가 새 지문을 만든다. 이전 데이터셋을 다른 장비로 옮길 때 단순 경로 치환은 fingerprint를 깨뜨리므로 [이번 이전 기록](output/runs/migration/native-dataset-migration.yaml)을 참고한다.
 
 ## 처음 사용하는 순서
 
@@ -37,7 +118,7 @@ git status --short
 git ls-files -ci --exclude-standard
 ```
 
-이미 추적된 데이터셋은 `.gitignore`를 추가하는 것만으로 이전 commit에서 빠지지 않는다. 사용자 최신 결정은 데이터셋을 GitHub에 올리지 않는 것이다. 기존 가중치·bag·이미지 자료의 LFS 설정은 유지하며, 이를 받은 사람은 `git lfs pull`로 해당 원본을 받는다. 데이터셋은 별도 전송 후 기존 prepare 절차로 현재 장비의 절대 경로를 갱신한다.
+이미 추적된 데이터셋은 `.gitignore`를 추가하는 것만으로 이전 commit에서 빠지지 않는다. 사용자 최신 결정은 데이터셋을 GitHub에 올리지 않는 것이다. 기존 가중치·bag·이미지 자료의 LFS 설정은 유지하며, 이를 받은 사람은 `git lfs pull`로 해당 원본을 받는다. 데이터셋은 별도 전송한다. 이전 장비의 immutable export를 함께 받았다면 기존 prepare가 절대경로 불일치로 거절할 수 있으므로, 아래 native 이전 기록처럼 원본을 보존한 새 snapshot과 registry를 준비한다.
 
 ### 데이터셋 제외와 현재 Git 상태
 
@@ -51,7 +132,7 @@ HEAD기준dataset제외대상은61,200경로다. 남는일반Git약12.9MiB와고
 
 ### GitHub 업데이트 방식
 
-로컬파일저장과commit은로컬작업이며 **push가성공한뒤GitHub main에반영**된다. 처음조회에서는첫commit에머물렀지만이번확인도중기존push가완료되어최신commit반영을확인했다. 별도자동push프로그램이나저장시자동업로드hook은추가하지않았다. 이후업데이트는프로젝트루트에서 `git add -A` → `git commit -m "변경 설명"` → `git push` 순서로한다. datasets는ignore로제외되며source/config/model변경중원하는내용을staged목록에서확인한다.
+로컬파일저장과commit은로컬작업이며 **push가성공한뒤GitHub main에반영**된다. 처음조회에서는첫commit에머물렀지만이번확인도중기존push가완료되어최신commit반영을확인했다. 별도자동push프로그램이나저장시자동업로드hook은추가하지않았다. 이후업데이트는프로젝트루트에서 `git add -A` → `git commit -m "변경 설명"` → `git push` 순서로한다. datasets는 추적 해제가 완료된 뒤에만 ignore로 제외된다. 현재 clone은 61,200개 데이터셋 경로를 추적 중이므로 `git add -A` 전에 staged 목록과 데이터셋 포함 여부를 확인한다.
 
 [구현·설정·실행 안내서 PDF](output/docs/robot1-implementation-guide.pdf) · [편집 가능한 Markdown](output/docs/robot1-implementation-guide.md)
 
@@ -68,31 +149,23 @@ HEAD기준dataset제외대상은61,200경로다. 남는일반Git약12.9MiB와고
 
 ## 프로젝트 Codex 설정과 후속 작업
 
-지속 규칙을 `agents.md`에 병합하고 `AGENTS.md → agents.md` 링크를 유지했다. 설정 작업에서는 **프로젝트 Codex 설정과 지정 Astra 1M 프로필 적용**을 다뤘다. 첫 문구·10개 원칙·설정/구현 분리 규칙을 보존했다. 2026-12-04 사용자가 WORK를 별도 전달하여 ROS 로컬 통합 작업을 시작했다. 설정 미적용 상태와 ROS 구현 상태는 아래에서 구분한다.
+현재 지침은 `agents.md` 한 벌이며 `AGENTS.md → agents.md` 링크를 유지한다. 2026-12-05 native clone의 Git 배포본에서 아래 프로젝트 설정 3개를 실제 `.codex` 경로에 적용했다. 최신 지침에는 배포 이후의 학습·데이터·ROS 규칙이 있으므로 과거 `project/AGENTS.md`로 덮어쓰지 않는다.
 
-현재 프로젝트 `.codex`와 `CODEX_HOME`은 읽기 전용이며 아래 TOML 4파일은 없다. 이전 쓰기 시도의 `Read-only file system (Errno 30)`은 [시행착오](시행착오.md)에 남아 있고, 이번에는 경로·권한을 확인한 뒤 재시도하거나 우회하지 않았다. 준비본의 문법 검사와 실제 설정 로딩을 구분한다.
-
-| 적용 대상 | 준비된 설정 | 상태 |
+| 적용 대상 | 내용 | 현재 상태 |
 |---|---|---|
-| `agents.md` (`AGENTS.md` 링크) | 기존 원문·추가 규칙 보존, 별도 요청된 Astra 프로필만 예외 허용 | 본문 반영, 새 세션 로딩 미확인 |
-| `.codex/config.toml` | `project_doc_fallback_filenames = ["agents.md"]`, `[agents] enabled = true` | 쓰기 차단 |
-| `.codex/agents/cooperative_manager.toml` | 1차 협조적 검토, `gpt-6.1-sol/xhigh` | 쓰기 차단 |
-| `.codex/agents/critical_manager.toml` | 2차 비판적 검토, `gpt-6.1-sol/xhigh` | 쓰기 차단 |
-| `$CODEX_HOME/astra-1m.config.toml` | 정수 `model_context_window = 1000000` 하나, 모델 고정 없음 | 쓰기 차단 |
+| `agents.md` (`AGENTS.md` 링크) | 기존 원문과 최신 프로젝트 규칙 | 유지, 링크 정상 |
+| [`.codex/config.toml`](.codex/config.toml) | `project_doc_fallback_filenames = ["agents.md"]`, `[agents] enabled = true` | 배치 완료, Git 원본과 바이트 일치 |
+| [`.codex/agents/cooperative_manager.toml`](.codex/agents/cooperative_manager.toml) | 1차 협조적 검토, `gpt-6.1-sol/xhigh` | 배치 완료, Git 원본과 바이트 일치 |
+| [`.codex/agents/critical_manager.toml`](.codex/agents/critical_manager.toml) | 2차 비판적 검토, `gpt-6.1-sol/xhigh` | 배치 완료, Git 원본과 바이트 일치 |
+| `$CODEX_HOME/astra-1m.config.toml` | 별도 요청 시 선택하는 1M 프로필 | 현재 기본 경로 `/home/polar/.codex`에 없음; 이번 프로젝트 적용에서 제외 |
 
-기존 준비본은 이번 배포본과 바이트가 같다: [프로젝트 config](output/restructure/robot1_codex_setup_20261203/robot1_codex_setup/project/.codex/config.toml) · [협조적 역할](output/restructure/robot1_codex_setup_20261203/robot1_codex_setup/project/.codex/agents/cooperative_manager.toml) · [비판적 역할](output/restructure/robot1_codex_setup_20261203/robot1_codex_setup/project/.codex/agents/critical_manager.toml) · [Astra 프로필](output/restructure/robot1_codex_setup_20261203/robot1_codex_setup/profiles/astra-1m.config.toml). 네 파일의 TOML 문법·필수 필드를 확인했다. 설치된 CLI는 0.173.0이며 `--help`에서 별도 `<name>.config.toml` 프로필 형식을 확인했다. 실제 역할 발견·프로필 로딩은 미확인이다.
+Git 원본은 [프로젝트 config](output/restructure/robot1_codex_setup_20261203/robot1_codex_setup/project/.codex/config.toml) · [협조적 역할](output/restructure/robot1_codex_setup_20261203/robot1_codex_setup/project/.codex/agents/cooperative_manager.toml) · [비판적 역할](output/restructure/robot1_codex_setup_20261203/robot1_codex_setup/project/.codex/agents/critical_manager.toml)이다. 세 파일의 TOML 문법과 역할 필수 필드를 확인했다. 설치된 CLI **0.174.0**에서 배치 후 프로젝트 루트의 `codex --strict-config app-server --print-startup-config`가 별도 설정 override 없이 exit 0으로 끝났다. 이 검사는 설정 형식 확인이며 새 세션의 역할 자동 발견 확인과 구분한다. [원본 대조·검사 로그](output/runs/migration/native-codex-settings.log)
 
-남은 네 파일은 해당 경로에 쓰기가 허용된 환경에서 기존 내용을 다시 확인하고 관련 키만 병합한다. 전역 기본 `config.toml`과 권한·신뢰 설정은 바꾸지 않는다. **프로젝트 루트에서 새 Codex 세션 시작 → 지침·설정 발견 상태 확인 → 구현할 때 별도로 WORK 프롬프트 전달** 순서로 사용한다. 별도 협업 도구를 통한 관리자 검토는 프로젝트 역할 파일 로딩 증거가 아니다.
+루트의 `config.toml`은 이전 장비의 모델·1M 컨텍스트·TUI·신뢰 경로가 섞인 Git 보관본이다. 프로젝트 설정 경로는 `.codex/config.toml`이며 루트 보관본을 그곳이나 전역 기본 파일로 복사하지 않는다. 이번 적용은 주 모델·추론·컨텍스트·동시 실행 수·권한·신뢰·MCP 값을 설정하지 않는다. 기존 프로젝트 trust는 이미 `trusted`인 것을 읽기로 확인했다. [공식 설정 경로와 우선순위](https://learn.chatgpt.com/docs/config-file/config-basic)
 
-Astra 프로필 적용 후 프로젝트 루트에서 사용할 명령 예시다. 아래 명령은 이번에 실행하지 않았다.
+`.codex`는 현재 샌드박스의 보호 경로이므로 검토한 3파일만 승인된 쓰기로 배치했다. 이전 장비의 EROFS 실패는 [시행착오](시행착오.md)에 보존한다. **현재 루트에서 새 Codex 세션 시작 → 지침과 두 역할 발견 확인** 순서로 사용한다. 별도 협업 도구로 수행한 두 관리자 검토를 프로젝트 역할 파일의 자동 로딩 증거로 사용하지 않는다. 설정 적용만으로 WORK·학습·ROS 노드를 실행하지 않는다.
 
-```bash
-codex --profile astra-1m --model gpt-6.2-astra
-# 또는 현재 계정에서 제공되는 모델 선택
-codex --profile astra-1m --model gpt-6-astra
-```
-
-두 Astra ID와 `gpt-6.1-sol/xhigh`는 현재 협업 도구에 노출되어 있다. CLI 계정의 가용성과 세션 실효값은 별도로 확인한다. 이 프로필은 선택한 세션에 적용되며 `*-astra` 자동 매칭 정책이 아니다. 1M은 1,000,000 토큰 설정값이며 모델·계정 한도를 늘리지 않는다. 프로젝트·CLI 설정이 우선하므로 충돌 시 해당 실행에만 `-c model_context_window=1000000`을 덧붙일 수 있다. 현재 프로젝트 config는 없어 그 파일의 충돌은 없지만 상위 계층·CLI override와 실효 컨텍스트는 미확인이다. 자동 압축 임계치는 추가하거나 바꾸지 않았으며, 다른 계층의 기존 값이 있으면 실제 압축 시점에 영향을 준다. 두 Sol 검토자의 컨텍스트 상속도 미확인이다.
+Astra 1M [준비본](output/restructure/robot1_codex_setup_20261203/robot1_codex_setup/profiles/astra-1m.config.toml)은 보존한다. 이 별도 프로필을 설치한 경우에만 `codex --profile astra-1m --model <사용 가능한 Astra 모델 ID>`로 선택한다. 현재 프로필은 설치하지 않았으며 이 프로젝트 설정에 `model_context_window`를 추가하지 않는다. 프로필의 1,000,000은 설정값으로 모델·계정 한도를 늘리지 않으며, 모델명 자동 매칭도 아니다. 현재 세션과 두 검토자의 실효 컨텍스트는 별도 확인 대상이다.
 
 ### 나중에 원하는 작업을 시작할 프롬프트
 
@@ -129,13 +202,13 @@ codex --profile astra-1m --model gpt-6-astra
 
 ROS는 가상환경 없이 **전역 `/usr/bin/python3` 3.10.12 + Ubuntu 22.04/Humble**로 실행한다. 학습은 기본 `/usr/bin/python3`에서 사용자 site의 학습 라이브러리를 사용하고, ROS는 `PYTHONNOUSERSITE=1`로 시스템 라이브러리를 사용한다. MuJoCo `.venv-mujoco`는 별도3.12 환경이다. venv/conda가 활성화돼 있다면 먼저 `deactivate`/`conda deactivate`로 종료한다.
 
-프로젝트 루트의 ROS 전용 터미널에서 아래 명령을 직접 실행한다. 두 번째 source는 기본적으로 이웃 `avsim-assignment`의 공유 YOLO/ORT 설치본이다. 새 PC에서 위 설치 안내의 `robot1-deps`를 사용했다면 먼저 `export ROBOT1_YOLO_SETUP="$(dirname "$PWD")/robot1-deps/install/setup.bash"`로 지정한다. 기존 설치본을 재사용하며 ROS용 venv를 만들지 않는다.
+프로젝트 루트의 ROS 전용 터미널에서 아래 명령을 직접 실행한다. 두 번째 source는 현재 native 장비의 이웃 `realsense_ws`에 있는 공유 YOLO/ORT 설치본이다. 새 PC에서 위 설치 안내의 `robot1-deps`를 사용했다면 먼저 `export ROBOT1_YOLO_SETUP="$(dirname "$PWD")/robot1-deps/install/setup.bash"`로 지정한다. 기존 설치본을 재사용하며 ROS용 venv를 만들지 않는다.
 
 ```bash
 unset PYTHONHOME PYTHONPATH
 export PYTHONNOUSERSITE=1
 source /opt/ros/humble/setup.bash
-source "${ROBOT1_YOLO_SETUP:-../avsim-assignment/ros2_ws/install/setup.bash}"
+source "${ROBOT1_YOLO_SETUP:-../realsense_ws/install/local_setup.bash}"
 /usr/bin/colcon list
 PYTHONPATH="/usr/lib/python3/dist-packages:$PYTHONPATH" /usr/bin/colcon build
 source output/colcon/install/setup.bash
@@ -145,7 +218,7 @@ ros2 launch pbl_handoff handoff.launch.py \
   state_path:="$PWD/output/runs/handoff/nero_state.yaml"
 ```
 
-현재 전역 pip의 setuptools80.9.0과 Ubuntu packaging21.3 조합은 colcon에서 충돌했다. 위 빌드 명령의 PYTHONPATH는 해당 프로세스에서만 Ubuntu setuptools59.6.0/packaging21.3을 우선하며 전역 설치나 학습 Python은 바꾸지 않는다.
+이전 WSL의 전역 pip setuptools80.9.0과 Ubuntu packaging21.3 조합은 colcon에서 충돌했다. 위 빌드 명령의 PYTHONPATH는 해당 프로세스에서만 Ubuntu setuptools59.6.0/packaging21.3을 우선하며 전역 설치나 학습 Python은 바꾸지 않는다.
 
 `config/colcon_defaults.yaml`이 신규/기존 CMake의 Python 변수 둘 다 `/usr/bin/python3`로 지정하고 산출물을 `output/colcon`에 유지한다. `PYTHONNOUSERSITE=1`은 사용자 pip 패키지가 시스템 NumPy/OpenCV를 가리는 것을 막는다. 명령은 현재 터미널에만 적용하며 전역 셸 설정을 변경하지 않는다.
 
@@ -183,7 +256,7 @@ bash src/robot1/scripts/prepare_mujoco.sh live \
 
 새 PC의 다운로드·설치는 [다운로드·설치 안내](output/docs/dependencies.md#clone-후-다운로드와-설치)를 따른다. [learning.txt](config/requirements/learning.txt)의 wheel을 먼저 받고 `/usr/bin/python3 -m pip install --user`로 사용자 경로에 설치한다. ROS는 `PYTHONNOUSERSITE=1`로 학습 패키지와 분리한다. MuJoCo만 별도 Python 3.12 환경을 사용한다.
 
-현재 개발 환경은 WSL이며 native Ubuntu에서의 신규 설치·빌드는 별도로 확인해야 한다. `robot`을 clone해도 OS·ROS·공유 YOLO/AVSim 환경은 자동 설치되지 않는다. 기존 PC에서 관측한 라이브러리 버전과 실패·해결 기록은 [시행착오](시행착오.md)에 보존한다. 다운로드 캐시를 Git에 포함하거나 기존 venv를 복사하지 않는다.
+이전 개발 환경은 WSL이며 현재는 native Ubuntu로 이전해 문서 첫 절의 설치·빌드를 확인했다. `robot`을 clone해도 OS·ROS·공유 YOLO/AVSim 환경은 자동 설치되지 않는다. 기존 PC에서 관측한 라이브러리 버전과 실패·해결 기록은 [시행착오](시행착오.md)에 보존한다. 다운로드 캐시를 Git에 포함하거나 기존 venv를 복사하지 않는다.
 
 `train.sh`의 기본 Python은 `/usr/bin/python3`이며 `LEARN_PY`는 다른 interpreter를 명시할 때만 사용한다. 실제 데이터·초기 가중치가 준비됐는지 먼저 `--dry-run`으로 확인하고 학습은 사용자가 시작한다.
 
@@ -191,7 +264,7 @@ bash src/robot1/scripts/prepare_mujoco.sh live \
 
 **[src/robot1/robot1/learning.py](src/robot1/robot1/learning.py) 파일 최상단의 `TRAIN_PARAMS`**가 학습 설정 원본이다. `train.sh`는 이 소스를 직접 실행하므로 값을 고친 뒤 같은 명령을 실행하면 된다. 설치된 `ros2 run robot1 ...` 명령을 사용할 때는 소스 수정 후 직접 `colcon build --packages-select robot1`과 overlay source가 필요하다. 중복 설정이던 `config/train.yaml`은 제거했다.
 
-현재 기본 학습 Python의 Ultralytics는 **8.4.226**이다. 설치 버전의 segmentation 학습·검증 옵션과 초기화 경로를 상단에 모았다. `epochs`, `batch`, `imgsz`, `optimizer`, `lr0`, `lrf`, `momentum`, `weight_decay`, warmup, loss, 증강, mask, 장치와 검증 설정을 설명 주석과 함께 수정할 수 있다. `optimizer="auto"`이면 상류가 학습률을 다시 선택하므로 직접 조절할 때는 `AdamW`나 `SGD` 등 optimizer를 명시한다.
+현재 native 기본 학습 Python의 Ultralytics는 **8.4.216**이며 이전 WSL은 8.4.226이었다. 설치 버전의 segmentation 학습·검증 옵션과 초기화 경로를 상단에 모았다. `epochs`, `batch`, `imgsz`, `optimizer`, `lr0`, `lrf`, `momentum`, `weight_decay`, warmup, loss, 증강, mask, 장치와 검증 설정을 설명 주석과 함께 수정할 수 있다. `optimizer="auto"`이면 상류가 학습률을 다시 선택하므로 직접 조절할 때는 `AdamW`나 `SGD` 등 optimizer를 명시한다.
 
 ```python
 # learning.py 최상단 TRAIN_PARAMS 안의 해당 항목을 수정하는 예
@@ -204,7 +277,7 @@ bash src/robot1/scripts/prepare_mujoco.sh live \
 
 3클래스·독립 test 분할·완료 best 보존·JSON 금지에 필요한 계약값은 같은 블록에 고정 이유를 적었다. pose/classify/export 전용 옵션은 segmentation 학습 옵션에 섞지 않는다. 추가 증강·QAT는 해당 패키지가 설치되어 있어야 하며 자동 설치하지 않는다. 현재 학습 진입점은 단일 장치를 지원한다.
 
-현재 실제 학습 데이터는 **[output/datasets/current/segment/data.yaml](output/datasets/current/segment/data.yaml)**이며 아래 3개 클래스만 사용한다. 예전 13클래스 export는 과거 자산으로 보존되며 현재 학습에서는 거절된다.
+아래 명시 shape 예시의 데이터는 **[output/datasets/current/segment/data.yaml](output/datasets/current/segment/data.yaml)**이며 아래 3개 클래스만 사용한다. 현재 기본 TRAIN_TARGET은 handling이며 label은 handling_current/data.yaml의 N/H/F를 사용한다. 예전 13클래스 export는 과거 자산으로 보존되며 현재 학습에서는 거절된다.
 
 ```yaml
 train: images/train
@@ -216,20 +289,20 @@ names: [B, C, H]
 **ROS source·colcon build 없이 기본 Python으로 파일을 직접 실행할 수 있다.** VS Code에서 `/usr/bin/python3`을 선택하고 `learning.py`를 열어 F5/파일 실행하면 코드 상단 설정으로 학습이 시작된다. 별도 launch.json은 필요 없다. 실제 학습 시작은 사용자가 실행할 때만 이루어진다.
 
 ```bash
-cd ~/workspace/robot
+cd /home/polar/nero_system/nero_detect_robot
 # 먼저 설정·데이터·가중치 확인만
-/usr/bin/python3 src/robot1/robot1/learning.py --dry-run
+/usr/bin/python3 src/robot1/robot1/learning.py --target shape --dry-run
 # 학습 시작
-/usr/bin/python3 src/robot1/robot1/learning.py
+/usr/bin/python3 src/robot1/robot1/learning.py --target shape
 ```
 
 ROS 터미널의 `PYTHONNOUSERSITE=1`을 물려받으면 사용자 설치 Ultralytics가 보이지 않는다. F5는 해당 환경변수를 상속하지 않은 일반 터미널에서 시작한 VS Code를 사용한다. 같은 ROS 터미널에서 확인하려면 새 학습 프로세스에만 해제한다.
 
 ```bash
-env -u PYTHONNOUSERSITE /usr/bin/python3 src/robot1/robot1/learning.py --dry-run
+env -u PYTHONNOUSERSITE /usr/bin/python3 src/robot1/robot1/learning.py --target shape --dry-run
 # 기존 명령도 지원. 부모 ROS 환경을 건드리지 않고 자식의 Python 환경만 정리한다.
-bash src/robot1/scripts/train.sh --dry-run
-bash src/robot1/scripts/train.sh
+bash src/robot1/scripts/train.sh --target shape --dry-run
+bash src/robot1/scripts/train.sh --target shape
 ```
 
 파일 실행은 소스 위치로 프로젝트 루트를 찾고 같은 패키지의 상대 import를 연결한다. 임의 sys.path 삽입이나 ROS 설정에 의존하지 않는다. `python -m robot1.learning configured-train ...`과 설치 console 명령도 유지하며, 설치본은 명시 `--project-root`를 받는다. 새 VS Code JSON 설정 파일은 만들지 않았다.
@@ -242,7 +315,7 @@ bash src/robot1/scripts/train.sh
 
 ```bash
 bash src/robot1/scripts/prepare_mujoco.sh live --trials 50
-bash src/robot1/scripts/train.sh
+bash src/robot1/scripts/train.sh --target shape
 ```
 
 | 용도 | 고정 경로와 동작 |
@@ -252,37 +325,37 @@ bash src/robot1/scripts/train.sh
 | 현재 물체 학습 데이터 | `output/datasets/current/segment/data.yaml` — 등록된 수집본을 모두 합친 불변 snapshot |
 | 현재 라벨 학습 데이터 | `output/datasets/handling_current/data.yaml` — 확인된 N/H/F crop 정답의 누적 snapshot |
 | 수집본 등록 기록 | `output/datasets/collections.yaml` — 수집 root별 task와 최신 export. 수집 종료/prepare가 자동 갱신 |
-| 현재 가중치 | `output/runs/mujoco/best.pt` — B/C/H 학습이 정상 완료된 뒤 생성·갱신. 첫 학습 전에는 없음 |
-| 라벨 가중치 | `output/runs/handling/best.pt` — N/H/F detect 학습이 정상 완료된 뒤 갱신 |
+| 배포 형상 가중치 | `output/runs/mujoco/best.pt` — 정상 완료한 최신 shape run으로 자동 갱신. 이전 run 보존, 실물 평가 상태 별도 |
+| 배포 라벨 가중치 | `output/runs/handling/best.pt` — 정상 완료한 최신 handling run으로 자동 갱신. 실물 평가 상태 별도 |
 | 학습 결과 | 물체 `output/runs/mujoco/train*`, 라벨 `output/runs/handling/train*` — 이전 결과를 덮어쓰지 않음 |
 
-**current는 누적 3,829장(train 3,031 / val 380 / test 418)**이다. 기존 3,731장과 신규 100장을 합치고 같은 RGB·정답 2장을 제거했다. 같은 수집 root의 작은 옛 snapshot으로 후퇴하지 않으며, 새 수집 root가 추가되면 누적한다. 같은 배치의 변형은 기존 split을 유지하고 독립 eval/QA 자료는 자동 편입하지 않는다. train/val이 부족한 새 배치도 기존 누적분에 기여할 수 있으며, 충분성은 합친 결과에서 판단한다. 누적 장수에는 val/test도 포함하며 이들을 train으로 옮기지 않는다.
+**12/09 current는 누적 10,629장(train 8,625 / val 976 / test 1,028)**이다. 기존 10,429장에 빈 보드 200장을 추가했고 중복 제외 2장은 유지했다. 같은 수집 root의 작은 옛 snapshot으로 후퇴하지 않으며, 새 수집 root가 추가되면 누적한다. 같은 배치의 변형은 기존 split을 유지하고 독립 eval/QA 자료는 자동 편입하지 않는다. train/val이 부족한 새 배치도 기존 누적분에 기여할 수 있으며, 충분성은 합친 결과에서 판단한다. 누적 장수에는 val/test도 포함하며 이들을 train으로 옮기지 않는다.
 
-완료된 3클래스 모델이 없으면 `initial_model`로 출력층을 재구성한다. 정상 학습 완료 후 각 task의 `best.pt`가 자동 갱신된다. 현재 물체 학습 시도는 있지만 완료 승격은 없고, N/H/F 학습은 아직 시작하지 않았다. 라벨용 464개 crop(train 374 / val 42 / test 48)은 현행 renderer를 확인한 100장에서 추출했다. 잘림 20개와 다른 물체의 스티커가 포함된 22개는 제외했다. 이전 3,731장의 라벨 GT는 당시 투영 규칙을 검증하기 전까지 NOT_READY이며, 물체 학습에서는 전부 재사용한다.
+완료된 3클래스 모델이 없으면 `initial_model`로 출력층을 재구성한다. 정상 학습 완료 후 AUTO_UPDATE_BEST=True이면 해당 task의 best.pt 링크를 새 run의 weights/best.pt로 자동 갱신한다. 최신 완료 선택은 실물 성능 최고 판정을 뜻하지 않는다. 기존 형상 train-8은 완료됐고 N/H/F 완료 모델은 아직 없다. 초기 라벨용 464개 crop(train 374 / val 42 / test 48)은 당시 100장에서 추출한 기록이며, 새 workshop v2 export에는 14,894개 crop(양성 4,217 / 음성 10,677)이 있다. 현재 합친 수량은 handling_current/export.yaml을 확인한다. 이전 3,731장의 라벨 GT는 당시 투영 규칙을 검증하기 전까지 NOT_READY이며, 물체 학습에서는 전부 재사용한다.
 
 학습 시작 시 데이터·가중치의 실제 경로를 확정해 이후 수집의 링크 갱신이 진행 중 학습에 영향을 주지 않는다. 중복 학습은 잠금으로 거절하고 실패·중단된 학습은 `best.pt`를 교체하지 않는다. 수동으로 수정한 설정·override도 검사한다.
 
 ```bash
 # 학습 없이 실제 선택 경로·라벨 수·설정 확인
-bash src/robot1/scripts/train.sh --dry-run
+bash src/robot1/scripts/train.sh --target shape --dry-run
 # 이미 수집한 경로를 다시 준비만 하기
-bash src/robot1/scripts/train.sh --prepare output/datasets/mujoco/collection --prepare-only
+bash src/robot1/scripts/train.sh --target shape --prepare output/datasets/mujoco/collection --prepare-only
 # 사용자가 100 epoch 이내 학습 시작: 시간 모드를 명시적으로 해제
-bash src/robot1/scripts/train.sh epochs=100 time=null batch=8 device=0
+bash src/robot1/scripts/train.sh --target shape epochs=100 time=null batch=8 device=0
 ```
 
-학습 기본값은 **epochs=500, time=None, patience=30, seed=20261202**다. 500epoch 이내에서 검증 fitness가 30epoch 개선되지 않으면 종료한다. 이번 초기 개선값은 batch=-1(AutoBatch), device="cuda", workers=0, cache="ram", mask_ratio=1이다. AutoBatch의 실제 배치·GPU 메모리는 사용자가 학습을 시작할 때 결정된다. 시간 기준 학습은 `time=12`처럼 명시하면 epoch 상한을 대신하므로 시작 요약에서 확인한다. `--dry-run`은 target·누적 데이터 규모·초기화 방식·종료 기준을 출력한다. `LEARN_PY` 기본은 `/usr/bin/python3`이며 ROS source/build는 필요 없다. 실제 학습은 사용자가 시작한다.
+학습 기본값은 **epochs=500, time=None, patience=30, seed=20261205**다. 500epoch 이내에서 검증 fitness가 30epoch 개선되지 않으면 종료한다. 현재 batch=8, device="cuda", workers=0, cache="ram", mask_ratio=1이며 설정 원본은 `learning.py` 최상단이다. 시간 기준 학습은 `time=12`처럼 명시하면 epoch 상한을 대신하므로 시작 요약에서 확인한다. `--dry-run`은 target·누적 데이터 규모·초기화 방식·종료 기준을 출력한다. `LEARN_PY` 기본은 `/usr/bin/python3`이며 ROS source/build는 필요 없다. 실제 학습은 사용자가 시작한다.
 
 ```bash
 # 학습 없이 두 작업 설정 확인
-bash src/robot1/scripts/train.sh --dry-run
+bash src/robot1/scripts/train.sh --target shape --dry-run
 bash src/robot1/scripts/train.sh --target handling --dry-run
 # 사용자가 각 학습을 시작할 때 실행
-bash src/robot1/scripts/train.sh
+bash src/robot1/scripts/train.sh --target shape
 bash src/robot1/scripts/train.sh --target handling
 ```
 
-첫 라벨 학습은 설치된 YOLO11n detect 구조에 기존 로컬 checkpoint의 호환 가중치만 옮겨 시작한다. N/H/F 학습 완료 모델이 아니며, 실제 학습 중 N/H/F 출력층을 만든다. 라벨 detection에는 mask_ratio/overlap_mask를 전달하지 않는다. 현재 라벨 crop은 모두 스티커 양성이다. 미부착 사례는 새 수집 root에서 `--sticker-probability`를 낮춰 수집하고 실제 영상에서도 확인해야 한다. 아래 0.7은 수집 비율 예시이며 검증된 최적값이 아니다. 이 수집이나 학습은 자동 실행하지 않았다.
+첫 라벨 학습은 설치된 YOLO11n detect 구조에 기존 로컬 checkpoint의 호환 가중치만 옮겨 시작한다. N/H/F 학습 완료 모델이 아니며, 실제 학습 중 N/H/F 출력층을 만든다. 라벨 detection에는 mask_ratio/overlap_mask를 전달하지 않는다. 현재 라벨 누적본은 15,488개 crop 중 양성4,681개·무스티커 음성10,807개다. 미부착 사례를 추가하려면 새 수집 root에서 `--sticker-probability`를 낮춰 수집하고 실제 영상에서도 확인한다. 아래 0.7은 수집 비율 예시이며 검증된 최적값이 아니다. 아래 추가 수집이나 실제 학습은 이번에 실행하지 않았다.
 
 ```bash
 # 사용자가 미부착 사례를 함께 수집할 때: 기존 root의 정책은 바꾸지 않음
@@ -296,10 +369,10 @@ bash src/robot1/scripts/prepare_mujoco.sh live --trials 50 --sticker-probability
 
 ```bash
 # 학습 없는 선택 확인
-bash src/robot1/scripts/train.sh --dry-run
-bash src/robot1/scripts/train.sh --data output/datasets/prepared/live_bw-7f287adb009d587a9d0a/segment/data.yaml --dry-run
+bash src/robot1/scripts/train.sh --target shape --dry-run
+bash src/robot1/scripts/train.sh --target shape --data output/datasets/prepared/accumulated-shape-b204a58951b3f304eafe/segment/data.yaml --dry-run
 # 사용자가 위 baseline 학습을 시작할 때
-bash src/robot1/scripts/train.sh --data output/datasets/prepared/live_bw-7f287adb009d587a9d0a/segment/data.yaml
+bash src/robot1/scripts/train.sh --target shape --data output/datasets/prepared/accumulated-shape-b204a58951b3f304eafe/segment/data.yaml
 # 별도 라벨 학습: 실제 N/H/F 완료 모델은 아직 없음
 bash src/robot1/scripts/train.sh --target handling
 ```
@@ -325,9 +398,39 @@ mask_ratio=1/2/4는 같은 데이터·seed·입력640으로 비교하고, 입력
   --out output/runs/mujoco/my_prediction --device cpu
 ```
 
-라벨 모델을 생략하면 모든 물체의 취급 라벨은 UNKNOWN/model_not_ready다. 두 학습 완료 후에는 `--shape-model output/runs/mujoco/best.pt --label-model output/runs/handling/best.pt`로 판독한다. [실제 UNKNOWN 표시](output/runs/mujoco/recognition-3/annotated.png)는 물체 추론 6개·라벨 모델 부재 결과다. 양성 N/H/F 전체 추론은 학습 후 검증한다. ROS 실시간 상태 topic/ONNX 연결은 이번 파일 추론 구현에 포함하지 않았으며 기존 ROS 메시지의 B/C/H 필드는 유지했다.
+라벨 모델을 생략하면 모든 물체의 취급 라벨은 UNKNOWN/model_not_ready다. 두 학습 완료 후에는 각각 새 run의 `weights/best.pt`를 `--shape-model`, `--label-model`로 지정한다. task 루트의 `best.pt`는 정상 완료 시 자동 갱신하며, 실물 평가에 근거한 선택은 별도 `select-model`로 기록한다. [실제 UNKNOWN 표시](output/runs/mujoco/recognition-3/annotated.png)는 물체 추론 6개·라벨 모델 부재 결과다. 양성 N/H/F 전체 추론은 학습 후 검증한다. ROS 실시간 상태 topic/ONNX 연결은 이번 파일 추론 구현에 포함하지 않았으며 기존 ROS 메시지의 B/C/H 필드는 유지했다.
 
 YOLO26은 `-seg`, `-cls`, `-pose` 등 **작업별 모델**을 제공한다. 기본 segmentation 모델이 임의의 중심 keypoint와 별도 취급 속성을 동시에 출력하지는 않는다. 현 시뮬레이션의 RGB-D·instance mask·중심 GT는 계속 사용할 수 있고, 취급 판독 학습은 별도 목표로 구성한다. 현재 가중치를 자동으로 YOLO26으로 교체하지 않았다. [공식 지원 작업](https://docs.ultralytics.com/models/yolo26) · [segmentation 출력](https://docs.ultralytics.com/tasks/segment)
+
+## 기존 camera workspace와 실시간 인식 화면
+
+`/home/polar/nero_system/realsense_ws`의 카메라 드라이버가 발행하는 RGB를 구독한다. 현재 D435 토픽은 `/camera/camera/color/image_raw`다. 카메라 드라이버는 기존 워크스페이스에서 실행한 채 유지한다. 아래 명령은 고정된 배포 `best.pt`로 인식 창을 연다. 새 후보를 비교하려면 `--shape-model`로 해당 run의 완료 가중치를 지정한다. 실행 중에는 모델을 프레임마다 재로딩하지 않고 재사용한다.
+
+```bash
+cd /home/polar/nero_system/nero_detect_robot
+source /opt/ros/humble/setup.bash
+source /home/polar/nero_system/realsense_ws/install/local_setup.bash
+env -u PYTHONHOME -u PYTHONNOUSERSITE /usr/bin/python3 src/robot1/robot1/learning.py preview \
+  --topic /camera/camera/color/image_raw
+```
+
+같은 `ROS_DOMAIN_ID`를 사용한다(현재 0). camera workspace의 두 카메라 launch로 전환하면 실제 발행 토픽에 맞춰 `--topic /camera/d435/color/image_raw`를 지정한다. RGB 구독은 별도 시스템 Python 프로세스에서 사용자 site를 차단하고, 모델·화면 프로세스는 기존 학습 환경을 사용한다. 카메라 장치를 새로 열거나 기존 driver·viewer를 종료하지 않는다.
+
+현재 배포 링크는 `train-8/weights/best.pt`이며 실물 평가로 선택한 모델은 아니므로 `legacy_selection_unverified`로 기록한다. `train-7`은 GPU 메모리 부족으로 실패했으므로 완료 후보에서 제외한다. 완료된 N/H/F 모델이 없으면 취급 라벨을 `UNKNOWN/model_not_ready`로 표시한다. `--device cpu`로 CPU를 명시할 수 있고, 기본은 사용 가능한 CUDA를 선택한다. `--shape-model`과 `--label-model`은 완료된 모델을 직접 지정할 때 사용한다.
+
+`Q`·`Esc`·창 닫기는 이 인식 창만 종료하며 카메라는 계속 실행된다. `S`는 현재 표시한 프레임을 저장한다. `output/runs/perception/d435-<시각>/`에 첫 인식 화면 PNG와 모델 SHA·프레임 수·원본 RGB 픽셀 좌표·최근 판독을 담은 `session.yaml`이 남는다. 저장 PNG에는 상단 54픽셀 상태 영역이 추가된다. FPS는 화면 처리율, 지연은 ROS 수신부터 표시 직전까지의 시간이다. 2초 이상 새 영상이 없으면 `WAITING / STALE` 화면으로 바뀐다. 이 명령의 범위는 RGB 인식 화면이며 깊이·3D 중심·로봇 동작과 인식 결과 ROS 발행은 포함하지 않는다.
+
+실물 학습용 원본 수집은 아래처럼 켠다. `C`로 원본 PNG, `N`으로 재배치 후 새 scene을 기록한다. `S`의 주석 화면은 학습에 사용하지 않는다. 수집 session 전체의 예정 split을 하나로 고정하며 실제 정답은 이후 사람이 polygon으로 작성한다.
+
+```bash
+env -u PYTHONHOME -u PYTHONNOUSERSITE /usr/bin/python3 src/robot1/robot1/learning.py preview \
+  --topic /camera/camera/color/image_raw --device cpu \
+  --capture-dir output/datasets/real/d435 --capture-split train
+```
+
+현재 기본 모델은 실물 사진을 학습하지 않았다. [실물 수집 → polygon 정답 → 적응 학습 → 보류 평가 절차](output/docs/dataset.md#실물-미검출-이후의-수집적응-절차)를 따른다. 원본 수집 기능만 켠다고 가중치가 바뀌지 않으며 학습은 사용자가 시작한다. 기존 합성 current와 진행 중 학습은 유지한다.
+
+YOLO의 실물 검출이 부족하면 [CV·depth 후보 화면](output/docs/camera.md#yolo가-부족할-때-cvdepth-후보-확인)을 사용할 수 있다. 기존 canonical RGB-D와 고정 보드 ROI에서 B키로 빈 보드 깊이를 잡고, 물체를 놓아 UNKNOWN 후보와 관측 표면의 카메라 좌표를 확인한다. 학습 모델 없이 실행되며 로봇 제어는 연결하지 않는다. 두 경로 모두 실제 D435의 누락·빈 보드 오탐을 확인한 후 다음 단계를 정한다.
 
 ## 저장·패키지 규칙
 
@@ -337,7 +440,7 @@ YOLO26은 `-seg`, `-cls`, `-pose` 등 **작업별 모델**을 제공한다. 기�
 
 ## 시뮬레이션으로 추가 수집
 
-프로젝트 루트에서 환경을 준비한 뒤, **WSLg 3D 창을 보면서 한 프레임씩 PNG를 모으려면 `live`**를 실행한다.
+프로젝트 루트에서 환경을 준비한 뒤, **native Ubuntu 데스크톱 또는 WSLg의 3D 창을 보면서 한 프레임씩 PNG를 모으려면 `live`**를 실행한다.
 
 ```bash
 bash src/robot1/scripts/prepare_mujoco.sh all
@@ -346,7 +449,7 @@ bash src/robot1/scripts/prepare_mujoco.sh live --trials 20 --variants 1 --out ou
 
 위 예시는 새 경로에 누적 물리 배치 20개·RGB 20장을 `output/datasets/mujoco/live_bw_new/images/000000000.png`부터 저장한다. 현재는 새root에 수집한다. 기존 `live_bw` 재개는 현재환경에서 보존 샘플의 재현을 확인한 뒤에만 검토하며, 그때도 저장된 `variants=10`을 유지한다. `--trials`는 배치 수이며, 한 장의 물체 수는 4–6개다. 더 천천히 보려면 `--frame-seconds 1`을 붙인다. `O`/스페이스로 자유 시점 전환, 마우스 왼쪽 드래그로 회전, 오른쪽 드래그로 이동, 휠로 확대·축소하며 `C`/`R`로 저장 카메라 시점에 돌아온다. 창의 inset은 스티커까지 포함한 **실제 저장 RGB PNG**다. [실제로 저장한 새 흑백 프레임](output/datasets/mujoco/live_bw_demo/images/000000000.png)
 
-`live`는 worker 1개·프레임당 shard 1개로 RGB·미터 깊이·마스크·GT를 함께 보존하고, 완료된 shard의 RGB를 `images/`에 즉시 공개한다. 중단 후 같은 명령으로 재개하면 누락·손상된 PNG도 원본에서 복구한다. 목표가 이미 완료됐으면 PNG를 확인한 뒤 종료하므로 새로 보고 모으려면 같은 설정에서 누적 목표를 늘린다. GUI 없는 환경에서는 명시적으로 `--no-viewer`를 붙인다. 사용자의 실제 데스크톱 실행에서 처음 2,000장 저장·표시를 완료했고, 이후 추가 수집 중 창을 닫아 누적 **3,731장 저장·3,730회 화면 표시**가 확인됐다. 마지막 실행은 `viewer_closed`이며 누적 목표 20,000장에는 도달하지 않았다. [첫 데스크톱 완료](output/datasets/mujoco/live_bw/live-1796230958115737492.json) · [최근 창 종료 기록](output/datasets/mujoco/live_bw/live-1796301802002590345.json)
+`live`는 worker 1개·프레임당 shard 1개로 RGB·미터 깊이·마스크·GT를 함께 보존하고, 완료된 shard마다 외곽선·박스 TXT를 쓰고 RGB를 `images/`에 공개한다. 같은 명령으로 재개하면 누락·손상된 PNG와 정답을 샤드에서 복구한다. 목표가 이미 완료됐으면 이미지와 정답을 확인한 뒤 종료하므로 새로 보고 모으려면 같은 설정에서 누적 목표를 늘린다. GUI 없는 환경에서는 명시적으로 `--no-viewer`를 붙인다. 사용자의 실제 데스크톱 실행에서 처음 2,000장 저장·표시를 완료했고, 이후 추가 수집 중 창을 닫아 누적 **3,731장 저장·3,730회 화면 표시**가 확인됐다. 마지막 실행은 `viewer_closed`이며 누적 목표 20,000장에는 도달하지 않았다. [첫 데스크톱 완료](output/datasets/mujoco/live_bw/live-1796230958115737492.json) · [최근 창 종료 기록](output/datasets/mujoco/live_bw/live-1796301802002590345.json)
 
 MuJoCo 엔진 실행도 확인했다. 저장된 5개 장면에서 총 1,250회 `mj_step`을 실행해 각각 0.5초 진행했고, 고정 물체의 변위는 0 m, 깊이와 공개 PNG는 저장 원본과 일치했다. live 창은 이 엔진 시간을 진행하고 배치마다 초기화하며, 데이터셋 EGL 스냅샷은 `mj_forward`로 만든다. [엔진 실행 증거](output/runs/mujoco/black_white/simulation.json)
 
@@ -367,7 +470,7 @@ bash src/robot1/scripts/prepare_mujoco.sh live --trials 3 --variants 2 \
 bash src/robot1/scripts/prepare_mujoco.sh generate --trials 3 --variants 2
 ```
 
-`generate`의 기본 경로는 `output/datasets/mujoco/generated_bw`이며 `--out 경로`로 바꾼다. 횟수 옵션을 생략하면 [config/generation.yaml](config/generation.yaml)의 `trials: 50`, `variants: 2`로 100장을 생성한다. `--run-config PATH`로 다른 flat YAML을 선택할 수 있고 CLI의 `--trials`·`--variants`가 설정값보다 우선한다. `--count N`은 정확한 누적 영상 N장을 지정한다. 같은 경로·seed·설정으로 목표만 늘리면 이어 쓰고, `variants`를 바꾸면 새 경로를 쓴다.
+래퍼의 `generate` 기본 경로는 `output/datasets/mujoco/collection`이며 `--out 경로`로 바꾼다. 횟수 옵션을 생략하면 [config/generation.yaml](config/generation.yaml)의 `trials: 50`, `variants: 2`로 100장을 생성한다. `--run-config PATH`로 다른 flat YAML을 선택할 수 있고 CLI의 `--trials`·`--variants`가 설정값보다 우선한다. `--count N`은 정확한 누적 영상 N장을 지정한다. 같은 경로·seed·설정으로 목표만 늘리면 이어 쓰고, `variants`를 바꾸면 새 경로를 쓴다.
 
 `generate`는 소량 실행에 3가지 형태 전체 coverage QA를 강제하지 않는다. `bash src/robot1/scripts/prepare_mujoco.sh qa100`은 새 흑백 경로 `output/datasets/mujoco/qa100_shapes`에서 준비·고정 100장·전체 QA를 수행한다. 이전 다색 `output/datasets/mujoco/generated`의 500장·100개 물리 배치는 수정하지 않았다. [생성 설정과 재개 방법](output/docs/robot1-implementation-guide.md#5-생성-횟수100장-qa저장-구조)
 

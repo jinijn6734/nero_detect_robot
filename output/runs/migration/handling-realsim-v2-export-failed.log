@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/export.py", line 666, in <module>
+    main()
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/export.py", line 659, in main
+    report = export_handling(args.data, args.out, require_complete=args.require_complete)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/export.py", line 485, in export_handling
+    dimensions = _handling_source(manifest)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/export.py", line 299, in _handling_source
+    raise ValueError("handling export requires the recognized source renderer hashes and source_stl geometry")
+ValueError: handling export requires the recognized source renderer hashes and source_stl geometry

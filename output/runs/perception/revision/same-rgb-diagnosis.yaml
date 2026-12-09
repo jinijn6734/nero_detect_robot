@@ -1,0 +1,531 @@
+schema: robot1-same-rgb-diagnosis-v1
+created_at_utc: '2026-12-06T09:13:49.880173+00:00'
+sample: /home/polar/nero_detect_robot/output/datasets/real/d435/d435-20261205-221111-122391/images/d435-20261205-221111-122391-frame-000001.png
+sample_sha256: 586b9ebe49d5f73872e1e0723fcdb22a83457ca08a5441015ac409b42285a597
+image_width: 640
+image_height: 480
+source_pixels_unchanged: true
+source_annotation_status: unlabelled
+scope: one saved real camera RGB; detection counts only; no recall or independent
+  real validation
+device: cpu
+ultralytics: 8.4.216
+torch: 2.14.1+cu130
+onnxruntime: 1.23.2
+operating_preprocessing: infer_frame defaults; PT may use rectangular letterbox, static
+  ONNX uses square input
+square_replay_preprocessing:
+  imgsz: 640
+  rect: false
+  iou: 0.45
+models:
+- name: M0_train5_pt
+  path: /home/polar/nero_detect_robot/output/runs/mujoco/train-5/weights/best.pt
+  sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+  thresholds:
+  - confidence: 0.05
+    instances: 1
+    objects:
+    - detection_index: 0
+      shape_class_id: 0
+      shape_class: B
+      shape_confidence: 0.5241454243659973
+      bbox_source_xyxy:
+      - 0.0
+      - 291.0322265625
+      - 27.430391311645508
+      - 334.416259765625
+      crop_source_xyxy:
+      - 0
+      - 283
+      - 36
+      - 343
+      mask_pixel_count: 794
+      mask_grid: source_rgb
+      handling_schema: robot1-handling-v1
+      handling_label: UNKNOWN
+      label_status: model_not_ready
+      label_reason: label_model_not_configured
+      label_confidence: null
+      best_candidate_confidence: null
+      accepted_candidate_count: 0
+      label_candidates: []
+    timings:
+      unit: milliseconds
+      shape:
+        call_wall_ms: 948.7739129999682
+        preprocess_ms: 1.4972940000461676
+        inference_ms: 48.44712700003129
+        postprocess_ms: 1.9485760000179653
+      handling:
+      - detection_index: 0
+        crop_preparation_ms: 0.052756000059162034
+        model_status: model_not_ready
+      scope: one in-memory frame; cold first calls include predictor setup; excludes
+        acquisition, display and model loading
+      ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+        excluded Python crop/ownership/caption and model loading
+      shape_source_grid_postprocess_ms: 0.39572000002863206
+      frame_pipeline_wall_ms: 949.4103509999832
+  - confidence: 0.25
+    instances: 1
+    objects:
+    - detection_index: 0
+      shape_class_id: 0
+      shape_class: B
+      shape_confidence: 0.5241454243659973
+      bbox_source_xyxy:
+      - 0.0
+      - 291.0322265625
+      - 27.430391311645508
+      - 334.416259765625
+      crop_source_xyxy:
+      - 0
+      - 283
+      - 36
+      - 343
+      mask_pixel_count: 794
+      mask_grid: source_rgb
+      handling_schema: robot1-handling-v1
+      handling_label: UNKNOWN
+      label_status: model_not_ready
+      label_reason: label_model_not_configured
+      label_confidence: null
+      best_candidate_confidence: null
+      accepted_candidate_count: 0
+      label_candidates: []
+    timings:
+      unit: milliseconds
+      shape:
+        call_wall_ms: 26.99272900008509
+        preprocess_ms: 0.423551000039879
+        inference_ms: 25.15788000005159
+        postprocess_ms: 1.0561929999539643
+      handling:
+      - detection_index: 0
+        crop_preparation_ms: 0.03964300003644894
+        model_status: model_not_ready
+      scope: one in-memory frame; cold first calls include predictor setup; excludes
+        acquisition, display and model loading
+      ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+        excluded Python crop/ownership/caption and model loading
+      shape_source_grid_postprocess_ms: 0.31321999995270744
+      frame_pipeline_wall_ms: 27.516082000033748
+  - confidence: 0.5
+    instances: 1
+    objects:
+    - detection_index: 0
+      shape_class_id: 0
+      shape_class: B
+      shape_confidence: 0.5241454243659973
+      bbox_source_xyxy:
+      - 0.0
+      - 291.0322265625
+      - 27.430391311645508
+      - 334.416259765625
+      crop_source_xyxy:
+      - 0
+      - 283
+      - 36
+      - 343
+      mask_pixel_count: 794
+      mask_grid: source_rgb
+      handling_schema: robot1-handling-v1
+      handling_label: UNKNOWN
+      label_status: model_not_ready
+      label_reason: label_model_not_configured
+      label_confidence: null
+      best_candidate_confidence: null
+      accepted_candidate_count: 0
+      label_candidates: []
+    timings:
+      unit: milliseconds
+      shape:
+        call_wall_ms: 26.833067999973537
+        preprocess_ms: 0.4858250000552289
+        inference_ms: 25.02219200005129
+        postprocess_ms: 1.0143260000177179
+      handling:
+      - detection_index: 0
+        crop_preparation_ms: 0.037428999917210604
+        model_status: model_not_ready
+      scope: one in-memory frame; cold first calls include predictor setup; excludes
+        acquisition, display and model loading
+      ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+        excluded Python crop/ownership/caption and model loading
+      shape_source_grid_postprocess_ms: 0.33002000009219046
+      frame_pipeline_wall_ms: 27.350900999977057
+  square_replay_alignment:
+  - confidence: 0.05
+    instances: 1
+    detections:
+    - detection_index: 0
+      class_id: 0
+      class_name: B
+      confidence: 0.46539267897605896
+      bbox_xyxy:
+      - 0.0
+      - 290.8612060546875
+      - 27.529293060302734
+      - 335.0848388671875
+  - confidence: 0.25
+    instances: 1
+    detections:
+    - detection_index: 0
+      class_id: 0
+      class_name: B
+      confidence: 0.46539267897605896
+      bbox_xyxy:
+      - 0.0
+      - 290.8612060546875
+      - 27.529293060302734
+      - 335.0848388671875
+  - confidence: 0.5
+    instances: 0
+    detections: []
+- name: candidate_train8_pt
+  path: /home/polar/nero_detect_robot/output/runs/mujoco/train-8/weights/best.pt
+  sha256: 46c326d7577249650c4f4739212fec73e0ea2440f8f219fdc1ff2a44ed587b2d
+  thresholds:
+  - confidence: 0.05
+    instances: 1
+    objects:
+    - detection_index: 0
+      shape_class_id: 0
+      shape_class: B
+      shape_confidence: 0.5840981006622314
+      bbox_source_xyxy:
+      - 0.0
+      - 295.9251708984375
+      - 26.913110733032227
+      - 334.18505859375
+      crop_source_xyxy:
+      - 0
+      - 287
+      - 35
+      - 343
+      mask_pixel_count: 813
+      mask_grid: source_rgb
+      handling_schema: robot1-handling-v1
+      handling_label: UNKNOWN
+      label_status: model_not_ready
+      label_reason: label_model_not_configured
+      label_confidence: null
+      best_candidate_confidence: null
+      accepted_candidate_count: 0
+      label_candidates: []
+    timings:
+      unit: milliseconds
+      shape:
+        call_wall_ms: 71.80140399998436
+        preprocess_ms: 0.4932679999001266
+        inference_ms: 26.05152600006022
+        postprocess_ms: 1.133302999960506
+      handling:
+      - detection_index: 0
+        crop_preparation_ms: 0.03752799989342748
+        model_status: model_not_ready
+      scope: one in-memory frame; cold first calls include predictor setup; excludes
+        acquisition, display and model loading
+      ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+        excluded Python crop/ownership/caption and model loading
+      shape_source_grid_postprocess_ms: 0.31296899999233574
+      frame_pipeline_wall_ms: 72.29795700004615
+  - confidence: 0.25
+    instances: 1
+    objects:
+    - detection_index: 0
+      shape_class_id: 0
+      shape_class: B
+      shape_confidence: 0.5840981006622314
+      bbox_source_xyxy:
+      - 0.0
+      - 295.9251708984375
+      - 26.913110733032227
+      - 334.18505859375
+      crop_source_xyxy:
+      - 0
+      - 287
+      - 35
+      - 343
+      mask_pixel_count: 813
+      mask_grid: source_rgb
+      handling_schema: robot1-handling-v1
+      handling_label: UNKNOWN
+      label_status: model_not_ready
+      label_reason: label_model_not_configured
+      label_confidence: null
+      best_candidate_confidence: null
+      accepted_candidate_count: 0
+      label_candidates: []
+    timings:
+      unit: milliseconds
+      shape:
+        call_wall_ms: 26.823250000006738
+        preprocess_ms: 0.3928849999965678
+        inference_ms: 24.925486000029196
+        postprocess_ms: 1.1782850000372491
+      handling:
+      - detection_index: 0
+        crop_preparation_ms: 0.03725800002030155
+        model_status: model_not_ready
+      scope: one in-memory frame; cold first calls include predictor setup; excludes
+        acquisition, display and model loading
+      ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+        excluded Python crop/ownership/caption and model loading
+      shape_source_grid_postprocess_ms: 0.320944000009149
+      frame_pipeline_wall_ms: 27.344198000037068
+  - confidence: 0.5
+    instances: 1
+    objects:
+    - detection_index: 0
+      shape_class_id: 0
+      shape_class: B
+      shape_confidence: 0.5840981006622314
+      bbox_source_xyxy:
+      - 0.0
+      - 295.9251708984375
+      - 26.913110733032227
+      - 334.18505859375
+      crop_source_xyxy:
+      - 0
+      - 287
+      - 35
+      - 343
+      mask_pixel_count: 813
+      mask_grid: source_rgb
+      handling_schema: robot1-handling-v1
+      handling_label: UNKNOWN
+      label_status: model_not_ready
+      label_reason: label_model_not_configured
+      label_confidence: null
+      best_candidate_confidence: null
+      accepted_candidate_count: 0
+      label_candidates: []
+    timings:
+      unit: milliseconds
+      shape:
+        call_wall_ms: 26.114330000041264
+        preprocess_ms: 0.3982350000342194
+        inference_ms: 24.38527299989346
+        postprocess_ms: 1.026518000003307
+      handling:
+      - detection_index: 0
+        crop_preparation_ms: 0.03675699997529591
+        model_status: model_not_ready
+      scope: one in-memory frame; cold first calls include predictor setup; excludes
+        acquisition, display and model loading
+      ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+        excluded Python crop/ownership/caption and model loading
+      shape_source_grid_postprocess_ms: 0.3133799999659459
+      frame_pipeline_wall_ms: 26.626471999975365
+  square_replay_alignment:
+  - confidence: 0.05
+    instances: 1
+    detections:
+    - detection_index: 0
+      class_id: 0
+      class_name: B
+      confidence: 0.5422326922416687
+      bbox_xyxy:
+      - 0.0
+      - 295.5191650390625
+      - 26.92713737487793
+      - 334.29443359375
+  - confidence: 0.25
+    instances: 1
+    detections:
+    - detection_index: 0
+      class_id: 0
+      class_name: B
+      confidence: 0.5422326922416687
+      bbox_xyxy:
+      - 0.0
+      - 295.5191650390625
+      - 26.92713737487793
+      - 334.29443359375
+  - confidence: 0.5
+    instances: 1
+    detections:
+    - detection_index: 0
+      class_id: 0
+      class_name: B
+      confidence: 0.5422326922416687
+      bbox_xyxy:
+      - 0.0
+      - 295.5191650390625
+      - 26.92713737487793
+      - 334.29443359375
+- name: candidate_train8_onnx
+  path: /home/polar/nero_detect_robot/output/runs/perception/revision/train8/best.onnx
+  sha256: 10b3ca27302e9f63a24266addfa2a8e5b615515f4c7f46a362ef888cd31cbfbc
+  thresholds:
+  - confidence: 0.05
+    instances: 1
+    objects:
+    - detection_index: 0
+      shape_class_id: 0
+      shape_class: B
+      shape_confidence: 0.542233943939209
+      bbox_source_xyxy:
+      - 0.0
+      - 295.5191650390625
+      - 26.927135467529297
+      - 334.29443359375
+      crop_source_xyxy:
+      - 0
+      - 287
+      - 35
+      - 343
+      mask_pixel_count: 812
+      mask_grid: source_rgb
+      handling_schema: robot1-handling-v1
+      handling_label: UNKNOWN
+      label_status: model_not_ready
+      label_reason: label_model_not_configured
+      label_confidence: null
+      best_candidate_confidence: null
+      accepted_candidate_count: 0
+      label_candidates: []
+    timings:
+      unit: milliseconds
+      shape:
+        call_wall_ms: 113.0273069999248
+        preprocess_ms: 3.0712200000380108
+        inference_ms: 53.27740799998537
+        postprocess_ms: 2.2488130000510864
+      handling:
+      - detection_index: 0
+        crop_preparation_ms: 0.04021299992018612
+        model_status: model_not_ready
+      scope: one in-memory frame; cold first calls include predictor setup; excludes
+        acquisition, display and model loading
+      ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+        excluded Python crop/ownership/caption and model loading
+      shape_source_grid_postprocess_ms: 0.3220659999669806
+      frame_pipeline_wall_ms: 113.54561999996804
+  - confidence: 0.25
+    instances: 1
+    objects:
+    - detection_index: 0
+      shape_class_id: 0
+      shape_class: B
+      shape_confidence: 0.542233943939209
+      bbox_source_xyxy:
+      - 0.0
+      - 295.5191650390625
+      - 26.927135467529297
+      - 334.29443359375
+      crop_source_xyxy:
+      - 0
+      - 287
+      - 35
+      - 343
+      mask_pixel_count: 812
+      mask_grid: source_rgb
+      handling_schema: robot1-handling-v1
+      handling_label: UNKNOWN
+      label_status: model_not_ready
+      label_reason: label_model_not_configured
+      label_confidence: null
+      best_candidate_confidence: null
+      accepted_candidate_count: 0
+      label_candidates: []
+    timings:
+      unit: milliseconds
+      shape:
+        call_wall_ms: 54.72690600004171
+        preprocess_ms: 0.8106150000912749
+        inference_ms: 51.8266379999659
+        postprocess_ms: 1.762828000096306
+      handling:
+      - detection_index: 0
+        crop_preparation_ms: 0.04688499996063911
+        model_status: model_not_ready
+      scope: one in-memory frame; cold first calls include predictor setup; excludes
+        acquisition, display and model loading
+      ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+        excluded Python crop/ownership/caption and model loading
+      shape_source_grid_postprocess_ms: 0.3464799999619572
+      frame_pipeline_wall_ms: 55.28929900003732
+  - confidence: 0.5
+    instances: 1
+    objects:
+    - detection_index: 0
+      shape_class_id: 0
+      shape_class: B
+      shape_confidence: 0.542233943939209
+      bbox_source_xyxy:
+      - 0.0
+      - 295.5191650390625
+      - 26.927135467529297
+      - 334.29443359375
+      crop_source_xyxy:
+      - 0
+      - 287
+      - 35
+      - 343
+      mask_pixel_count: 812
+      mask_grid: source_rgb
+      handling_schema: robot1-handling-v1
+      handling_label: UNKNOWN
+      label_status: model_not_ready
+      label_reason: label_model_not_configured
+      label_confidence: null
+      best_candidate_confidence: null
+      accepted_candidate_count: 0
+      label_candidates: []
+    timings:
+      unit: milliseconds
+      shape:
+        call_wall_ms: 36.54247099996155
+        preprocess_ms: 0.8617990000630016
+        inference_ms: 34.07149300005585
+        postprocess_ms: 1.3272659999756797
+      handling:
+      - detection_index: 0
+        crop_preparation_ms: 0.03154700004870392
+        model_status: model_not_ready
+      scope: one in-memory frame; cold first calls include predictor setup; excludes
+        acquisition, display and model loading
+      ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+        excluded Python crop/ownership/caption and model loading
+      shape_source_grid_postprocess_ms: 0.282174000062696
+      frame_pipeline_wall_ms: 37.00897900000655
+  square_replay_alignment:
+  - confidence: 0.05
+    instances: 1
+    detections:
+    - detection_index: 0
+      class_id: 0
+      class_name: B
+      confidence: 0.542233943939209
+      bbox_xyxy:
+      - 0.0
+      - 295.5191650390625
+      - 26.927135467529297
+      - 334.29443359375
+  - confidence: 0.25
+    instances: 1
+    detections:
+    - detection_index: 0
+      class_id: 0
+      class_name: B
+      confidence: 0.542233943939209
+      bbox_xyxy:
+      - 0.0
+      - 295.5191650390625
+      - 26.927135467529297
+      - 334.29443359375
+  - confidence: 0.5
+    instances: 1
+    detections:
+    - detection_index: 0
+      class_id: 0
+      class_name: B
+      confidence: 0.542233943939209
+      bbox_xyxy:
+      - 0.0
+      - 295.5191650390625
+      - 26.927135467529297
+      - 334.29443359375

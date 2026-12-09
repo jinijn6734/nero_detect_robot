@@ -1,0 +1,25 @@
+usage: robot1-cv-depth [-h] --camera CAMERA --roi X0 Y0 X1 Y1
+                       [--input-prefix INPUT_PREFIX] [--slop-ms SLOP_MS]
+                       [--max-age-ms MAX_AGE_MS] [--min-delta-mm MIN_DELTA_MM]
+                       [--max-delta-mm MAX_DELTA_MM] [--min-pixels MIN_PIXELS]
+                       [--seconds SECONDS]
+
+Preview UNKNOWN depth candidates against an explicitly captured empty board.
+Input is camera_adapter's rectified RGB grid and RGB optical axial Z in
+metres. The camera and board must remain fixed after B captures the empty
+background. Depth differences are axial Z differences, not distances normal to
+the board.
+
+options:
+  -h, --help            show this help message and exit
+  --camera CAMERA       Same measured device YAML used by camera_adapter
+  --roi X0 Y0 X1 Y1     Board ROI on the original rectified RGB grid;
+                        exclusive right/bottom
+  --input-prefix INPUT_PREFIX
+                        Canonical camera_adapter output prefix
+  --slop-ms SLOP_MS
+  --max-age-ms MAX_AGE_MS
+  --min-delta-mm MIN_DELTA_MM
+  --max-delta-mm MAX_DELTA_MM
+  --min-pixels MIN_PIXELS
+  --seconds SECONDS     Stop after this duration; zero waits for Q/Escape

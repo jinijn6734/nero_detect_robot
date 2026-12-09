@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Start B/C/H training. Edit TRAIN_PARAMS at the top of robot1/learning.py.
+# Start TRAIN_TARGET from robot1/learning.py; --target explicitly overrides it.
+# Edit TRAIN_PARAMS for common values and HANDLING_TRAIN_PARAMS for label overrides.
 # --dry-run resolves the existing current without publishing a dataset/best link.
 # --data PATH explicitly selects an immutable baseline; current stays selected.
 set -euo pipefail

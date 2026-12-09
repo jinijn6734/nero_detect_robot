@@ -1,0 +1,196 @@
+[데이터 준비] 수집본 출처 읽기: handling-collection-relocated-9bf8be100d691f028af0
+[데이터 준비] handling-collection-relocated-9bf8be100d691f028af0 / train: 이미지·정답 검사 0/374
+[데이터 준비] handling-collection-relocated-9bf8be100d691f028af0 / train: 이미지·정답 검사 374/374
+[데이터 준비] handling-collection-relocated-9bf8be100d691f028af0 / val: 이미지·정답 검사 0/42
+[데이터 준비] handling-collection-relocated-9bf8be100d691f028af0 / val: 이미지·정답 검사 42/42
+[데이터 준비] handling-collection-relocated-9bf8be100d691f028af0 / test: 이미지·정답 검사 0/48
+[데이터 준비] handling-collection-relocated-9bf8be100d691f028af0 / test: 이미지·정답 검사 48/48
+[데이터 준비] 수집본 출처 읽기: handling-realsim_collection-relocated-bc1674891b5d4e41c59c
+[데이터 준비] handling-realsim_collection-relocated-bc1674891b5d4e41c59c / train: 이미지·정답 검사 0/107
+[데이터 준비] handling-realsim_collection-relocated-bc1674891b5d4e41c59c / train: 이미지·정답 검사 107/107
+[데이터 준비] handling-realsim_collection-relocated-bc1674891b5d4e41c59c / val: 이미지·정답 검사 0/4
+[데이터 준비] handling-realsim_collection-relocated-bc1674891b5d4e41c59c / val: 이미지·정답 검사 4/4
+[데이터 준비] handling-realsim_collection-relocated-bc1674891b5d4e41c59c / test: 이미지·정답 검사 0/19
+[데이터 준비] handling-realsim_collection-relocated-bc1674891b5d4e41c59c / test: 이미지·정답 검사 19/19
+[데이터 준비] 수집본 출처 읽기: handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 0/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 500/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 1000/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 1500/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 2000/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 2500/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 3000/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 3500/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 4000/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 4500/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 5000/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 5500/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / train: 이미지·정답 검사 5878/5878
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / val: 이미지·정답 검사 0/690
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / val: 이미지·정답 검사 500/690
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / val: 이미지·정답 검사 690/690
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / test: 이미지·정답 검사 0/701
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / test: 이미지·정답 검사 500/701
+[데이터 준비] handling-workshop_panel_collection-relocated-6a7c884eb9d24b9c46c7 / test: 이미지·정답 검사 701/701
+[데이터 준비] 수집본 출처 읽기: handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 0/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 1000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 1500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 2000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 2500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 3000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 3500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 4000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 4500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 5000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 5500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 6000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 6500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 7000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 7500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 8000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 8500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 9000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 9500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 10000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 10500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 11000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 11500/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 12000/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / train: 이미지·정답 검사 12170/12170
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / val: 이미지·정답 검사 0/1448
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / val: 이미지·정답 검사 500/1448
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / val: 이미지·정답 검사 1000/1448
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / val: 이미지·정답 검사 1448/1448
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / test: 이미지·정답 검사 0/1276
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / test: 이미지·정답 검사 500/1276
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / test: 이미지·정답 검사 1000/1276
+[데이터 준비] handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d / test: 이미지·정답 검사 1276/1276
+counts:
+  test:
+    images: 1343
+    instances: 344
+    instances_by_class:
+      F: 121
+      H: 102
+      N: 121
+  train:
+    images: 12651
+    instances: 3898
+    instances_by_class:
+      F: 1354
+      H: 1255
+      N: 1289
+  val:
+    images: 1494
+    instances: 439
+    instances_by_class:
+      F: 147
+      H: 138
+      N: 154
+data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-handling-5428dd7c4217eb802f25/data.yaml
+duplicates: 0
+included_sources:
+- captured_at_utc: '2026-12-05T10:15:41.479546+00:00'
+  counts:
+    test:
+      images: 48
+      instances: 48
+      instances_by_class:
+        F: 17
+        H: 14
+        N: 17
+    train:
+      images: 374
+      instances: 374
+      instances_by_class:
+        F: 134
+        H: 129
+        N: 111
+    val:
+      images: 42
+      instances: 42
+      instances_by_class:
+        F: 20
+        H: 11
+        N: 11
+  export: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/handling-collection-relocated-9bf8be100d691f028af0
+  fingerprint:
+    content_sha256: b5aa3dc4be6dfc92d895095f36a4959899a4872e70749b1d09d4c934dff38b4a
+    export_sha256: 972223f87476c0ba7add068eea6b621e5d25141b15f8f0e7d1efe77870342bcc
+    provenance_sha256: 7f844b83d970853effaaa9e4471b5fab4eacf34deca0bb5f53d79261333d4d35
+    source_snapshot_sha256: b76dbae63787553f65967f3408dffd6faaafe8020d2263a683840b9148618bd4
+  manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+  samples: 100
+  source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/collection
+  unique_scenes: 50
+- captured_at_utc: '2026-12-06T10:07:44.229064+00:00'
+  counts:
+    test:
+      images: 19
+      instances: 0
+      instances_by_class:
+        F: 0
+        H: 0
+        N: 0
+    train:
+      images: 107
+      instances: 0
+      instances_by_class:
+        F: 0
+        H: 0
+        N: 0
+    val:
+      images: 4
+      instances: 0
+      instances_by_class:
+        F: 0
+        H: 0
+        N: 0
+  export: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/handling-realsim_collection-relocated-bc1674891b5d4e41c59c
+  fingerprint:
+    content_sha256: 31258eabd1b838091c5d544149058bf242e32305b6fcb3f6ed41c159063aca6a
+    export_sha256: 3bc576c03d3d69bbf3060dc9cfa892fe4efeda180d614b5fd5547eefd5c4b7ba
+    provenance_sha256: 9ab09c42f881a21a26db5b64363dc6e9ca84e55e536e58575959464e01a414d9
+    source_snapshot_sha256: 590476daa26b63fb74da5d8eddcaaf425f0e9c069437f33a0cf435910b3d05df
+  manifest_sha256: 16be29352157b25ff7da3398c9cee2736641b7cb756918fe2d77428f6b9e21ce
+  samples: 100
+  source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/realsim_collection
+  unique_scenes: 46
+- captured_at_utc: '2026-12-09T14:17:32.678726+00:00'
+  counts:
+    test:
+      images: 1276
+      instances: 296
+      instances_by_class:
+        F: 104
+        H: 88
+        N: 104
+    train:
+      images: 12170
+      instances: 3524
+      instances_by_class:
+        F: 1220
+        H: 1126
+        N: 1178
+    val:
+      images: 1448
+      instances: 397
+      instances_by_class:
+        F: 127
+        H: 127
+        N: 143
+  export: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d
+  fingerprint:
+    content_sha256: b47912ab77ed68ec8d9dbf0de35d091e405035d74db1fba0e1876009d5a53e97
+    export_sha256: f990dd4393b16b243b5140c473e8044d7b708478ee589169fd006fff7f11b0f5
+    provenance_sha256: bd82498388b176e743f9626b0e440d964b09b182fb68b50a243d95d24a62432e
+    source_snapshot_sha256: fec6820e36352b45ebade982ccb3140efa571dd3bef111a6e3e1c3c69ba894b3
+  manifest_sha256: 7e9c135b5b775579c98a89e3ef4a848f0094ebc6fd8e9fac82664b596722b418
+  samples: 6500
+  source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/workshop_panel_collection
+  unique_scenes: 500
+prepared: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-handling-5428dd7c4217eb802f25
+promoted: true
+unique_scenes: 550

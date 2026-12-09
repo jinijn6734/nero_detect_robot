@@ -1,0 +1,42 @@
+schema: robot1-onnx-parity-v1
+passed: true
+model: /home/polar/nero_detect_robot/output/runs/perception/revision/train8/best.onnx
+weights: /home/polar/nero_detect_robot/output/runs/mujoco/train-8/weights/best.pt
+weights_sha256: 46c326d7577249650c4f4739212fec73e0ea2440f8f219fdc1ff2a44ed587b2d
+onnx_sha256: 10b3ca27302e9f63a24266addfa2a8e5b615515f4c7f46a362ef888cd31cbfbc
+training_completion_verified: true
+training_completed_at_utc: '2026-12-05T13:19:38.509775+00:00'
+sample: /home/polar/nero_detect_robot/output/datasets/real/d435/d435-20261205-221111-122391/images/d435-20261205-221111-122391-frame-000001.png
+sample_sha256: 586b9ebe49d5f73872e1e0723fcdb22a83457ca08a5441015ac409b42285a597
+sample_width: 640
+sample_height: 480
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+task: segment
+preprocessing: RGB uint8 -> centered LetterBox640 auto=False -> FP32 NCHW /255
+comparison_scope: same RGB tensor; raw pre-NMS detection head and mask prototypes
+input_shape:
+- 1
+- 3
+- 640
+- 640
+output_shapes:
+- - 1
+  - 39
+  - 8400
+- - 1
+  - 32
+  - 160
+  - 160
+opset: 12
+provider:
+- CPUExecutionProvider
+max_abs_error:
+- 0.00030517578125
+- 1.33514404296875e-05
+atol: 0.0005
+rtol: 0.0002
+onnxruntime: 1.23.2

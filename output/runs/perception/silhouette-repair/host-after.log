@@ -1,0 +1,9 @@
+{'sample_id': 0, 'geometry_passed': True, 'rgb_MSAA': 4, 'annotation_MSAA': 0, 'instances': [{'instance_id': 1, 'visible': 4660, 'isolated': 4660, 'outside': 0}, {'instance_id': 2, 'visible': 6608, 'isolated': 6608, 'outside': 0}]}
+{'sample_id': 1, 'geometry_passed': True, 'rgb_MSAA': 4, 'annotation_MSAA': 0, 'instances': [{'instance_id': 1, 'visible': 4660, 'isolated': 4660, 'outside': 0}, {'instance_id': 2, 'visible': 6608, 'isolated': 6608, 'outside': 0}]}
+RUN generate-gpu.log
+PASS generate-gpu.log
+RUN qa-gpu.log
+PASS qa-gpu.log
+RUN live-gpu.log
+PASS live-gpu.log
+HOST_GENERATION_QA_LIVE_PASS

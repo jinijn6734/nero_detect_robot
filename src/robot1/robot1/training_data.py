@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import sys
 import tempfile
 import uuid
 
@@ -35,10 +36,15 @@ SPLITS = ("train", "val", "test")
 
 
 def _read(path):
-    value = yaml.safe_load(Path(path).read_bytes())
+    # Keep safe constructors; use installed LibYAML for large shard snapshots.
+    value = yaml.load(Path(path).read_bytes(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
     if not isinstance(value, dict):
         raise ValueError(f"Expected YAML mapping: {path}")
     return value
+
+
+def _progress(message):
+    print(f"[데이터 준비] {message}", file=sys.stderr, flush=True)
 
 
 def _contract(target):
@@ -112,7 +118,7 @@ def _canonical_label(path, target, names):
     return sha256(repr(sorted(rows)).encode()).hexdigest(), counts
 
 
-def _inspect_data(directory, target):
+def _inspect_data(directory, target, *, previous_directory=None):
     names, schema, task_dir, _ = _contract(target)
     base = directory / task_dir if task_dir else directory
     definition_path = base / "data.yaml"
@@ -120,7 +126,8 @@ def _inspect_data(directory, target):
     if _names(definition.get("names")) != names:
         raise ValueError(f"Wrong {target} classes: {definition_path}")
     declared_base = Path(definition.get("path", ""))
-    if not declared_base.is_absolute() or declared_base.resolve() != base.resolve():
+    expected = Path(previous_directory) / task_dir if previous_directory is not None else base
+    if not declared_base.is_absolute() or declared_base.resolve() != expected.resolve():
         raise ValueError(f"data.yaml path must be its absolute immutable directory: {definition_path}")
     inventory = sha256(definition_path.read_bytes())
     records, counts = [], {}
@@ -138,7 +145,8 @@ def _inspect_data(directory, target):
         if {p.name for p in labels.iterdir()} != {p.stem + ".txt" for p in files}:
             raise ValueError(f"Images and labels do not match: {base}/{split}")
         by_class = Counter()
-        for image in files:
+        _progress(f"{directory.name} / {split}: 이미지·정답 검사 0/{len(files)}")
+        for index, image in enumerate(files, 1):
             label = labels / (image.stem + ".txt")
             annotation_sha, per_class = _canonical_label(label, target, names)
             rgb = cv2.imread(str(image), cv2.IMREAD_UNCHANGED)
@@ -155,6 +163,8 @@ def _inspect_data(directory, target):
                                 rgb_sha256=rgb_sha, annotation_sha256=annotation_sha,
                                 image_sha256=image_sha, label_sha256=label_sha,
                                 instances_by_class=dict(per_class)))
+            if index % 500 == 0 or index == len(files):
+                _progress(f"{directory.name} / {split}: 이미지·정답 검사 {index}/{len(files)}")
         counts[split] = dict(images=len(files), instances=sum(by_class.values()),
                              instances_by_class={name: by_class[name] for name in names})
     return dict(data=definition_path, counts=counts, records=records,
@@ -175,8 +185,9 @@ def _verify_counts(report, inspected, directory):
         raise ValueError(f"Export total annotation count changed: {directory}")
 
 
-def _source(directory, target):
+def _source(directory, target, *, previous_directory=None):
     directory = Path(directory).resolve(strict=True)
+    _progress(f"수집본 출처 읽기: {directory.name}")
     report_path = directory / "export.yaml"
     report = _read(report_path)
     if report.get("source_snapshot_file") != "source_snapshot.yaml":
@@ -201,8 +212,10 @@ def _source(directory, target):
     if (type(manifest.get("seed")) is not int or type(manifest.get("variants")) is not int
             or manifest["variants"] <= 0):
         raise ValueError(f"Missing scene/variant split provenance: {directory}")
-    inspected = _inspect_data(directory, target)
+    inspected = _inspect_data(directory, target, previous_directory=previous_directory)
     _verify_counts(report, inspected, directory)
+    if report.get("dataset_content_sha256", inspected["content_sha256"]) != inspected["content_sha256"]:
+        raise ValueError(f"Changed export image/label inventory: {directory}")
     if target == "shape" and sum(c["images"] for c in inspected["counts"].values()) != samples:
         raise ValueError(f"Shape export is not the complete source snapshot: {directory}")
     provenance = {}
@@ -352,6 +365,7 @@ def _select_sources(project_root, prepared, registry, current_export, target):
             if source["source_root"] != raw or source["fingerprint"] != entry["fingerprint"]:
                 raise ValueError(f"Registered immutable export changed: {entry['export']}")
             selected[raw] = source
+    validated_exports = {source["export"] for source in selected.values()}
     known_names = {name: str((project_root / "output/datasets/mujoco" / name).resolve())
                    for name in ("live_bw", "collection")}
     known = set(known_names.values())
@@ -359,6 +373,10 @@ def _select_sources(project_root, prepared, registry, current_export, target):
     # final_eval, random raw directories, or previously accumulated unions.
     for directory in sorted(prepared.iterdir()):
         if not directory.is_dir() or directory.is_symlink():
+            continue
+        # The registry pass already validated this exact immutable export.
+        # Other exports of the same collection still need discovery below.
+        if str(directory.resolve()) in validated_exports:
             continue
         task_dir = _contract(target)[2]
         target_definition = directory / task_dir / "data.yaml"
@@ -383,8 +401,6 @@ def _select_sources(project_root, prepared, registry, current_export, target):
                     raise ValueError(f"Wrong {target} export schema: {directory}")
                 continue
             eligible = True
-            if any(source["export"] == str(directory.resolve()) for source in selected.values()):
-                continue
             candidate = _source(directory, target)
         except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
             failure = f"{directory}: {exc}"
@@ -433,6 +449,127 @@ def _promote(link, target):
         os.replace(temporary, link)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def relocate_registered(project_root, previous_root):
+    """Re-publish moved registered exports without editing historical files.
+
+    Only the explicit previous project prefix is remapped. Raw manifests,
+    shard receipts, archives, image/label bytes and their splits stay intact.
+    Normal readers continue requiring data.yaml to name its exact directory.
+    """
+    from .dataset import manifest_id, read_manifest
+
+    project_root = Path(project_root).resolve(strict=True)
+    previous_root = Path(previous_root)
+    if not previous_root.is_absolute() or previous_root.resolve() == project_root:
+        raise ValueError("Relocation needs a distinct absolute previous project root")
+    previous_root = previous_root.resolve()
+    datasets = project_root / "output/datasets"
+    registry_path = datasets / "collections.yaml"
+    prepared = datasets / "prepared"
+    relocated, verified_raw = [], set()
+    with _lock(datasets):
+        registry = _read(registry_path)
+        if registry.get("format") != REGISTRY_FORMAT or not isinstance(registry.get("collections"), dict):
+            raise ValueError(f"Unknown collection registry format: {registry_path}")
+        original_registry_sha = file_hash(registry_path)
+        original_links = {name: os.readlink(datasets / name) for name in ("current", "handling_current")
+                          if (datasets / name).is_symlink()}
+        updated = dict(format=REGISTRY_FORMAT, collections={})
+        for raw, targets in registry["collections"].items():
+            raw_path = Path(raw)
+            if raw_path.is_relative_to(project_root):
+                for target, entry in targets.items():
+                    source = _source(entry["export"], target)
+                    if source["source_root"] != raw or source["fingerprint"] != entry["fingerprint"]:
+                        raise ValueError(f"Registered immutable export changed: {entry['export']}")
+                    updated["collections"].setdefault(raw, {})[target] = _summary(source)
+                continue
+            new_raw = project_root / raw_path.relative_to(previous_root)
+            new_raw.resolve(strict=True)
+            for target, entry in targets.items():
+                old_directory = Path(entry["export"])
+                directory = project_root / old_directory.relative_to(previous_root)
+                if directory.parent != prepared or not directory.is_dir():
+                    raise ValueError(f"Expected a moved direct prepared export: {directory}")
+                source = _source(directory, target, previous_directory=old_directory)
+                if source["source_root"] != raw or source["fingerprint"] != entry["fingerprint"]:
+                    raise ValueError(f"Registered immutable export changed: {directory}")
+                snapshot = _read(directory / "source_snapshot.yaml")
+                raw_identity = (str(new_raw), snapshot["manifest_file_sha256"], snapshot["samples"])
+                if raw_identity not in verified_raw:
+                    manifest = read_manifest(new_raw)
+                    if (dict(manifest) != snapshot["manifest"]
+                            or manifest_id(manifest) != snapshot["manifest_sha256"]
+                            or file_hash(new_raw / snapshot["manifest_path"]) != snapshot["manifest_file_sha256"]):
+                        raise ValueError(f"Moved raw manifest differs from source snapshot: {new_raw}")
+                    for record in snapshot["shards"]:
+                        archive = new_raw / record["archive"]
+                        if (archive.stat().st_size != record["bytes"] or file_hash(archive) != record["sha256"]
+                                or file_hash(new_raw / record["receipt_path"]) != record["receipt_file_sha256"]):
+                            raise ValueError(f"Moved raw shard or receipt differs from source snapshot: {archive}")
+                    verified_raw.add(raw_identity)
+                    _progress(f"{new_raw.name}: 원본 shard·receipt SHA256 {len(snapshot['shards'])}개 일치")
+                identity = sha256(yaml_bytes(dict(original=entry, project_root=str(project_root)))).hexdigest()
+                destination = prepared / f"{target}-{new_raw.name}-relocated-{identity[:20]}"
+                if not destination.exists():
+                    staging = Path(tempfile.mkdtemp(prefix=".relocated-", dir=prepared))
+                    try:
+                        for path in sorted(directory.rglob("*")):
+                            relative = path.relative_to(directory)
+                            output = staging / relative
+                            if path.is_symlink():
+                                raise ValueError(f"Unexpected symlink in immutable export: {path}")
+                            if path.is_dir():
+                                output.mkdir(parents=True, exist_ok=True)
+                            elif relative.as_posix() not in ("export.yaml", "source_snapshot.yaml"):
+                                output.parent.mkdir(parents=True, exist_ok=True)
+                                if path.name == "data.yaml":
+                                    definition = _read(path)
+                                    if Path(definition.get("path", "")) != old_directory / relative.parent:
+                                        raise ValueError(f"Moved data.yaml has an unexpected path: {path}")
+                                    definition["path"] = str(destination / relative.parent)
+                                    atomic_yaml(output, definition)
+                                else:
+                                    _link_file(path, output)
+                        snapshot["source_root"] = str(new_raw)
+                        atomic_yaml(staging / "source_snapshot.yaml", snapshot)
+                        report = _read(directory / "export.yaml")
+                        report["source_snapshot_sha256"] = file_hash(staging / "source_snapshot.yaml")
+                        base = staging / _contract(target)[2]
+                        digest = sha256((base / "data.yaml").read_bytes())
+                        for record in source["records"]:
+                            digest.update(yaml_bytes([record["relative"], record["image_sha256"], record["label_sha256"]]))
+                        report["dataset_content_sha256"] = digest.hexdigest()
+                        report["relocation"] = dict(previous_export=str(old_directory), previous_source_root=raw,
+                                                   previous_fingerprint=entry["fingerprint"],
+                                                   relocated_at_utc=datetime.now(timezone.utc).isoformat())
+                        atomic_yaml(staging / "export.yaml", report)
+                        os.rename(staging, destination)
+                    finally:
+                        if staging.exists():
+                            shutil.rmtree(staging)
+                published = _source(destination, target)
+                if (published["source_root"] != str(new_raw) or published["counts"] != source["counts"]
+                        or file_hash(directory / "export.yaml") != source["fingerprint"]["export_sha256"]
+                        or file_hash(directory / "source_snapshot.yaml") != source["fingerprint"]["source_snapshot_sha256"]
+                        or [(r["split"], r["relative"], r["image_sha256"], r["label_sha256"])
+                            for r in published["records"]] !=
+                           [(r["split"], r["relative"], r["image_sha256"], r["label_sha256"])
+                            for r in source["records"]]):
+                    raise ValueError(f"Relocated export changed source bytes or splits: {destination}")
+                updated["collections"].setdefault(str(new_raw), {})[target] = _summary(published)
+                relocated.append(dict(target=target, previous_export=str(old_directory), export=str(destination),
+                                      previous_fingerprint=source["fingerprint"], fingerprint=published["fingerprint"],
+                                      counts=published["counts"], image_label_bytes_and_splits_preserved=True))
+        atomic_yaml(registry_path, updated)
+    results = {target: prepare_accumulated(project_root, target=target)
+               for target in ("shape", "handling")
+               if any(target in targets for targets in updated["collections"].values())}
+    return dict(status="complete", previous_root=str(previous_root), project_root=str(project_root),
+                original_registry_sha256=original_registry_sha, original_links=original_links,
+                relocated_exports=relocated, verified_raw_snapshots=len(verified_raw), prepared=results)
 
 
 def prepare_accumulated(project_root, current_export=None, *, target="shape"):
@@ -565,3 +702,23 @@ def prepare_accumulated(project_root, current_export=None, *, target="shape"):
         if not ready:
             result["reason"] = "Accumulated data needs images and labelled instances in train and val; previous selection retained"
         return result
+
+
+def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    relocate = commands.add_parser("relocate", help="re-publish moved registered exports and accumulated selections")
+    relocate.add_argument("--project-root", type=Path, required=True)
+    relocate.add_argument("--from-root", type=Path, required=True)
+    relocate.add_argument("--report", type=Path, help="save the migration result as YAML")
+    args = parser.parse_args()
+    result = relocate_registered(args.project_root, args.from_root)
+    if args.report:
+        atomic_yaml(args.report, result)
+    print(yaml_bytes(result).decode("utf-8"), end="")
+
+
+if __name__ == "__main__":
+    main()

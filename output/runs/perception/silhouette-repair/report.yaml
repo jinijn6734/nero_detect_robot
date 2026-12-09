@@ -1,0 +1,202 @@
+all_source_assets_observed: true
+appearance_variants_per_scene: 2
+asset_coverage_required: true
+asset_ids:
+- B1
+- B2
+- B3
+- B4
+- B5
+- B6
+- C1
+- C2
+- C3
+- C4
+- H1
+- H2
+- H3
+body_material_contract:
+  assignment: independent_per_instance_equal_probability
+  illumination: neutral_base_reflectance_before_lighting_and_exposure
+  palette_rgb:
+    black:
+    - 24
+    - 24
+    - 24
+    white:
+    - 230
+    - 230
+    - 230
+  policy: black_white_v1
+camera_height_observed_m:
+- 0.6052493369093895
+- 0.6427773885330551
+camera_source: example
+class_names:
+- B
+- C
+- H
+class_schema: robot1-shape-v1
+contact_sheet_images: 100
+depth_backprojection_and_pose_checks: 336
+depth_noise_calibrated: false
+duplicate_layout_checks: 50
+empty_layout_identity: camera_transform_and_ideal_depth_mask
+empty_physical_scenes: 0
+exposure_gain_observed:
+- 0.961512159366071
+- 1.0395132665681572
+full_dataset_qa_passed: true
+grid_checks: 100
+image_size:
+- 640
+- 480
+images: 100
+images_by_object_count:
+  1: 12
+  2: 28
+  3: 16
+  4: 16
+  5: 12
+  6: 16
+images_by_split:
+  test: 12
+  train: 86
+  val: 2
+instances: 336
+instances_by_asset:
+  B1: 18
+  B2: 24
+  B3: 20
+  B4: 26
+  B5: 42
+  B6: 26
+  C1: 24
+  C2: 26
+  C3: 28
+  C4: 24
+  H1: 24
+  H2: 28
+  H3: 26
+instances_by_body_color:
+  black: 166
+  white: 170
+instances_by_class:
+  B: 156
+  C: 102
+  H: 78
+instances_by_label_design:
+  F1: 14
+  F2: 6
+  F3: 18
+  F4: 17
+  F5: 9
+  H1: 13
+  H2: 15
+  H3: 12
+  H4: 12
+  H5: 15
+  N1: 10
+  N2: 10
+  N3: 12
+  N4: 9
+  N5: 16
+  None: 148
+instances_by_shape_and_stable_role:
+  B/side: 50
+  B/upright: 50
+  B/upside_down: 56
+  C/side: 22
+  C/upright: 40
+  C/upside_down: 40
+  H/side: 26
+  H/upright: 24
+  H/upside_down: 28
+instances_by_stable_pose:
+  B1_side_0: 4
+  B1_side_2: 4
+  B1_upright_1: 2
+  B1_upside_down_3: 8
+  B2_side_0: 8
+  B2_side_2: 6
+  B2_upright_1: 6
+  B2_upside_down_3: 4
+  B3_side_0: 6
+  B3_upright_1: 10
+  B3_upside_down_3: 4
+  B4_side_0: 10
+  B4_upright_1: 6
+  B4_upside_down_2: 10
+  B5_side_0: 6
+  B5_side_2: 2
+  B5_upright_1: 18
+  B5_upside_down_3: 16
+  B6_side_0: 4
+  B6_upright_1: 8
+  B6_upside_down_2: 14
+  C1_side_0: 6
+  C1_upright_1: 4
+  C1_upside_down_2: 14
+  C2_side_0: 4
+  C2_upright_1: 18
+  C2_upside_down_2: 4
+  C3_side_0: 6
+  C3_upright_1: 8
+  C3_upside_down_2: 14
+  C4_side_0: 6
+  C4_upright_1: 10
+  C4_upside_down_2: 8
+  H1_side_0: 6
+  H1_upright_1: 6
+  H1_upside_down_2: 12
+  H2_side_0: 12
+  H2_upright_1: 10
+  H2_upside_down_2: 6
+  H3_side_0: 8
+  H3_upright_1: 8
+  H3_upside_down_2: 10
+instances_by_stable_role:
+  side: 98
+  upright: 114
+  upside_down: 124
+manifest_compatibility: null
+manifest_sha256: 49aed77f2c84dc965188c6a4023b5c8e5e9b498420128e4ae71a70c384295c38
+maximum_settling_penetration_m: 1.0582039911641862e-05
+mean_polygon_iou: 1.0
+minimum_polygon_iou: 1.0
+minimum_visible_fraction: 0.9612468407750632
+missing_assets: []
+missing_classes: []
+missing_shape_and_stable_roles: []
+missing_splits: []
+noisy_depth_grid_checks: 100
+noisy_depth_invalid_fraction: 0.008456315104166667
+partially_occluded_instances: 14
+passed: true
+physical_scenes: 50
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 97c299df341b89059b0d5eb031156c954e568acd6b5db1123e8bf7cb0ba0d265
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+repeated_class_physical_scenes: 36
+reproduced_sample_ids:
+- 0
+- 50
+- 99
+robot_clearance_status: unmeasured_not_evaluated
+scene_policy: stable_support_realsim_v1
+settling_seconds_range:
+- 0.22800000000000017
+- 0.22800000000000017
+shard_sha256_checks: 5
+simulation_only: true
+support_plane_source: synthetic_work_surface
+support_plane_verified: true
+support_plane_z_m: 0.0
+validation_scope: full_dataset

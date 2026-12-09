@@ -4,10 +4,81 @@ import hashlib
 import json
 from pathlib import Path
 import struct
+from datetime import datetime
 
 import numpy as np
 import yaml
 from robot1.taxonomy import ASSET_IDS
+from robot1.support_plane import plane_frame
+
+
+def load_support_plane_profile(path, *, work_frame, calibration_id, camera_profile="", allow_synthetic=False):
+    """Load A-validated empty-board RANSAC evidence; caller checks runtime K/TF."""
+    try:
+        raw = Path(path).read_bytes()
+        data = yaml.safe_load(raw)
+        if (data["schema"] != "robot1-support-plane-v1" or data["units"] != "m"
+                or data["work_frame"] != work_frame or data["calibration_id"] != calibration_id
+                or not data["camera_optical_frame"].strip() or data["empty_board_confirmed"] is not True):
+            raise ValueError("support_plane_context_mismatch")
+        moment = datetime.fromisoformat(data["observed_utc"].replace("Z", "+00:00"))
+        if moment.utcoffset() is None:
+            raise ValueError("support_plane_timestamp_missing_timezone")
+        source = data["source"]
+        validation = data["independent_validation"]
+        if (source not in ("measured", "synthetic") or validation["status"] != "PASS"
+                or validation["source"] != source or (source == "synthetic" and not allow_synthetic)):
+            raise ValueError("support_plane_independent_validation_not_ready")
+        alignment = data["plane_alignment"]
+        limits = alignment["limits"]
+        plane_frame(data["plane"])
+        normal, offset = np.asarray(data["plane"]["normal_work"]), float(data["plane"]["offset_m"])
+        distance, tilt = abs(offset), float(np.arccos(np.clip(normal[2], -1, 1)))
+        numbers = [limits["max_origin_distance_m"], limits["max_normal_tilt_rad"],
+                   alignment["distance_from_work_origin_m"], alignment["normal_tilt_rad"]]
+        if (not np.isfinite(numbers).all() or min(numbers[:2]) <= 0
+                or alignment["passed"] is not True or distance > numbers[0] or tilt > numbers[1]
+                or not np.isclose(distance, numbers[2], atol=1e-8)
+                or not np.isclose(tilt, numbers[3], atol=1e-8)):
+            raise ValueError("support_plane_A_B_alignment_failed")
+        fit = data["fit"]
+        fit_values = [fit["inlier_fraction"], fit["residual_rms_m"], fit["residual_p95_m"],
+                      fit["distance_threshold_m"], fit["min_inlier_ratio"], fit["max_rms_m"]]
+        if (fit["method"] != "ransac" or not np.isfinite(fit_values).all()
+                or not 0 < fit["min_inlier_ratio"] <= fit["inlier_fraction"] <= 1
+                or not 0 <= fit["residual_rms_m"] <= fit["max_rms_m"]
+                or not 0 <= fit["residual_p95_m"] <= fit["distance_threshold_m"]
+                or min(fit["distance_threshold_m"], fit["max_rms_m"]) <= 0
+                or not 32 <= fit["inliers"] <= fit["points"]):
+            raise ValueError("support_plane_fit_quality_failed")
+        k, tf = np.asarray(data["K_rect"], float).reshape(3, 3), np.asarray(data["T_work_from_camera"], float)
+        if (not np.isfinite(k).all() or min(k[0, 0], k[1, 1]) <= 0
+                or not np.allclose(k, [[k[0, 0], 0, k[0, 2]], [0, k[1, 1], k[1, 2]], [0, 0, 1]])
+                or tf.shape != (4, 4) or not np.isfinite(tf).all()
+                or not np.allclose(tf[3], [0, 0, 0, 1])
+                or not np.allclose(tf[:3, :3].T @ tf[:3, :3], np.eye(3), atol=1e-6)
+                or not np.isclose(np.linalg.det(tf[:3, :3]), 1, atol=1e-6)
+                or len(data["rgb_grid"]) != 2
+                or any(type(n) is not int or n <= 0 for n in data["rgb_grid"])):
+            raise ValueError("support_plane_invalid_camera_context")
+        if not camera_profile:
+            raise ValueError("support_plane_camera_profile_missing")
+        from robot1.camera import load_camera, pinhole
+        camera_raw = Path(camera_profile).read_bytes()
+        camera = load_camera(camera_profile, allow_example=source == "synthetic" and allow_synthetic)
+        if (hashlib.sha256(camera_raw).hexdigest() != data["camera_profile_sha256"]
+                or (source == "measured" and camera["source"] != "device")
+                or data["rgb_grid"] != [camera["width"], camera["height"]]
+                or not np.allclose(k, pinhole(camera), atol=1e-4, rtol=0)):
+            raise ValueError("support_plane_camera_profile_mismatch")
+        data["profile_sha256"] = hashlib.sha256(raw).hexdigest()
+        return data, ""
+    except FileNotFoundError:
+        return None, "support_plane_profile_missing"
+    except ValueError as error:
+        return None, str(error)
+    except (OSError, KeyError, TypeError, AttributeError, yaml.YAMLError):
+        return None, "support_plane_profile_invalid"
 
 
 def load_profile(path):

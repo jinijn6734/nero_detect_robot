@@ -1,0 +1,52 @@
+live PNGs: /tmp/nero-silhouette.wynD57/live/images (0 already committed)
+MuJoCo 4.0.1 viewer: offscreen
+committed [0, 1)
+saved /tmp/nero-silhouette.wynD57/live/images/000000000.png
+displayed sample 0: 53 MuJoCo simulation steps (0.106 s)
+committed [1, 2)
+saved /tmp/nero-silhouette.wynD57/live/images/000000001.png
+displayed sample 1: 52 MuJoCo simulation steps (0.104 s)
+committed [2, 3)
+saved /tmp/nero-silhouette.wynD57/live/images/000000002.png
+displayed sample 2: 52 MuJoCo simulation steps (0.104 s)
+committed [3, 4)
+saved /tmp/nero-silhouette.wynD57/live/images/000000003.png
+displayed sample 3: 52 MuJoCo simulation steps (0.104 s)
+archive_bytes: 7798244
+archive_bytes_per_new_sample: 1949561.0
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+committed_images: 4
+estimates:
+  '100000':
+    archive_bytes: 194956100000
+    seconds: 136069.17524998606
+  '1000000':
+    archive_bytes: 1949561000000
+    seconds: 1360691.7524998607
+  '500000':
+    archive_bytes: 974780500000
+    seconds: 680345.8762499304
+generated_this_run: 4
+images_per_second: 0.7349203066475575
+manifest_compatibility: null
+manifest_sha256: 819048dcb2e7353aa4c5faf2b4b03972c680fa84990e10a88cb399247e28a380
+max_worker_peak_rss_kib: 620672
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 97c299df341b89059b0d5eb031156c954e568acd6b5db1123e8bf7cb0ba0d265
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+seconds: 5.442767009999443
+shards: 4
+target: 4
+unique_scenes: 2
+workers: 1

@@ -2,7 +2,15 @@
 
 3가지 형태(B/C/H)와 13개 크기별 자산을 분리한 데이터·ROS 인계 계약
 
-갱신 기준: 2026-12-05 · 명령은 실제 프로젝트 루트에서 실행 · 최신 운영 원본: 이 Markdown · 같은 이름의 PDF는 2026-12-03 배포 기록
+갱신 기준: 2026-12-06 · 명령은 실제 프로젝트 루트에서 실행 · 최신 운영 원본: 이 Markdown · 같은 이름의 PDF는 2026-12-03 배포 기록
+
+## 발표 피드백 반영 현재 상태
+
+루트의 2026-12-05 피드백 PDF/인식 개선 설계서를 반영했다. 사용자 확정은 B/C/H 3클래스와 13 CAD 자산의 분리다. 새 운영 프로필 `config/scene_realsim.yaml`은 390×230 mm 청록판·명목 625±20 mm 높이·STL 안정 자세·실제 MuJoCo settling·무스티커 혼합과 RGB/별도 depth noise를 구현한다. 100장/50배치/488개 QA는 통과했지만 카메라는 예제이며 실제 환경 보정 완료가 아니다.
+
+기존 solvePnP A, RANSAC B, canonical RGB-D 캡처, 일반 support plane의 관측 기하, HSV/depth UNKNOWN 보조 후보와 기존 yolo_ros 3D 옵션을 연결했다. 현재 모델 train-8의 동일 실물 RGB는 PT/ONNX/C++에서 같은 배경 오검출을 보이고 실제 3개 물체는 놓친다. 새 데이터로 실제 학습을 시작하지 않았다. 관측 GT-mask 중심은 416/488개 유효, 72개 C/H 측면은 거절됐고 유효 subset의 평균 오차 0.145 mm는 이상적 합성 자료의 조건부 결과다.
+
+현재 장비·명령·관측값은 [README 재구축 절](../../README.md#2026-12-06-인식-시스템-재구축), [카메라](camera.md), [ROS 기하 계약](perception-ros.md)을 우선한다. 아래 2026-12-03/04·WSL 환경 및 이전 500×350 mm/upright 장면 설명은 과거 구현 근거다. 실제 보정, 실측 CAD·그리퍼/TCP, 누운 C/H의 자세/파지 후보, IK/충돌·이송/세우기/놓기, 새 학습과 독립 실물 성능은 후속 실행으로 남는다.
 
 ## 현재 최우선 정정 — 형태와 자산의 분리
 
@@ -11,9 +19,9 @@
 | 계층 | 현재 계약 |
 | --- | --- |
 | 시뮬레이션 | 13개 STL·기존 RGB/배치 재사용, asset_id와 형태 class 분리 |
-| 학습 | class_id 0/B·1/C·2/H, 별도 N/H/F detect. 사용자 학습 시도는 있으나 완료 best 승격 없음 |
+| 학습 | class_id 0/B·1/C·2/H, 별도 N/H/F detect. 완료 shape 모델 보존, handling 완료 모델 없음 |
 | 중심·치수 | 관측 mask+RGB optical Z+TF+확인된 지지평면. CAD prior 입력 거절 |
-| 가중치 | 기존13출력 모델은 initial_model으로만 사용. 완료3출력 best는 아직 없음 |
+| 가중치 | 기존13출력 모델은 initial_model으로만 사용. 완료3출력 train-5/train-8 보존, best 링크는 train-8 |
 | 수집→학습 | 종료시 누적 immutable snapshot·current 갱신. 현재3,829장, 명시3,731장 baseline 선택 가능. 사용자 학습 시작 |
 | 저장·패키지 | 새 YAML, legacy JSON readonly, test 소스 제거, Python3패키지 ament_python·인터페이스/C++ ament_cmake |
 | ROS | 공용0.4.0. 이전13모델·빈class name·다른class순서 거절, 실물 NERO는 NOT_READY |

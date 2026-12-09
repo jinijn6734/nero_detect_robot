@@ -1,0 +1,101 @@
+asset_ids:
+- B1
+- B2
+- B3
+- B4
+- B5
+- B6
+- C1
+- C2
+- C3
+- C4
+- H1
+- H2
+- H3
+class_names:
+- B
+- C
+- H
+class_schema: robot1-shape-v1
+complete_class_coverage_by_split: true
+counts:
+  test: 12
+  train: 86
+  val: 2
+instances: 488
+instances_by_asset_by_split:
+  test:
+    B1: 2
+    B2: 14
+    B3: 2
+    B4: 4
+    B5: 4
+    B6: 4
+    C1: 6
+    C2: 2
+    C3: 8
+    C4: 4
+    H1: 2
+    H2: 4
+    H3: 4
+  train:
+    B1: 28
+    B2: 24
+    B3: 22
+    B4: 36
+    B5: 54
+    B6: 30
+    C1: 30
+    C2: 28
+    C3: 24
+    C4: 36
+    H1: 36
+    H2: 32
+    H3: 36
+  val:
+    B2: 2
+    B3: 2
+    C1: 4
+    C4: 2
+    H1: 2
+instances_by_class_by_split:
+  test:
+    B: 30
+    C: 20
+    H: 10
+  train:
+    B: 194
+    C: 118
+    H: 104
+  val:
+    B: 4
+    C: 6
+    H: 2
+manifest_sha256: a233344578c62f08700ab49f13bdcbae4f3b597391ba5e673b21f47b1c0a10d0
+mean_polygon_iou: 1.0
+minimum_polygon_iou: 1.0
+missing_classes_by_split:
+  test: []
+  train: []
+  val: []
+require_complete: true
+sample_validation_checks: 100
+source_sample_range:
+- 0
+- 100
+source_shard_sha256_checks: 5
+source_snapshot_file: source_snapshot.yaml
+source_snapshot_sha256: d5231145ecfe0f83b9828eedfa8ad99da4b06e396efda196b0559e2a9c479340
+training_targets:
+  asset_id_meaning: synthetic size-specific source STL; not a predicted size class
+  center_estimation: mask + calibrated RGB optical depth + geometry; not a YOLO keypoint
+    target
+  class_id_meaning: 0=B rectangular prism, 1=C cylinder, 2=H hexagonal prism
+  class_schema: robot1-shape-v1
+  handling_label_training: false
+  shape_classes:
+  - B
+  - C
+  - H
+  sticker_design_role: appearance variation only; retained in source metadata
+  task: shape_instance_segmentation

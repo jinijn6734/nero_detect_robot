@@ -1,0 +1,136 @@
+source: output/datasets/real/d435/d435-20261205-221111-122391/images/d435-20261205-221111-122391-frame-000001.png
+sha256: 586b9ebe49d5f73872e1e0723fcdb22a83457ca08a5441015ac409b42285a597
+purpose: environment_tuning_reference_not_independent_evaluation
+photometric_calibration: false
+luminance_definition: encoded_RGB_dot_0.2126_0.7152_0.0722_no_linearization_not_lux
+roi_boundary: x1_y1_x2_y2_right_bottom_exclusive
+regions:
+  white_cylinder_top:
+    xyxy:
+    - 198
+    - 420
+    - 235
+    - 452
+    pixels: 1184
+    rgb_median:
+    - 194.0
+    - 228.0
+    - 230.0
+    luma_p05_p50_p95:
+    - 218.12859999999998
+    - 221.273
+    - 223.7756
+    luma_std: 1.8809983553723613
+  white_hexagon_top:
+    xyxy:
+    - 250
+    - 321
+    - 276
+    - 341
+    pixels: 520
+    rgb_median:
+    - 187.0
+    - 228.0
+    - 230.0
+    luma_p05_p50_p95:
+    - 217.6404
+    - 219.143
+    - 221.143
+    luma_std: 1.1246941844707192
+  black_box_top:
+    xyxy:
+    - 338
+    - 276
+    - 373
+    - 305
+    pixels: 1015
+    rgb_median:
+    - 17.0
+    - 37.0
+    - 36.0
+    luma_p05_p50_p95:
+    - 31.9606
+    - 32.2506
+    - 33.2506
+    luma_std: 0.5353434249070229
+  plate_upper_left:
+    xyxy:
+    - 119
+    - 227
+    - 188
+    - 279
+    pixels: 3588
+    rgb_median:
+    - 4.0
+    - 69.0
+    - 73.0
+    luma_p05_p50_p95:
+    - 50.532799999999995
+    - 55.754599999999996
+    - 59.6102
+    luma_std: 2.9148940212781005
+  plate_lower_right:
+    xyxy:
+    - 313
+    - 391
+    - 441
+    - 462
+    pixels: 9088
+    rgb_median:
+    - 53.0
+    - 114.0
+    - 119.0
+    luma_p05_p50_p95:
+    - 92.252
+    - 101.252
+    - 108.8136
+    luma_std: 5.319859159289207
+  aluminium_top:
+    xyxy:
+    - 286
+    - 34
+    - 368
+    - 157
+    pixels: 10086
+    rgb_median:
+    - 175.0
+    - 207.0
+    - 204.0
+    luma_p05_p50_p95:
+    - 149.203
+    - 199.26500000000001
+    - 252.7256
+    luma_std: 31.794946631484112
+  aluminium_right:
+    xyxy:
+    - 487
+    - 276
+    - 528
+    - 454
+    pixels: 7298
+    rgb_median:
+    - 239.0
+    - 255.0
+    - 251.0
+    luma_p05_p50_p95:
+    - 74.31240000000001
+    - 251.02079999999998
+    - 254.28999999999996
+    luma_std: 58.55168043785043
+camera_profiles:
+  example_camera:
+    source: example
+    resolution:
+    - 640
+    - 480
+    fov_xy_deg:
+    - 54.9781930597014
+    - 42.635824550923104
+  d435i_nominal_1280x720:
+    source: example
+    resolution:
+    - 1280
+    - 720
+    fov_xy_deg:
+    - 69.00000000002095
+    - 41.99999999999054

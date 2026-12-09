@@ -1,0 +1,4 @@
+Exporting shape /home/polar/nero_detect_robot/output/datasets/prepared/collection-native-8a51c754efaa7c9a6d1e
+Complete shape {'test': 10, 'train': 80, 'val': 10}
+Exporting handling /home/polar/nero_detect_robot/output/datasets/prepared/handling-collection-native-01a9043b070f76bd0031
+Complete handling {'train': 374, 'val': 42, 'test': 48}

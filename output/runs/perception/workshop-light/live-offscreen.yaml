@@ -1,0 +1,38 @@
+committed_images: 4
+error: null
+manifest_sha256: b607a4b8dfe431073f81b53c0913c7510eabed9a77f5c8d7aecd126710f83e72
+originals: shards/shard-*/samples.zip
+png_directory: /tmp/nero-workshop-light.j5k0CE/live-shutter/images
+pngs_restored_this_run: 0
+pngs_written_this_run: 4
+seconds: 12.75310798099963
+snapshot_time_ns: 1796556333849367937
+status: complete
+target: 4
+viewer_displayed_count: 4
+viewer_enabled: true
+viewer_engine_version: 4.0.1
+viewer_gl_renderer: NVIDIA GeForce RTX 4050 Laptop GPU/PCIe/SSE2
+viewer_last_panel_display:
+  frames: 42
+  last_center_work_m:
+  - 0.30912914518790874
+  - -0.02082337907084494
+  - 1.3896414294227102
+  max_distance_from_shutter_m: 0.233403585875
+  measured_display_fps: 40.927203233796014
+  seconds_from_shutter: 1.005148692000148
+  shutter_center_work_m:
+  - 0.09030816317017953
+  - -0.047620615132014765
+  - 1.312982966957128
+viewer_last_sample_id: 3
+viewer_last_simulation_steps: 503
+viewer_last_simulation_time_seconds: 1.0060000000000007
+viewer_max_static_position_change_m: 0.0
+viewer_max_static_rotation_change: 0.0
+viewer_min_simulation_steps: 503
+viewer_min_simulation_time_seconds: 1.0060000000000007
+viewer_mode: offscreen
+viewer_requested_mode: offscreen
+viewer_screenshot_path: /tmp/nero-workshop-light.j5k0CE/live-shutter/viewer/last.png

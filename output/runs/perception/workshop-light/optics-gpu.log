@@ -1,0 +1,53 @@
+Traceback (most recent call last):
+  File "<stdin>", line 43, in <module>
+  File "<stdin>", line 16, in build
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/mj_backend.py", line 815, in settle
+    model = self.compile_model(mj, prepared, dynamic=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/mj_backend.py", line 399, in compile_model
+    assets=self.texture_assets(prepared))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/mj_backend.py", line 338, in texture_assets
+    signature = yaml.safe_dump(recipe, sort_keys=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/__init__.py", line 269, in safe_dump
+    return dump_all([data], stream, Dumper=SafeDumper, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/__init__.py", line 241, in dump_all
+    dumper.represent(data)
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 27, in represent
+    node = self.represent_data(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 48, in represent_data
+    node = self.yaml_representers[data_types[0]](self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 207, in represent_dict
+    return self.represent_mapping('tag:yaml.org,2002:map', data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 118, in represent_mapping
+    node_value = self.represent_data(item_value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 48, in represent_data
+    node = self.yaml_representers[data_types[0]](self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 207, in represent_dict
+    return self.represent_mapping('tag:yaml.org,2002:map', data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 118, in represent_mapping
+    node_value = self.represent_data(item_value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 48, in represent_data
+    node = self.yaml_representers[data_types[0]](self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 199, in represent_list
+    return self.represent_sequence('tag:yaml.org,2002:seq', data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 92, in represent_sequence
+    node_item = self.represent_data(item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 58, in represent_data
+    node = self.yaml_representers[None](self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/.venv-mujoco/lib/python3.12/site-packages/yaml/representer.py", line 231, in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+yaml.representer.RepresenterError: ('cannot represent an object', np.float64(0.39))

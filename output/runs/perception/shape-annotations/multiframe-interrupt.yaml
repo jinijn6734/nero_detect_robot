@@ -1,0 +1,78 @@
+confirmed_repetitions:
+- all_six_files_match: true
+  exit: 130
+  records_in_shard: 2
+  signal_after: images/000000000.png
+  summary:
+    class_schema: robot1-shape-v1
+    empty_frames: 0
+    files_written:
+      images: 2
+      labels: 2
+      labels_bbox: 2
+    frames: 2
+    instances: 6
+    instances_by_class:
+      B: 4
+      C: 2
+      H: 0
+    minimum_polygon_iou: 1.0
+- all_six_files_match: true
+  exit: 130
+  records_in_shard: 2
+  signal_after: labels/000000000.txt
+  summary:
+    class_schema: robot1-shape-v1
+    empty_frames: 0
+    files_written:
+      images: 2
+      labels: 2
+      labels_bbox: 2
+    frames: 2
+    instances: 6
+    instances_by_class:
+      B: 4
+      C: 2
+      H: 0
+    minimum_polygon_iou: 1.0
+- all_six_files_match: true
+  exit: 130
+  records_in_shard: 2
+  signal_after: labels_bbox/000000000.txt
+  summary:
+    class_schema: robot1-shape-v1
+    empty_frames: 0
+    files_written:
+      images: 2
+      labels: 2
+      labels_bbox: 2
+    frames: 2
+    instances: 6
+    instances_by_class:
+      B: 4
+      C: 2
+      H: 0
+    minimum_polygon_iou: 1.0
+- all_six_files_match: true
+  exit: 130
+  records_in_shard: 2
+  signal_after: images/000000000.png
+  summary:
+    class_schema: robot1-shape-v1
+    empty_frames: 0
+    files_written:
+      images: 2
+      labels: 2
+      labels_bbox: 2
+    frames: 2
+    instances: 6
+    instances_by_class:
+      B: 4
+      C: 2
+      H: 0
+    minimum_polygon_iou: 1.0
+initial_observation_before_write_count_fix:
+  frames: 2
+  instances: 6
+  published_pngs: 2
+  reported_pngs: 1

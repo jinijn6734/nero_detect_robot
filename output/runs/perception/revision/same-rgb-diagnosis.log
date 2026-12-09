@@ -1,0 +1,50 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+/home/polar/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+M0_train5_pt 0.05 1
+M0_train5_pt 0.25 1
+M0_train5_pt 0.5 1
+M0_train5_pt square 0.05 1
+M0_train5_pt square 0.25 1
+M0_train5_pt square 0.5 0
+/home/polar/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+candidate_train8_pt 0.05 1
+candidate_train8_pt 0.25 1
+candidate_train8_pt 0.5 1
+candidate_train8_pt square 0.05 1
+candidate_train8_pt square 0.25 1
+candidate_train8_pt square 0.5 1
+Loading /home/polar/nero_detect_robot/output/runs/perception/revision/train8/best.onnx for ONNX Runtime inference...
+Using ONNX Runtime 1.23.2 with CPUExecutionProvider
+candidate_train8_onnx 0.05 1
+candidate_train8_onnx 0.25 1
+candidate_train8_onnx 0.5 1
+candidate_train8_onnx square 0.05 1
+candidate_train8_onnx square 0.25 1
+candidate_train8_onnx square 0.5 1
+Traceback (most recent call last):
+  File "<stdin>", line 40, in <module>
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/learning.py", line 208, in write_yaml
+    yaml.safe_dump(yaml_value(value), stream, allow_unicode=True, sort_keys=False)
+  File "/usr/lib/python3/dist-packages/yaml/__init__.py", line 306, in safe_dump
+    return dump_all([data], stream, Dumper=SafeDumper, **kwds)
+  File "/usr/lib/python3/dist-packages/yaml/__init__.py", line 278, in dump_all
+    dumper.represent(data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 27, in represent
+    node = self.represent_data(data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 48, in represent_data
+    node = self.yaml_representers[data_types[0]](self, data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 207, in represent_dict
+    return self.represent_mapping('tag:yaml.org,2002:map', data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 118, in represent_mapping
+    node_value = self.represent_data(item_value)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 58, in represent_data
+    node = self.yaml_representers[None](self, data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 231, in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+yaml.representer.RepresenterError: ('cannot represent an object', '2.14.1+cu130')

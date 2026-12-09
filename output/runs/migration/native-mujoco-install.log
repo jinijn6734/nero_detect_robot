@@ -1,0 +1,21 @@
+/home/polar/nero_detect_robot/.cache/downloads/mujoco-cp312/mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: 성공
+glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl: 성공
+mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: 성공
+numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: 성공
+opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl: 성공
+pyopengl-3.1.10-py3-none-any.whl: 성공
+pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl: 성공
+scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: 성공
+WARNING: The directory '/home/polar/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Looking in links: /home/polar/nero_detect_robot/.cache/downloads/mujoco-cp312
+Processing ./.cache/downloads/mujoco-cp312/mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from mujoco-core[rendering]==4.0.1->-r config/requirements/mujoco.txt (line 2))
+Processing ./.cache/downloads/mujoco-cp312/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r config/requirements/mujoco.txt (line 3))
+Processing ./.cache/downloads/mujoco-cp312/opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl (from -r config/requirements/mujoco.txt (line 4))
+Processing ./.cache/downloads/mujoco-cp312/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r config/requirements/mujoco.txt (line 5))
+Processing ./.cache/downloads/mujoco-cp312/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r config/requirements/mujoco.txt (line 6))
+Processing ./.cache/downloads/mujoco-cp312/glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl (from mujoco-core[rendering]==4.0.1->-r config/requirements/mujoco.txt (line 2))
+Processing ./.cache/downloads/mujoco-cp312/pyopengl-3.1.10-py3-none-any.whl (from mujoco-core[rendering]==4.0.1->-r config/requirements/mujoco.txt (line 2))
+Installing collected packages: pyopengl, glfw, PyYAML, numpy, scipy, opencv-python-headless, mujoco-core
+Successfully installed PyYAML-6.0.4 glfw-2.11.0 mujoco-core-4.0.1 numpy-2.5.5 opencv-python-headless-4.14.0.94 pyopengl-3.1.10 scipy-1.18.1
+WARNING: The directory '/home/polar/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.

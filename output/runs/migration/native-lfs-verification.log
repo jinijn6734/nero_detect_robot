@@ -1,0 +1,21 @@
+status: PASS
+tracked_lfs_files: 33098
+size_mismatch_or_missing: []
+selected_sha256:
+  assets/stickers/F1.png: 71bc199af0f8e5aeeb47b04f6cc80f4c0a9a6afdc46612a1c4e9d453d606d86f
+  assets/stickers/F2.png: c667d1f704b58bcd575774513036c85e861cd310d7993deb88e447bca0ebb4d4
+  assets/stickers/F3.png: 1f7cebb4cde15d2302eb4b3763fffb5912deadc2b87a67840de35372e3594014
+  assets/stickers/F4.png: be42083f5ac18f9a0533031eb2a28bf557a0f20825da54128bef982541480609
+  assets/stickers/F5.png: 96316cbe58888e11a1955d4a6fffa90d666792129883a59a0ed9df5adf95381d
+  assets/stickers/H1.png: 3786850b286e8bc840120f021171a9d07ff6da80307b83cb35c6c22463c668e6
+  assets/stickers/H2.png: 31ae14ea0a54e9f3dd5092a4bd5b70a32190e724d4971756ed90305350aad149
+  assets/stickers/H3.png: a5acebaf3a5a9b4eadf6aa99fc3386e690107ca5e0b39a0e7a6a2f8ac0686aaf
+  assets/stickers/H4.png: 7806945d545ff207c93446d27386fca34172909eec7be7e0f25bd8716eb5818e
+  assets/stickers/H5.png: 37ff8e62521f7da6df86a25f6221681939c2f5ad3ae4f6bc6e83df5cea9accb5
+  assets/stickers/N1.png: 6803a12cc328f3f360ff0ba9569a12030530a0d122fa7981eeff41ddc76a9d3c
+  assets/stickers/N2.png: ddb9ff9b8880ae1cd03bac54d24eed95fed0e0893aab7b2114ca5303a22fd435
+  assets/stickers/N3.png: 6b2a0cc9e51f6ff0460c19b37bf7070de428233d2dafa3d3ef7cf1f87330fcbe
+  assets/stickers/N4.png: 1e60f5e75ac2be3231988aa93389ef687bad2d33b4c836e22ca0ac999bb3b1e6
+  assets/stickers/N5.png: d796a2519a6a355d5b23ee5858fb8579e48c0157d909c10142d799d6dc18f6fd
+  output/runs/mujoco/train_16e640/weights/best.pt: fd1ac0312331895a31b5b2cca824d66348addc2cf449ab718c6c9cead0a81bb4
+

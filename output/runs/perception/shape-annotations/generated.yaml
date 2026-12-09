@@ -1,0 +1,15 @@
+class_schema: robot1-shape-v1
+collection: /home/polar/nero_detect_robot/output/datasets/mujoco/generated
+empty_frames: 0
+files_written:
+  images: 500
+  labels: 500
+  labels_bbox: 500
+frames: 500
+instances: 2575
+instances_by_class:
+  B: 1135
+  C: 880
+  H: 560
+manifest_sha256: f116afbeb45dd01419684a273923773361ff5f08a38c9f0372695b71ec6bae85
+minimum_polygon_iou: 1.0

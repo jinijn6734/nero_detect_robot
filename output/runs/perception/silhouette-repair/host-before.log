@@ -1,0 +1,7 @@
+renderer NVIDIA GeForce RTX 4050 Laptop GPU/PCIe/SSE2 keys {'sample_id': 0, 'scene_id': 0, 'variant_id': 0, 'seed': 5591039826159235273, 'appearance_seed': 13368830524568959795, 'split': 'train'}
+full_vs_seg/noshadow 0 0
+{'AA': 4, 'id': 1, 'visible': 4689, 'isolated': 4657, 'outside': 32, 'diff_yx': [[321, 343], [321, 344], [321, 345], [321, 351], [321, 352], [321, 353], [322, 339], [322, 357], [322, 358], [323, 336], [323, 361], [324, 363], [325, 365], [326, 330], [326, 367], [327, 328], [327, 368], [328, 327], [329, 371], [330, 372]]}
+{'AA': 4, 'id': 2, 'visible': 6576, 'isolated': 6598, 'outside': 0, 'diff_yx': []}
+{'AA': 0, 'id': 1, 'visible': 4660, 'isolated': 4660, 'outside': 0, 'diff_yx': []}
+{'AA': 0, 'id': 2, 'visible': 6608, 'isolated': 6608, 'outside': 0, 'diff_yx': []}
+production failed ValueError('MuJoCo visible mask exceeds the same-engine isolated silhouette')

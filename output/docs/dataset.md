@@ -1,8 +1,154 @@
-# 상부 D435i 합성 데이터셋
+# 상부 카메라 합성·실물 데이터셋
 
 경로는 프로젝트 루트 기준이다. 소스 전용 Python 예시는 `PYTHONPATH="$PWD/src/robot1"`를 사용한다. ROS 명령은 underlay와 프로젝트 overlay의 설치 패키지를 사용하며, MuJoCo 생성·QA는 별도 Python 3.12 환경으로 실행한다. `기존 실행 발췌`는 보존된 결과를 설명하는 명령이며, 새 실행에서는 출력 경로를 새로 정한다. 이미 존재하는 YOLO export·bag 경로는 재사용하지 않는다.
 
 프로젝트 루트에서 실행한다. 카메라 프로필의 픽셀 격자와 보정된 초점거리·주점은 고정되고, 광학 중심의 상판 기준 높이는 물리 장면마다 바뀐다. 기본 0.85–1.25 m 범위에는 **시뮬레이션용** 로봇 높이 0.70 m와 여유 0.15 m가 반영되어 있다. 실제 작업대에서는 도구를 장착한 로봇의 전체 동작 범위와 브래킷·카메라 하단의 위치를 측정해 설정한다. 장착 위치를 측정하면 `config/scene.yaml`의 `T_work_from_camera`에 optical → work_surface 강체 변환을 넣고 `height_min_m`, `height_max_m`를 정한다. 이 행렬에서 높이만 매 장면 샘플링한다.
+
+## 발표 피드백 반영: 합성 개선 우선
+
+2026-12-06 사용자 확정: **B/C/H 3클래스 유지**, B1–B6/C1–C4/H1–H3은 13개 CAD 자산이다. 새 PDF/설계서의 13종 segmentation 표기는 이 결정으로 해석한다. 실물 사진은 먼저 환경 참조와 독립 validation/test에 사용한다. **Real-to-Sim → 안정 자세·외관 무작위화 → 소규모 사용자 학습 → 독립 실물 평가** 순서이며, 소량 실물 fine-tuning은 합성 개선 후 부족할 때 선택한다. 아래 실물 수집·라벨 도구는 그대로 활용하되 300장 라벨링을 선행 조건으로 요구하지 않는다.
+
+현재 `config/scene_realsim.yaml`은 `workshop_panel_v3`를 사용한다. 명목 공급 영역은 390×230 mm, 중심 배치 영역은 280×120 mm다. 카메라에 보이는 매트 앞쪽은 사진에 맞게 105 mm 연장했다. 흑백 B/C/H 1–6개의 STL 지지면과 중력 정착, 간격·접촉·시야 검사를 적용한다. 원통의 측면 자세는 `neutral_rolling`으로 기록한다.
+
+기존 `scene_mujoco.yaml`, current, 학습 가중치는 보존한다. `--scene`을 생략하면 종전 장면이다. 새 정책은 새 수집 root로만 생성한다. 아래 live는 실제 소비 경로이며 3D 창과 PNG 저장을 함께 수행한다. 이 명령의 실행은 수집만 하며 학습을 시작하지 않는다.
+
+```bash
+env XDG_SESSION_TYPE=x11 PYGLFW_LIBRARY_VARIANT=x11 \
+  __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia \
+  bash src/robot1/scripts/prepare_mujoco.sh live \
+  --camera config/example_camera.yaml --scene config/scene_realsim.yaml \
+  --seed 20261206 --trials 50 --variants 2 --frame-seconds 3 \
+  --out output/datasets/mujoco/workshop_panel_collection
+```
+
+첫 두 줄은 이 명령의 창을 XWayland에서 NVIDIA에 연결한다. 기본 데스크톱으로 볼 때는 `bash`부터 실행한다. 이 노트북에서 RTX 4050의 마지막 1초 구간은 약 30 FPS, 기본 내장 GPU는 약 11 FPS였다. 표시 속도와 파일 생성 속도는 별개다. RTX 파일럿 100장 생성은 약 121초였다.
+
+위 명령은 `config/example_camera.yaml`의 640×480 예제 K를 사용한다. 별도 1280×720 예제는 `config/d435i_nominal_1280x720.yaml`이다. 실측 뒤에는 활성 해상도와 일치하는 CameraInfo/보정 프로필을 `--camera`로 전달하고 구도를 다시 맞춘다.
+
+RGB/visible mask/bbox/ideal optical depth와 최종 object pose·quaternion·지지 자세·접촉·가림을 함께 보존한다. `depth_noisy`는 별도 배열이며 ideal GT를 덮지 않는다. 깊이 잡음은 RGB-only YOLO 입력이 아니다. 동일 scene의 appearance는 같은 split에 남는다. 기존 QA는 13자산, B/C/H×세움/측면/뒤집힘, 흑백, 스티커/무스티커, split과 재생성을 검사한다. 누운 C/H는 RGB-D 중심 추정에서도 지원 범위 밖으로 거절될 수 있으며 coverage와 거절 사유를 함께 평가한다. 기존 handling exporter는 눕힘·뒤집힘의 스티커를 제외하므로 이번 pilot는 **shape 학습**에 먼저 사용한다.
+
+M0=`train-5`, M1=실제 환경 재현, M2=환경+안정 자세/외관, M3=M2+기하/보조 후보로 비교한다. 현재 프로필은 M2 기능을 함께 켠 구현이며 M1/M2 효과를 분리 측정한 실험 결과는 아직 없다. 새 학습은 사용자 실행이며 실제 test는 튜닝에 사용하지 않는다.
+
+이전 v1 pilot 100장 실행 증거는 `output/datasets/mujoco/realsim_pilot`와 `output/runs/perception/revision/report.yaml`이다. 50배치/488개(B228/C144/H116), 검정237/흰색251, 세움152/측면150/뒤집힘186, polygon 최소 IoU 1.0, 최대 관통 약10.65µm를 확인했다. 100개 noisy-depth 격자와 sample0/50/99 재생성이 통과했다. 이 수치는 합성 정합이며 실물 성능이 아니다. `prepared/realsim_pilot/segment/data.yaml` export와 사용자 학습 dry-run도 통과했다. 기존 current/collections에는 이 QA pilot를 자동 등록하지 않았다. split86/2/12의 val2장은 성능 선택 근거로 부족하므로 실제 카메라 적용 후 여러 독립 배치의 val을 확보한다.
+
+## 재질·조명·화각 확인
+
+고정된 물체 위에서 천장등을 움직여 그림자와 반사를 확인한다. 창의 **P**는 현재 배치를 유지/해제하고 **L**은 광원을 재생/일시정지한다. **← / →**는 주기의 1/16만큼 이동하고 **0**은 셔터 시점으로 돌아가 멈춘다. **O**는 자유시점, **C**는 촬영 시점이다. 저장 RGB는 우상단에 표시된다. 각 PNG는 seed로 정한 셔터 위상의 광원 상태를 기록하므로 프레임 속도, 키 입력, 창 최소화가 수집 결과에 영향을 주지 않는다.
+
+| 확인 항목 | 시뮬레이션에서 바꿀 값과 관찰점 |
+| --- | --- |
+| 그림자 방향·길이 | `lighting.direction_work`, `panel_height_range_m`, `motion_amplitude_m`으로 작업판에 대한 패널의 위치·높이를 바꾼다. 물체와 판 사이의 가림에 따라 그림자가 반대편으로 이동한다. |
+| 접촉 그림자와 반그림자 | `panel_size_m`은 천장등의 두 변 길이다. 물체가 판에 닿는 곳과 바닥에서 떨어진 모서리의 그림자가 서로 다르게 퍼진다. 기본 `panel_samples: 24`로 한 순간에 4회×6점 광원을 적분한다. 6/24/48점을 지원하며 설정 변경은 새 수집 경로에 반영한다. |
+| 그림자 밝기·금속 반사 | `ambient`, `fill_diffuse`와 밝은 쪽의 `bounce_position_work_m`는 패널에 가려지는 빛과 독립적이다. 무광 물체, 고무, 알루미늄은 서로 다른 `specular`·`shininess`로 같은 광원에 반응한다. |
+| 표면·주변 형상 | 물체가 없는 실제 매트 영역의 잔흠집과 질감을 월드 표면에 입혔다. 사진의 큰 밝기 기울기는 먼저 제거한다. T-slot, 기울어진 알루미늄 어깨면, 왼쪽 원형 패드·고정 브래킷·볼트·케이블, 오른쪽 지지대는 깊이와 가림을 가진 3D 형상이다. |
+| 노출·색 | `light_intensity_range`는 패널 광량, `exposure_gain_range`와 `rgb_noise.gamma_range`는 저장 RGB의 카메라 응답이다. 원래 스티커의 투영 범위를 유지하고 해당 물체 표면의 그림자와 색을 종이에도 반영한다. |
+| 카메라 구도 | D435 사진에서 매트 윗변 양끝 (99,199)/(469,206), 469행 양 끝 x=87/469를 짚었다. 640×480 예제 K와 명목 폭 390 mm를 가정한 시각적 추정은 높이 644.1 mm·기울기 4.23°다. 새 배치에는 높이 636–652 mm, 기울기 변동 ±0.65°를 적용한다. |
+
+각 샘플의 YAML에는 패널 치수·기준 위치·셔터 위상·움직임 주기·광원 출력이 있다. 고정등을 재현할 때는 `motion_amplitude_m: [0, 0, 0]`으로 두면 된다. v3 RGB는 폭·높이를 두 배로 그린 고정 2×2 격자를 원래 크기로 평균한다. YAML의 `antialias_samples: 4`는 이 네 공간 표본을 뜻하고 `framebuffer_msaa_samples: 0`이 실제 framebuffer 설정이다. NVIDIA에서 여러 조명 패스의 MSAA 경계가 프레임마다 변하던 문제를 이렇게 해결했다. ideal RGB 광축 깊이·인스턴스 마스크·고립 실루엣은 원해상도의 단일 샘플 격자를 사용한다. 일반 MJCF 뷰어로 `scene.xml`만 열면 셔터 시점의 대표 광원 여섯 개를 본다. 24점 적분은 이 프로젝트의 `live`, `dataset`, `mj_backend` RGB 경로에서 적용한다. [MuJoCo 4.0.1 광원 명세](https://mujoco.readthedocs.io/en/4.0.1/XMLreference.html#body-light)
+
+매트 표면 자산 `assets/materials/d435_mat_detail.png`은 D435 원본의 오른쪽 아래 깨끗한 142×103 px 구역(x=305–446, y=361–463)에서 만들었다. 녹색 채널을 약하게 평활화하고 로그 밝기에서 14 px 규모의 완만한 조명 기울기를 제거했다. 16비트 중립값 32768에 대한 비율로 저장해, 물체의 그림자는 현재 3D 광원이 새로 만든다. 영역 좌표와 원본 해시는 샘플에, 표면 자산 해시는 수집 manifest에 기록한다.
+
+색과 재질은 같은 촬영 구도에서 흰 H·C 윗면, 검은 B 윗면, 매트 두 구역, 알루미늄의 RGB를 대조해 조정했다. [재질·조명 후보별 측정](../runs/perception/workshop-light/material-fit.yaml)에 사용한 목표와 후보가 있다.
+
+최종 RTX 비교에서 같은 기하 위에 이전 방향광만 놓으면 짙은 그림자 영역의 밝기/같은 픽셀 무그림자 밝기가 0.181, 새 조명에서는 0.620이었다. 사진에서 흰 H 뒤 그림자와 인접한 밝은 매트의 3×3 픽셀 중앙값 비율은 0.512다. 사진과 시뮬레이션의 이 두 수치는 비교 영역과 기준광을 구한 방법이 다르다. 같은 B2를 두고 광원 폭을 25×25 mm에서 600×380 mm로 키운 통제 실험에서는 반그림자가 224→1,876 px로 늘었다. 여섯 광원 조건 모두 ideal depth·mask의 배열은 동일했다. [광원 조건별 이미지](../runs/perception/workshop-light/shadow-states.jpg)
+
+사진과 고정 비교 렌더의 0–255 밝기 Y′ 중앙값은 매트 좌상 55.8/56.2, 우하 101.3/91.6, 흰 H 윗면 219.1/229.2, 검은 B 윗면 32.3/35.0, 알루미늄 199.3/195.9였다. 세 행에서 비교한 매트 좌우 경계 차이는 0–3 px다. 물체 윗면 중심은 사진을 보고 맞췄고, 나머지 윤곽과 높이는 비교용 STL에 따른다. 배경의 투명 포장재와 사진에 나타나는 금속 반사의 세부 분포는 아직 차이가 크다.
+
+현장 정밀도를 더 높일 때는 카메라를 고정하고 같은 노출·gain·WB로 **빈 판 한 장과 높이를 잰 흰 블록을 올린 한 장**의 RGB-D를 짝으로 찍는다. 이때 활성 RGB CameraInfo와 판 가로·세로, 조명 중심·크기·높이를 함께 기록한다. 빈 판에서 같은 픽셀의 원 밝기를 구하면 물체를 둔 뒤의 그림자 밝기 비율과 경계 폭을 직접 비교할 수 있다. 실제 K와 판 치수로 구도를 다시 맞춘 다음, 다른 물체 배치에서 그림자·옆면·금속의 색과 치수를 평가한다. 현재 D435 한 장은 환경 조정용이며 독립 검출 평가는 별도 세션에 둔다.
+
+이전 `workshop_collection`은 v2의 22장, `workshop_gpu_pilot`은 v2의 RTX 100장 QA다. [v2에서 발생했던 마스크 오류와 복구 기록](../runs/perception/silhouette-repair/recovery.yaml)은 보존했다. v3 결과는 [실물 및 렌더 비교](../runs/perception/workshop-light/comparison.jpg), [움직이는 광원 영상](../runs/perception/workshop-light/moving-panel.mp4), [동일 기하에서 광원만 바꾼 측정](../runs/perception/workshop-light/optics.yaml), [참고 사진의 영역별 비교](../runs/perception/workshop-light/photo-fit.yaml)에서 확인한다. 현장 사진에 대응시킨 B/C/H는 시각 비교용 CAD 후보이고 실제 개체 식별 결과가 아니다.
+
+## 실물 미검출 이후의 수집·적응 절차
+
+2026-12-05 확인 시 현재 3,829장은 모두 MuJoCo 합성이고 실물 학습 이미지는 0장이다. 완료 train-5의 과거 합성 val 최고 mask mAP50–95는 0.65514지만, 저장된 실물 RGB의 물체 3개는 conf 0.25/0.1/0.05에서 모두 미검출이었다. 합성에는 스티커가 붙은 4–6개 물체와 중앙 작업대가, 실물에는 무스티커 물체·청록 매트·주변 장비·다른 구도가 보인다. 이 관찰을 기준으로 위의 합성 개선을 우선한다. 실물 정답 추가 학습은 개선 모델의 validation이 부족할 때 진행한다. 스티커에 의존했을 가능성은 가설이며, 스티커 유무별 실물 평가로 확인한다. 카메라 연결 자체가 가중치를 업데이트하지는 않는다.
+
+### 1. 환경 참조·독립 평가용 원본 RGB 수집
+
+기존 `/home/polar/realsense_ws` 카메라 드라이버를 사용한다. **영상 발행자가 없을 때만** 첫 터미널에서 기존 드라이버를 시작한다. 이미 카메라가 실행 중이면 중복 실행하지 않는다. 다음은 이번 원본 수집에 사용할 RGB 전용 실행이며 카메라 설정 파일을 바꾸지 않는다.
+
+```bash
+source /opt/ros/humble/setup.bash
+source /home/polar/realsense_ws/install/local_setup.bash
+PYTHONNOUSERSITE=1 /usr/bin/python3 /opt/ros/humble/bin/ros2 launch realsense2_camera rs_launch.py \
+  enable_depth:=false enable_color:=true rgb_camera.color_profile:=640,480,30
+```
+
+두 번째 터미널에서는 아래 명령으로 원본 수집 기능을 켠다. 다른 학습이 GPU를 사용 중이면 `--device cpu`를 유지한다.
+
+```bash
+cd /home/polar/nero_detect_robot
+source /opt/ros/humble/setup.bash
+source /home/polar/realsense_ws/install/local_setup.bash
+env -u PYTHONHOME -u PYTHONNOUSERSITE /usr/bin/python3 src/robot1/robot1/learning.py preview \
+  --topic /camera/camera/color/image_raw --device cpu \
+  --capture-dir output/datasets/real/d435 --capture-split train
+```
+
+`C`는 현재 처리한 원본 BGR 픽셀을 PNG로 저장하고, `N`은 물체를 실제로 재배치한 뒤 새 scene을 시작한다. 같은 배치를 여러 번 찍을 때는 `N`을 누르지 않는다. `S`는 기존 주석 화면 저장이며 학습 입력으로 쓰지 않는다. `--capture-first --seconds 5`를 추가하면 첫 신선한 원본 한 장을 저장하고 5초 후 종료한다. 자동 연속 촬영은 하지 않는다.
+
+각 실행은 `output/datasets/real/d435/d435-<시각>/images/`와 `capture_manifest.yaml`을 만든다. 원본 해상도, PNG SHA, ROS stamp/frame_id, topic, session/scene, 예정 split을 보존한다. 원본에는 bbox·문구·상태 영역이 없다. 동일 픽셀의 반복 저장은 같은 수집 session 안에서 중복으로 처리한다. 라벨 파일은 아직 없으며 **미라벨 이미지를 빈 정답/배경으로 간주하지 않는다.** 정확히 같은 픽셀의 중복 제거만 수행하므로 거의 같은 연속 프레임의 독립성까지 보장하지 않는다.
+
+합성 개선 후 실물 fine-tuning을 선택한 경우에만 **서로 다른 배치 300장 안팎**을 첫 실험 규모로 사용할 수 있다. 200장은 train, 50장은 val, 50장은 test 정도로 계획하되 session 전체를 한 split으로 유지한다. validation/test 수집은 창을 종료하고 각각 `--capture-split val`, `--capture-split test`로 시작한다. split을 바꾸기 전에 물체 배치를 실제로 바꾸고, 가능하면 다른 촬영 시간의 session을 보류 평가에 사용한다. 같은 배치를 프로그램만 다시 켜서 서로 다른 split에 넣으면 누출이며, 현재 프로그램이 물리 배치의 동일성까지 판별하지는 않는다.
+
+수집 구성은 검정/흰색 B/C/H 각각, 물체 1개·2–3개·여러 개, 동일 클래스 복수, 부분 가림, 스티커 유무, 작업 영역의 중앙/가장자리, 평소 조명과 그림자를 포함한다. 5–10%는 물체가 실제로 없는 배경을 계획하고 사람이 빈 장면임을 확인한 뒤 빈 TXT를 만든다. 300장은 성능 보장 수량이 아닌 첫 실험 규모다. 화면 밖으로 잘린 물체만 모으지 말고 완전한 물체도 충분히 확보한다.
+
+### 2. B/C/H polygon 정답과 고정 snapshot
+
+추천 편집 경로는 CVAT의 polygon/mask 작업과 **Ultralytics YOLO Segmentation** export다. 클래스 순서는 `0=B, 1=C, 2=H`로 고정한다. 물체의 보이는 전체 외곽을 표시하며 그림자·배경을 제외한다. 스티커 영역만 마스크로 지정하지 않는다. N/H/F는 이 정답의 클래스가 아니다. 현재 모델의 0검출 결과를 정답으로 자동 복사하지 않는다. [CVAT export 형식](https://docs.cvat.ai/docs/manual/advanced/formats/format-yolo-ultralytics/) · [YOLO polygon 형식](https://docs.ultralytics.com/datasets/segment/)
+
+외부 라벨 도구 설치·업로드는 이번 코드 변경에 포함하지 않는다. export 후 원본 수집 session과 연결할 수 있도록 파일명을 유지하고 capture manifest를 함께 보관한다. 이미지/라벨 쌍을 다음 고정 snapshot에 모은다. 이미지별 TXT는 `class x1 y1 x2 y2 ...`의 0–1 정규화 polygon이다. bbox의 5열 형식은 segmentation 정답이 아니다.
+
+```text
+output/datasets/prepared/real-pilot-v1/
+  capture_manifests/             # 실제 수집 manifest 사본/출처
+  segment/
+    data.yaml
+    images/train/  images/val/  images/test/
+    labels/train/  labels/val/  labels/test/
+```
+
+위 구조는 라벨 완료 후 생성할 예시다. 자동으로 생성된 실물 학습 snapshot은 아직 없다. 다음 내용은 해당 snapshot의 `segment/data.yaml`에만 둔다.
+
+```yaml
+path: /home/polar/nero_detect_robot/output/datasets/prepared/real-pilot-v1/segment
+train: images/train
+val: images/val
+test: images/test
+names: [B, C, H]
+```
+
+CVAT export가 `train.txt` 같은 이미지 목록을 지정하면 이 프로젝트 진입점에 맞춰 `images/train` 디렉터리 경로로 바꾼다. 세 split의 images/labels 디렉터리가 모두 필요하고, train·val에는 양성 물체 정답이 있어야 한다. 라벨 누락은 오류다. dataset test는 평가 자료이며 테스트 코드 디렉터리 금지와 무관하다. session/scene 묶음은 manifest로 대조한다. 외부 데이터의 그룹 누출 검사는 현재 `--dry-run`의 자동 보장 범위 밖이다. [그룹 단위 분할 근거](https://academy.ultralytics.com/courses/dataset-readiness-for-yolo/split-the-dataset-correctly)
+
+### 3. 필요할 때만 작은 실물 적응 학습
+
+라벨 준비와 현재 shape 학습 종료 후 다음 dry-run을 먼저 실행한다. 학습 잠금이 걸린 동안 두 번째 학습을 시작하지 않는다. 다음 값은 첫 실물 실험을 위한 명시 override이며 `TRAIN_PARAMS` 기본값을 바꾸지 않는다.
+
+```bash
+bash src/robot1/scripts/train.sh --target shape \
+  --data output/datasets/prepared/real-pilot-v1/segment/data.yaml \
+  model=output/runs/mujoco/train-5/weights/best.pt \
+  name=real-adapt batch=2 cache=False optimizer=AdamW lr0=0.0005 \
+  epochs=100 patience=15 --dry-run
+```
+
+데이터 수량·클래스·가중치·실효 옵션 확인 후 **사용자가 같은 명령에서 `--dry-run`을 제거**해 학습한다. 완료 모델의 가중치로 새 run을 초기화하며, optimizer 상태를 이어받는 resume는 아니다. GPU 6GB에서 기존 AutoBatch가 OOM을 낸 이력이 있어 작은 batch=2로 시작하며, 실제 메모리는 첫 epoch에서 확인한다. AMP/mask_ratio/이미지 크기는 원래 설정을 유지한다. 실행 시간은 실제 첫 epoch와 종료 조건을 보고 판단한다.
+
+이 명시 실물 실험은 기존 합성 current·registry·3,829장 원본을 보존한다. 실물을 자동 누적 합성 export로 위장해 등록하지 않는다. 기존 합성 3,829장에 실물 100장을 단순 추가하면 이미지 기준 실물이 약 2.5%에 그치므로 우선 별도 실물 pilot로 적응 효과를 확인한다. 이후 필요하면 실물 train과 합성 train의 기여 비중을 정한 별도 혼합 snapshot을 비교하고, 양쪽 기존 val/test를 train으로 옮기지 않는다. 실물까지 기본 자동 누적하는 기능은 아직 구현하지 않았다.
+
+### 4. 실물 평가를 통과한 모델 선택
+
+완료 run 출력에서 실제 경로를 확인한다. 같은 이름이 이미 있으면 새 run 이름이 붙으므로 아래 `real-adapt`는 실제 완료 경로로 바꾼다. 기존 모델과 새 모델을 동일한 보류 실물 test에서 평가한다.
+
+```bash
+/usr/bin/python3 src/robot1/robot1/learning.py evaluate \
+  --weights output/runs/mujoco/real-adapt/weights/best.pt \
+  --data output/datasets/prepared/real-pilot-v1/segment/data.yaml \
+  --out output/runs/mujoco/real-adapt/real-test.yaml --device cpu
+```
+
+`evaluate`의 P/R은 Ultralytics F1 곡선 기준이며 고정 conf=0.25 운영 P/R과 다르다. test 영상을 `predict --conf 0.25`로도 확인해 사람이 작성한 GT와 같은 클래스·box IoU≥0.5로 대응하고 미검출·오탐을 센다. **초기 목표안**은 클래스별 test GT 50개 이상에서 recall≥90%, 전체 precision≥95%, `evaluate`의 mask mAP50≥0.8이다. 작은 pilot에서는 목표 도달 여부를 판단할 만큼 클래스별 정답이 있는지 분모부터 확인한다. 이 목표는 로봇 동작 허용 기준이 아니다.
+
+개선이 없으면 실물 원본/정답의 클래스 순서·polygon·색상·배율부터 확인한다. 특정 재질·가림에서만 실패하면 그 조건을 더 모은다. validation으로 threshold/학습 설정을 선택하고 test는 최종 비교에 남긴다. 실패 영상을 다음 학습으로 편입할 때는 새 보류 session도 확보한다. 실물 형상 검출과 mask가 안정된 뒤 실제 depth·intrinsics/extrinsics·지지평면으로 중심/치수를 검증하고, 그 다음 N/H/F 판독을 연결한다.
 
 ## live 창과 프레임별 PNG
 
@@ -24,6 +170,26 @@ bash src/robot1/scripts/prepare_mujoco.sh live --trials 20 --variants 1 \
 ```
 
 위 live 명령은 사용자가 직접 실행하는 수집 예시다. 이번 구현 검증은 별도 임시 경로의 소수 CPU·MuJoCo 장면만 사용하며 학습·대량 수집은 실행하지 않는다. 빈 검출을 실제 공급 완료 신호로 해석하는 로직은 포함하지 않는다.
+
+## 시뮬레이션 이미지의 정답 라벨
+
+`live`는 한 프레임씩, `generate`는 샤드가 저장될 때마다 원본 RGB와 같은 번호의 YOLO 정답 두 개를 자동으로 쓴다. 시뮬레이터의 인스턴스 마스크에서 카메라에 보이는 표면을 읽으므로 그림자와 가려진 뒷부분은 외곽선에서 제외된다. 같은 형상의 물체가 여러 개면 물체 수만큼 줄이 생긴다.
+
+| 수집 폴더 안의 파일 | 내용 |
+|---|---|
+| `images/000000000.png` | 샤드에서 읽은 원본 카메라 RGB |
+| `labels/000000000.txt` | 물체마다 `class x1 y1 x2 y2 …` 형식의 외곽선 |
+| `labels_bbox/000000000.txt` | 같은 순서의 `class center_x center_y width height` 형식의 박스 |
+
+두 TXT 모두 원본 이미지 폭·높이로 정규화한 0–1 좌표를 사용한다. 클래스 순서는 **0=B 직육면체, 1=C 원기둥, 2=H 육각기둥**이며 취급 스티커 유무와 무관하다. 실제로 빈 합성 장면은 PNG 한 장과 0바이트 TXT 두 개를 갖는다. 외곽선을 다시 그린 결과와 원본 마스크의 IoU 하한은 0.98이다. 마스크나 메타데이터 검사가 실패하면 해당 샘플의 새 라벨 게시를 중단한다. 원본 인스턴스 ID와 정확한 픽셀 마스크는 `shards/shard-*/samples.zip`에 있다.
+
+기존 수집분에서 누락되거나 손상된 정답을 복구하려면 아래처럼 원본 샤드가 있는 폴더를 지정한다. `annotate`는 샤드 해시를 검사하고 필요한 파일만 다시 쓴다. 처음 저장하는 프레임은 두 TXT를 각각 디스크에 기록한 뒤 PNG를 공개한다. 실행 결과에 프레임·물체 수, 클래스별 수, 빈 프레임 수, 실제 쓴 파일 수와 최저 IoU가 출력된다.
+
+```bash
+bash src/robot1/scripts/prepare_mujoco.sh annotate --data output/datasets/mujoco/workshop_collection
+```
+
+학습에는 수집 종료 시 준비되는 `output/datasets/current/segment/data.yaml`을 사용한다. 배치별 train/val/test 분할은 원본 샤드의 배정을 따른다. 기존 수집분을 학습 데이터로 편입할 때는 아래의 수집본별 `--prepare-only` 절차를 사용한다. [실제 정답 표시 예시](../runs/perception/shape-annotations/ground-truth.png)
 
 ## 3가지 형태와 13개 자산
 

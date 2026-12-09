@@ -1,0 +1,12 @@
+status: received
+scope: recorded real RGB; separate ROS DDS processes; no sensor/depth/TF/robot
+source_image: /home/polar/nero_detect_robot/output/datasets/real/d435/d435-20261205-221111-122391/images/d435-20261205-221111-122391-frame-000001.png
+source_sha256: 586b9ebe49d5f73872e1e0723fcdb22a83457ca08a5441015ac409b42285a597
+ros_domain_id: 78
+lifecycle_active_before_publish: true
+rgb_qos: reliable
+repeated_same_source_frame: true
+frames_published: 1
+frames_received: 1
+detections: 1
+header_matches: true

@@ -1,0 +1,338 @@
+accumulated_shape:
+  counts:
+    test:
+      images: 1028
+      instances: 4100
+      instances_by_class:
+        B: 1969
+        C: 1192
+        H: 939
+    train:
+      images: 8625
+      instances: 34341
+      instances_by_class:
+        B: 15883
+        C: 10766
+        H: 7692
+    val:
+      images: 976
+      instances: 4111
+      instances_by_class:
+        B: 1997
+        C: 1247
+        H: 867
+  data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-4eef2c8c8c98911f9257/segment/data.yaml
+  duplicates: 2
+  included_sources:
+  - captured_at_utc: '2026-12-05T10:15:25.227448+00:00'
+    counts:
+      test:
+        images: 10
+        instances: 54
+        instances_by_class:
+          B: 20
+          C: 16
+          H: 18
+      train:
+        images: 80
+        instances: 404
+        instances_by_class:
+          B: 180
+          C: 134
+          H: 90
+      val:
+        images: 10
+        instances: 48
+        instances_by_class:
+          B: 22
+          C: 20
+          H: 6
+    export: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/shape-collection-relocated-e78282f02bac9c89a2df
+    fingerprint:
+      content_sha256: ad03f5bbe0b1153442faf81620e7a37968cffd129efc45ccb6de763caff8fefd
+      export_sha256: 3568975c311a26498468088ee997c2fcbeee79e5d32e9df5bbdc696d7ced0bb6
+      provenance_sha256: null
+      source_snapshot_sha256: 26dcb0f04d6366a783a71c8571211ee22d17949e66f8a669c8331893271cc93a
+    manifest_sha256: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    samples: 100
+    source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/collection
+    unique_scenes: 50
+  - captured_at_utc: '2026-12-05T10:29:47.005032+00:00'
+    counts:
+      test:
+        images: 410
+        instances: 2020
+        instances_by_class:
+          B: 920
+          C: 640
+          H: 460
+      train:
+        images: 2951
+        instances: 15035
+        instances_by_class:
+          B: 6773
+          C: 4911
+          H: 3351
+      val:
+        images: 370
+        instances: 1880
+        instances_by_class:
+          B: 840
+          C: 610
+          H: 430
+    export: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/shape-live_bw-relocated-7d116851b028ba675d95
+    fingerprint:
+      content_sha256: 021e360a3d7d0969f7222806bdef9d5cf982dafcfec0dd7c93237b0b70299823
+      export_sha256: 1eda21dd0750daa1f337ef075e64f6ada8c0a0f58c340c37c133c72f2cb6d9ca
+      provenance_sha256: null
+      source_snapshot_sha256: d1095c46659311a5a877b74d0bc44be089807977509eac0b861c922fb369002b
+    manifest_sha256: d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc
+    samples: 3731
+    source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/live_bw
+    unique_scenes: 374
+  - captured_at_utc: '2026-12-06T10:06:50.622658+00:00'
+    counts:
+      test:
+        images: 12
+        instances: 60
+        instances_by_class:
+          B: 30
+          C: 20
+          H: 10
+      train:
+        images: 86
+        instances: 416
+        instances_by_class:
+          B: 194
+          C: 118
+          H: 104
+      val:
+        images: 2
+        instances: 12
+        instances_by_class:
+          B: 4
+          C: 6
+          H: 2
+    export: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/shape-realsim_collection-relocated-4b5f69ab9d36ed66cbd6
+    fingerprint:
+      content_sha256: aba6d6b80d921f046b2560eef4d4367eea9b24433425fdcbcdbd17047623bc87
+      export_sha256: 2fcc66d43b2da5d0c1ef507674ad7137fd6295013d13dafb1836a8189c5928df
+      provenance_sha256: null
+      source_snapshot_sha256: 9070054bf1a486f07bc4f22e70ff2f1438069f8e41470e799fdf18ffa3695b95
+    manifest_sha256: 16be29352157b25ff7da3398c9cee2736641b7cb756918fe2d77428f6b9e21ce
+    samples: 100
+    source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/realsim_collection
+    unique_scenes: 50
+  - captured_at_utc: '2026-12-09T14:24:09.818060+00:00'
+    counts:
+      test:
+        images: 26
+        instances: 0
+        instances_by_class:
+          B: 0
+          C: 0
+          H: 0
+      train:
+        images: 152
+        instances: 0
+        instances_by_class:
+          B: 0
+          C: 0
+          H: 0
+      val:
+        images: 22
+        instances: 0
+        instances_by_class:
+          B: 0
+          C: 0
+          H: 0
+    export: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/workshop_empty_collection-a11d78eb1b18309366dc
+    fingerprint:
+      content_sha256: 798c308ca794987ef56c2f15c6f153cbec9885e3bca399eef0479ce986400cef
+      export_sha256: a5feee79c9c2eb56e3d36037e1250bb620a4b0f6bd4d519018acf8f3cde9fe3b
+      provenance_sha256: null
+      source_snapshot_sha256: a50c9e1de9884e43dbc64b9c6f0c5ffb1ff1d3b1559c6f6bb4e4a09761b1078c
+    manifest_sha256: 1e6d333e7cbf15e1b876ddf66374655ecc8df6b658fe19775cca9c2bb1eaacc7
+    samples: 200
+    source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/workshop_empty_collection
+    unique_scenes: 100
+  - captured_at_utc: '2026-12-06T20:45:06.835677+00:00'
+    counts:
+      test:
+        images: 572
+        instances: 1976
+        instances_by_class:
+          B: 1001
+          C: 520
+          H: 455
+      train:
+        images: 5356
+        instances: 18486
+        instances_by_class:
+          B: 8736
+          C: 5603
+          H: 4147
+      val:
+        images: 572
+        instances: 2171
+        instances_by_class:
+          B: 1131
+          C: 611
+          H: 429
+    export: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/shape-workshop_panel_collection-relocated-885342f62f9fe6732938
+    fingerprint:
+      content_sha256: db6e513e6403bc2c7b676c33b0b72dd428ecbee0a9f0a356a86b29cb5b48a47f
+      export_sha256: 7038f2ec31ce48ca26dc43b55ac507c7feba30eb5ed227eb31a0b60f220d360d
+      provenance_sha256: null
+      source_snapshot_sha256: 4a142b2a75421687f69534e6ec03cbb485cc7ea12fd1130b71cf6a64d79154b4
+    manifest_sha256: 7e9c135b5b775579c98a89e3ef4a848f0094ebc6fd8e9fac82664b596722b418
+    samples: 6500
+    source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/workshop_panel_collection
+    unique_scenes: 500
+  prepared: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-4eef2c8c8c98911f9257
+  promoted: true
+  unique_scenes: 974
+added_empty_images_by_split:
+  test: 26
+  train: 152
+  val: 22
+all_source_assets_observed: false
+appearance_variants_per_scene: 2
+asset_coverage_required: false
+asset_ids:
+- B1
+- B2
+- B3
+- B4
+- B5
+- B6
+- C1
+- C2
+- C3
+- C4
+- H1
+- H2
+- H3
+body_material_contract:
+  assignment: independent_per_instance_equal_probability
+  illumination: neutral_base_reflectance_before_lighting_and_exposure
+  palette_rgb:
+    black:
+    - 24
+    - 24
+    - 24
+    white:
+    - 230
+    - 230
+    - 230
+  policy: black_white_v1
+camera_height_observed_m:
+- 0.6360606208200502
+- 0.6519380905603288
+camera_source: example
+class_names:
+- B
+- C
+- H
+class_schema: robot1-shape-v1
+contact_sheet_images: 100
+depth_backprojection_and_pose_checks: 0
+depth_noise_calibrated: false
+duplicate_layout_checks: 100
+empty_layout_identity: camera_transform_and_ideal_depth_mask
+empty_physical_scenes: 100
+exposure_gain_observed:
+- 0.9024324610179106
+- 0.977598328210555
+full_dataset_qa_passed: false
+grid_checks: 200
+image_size:
+- 640
+- 480
+images: 200
+images_by_object_count:
+  0: 200
+images_by_split:
+  test: 26
+  train: 152
+  val: 22
+instances: 0
+instances_by_asset: {}
+instances_by_body_color: {}
+instances_by_class: {}
+instances_by_label_design: {}
+instances_by_shape_and_stable_role: {}
+instances_by_stable_pose: {}
+instances_by_stable_role: {}
+manifest_compatibility: null
+manifest_sha256: 1e6d333e7cbf15e1b876ddf66374655ecc8df6b658fe19775cca9c2bb1eaacc7
+maximum_settling_penetration_m: 0.0
+mean_polygon_iou: null
+minimum_polygon_iou: null
+minimum_visible_fraction: null
+missing_assets:
+- B1
+- B2
+- B3
+- B4
+- B5
+- B6
+- C1
+- C2
+- C3
+- C4
+- H1
+- H2
+- H3
+missing_classes:
+- B
+- C
+- H
+missing_shape_and_stable_roles:
+- B/side
+- B/upright
+- B/upside_down
+- C/side
+- C/upright
+- C/upside_down
+- H/side
+- H/upright
+- H/upside_down
+missing_splits: []
+noisy_depth_grid_checks: 200
+noisy_depth_invalid_fraction: 0.0050037272135416665
+partially_occluded_instances: 0
+passed: true
+physical_scenes: 100
+preexisting_shape_image_label_inodes_preserved: true
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 0a05806d3fd9a4888523cf09d9b539ae4e6f21b7de1951a015ba4fa78639565f
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+  workshop_light.py: c95e5c39b481f966c1476257f7674a9e9863b0a4c74e826409b41b6f731a445a
+repeated_class_physical_scenes: 0
+reproduced_sample_ids:
+- 0
+- 100
+- 199
+robot_clearance_status: unmeasured_not_evaluated
+scene_policy: stable_support_realsim_v1
+settling_seconds_range:
+- 0.1500000000000001
+- 0.1500000000000001
+shard_sha256_checks: 10
+simulation_only: true
+support_plane_source: synthetic_work_surface
+support_plane_verified: true
+support_plane_z_m: 0.0
+training_export:
+  data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/workshop_empty_collection-a11d78eb1b18309366dc/segment/data.yaml
+  prepared: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/workshop_empty_collection-a11d78eb1b18309366dc
+  promoted: false
+validation_scope: boundary_only

@@ -1,0 +1,25 @@
+[INFO] [1796476269.896828189] [camera.camera]: RealSense ROS v4.59.2
+[INFO] [1796476269.896913840] [camera.camera]: Built with LibRealSense v2.59.2
+[INFO] [1796476269.896923628] [camera.camera]: Running with LibRealSense v2.59.2
+[INFO] [1796476270.041371651] [camera.camera]: Device with serial number 013222070162 was found.
+
+[INFO] [1796476270.041499271] [camera.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.3/0000:38:00.4/usb8/8-1/8-1:1.0/video4linux/video0 was found.
+[INFO] [1796476270.041510452] [camera.camera]: Device with name RealSense D435 was found.
+[INFO] [1796476270.041641869] [camera.camera]: Device with port number 8-1 was found.
+[INFO] [1796476270.041651878] [camera.camera]: Device USB type: 3.2
+[INFO] [1796476270.041662307] [camera.camera]: Starting device RealSense D435 (Product ID: 0x0B07)
+[INFO] [1796476270.041714115] [camera.camera]: getParameters...
+[INFO] [1796476270.041972470] [camera.camera]: JSON file is not provided
+[INFO] [1796476270.041988430] [camera.camera]: Device Name: RealSense D435
+[INFO] [1796476270.041996686] [camera.camera]: Device Serial No: 013222070162
+[INFO] [1796476270.042003829] [camera.camera]: Device physical port: /sys/devices/pci0000:00/0000:00:08.3/0000:38:00.4/usb8/8-1/8-1:1.0/video4linux/video0
+[INFO] [1796476270.042011874] [camera.camera]: Device FW version: 5.17.3.10
+[INFO] [1796476270.042018887] [camera.camera]: Device Product ID: 0x0B07
+[INFO] [1796476270.042025690] [camera.camera]: Sync Mode: Off
+[INFO] [1796476270.125394725] [camera.camera]: Set ROS param depth_module.depth_profile to default: 848x480x30
+[INFO] [1796476270.125929669] [camera.camera]: Set ROS param depth_module.infra_profile to default: 848x480x30
+[WARN] [1796476270.129041305] [camera.camera]: re-enable the stream for the change to take effect.
+[INFO] [1796476270.130923501] [camera.camera]: Stopping Sensor: RGB Camera
+[INFO] [1796476270.141734692] [camera.camera]: Starting Sensor: RGB Camera
+[INFO] [1796476270.144557174] [camera.camera]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30
+[INFO] [1796476270.147981708] [camera.camera]: RealSense Node Is Up!

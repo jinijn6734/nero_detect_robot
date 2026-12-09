@@ -1,0 +1,4 @@
+live RGB: /tmp/nero-shape-annotations.mbmSK9/interrupted/images; B/C/H polygons: /tmp/nero-shape-annotations.mbmSK9/interrupted/labels; boxes: /tmp/nero-shape-annotations.mbmSK9/interrupted/labels_bbox (0 previously committed frames checked)
+committed [0, 1)
+saved images/000000000.png + labels/000000000.txt + labels_bbox/000000000.txt
+live generation interrupted; rerun the same command to resume

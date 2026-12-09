@@ -1,0 +1,130 @@
+scope: six existing live PNG collections, historical 500-image collection and latest
+  workshop_panel_pilot; per-collection counts before training deduplication
+totals:
+  frames: 4564
+  instances: 22950
+  matching_seg_and_box_split_exports: 4053
+  original_pngs_preserved: 3964
+  verified_shards: 3994
+classes:
+- B
+- C
+- H
+collections:
+  collection:
+    frames: 100
+    instances: 506
+    counts:
+      B: 222
+      C: 170
+      H: 114
+    empty_frames: 0
+    repeated_class_frames: 100
+    minimum_mask_polygon_iou: 1.0
+    split_export_byte_matches: 100
+    verified_shards: 100
+    prior_pngs_preserved: 100
+  generated:
+    frames: 500
+    instances: 2575
+    counts:
+      B: 1135
+      C: 880
+      H: 560
+    empty_frames: 0
+    repeated_class_frames: 500
+    minimum_mask_polygon_iou: 1.0
+    split_export_byte_matches: 0
+    verified_shards: 25
+    prior_pngs_preserved: 0
+  live_bw:
+    frames: 3731
+    instances: 18935
+    counts:
+      B: 8533
+      C: 6161
+      H: 4241
+    empty_frames: 0
+    repeated_class_frames: 3731
+    minimum_mask_polygon_iou: 1.0
+    split_export_byte_matches: 3731
+    verified_shards: 3731
+    prior_pngs_preserved: 3731
+  live_bw_demo:
+    frames: 5
+    instances: 26
+    counts:
+      B: 13
+      C: 8
+      H: 5
+    empty_frames: 0
+    repeated_class_frames: 5
+    minimum_mask_polygon_iou: 1.0
+    split_export_byte_matches: 0
+    verified_shards: 5
+    prior_pngs_preserved: 5
+  live_bw_verified:
+    frames: 6
+    instances: 28
+    counts:
+      B: 14
+      C: 10
+      H: 4
+    empty_frames: 0
+    repeated_class_frames: 6
+    minimum_mask_polygon_iou: 1.0
+    split_export_byte_matches: 0
+    verified_shards: 6
+    prior_pngs_preserved: 6
+  realsim_collection:
+    frames: 100
+    instances: 488
+    counts:
+      B: 228
+      C: 144
+      H: 116
+    empty_frames: 0
+    repeated_class_frames: 100
+    minimum_mask_polygon_iou: 1.0
+    split_export_byte_matches: 100
+    verified_shards: 100
+    prior_pngs_preserved: 100
+  workshop_collection:
+    frames: 22
+    instances: 56
+    counts:
+      B: 16
+      C: 20
+      H: 20
+    empty_frames: 0
+    repeated_class_frames: 12
+    minimum_mask_polygon_iou: 1.0
+    split_export_byte_matches: 22
+    verified_shards: 22
+    prior_pngs_preserved: 22
+  workshop_panel_pilot:
+    frames: 100
+    instances: 336
+    counts:
+      B: 156
+      C: 102
+      H: 78
+    empty_frames: 0
+    repeated_class_frames: 72
+    minimum_mask_polygon_iou: 1.0
+    split_export_byte_matches: 100
+    verified_shards: 5
+    prior_pngs_preserved: 0
+manifest_and_receipt_digests_preserved: true
+prior_training_selection_and_registry:
+  output/datasets/collections.yaml: af15386c62aab81709de3f3e552cffbb51374371bdd2129d0e1a6bb5be06dec1
+  output/datasets/current: prepared/accumulated-shape-63cc81495d2359ce8441
+  output/datasets/handling_current: prepared/accumulated-handling-3e97badf9c6031949d02
+  output/runs/mujoco/best.pt: train-8/weights/best.pt
+sample_visualization:
+  collection: workshop_panel_pilot
+  stem: '000000036'
+  objects:
+    B: 2
+    C: 3
+    H: 1

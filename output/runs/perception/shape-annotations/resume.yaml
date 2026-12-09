@@ -1,0 +1,20 @@
+committed_after_resume: 5
+interrupted_committed_and_labelled: 2
+interrupted_exit: 130
+noop:
+  class_schema: robot1-shape-v1
+  collection: /tmp/nero-shape-annotations.mbmSK9/interrupted
+  empty_frames: 0
+  files_written:
+    images: 0
+    labels: 0
+    labels_bbox: 0
+  frames: 5
+  instances: 26
+  instances_by_class:
+    B: 13
+    C: 8
+    H: 5
+  manifest_sha256: 20dcb21dc770db26609b8c57c9ed5681eea94c9b61260173484f4c2a8ee7f5ea
+  minimum_polygon_iou: 1.0
+repaired_png_polygon_box_exact: true

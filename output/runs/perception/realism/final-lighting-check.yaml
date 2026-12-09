@@ -1,0 +1,17 @@
+scope: final_light_direction_only_adjustment
+before_direction_work:
+- -0.35
+- -0.45
+- 1.0
+after_direction_work:
+- -0.08
+- 0.1
+- 1.0
+final_scene_sha256: d54217a289754d4899b5ecaffe85aaff7b689e33e35d4f0b9a291b4c4b510f99
+mask_identical: true
+depth_identical: true
+poses_identical: true
+K_identical: true
+rgb_changed: true
+pilot_lighting: before_final_light_direction_adjustment
+pilot_scene_source: output/datasets/mujoco/workshop_pilot/manifest.yaml

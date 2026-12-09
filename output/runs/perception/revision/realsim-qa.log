@@ -1,0 +1,200 @@
+all_source_assets_observed: true
+appearance_variants_per_scene: 2
+asset_coverage_required: true
+asset_ids:
+- B1
+- B2
+- B3
+- B4
+- B5
+- B6
+- C1
+- C2
+- C3
+- C4
+- H1
+- H2
+- H3
+body_material_contract:
+  assignment: independent_per_instance_equal_probability
+  illumination: neutral_base_reflectance_before_lighting_and_exposure
+  palette_rgb:
+    black:
+    - 24
+    - 24
+    - 24
+    white:
+    - 230
+    - 230
+    - 230
+  policy: black_white_v1
+camera_height_observed_m:
+- 0.6052493369093895
+- 0.6427773885330551
+camera_source: example
+class_names:
+- B
+- C
+- H
+class_schema: robot1-shape-v1
+contact_sheet_images: 100
+depth_backprojection_and_pose_checks: 488
+depth_noise_calibrated: false
+duplicate_layout_checks: 50
+empty_layout_identity: camera_transform_and_ideal_depth_mask
+empty_physical_scenes: 0
+exposure_gain_observed:
+- 0.7098625707019401
+- 1.295988276099152
+full_dataset_qa_passed: true
+grid_checks: 100
+image_size:
+- 1280
+- 720
+images: 100
+images_by_object_count:
+  4: 40
+  5: 32
+  6: 28
+images_by_split:
+  test: 12
+  train: 86
+  val: 2
+instances: 488
+instances_by_asset:
+  B1: 30
+  B2: 40
+  B3: 26
+  B4: 40
+  B5: 58
+  B6: 34
+  C1: 40
+  C2: 30
+  C3: 32
+  C4: 42
+  H1: 40
+  H2: 36
+  H3: 40
+instances_by_body_color:
+  black: 237
+  white: 251
+instances_by_class:
+  B: 228
+  C: 144
+  H: 116
+instances_by_label_design:
+  F1: 15
+  F2: 11
+  F3: 24
+  F4: 23
+  F5: 15
+  H1: 20
+  H2: 26
+  H3: 17
+  H4: 16
+  H5: 18
+  N1: 12
+  N2: 16
+  N3: 14
+  N4: 14
+  N5: 20
+  None: 227
+instances_by_shape_and_stable_role:
+  B/side: 78
+  B/upright: 64
+  B/upside_down: 86
+  C/side: 44
+  C/upright: 54
+  C/upside_down: 46
+  H/side: 28
+  H/upright: 34
+  H/upside_down: 54
+instances_by_stable_pose:
+  B1_side_0: 4
+  B1_side_2: 4
+  B1_upright_1: 6
+  B1_upside_down_3: 16
+  B2_side_0: 8
+  B2_side_2: 10
+  B2_upright_1: 8
+  B2_upside_down_3: 14
+  B3_side_0: 4
+  B3_side_2: 4
+  B3_upright_1: 12
+  B3_upside_down_3: 6
+  B4_side_0: 12
+  B4_upright_1: 14
+  B4_upside_down_2: 14
+  B5_side_0: 10
+  B5_side_2: 10
+  B5_upright_1: 12
+  B5_upside_down_3: 26
+  B6_side_0: 12
+  B6_upright_1: 12
+  B6_upside_down_2: 10
+  C1_side_0: 14
+  C1_upright_1: 12
+  C1_upside_down_2: 14
+  C2_side_0: 6
+  C2_upright_1: 12
+  C2_upside_down_2: 12
+  C3_side_0: 10
+  C3_upright_1: 12
+  C3_upside_down_2: 10
+  C4_side_0: 14
+  C4_upright_1: 18
+  C4_upside_down_2: 10
+  H1_side_0: 8
+  H1_upright_1: 12
+  H1_upside_down_2: 20
+  H2_side_0: 12
+  H2_upright_1: 10
+  H2_upside_down_2: 14
+  H3_side_0: 8
+  H3_upright_1: 12
+  H3_upside_down_2: 20
+instances_by_stable_role:
+  side: 150
+  upright: 152
+  upside_down: 186
+manifest_compatibility: null
+manifest_sha256: a233344578c62f08700ab49f13bdcbae4f3b597391ba5e673b21f47b1c0a10d0
+maximum_settling_penetration_m: 1.0654129208979878e-05
+mean_polygon_iou: 1.0
+minimum_polygon_iou: 1.0
+minimum_visible_fraction: 0.9880293619424054
+missing_assets: []
+missing_classes: []
+missing_shape_and_stable_roles: []
+missing_splits: []
+noisy_depth_grid_checks: 100
+noisy_depth_invalid_fraction: 0.008197797309027777
+partially_occluded_instances: 8
+passed: true
+physical_scenes: 50
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 11c8eae5016026ade33582c3fda327c3af0913e26321f2361565a186835e7405
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+repeated_class_physical_scenes: 50
+reproduced_sample_ids:
+- 0
+- 50
+- 99
+robot_clearance_status: unmeasured_not_evaluated
+scene_policy: stable_support_realsim_v1
+settling_seconds_range:
+- 0.22800000000000017
+- 0.22800000000000017
+shard_sha256_checks: 5
+simulation_only: true
+support_plane_source: synthetic_work_surface
+support_plane_verified: true
+support_plane_z_m: 0.0
+validation_scope: full_dataset

@@ -75,6 +75,8 @@ def read_inference_config(path):
         raise ValueError("Missing or stale B/C/H ONNX contract; regenerate the config with robot1.replay config")
     if config.get("input") != {"width": actual["input_width"], "height": actual["input_height"]}:
         raise ValueError("YOLO input grid differs from the actual ONNX; regenerate the config")
+    if config["model"].get("repo") or config["model"].get("filename"):
+        raise ValueError("Remote model repo/filename must not override the local verified ONNX")
     return config
 
 
@@ -96,6 +98,23 @@ def yolo_config(args):
                       "input": {"width": contract["input_width"], "height": contract["input_height"]}},
         "debug": {"plugin": "yolo_ros/DebugPlugin", "cameras": ["cam0"]},
     }
+    for key, default in (("rgb_topic", RGB), ("depth_topic", DEPTH), ("info_topic", INFO)):
+        topic = getattr(args, key, default)
+        if not topic.startswith("/") or any(c.isspace() for c in topic):
+            raise ValueError(f"{key} must be an absolute ROS topic")
+        if key == "rgb_topic":
+            params["cam0"]["rgb"]["topic"] = topic
+        else:
+            params["cam0"]["depth"]["topic" if key == "depth_topic" else "info_topic"] = topic
+    if getattr(args, "enable_3d", False):
+        target = args.target_frame
+        if not target or target.startswith("/") or any(c.isspace() for c in target):
+            raise ValueError("--enable-3d requires a nonempty target frame without a leading slash")
+        params["plugins"].insert(1, "detection3d")
+        params["detection3d"] = dict(plugin="yolo_ros/Detect3DPlugin", cameras=["cam0"],
+                                     target_frame=target,
+                                     orientation=dict(enable=True, min_seg_points=20))
+        contract["upstream_3d_scope"] = "observed surface bbox/PCA only; not geometric center or grasp"
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(yaml.safe_dump({"/yolo/yolo_node": {"ros__parameters": params},
                                       "/pbl_replay_check": {"ros__parameters": contract}}, sort_keys=False))
@@ -184,6 +203,11 @@ def main():
     c.add_argument("--model", type=Path, required=True)
     c.add_argument("--out", type=Path, required=True)
     c.add_argument("--threshold", type=float, default=0.25)
+    c.add_argument("--rgb-topic", default=RGB)
+    c.add_argument("--depth-topic", default=DEPTH)
+    c.add_argument("--info-topic", default=INFO)
+    c.add_argument("--enable-3d", action="store_true", help="Enable installed yolo_ros observed-surface bbox/PCA")
+    c.add_argument("--target-frame", default="work_surface", help="Existing calibrated TF frame; no transform is inferred")
     c.set_defaults(run=yolo_config)
     a = p.parse_args()
     a.run(a)

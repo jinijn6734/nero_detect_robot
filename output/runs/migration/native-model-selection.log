@@ -1,0 +1,21 @@
+actual_cpu_evaluation: /tmp/nero-yolo-repair.NZJQVZ/selection-evaluation.yaml
+target: shape
+task: segment
+split: test
+input_counts: {'test': {'images': 2, 'instances': 12, 'instances_by_class': {'B': 0, 'C': 8, 'H': 4}}}
+shape_decisions: {'scope': 'class-correct one-to-one mask IoU>=0.5 on all test instances; empty frames have no GT polygons', 'confidence_threshold': 0.25, 'nms_iou': 0.45, 'counts': {'instances': 12, 'matched_instances': 0, 'predictions': 2, 'empty_frames': 0, 'empty_frames_with_false_positive': 0}, 'rates': {'detection_coverage': 0.0, 'empty_frame_false_positive_rate': None}}
+evaluation_inputs: {'schema': 'robot1-evaluation-inputs-v1', 'split': 'test', 'sample_range': [0, 2], 'test_sha256': 'c2c1104d6e7f7d5028a0ae4f711e4f3ccec3d2f3c14c3f8f318172a3614dfcb7', 'data_yaml_sha256': '4acee0fce2c859c0c50cb28df4fdaaffab9dca7a841dfd6705a47f5789ea3a7d', 'images': 2, 'first_image': '000000039.png', 'last_image': '000000040.png', 'domain': 'unspecified', 'annotation_status': 'unspecified', 'split_unit': 'unspecified', 'declaration_source': 'data.yaml evaluation mapping; supplied by dataset author', 'independence': {'confirmed': True, 'training_data': '/home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-b03c94313dc0c68c9088/segment/data.yaml', 'scope': 'exact decoded RGB excluded from recorded model train/val; scene/session separation is declared by dataset author', 'overlapping_rgb': 0, 'training_inputs_sha256': '71b8c6c94ce12d2064912411f23403b8412129462cacc28603d25515d088dec2'}}
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+synthetic_promotion_rejected: No verified real held-out evaluation; retain this candidate and best.pt. Label a separate scene/session test set and declare data.yaml evaluation: {domain: real, annotation_status: human_verified, split_unit: session}
+stale_model_sha_rejected: Evaluation checkpoint SHA no longer matches: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-8/weights/best.pt
+syntax_pass: learning.py
+syntax_pass: camera_preview.py
+syntax_pass: recognition.py
+preview_explicit_options_preserved: True
+best_link_preserved: train-8/weights/best.pt
+best_sha256_preserved: 46c326d7577249650c4f4739212fec73e0ea2440f8f219fdc1ff2a44ed587b2d
+new_settings_json_files: []

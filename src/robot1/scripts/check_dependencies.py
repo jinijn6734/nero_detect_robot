@@ -27,7 +27,7 @@ try:
 except ImportError:
     print("status: NOT_READY\nerror: selected interpreter needs PyYAML")
     sys.exit(0)
-mode, avsim, project = sys.argv[1:4]
+mode, avsim, project, yolo_install = sys.argv[1:5]
 environment = {key: os.environ.get(key) for key in (
     "ROS_DISTRO", "ROS_VERSION", "PYTHONPATH", "PYTHONHOME", "PYTHONNOUSERSITE",
     "VIRTUAL_ENV", "CONDA_PREFIX", "AMENT_PREFIX_PATH", "LD_LIBRARY_PATH")}
@@ -42,8 +42,10 @@ if mode == "ros":
         "message_filters cv_bridge rosidl_runtime_py launch launch_ros ament_index_python "
         "yolo_msgs.msg pbl_interfaces.msg pbl_interfaces.srv pbl_interfaces.action "
         "robot1.center robot1.camera_adapter robot1.score_centers pbl_perception.node "
-        "pbl_handoff.node team_07.driver team_07.record_yolo team_07.yolo_launch av_sim_bringup "
-        "ros_tcp_endpoint ackermann_msgs.msg nav_msgs.msg").split()
+        "pbl_handoff.node").split()
+    if avsim:
+        modules += ("team_07.driver team_07.record_yolo team_07.yolo_launch av_sim_bringup "
+                    "ros_tcp_endpoint ackermann_msgs.msg nav_msgs.msg").split()
 elif mode == "learning":
     modules = "ultralytics torch torchvision onnx onnxruntime cv2 PIL yaml scipy".split()
 else:
@@ -78,14 +80,20 @@ if mode == "ros":
     if site.ENABLE_USER_SITE:
         report["warnings"].append("User site packages are enabled; PYTHONNOUSERSITE was not changed")
     names = ("robot1 pbl_interfaces pbl_perception pbl_handoff pbl_replay yolo_ros "
-             "yolo_msgs yolo_onnxruntime_vendor team_07 av_sim_bringup ros_tcp_endpoint "
+             "yolo_msgs yolo_onnxruntime_vendor "
              "rosbag2_storage_default_plugins").split()
+    if avsim:
+        names += "team_07 av_sim_bringup ros_tcp_endpoint".split()
     for name in names:
         try:
             from ament_index_python.packages import get_package_prefix
             prefix = get_package_prefix(name)
-            shared = name.startswith("yolo_") or name in ("team_07", "av_sim_bringup", "ros_tcp_endpoint")
-            expected = not shared or Path(prefix).is_relative_to(Path(avsim) / "ros2_ws/install")
+            expected_install = None
+            if name.startswith("yolo_"):
+                expected_install = Path(yolo_install)
+            elif name in ("team_07", "av_sim_bringup", "ros_tcp_endpoint"):
+                expected_install = Path(avsim) / "ros2_ws/install"
+            expected = expected_install is None or Path(prefix).is_relative_to(expected_install)
             version = ET.parse(Path(prefix) / "share" / name / "package.xml").findtext("version")
             source_manifest = Path(project) / "src" / name / "package.xml"
             expected_version = None
@@ -95,7 +103,7 @@ if mode == "ros":
                             and version == expected_version)
             report["packages"][name] = dict(ok=expected, prefix=prefix, version=version,
                 expected_source_version=expected_version,
-                expected_avsim_install=expected if shared else None)
+                expected_install=str(expected_install) if expected_install else None)
         except Exception as error:
             report["packages"][name] = dict(ok=False, error=f"{type(error).__name__}: {error}")
     own = {"robot1", "pbl_interfaces", "pbl_perception", "pbl_handoff"}
@@ -189,7 +197,7 @@ print("---\n" + yaml.safe_dump(report, sort_keys=False))
 '''
 
 
-def inspect(python, mode, avsim_root, timeout):
+def inspect(python, mode, avsim_root, yolo_install, timeout):
     import inspect as source_inspect
     flags = ["-I"] if mode == "mujoco" else []
     environment = None
@@ -200,7 +208,8 @@ def inspect(python, mode, avsim_root, timeout):
             environment.pop(key, None)
     # One implementation is used by both the probe and direct operational checks.
     source = "from pathlib import Path\n" + source_inspect.getsource(module_from_prefix) + "\n" + PROBE
-    command = [str(python), *flags, "-B", "-c", source, mode, str(avsim_root), str(PROJECT)]
+    command = [str(python), *flags, "-B", "-c", source, mode,
+               str(avsim_root) if avsim_root else "", str(PROJECT), str(yolo_install)]
     try:
         process = subprocess.run(command, capture_output=True, text=True, timeout=timeout, env=environment)
         result = yaml.safe_load(process.stdout.rsplit("---\n", 1)[-1])
@@ -223,7 +232,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scope", choices=("ros", "all"), default="ros",
                         help="all also inspects optional learning/MuJoCo; --require-* makes them required")
-    parser.add_argument("--avsim-root", type=Path, default=PROJECT.parent / "avsim-assignment")
+    parser.add_argument("--avsim-root", type=Path, help="optional: also inspect the separate AVSim workspace")
+    parser.add_argument("--yolo-install", type=Path,
+                        help="YOLO underlay install (default: sibling realsense_ws/install)")
     parser.add_argument("--ros-python", default="/usr/bin/python3")
     parser.add_argument("--learn-python", type=Path, help="default: /usr/bin/python3, with the same user-site policy as train.sh")
     parser.add_argument("--mujoco-python", type=Path, default=PROJECT / ".venv-mujoco/bin/python")
@@ -234,17 +245,20 @@ def main():
     args = parser.parse_args()
     if not 0 < args.timeout <= 60:
         parser.error("--timeout must be greater than 0 and at most 60 seconds")
-    avsim = args.avsim_root.absolute()
-    report = dict(scope=args.scope, project_root=str(PROJECT), avsim_root=str(avsim),
+    avsim = args.avsim_root.absolute() if args.avsim_root else None
+    yolo_install = (args.yolo_install or
+                    (avsim / "ros2_ws/install" if avsim else PROJECT.parent / "realsense_ws/install")).absolute()
+    report = dict(scope=args.scope, project_root=str(PROJECT), avsim_root=str(avsim) if avsim else None,
+                  yolo_install=str(yolo_install),
                   diagnostic_interpreter=sys.executable, status_meaning="required software checks only",
-                  ros=inspect(args.ros_python, "ros", avsim, args.timeout),
+                  ros=inspect(args.ros_python, "ros", avsim, yolo_install, args.timeout),
                   not_tested=["DDS between processes/PCs", "Unity simulation or driving",
                               "physical camera/robot", "training", "CPU/CUDA/TensorRT model inference"])
     required = {"ros": report["ros"]["status"]}
     for mode, selected, needed in (("learning", args.learn_python or Path("/usr/bin/python3"), args.require_learning),
                                     ("mujoco", args.mujoco_python, args.require_mujoco)):
         if args.scope == "all" or needed:
-            report[mode] = inspect(selected.absolute(), mode, avsim, args.timeout)
+            report[mode] = inspect(selected.absolute(), mode, avsim, yolo_install, args.timeout)
             if needed:
                 required[mode] = report[mode]["status"]
         else:

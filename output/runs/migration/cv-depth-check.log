@@ -1,0 +1,50 @@
+status: PASS
+ros: Humble system Python; real sensor_msgs/CvBridge objects
+canonical_frame_decode: true
+rgb_and_oldest_stamps_retained: true
+center_case:
+  candidate_index: 0
+  status: UNKNOWN
+  bbox_xyxy_px:
+  - 40
+  - 30
+  - 60
+  - 50
+  visible_depth_pixels: 400
+  surface_uv_px:
+  - 49.5
+  - 39.5
+  visible_surface_median_camera_m:
+  - 0.0
+  - 0.0
+  - 0.7400000095367432
+  depth_difference_m: 0.06000000238418579
+  point_semantics: visible_surface_median_camera_optical
+empty_board_zero_candidates: true
+missing_depth_not_inferred: true
+depth_limits_4_to_300_mm: true
+roi_exclusion: true
+rejected_inputs:
+- case: native_16UC1
+  reason: unsupported_depth_encoding
+- case: wrong_frame
+  reason: RGB/depth/CameraInfo must share one RGB optical frame
+- case: wrong_grid
+  reason: stream grid differs from the camera profile
+- case: unsynchronized
+  reason: waiting for fresh synchronized RGB/depth/CameraInfo
+- case: stale
+  reason: waiting for fresh synchronized RGB/depth/CameraInfo
+- case: future
+  reason: waiting for fresh synchronized RGB/depth/CameraInfo
+- case: missing_stamp
+  reason: waiting for fresh synchronized RGB/depth/CameraInfo
+- case: wrong_K
+  reason: CameraInfo K differs from the loaded projection profile
+- case: nonrectified
+  reason: noncanonical_calibration
+- case: bad_depth_stride
+  reason: invalid_depth_layout
+yolo_and_robot_tf_imports: false
+hardware_and_window_run: false
+

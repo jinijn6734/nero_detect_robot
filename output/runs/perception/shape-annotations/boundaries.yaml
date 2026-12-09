@@ -1,0 +1,7 @@
+active_writer_refused: 'RuntimeError: generation already active at /tmp/nero-shape-annotations.mbmSK9/empty'
+corrupt_archive_rejected: 'ValueError: shard sha256 mismatch: /tmp/nero-shape-annotations.mbmSK9/bad-mask/shards/shard-000000000-000000001'
+extra_mask_id_rejected: 'ValueError: visible instance ids disagree with object records'
+invalid_frame_files_published: 0
+verified_empty_txt_bytes:
+- 0
+- 0

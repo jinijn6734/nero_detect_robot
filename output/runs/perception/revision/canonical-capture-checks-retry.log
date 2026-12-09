@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "<stdin>", line 27, in <module>
+  File "<stdin>", line 25, in save
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/camera_adapter.py", line 253, in capture_canonical_frame
+    ("camera_info.yaml", yaml.safe_dump(camera_info, sort_keys=False).encode())):
+  File "/usr/lib/python3/dist-packages/yaml/__init__.py", line 306, in safe_dump
+    return dump_all([data], stream, Dumper=SafeDumper, **kwds)
+  File "/usr/lib/python3/dist-packages/yaml/__init__.py", line 278, in dump_all
+    dumper.represent(data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 27, in represent
+    node = self.represent_data(data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 48, in represent_data
+    node = self.yaml_representers[data_types[0]](self, data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 207, in represent_dict
+    return self.represent_mapping('tag:yaml.org,2002:map', data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 118, in represent_mapping
+    node_value = self.represent_data(item_value)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 48, in represent_data
+    node = self.yaml_representers[data_types[0]](self, data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 199, in represent_list
+    return self.represent_sequence('tag:yaml.org,2002:seq', data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 92, in represent_sequence
+    node_item = self.represent_data(item)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 58, in represent_data
+    node = self.yaml_representers[None](self, data)
+  File "/usr/lib/python3/dist-packages/yaml/representer.py", line 231, in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+yaml.representer.RepresenterError: ('cannot represent an object', 100.0)

@@ -1,5 +1,57 @@
 # 다운로드 및 종속성 확인
 
+
+2026-12-06 최종 launch 점검에서 ROS용 사용자 site 차단 환경에 `python3-onnx`가 누락된 것을 확인했다. 기존 package.xml 선언에 맞춰 Ubuntu 패키지 `python3-onnx 1.7.0+dfsg-3ubuntu2`와 `python3-typing-extensions 3.10.0.2-1`만 추가했다(업그레이드·제거0). ROS는 시스템 ONNX로 실제 그래프 계약을 검사하며 학습용 사용자 ONNX1.20.1/ORT1.23.2는 그대로다. native 설치본 source_perception launch에서 기존 C++ YOLO의3개plugin 활성화를 확인했고, 실물 A/B 보정·depth 입력·장치 구동은 실행하지 않았다. [설치 로그](../runs/perception/revision/ros-onnx-install.log) · [모델 계약 검사](../runs/perception/revision/ros-model-contract.log) · [launch 결과](../runs/perception/revision/source-launch.yaml)
+
+## 현재 native 장비
+
+2026-12-05 `/home/polar/nero_detect_robot`에서 처음 준비했고 12/09 현재 루트는 `/home/polar/nero_system/nero_detect_robot`다. 이후 절의 WSL 실행 결과와 구분한다.
+
+| 영역 | 이 장비의 선택 |
+| --- | --- |
+| ROS | Ubuntu 22.04.5, Humble, `/usr/bin/python3` 3.10.12, 사용자 site 차단 |
+| 공유 YOLO | `/home/polar/nero_system/realsense_ws/install`, v5.0.0, 소스 `3fa2c094b6671fa07965415973dc62c6832ff9b1` |
+| C++ ONNX Runtime | 기존 RealSense workspace의 1.28.0 CUDA13 설치본 재사용 |
+| 학습 | `/usr/bin/python3` 사용자 site, 기존 torch2.14.1/torchvision0.29.2/Ultralytics8.4.216 유지 |
+| 추가 학습 의존성 | onnx1.20.1, onnxruntime1.23.2, ml_dtypes0.5.4, Matplotlib3.10.9·contourpy1.3.2·pyparsing3.3.3; NumPy1.26.4 유지 |
+| 합성 | 기존 uv Python3.12.14로 프로젝트 `.venv-mujoco`, MuJoCo4.0.1 설치 |
+| GPU | 호스트 조회 RTX4050 Laptop 6141MiB, NVIDIA595.112.07 |
+
+ROS source/build 명령은 [README](../../README.md#현재-장비에서-실행-native-ubuntu)를 따른다. 12/09 진단기는 YOLO의 AVSim prefix 강제를 제거하고 형제 `realsense_ws/install`을 검사한다. `--avsim-root`는 별도 AVSim 검사 시에만 지정한다. RealSense/YOLO의 경로 이동으로 깨진 generated symlink 582개와 ORT/HF vendor 경로를 복구한 뒤 11개 패키지 재빌드를 완료했다. 설치본 symlink 손상 0개, `yolo_msgs`와 `realsense2_camera_msgs` CDR 왕복을 확인했다. 기본 provider는 설치되어 있는 CUDA로 선택하고 TensorRT는 필요한 환경에서 명시한다. 이는 실제 CUDA 추론을 실행한 결과는 아니다.
+
+이번 도구 환경은 `/dev/nvidia*`와 USB 카메라를 노출하지 않는다. 시스템 Python·학습 라이브러리 import/CPU 확인과 software EGL 합성은 가능했지만, 실제 GPU 학습과 D435 테스트는 사용자 호스트에서 이어간다. 학습 requirements의 Ultralytics는 이번 확인 버전 8.4.216으로 맞췄다. 전역 Python·ROS 패키지는 교체하지 않았다.
+
+선택 항목인 `pyrealsense2` 바인딩은 현재 시스템·사용자 Python에 없다. ROS C++ RealSense 드라이버는 설치되어 있으나 SDK로 실제 native 카메라 프로필을 캡처하는 단계에는 Python 바인딩 준비가 남아 있다. 이 항목과 실제 카메라/GPU 실행은 아래 소프트웨어 PASS의 범위에 포함하지 않는다.
+
+12/09 최종 [환경 진단](../runs/migration/sim2real-dependencies.yaml)은 ROS·학습·MuJoCo 모두 PASS다. [자체 다섯 패키지 빌드](../runs/migration/sim2real-colcon.log)는 22.4초에 완료됐고 설치된 `robot1-cv-depth --help`도 통과했다. 다음 명령으로 같은 소프트웨어 점검을 수행한다.
+
+```bash
+/usr/bin/python3 src/robot1/scripts/check_dependencies.py --scope all \
+  --require-learning --require-mujoco --out output/runs/migration/dependencies-current.yaml
+```
+
+도구 sandbox에서 기본 asyncio child watcher가 이미 종료된 빌드 자식을 기다리며 멎는 현상이 있었다. 직접 CMake는 종료됐고, 이번 재빌드는 같은 colcon 진입점에 프로세스 내 `asyncio.SafeChildWatcher()`를 지정해 완료했다. 호스트용 README의 표준 colcon 명령은 유지했으며 전역 colcon/Python 파일을 수정하지 않았다. 12/05의 아래 CUDA NMS·물리 장비 기록과 이번 sandbox 검사를 구분한다.
+
+일반 `python3`는 `/home/polar/.local/bin/python3` 3.10.21을 가리킨다. ROS와 학습 기본 `/usr/bin/python3`를 바꾸지 않는다. MuJoCo는 별도 interpreter로 실행하며 ROS overlay의 PYTHONPATH를 섞지 않는다. 실제 학습·합성 수집·ROS 노드·장치 실행은 환경 준비에 포함하지 않는다.
+
+이번 native 확인 결과는 ROS 빌드 5/5, 학습·MuJoCo 의존성 검사 PASS, CPU/CUDA NMS `[0,2]`, MuJoCo EGL 중심 깊이 `0.9000000358 m`이다. 형상·라벨 dry-run은 모두 exit 0이다. 첫 Ultralytics import에서 출력되는 JSON 쓰기 오류는 기존 프로젝트 차단 장치가 settings.json 생성을 막은 기록이며 실제 설정은 settings.yaml로 저장됐다. 해당 경로의 새 JSON 파일은 0개다.
+
+Git LFS 3.0.2는 `~/.local/bin/git-lfs`에 설치했고 현재 저장소의 필터·hook만 등록했다. `git lfs pull`로 33,098개 원본을 복원하고 크기 불일치 0, 스티커15개·초기 모델 SHA 일치를 확인했다. 데이터 native 이전·기존 registry와 메타데이터 보존·검증 수치는 [이전 기록](../runs/migration/native-dataset-migration.yaml), 학습 준비 결과는 [shape](../runs/migration/native-shape-dry-run-final.log)·[handling](../runs/migration/native-handling-dry-run.log), 전체 환경 검사는 [진단 YAML](../runs/migration/native-dependencies.yaml)에 있다. 기존 train-5 완료 receipt의 SHA와 B/C/H 계약을 통과한 모델을 재사용하며 이번에 학습한 결과가 아니다.
+
+### 실제 학습의 폰트 초기화 확인
+
+첫 native 설치 뒤 사용자 실학습은 시스템 Matplotlib 3.5.1의 `fontlist-v330.json` 쓰기에서 중단됐다. 기존 dry-run은 모델·데이터 선택까지만 확인해 이 초기화를 놓쳤다. `learning.txt`에 지정된 Matplotlib 3.10.9를 사용자 site에 설치해 수정했다. 이 버전은 캐시 저장 거절을 경고로 처리하고 메모리의 폰트 목록으로 계속 동작한다. [상류 구현](https://raw.githubusercontent.com/matplotlib/matplotlib/v3.10.9/lib/matplotlib/font_manager.py)
+
+재설치가 필요한 경우 일반 학습 Python 환경에서 아래 명령을 사용한다. 시스템 apt Matplotlib와 ROS의 사용자 site 차단은 유지한다.
+
+```bash
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -m pip install --user --only-binary=:all: \
+  matplotlib==3.10.9 numpy==1.26.4
+```
+
+수정 후 실제 형상·라벨 `check_det_dataset` 초기화와 기존 train-5 CSV를 이용한 Ultralytics `plot_results`의 PNG 저장·열기가 통과했다. 새 JSON은 0개이며 `settings.json` 또는 `font_manager cache` 차단 메시지가 출력될 수 있다. 시스템/사용자 Matplotlib 병존으로 3D projection 경고도 관측됐지만 이번 2D 학습 결과 그래프 저장은 성공했다. optimizer·epoch는 실행하지 않았다. [실제 초기화 확인 로그](../runs/migration/native-font-initialization.log)
+
 ## clone 후 다운로드와 설치
 
 아래 명령은 **clone한 사람이 직접 실행하는 설치 절차**다. Ubuntu 22.04 x86-64를 기준으로 하며, 프로젝트 루트에서 시작한다. `.gitignore`에 포함된 가상환경·라이브러리·다운로드 캐시·빌드 결과는 clone에 들어 있지 않으므로 새 PC에서 준비한다. 기존 데이터와 모델은 라이브러리가 아니며, 저장소에 포함하지 않았다면 프로젝트 담당자에게 받거나 기존 수집 절차로 준비한다.
@@ -107,7 +159,7 @@ ros2 pkg prefix yolo_ros
 
 `colcon_defaults.yaml` 링크와 `config/colcon_defaults.yaml`이 빌드 경로를 `output/colcon/`으로 유지한다. 새 터미널에서는 Humble → 선택한 YOLO 설치본 → Robot1 overlay 순으로 다시 source한다. 위 Python 경로 지정은 이 PC에서 발생했던 setuptools/packaging 충돌을 피하기 위한 **빌드 프로세스 전용** 설정이다.
 
-기존 `check_dependencies.py`는 Robot1뿐 아니라 AVSim의 `team_07`, Unity 브릿지와 지정 prefix도 함께 검사한다. AVSim 없이 YOLO만 설치한 새 PC에서 이 전체 진단은 NOT_READY가 나올 수 있다. 이 경우 위 패키지 조회와 실제 colcon 빌드 결과를 우선 확인하며, 팀 AVSim 연동이 필요할 때 해당 프로젝트 설치까지 진행한다. 새 PC/native Ubuntu에서 이 절차의 설치·빌드는 아직 실행하지 않았다.
+기존 `check_dependencies.py`는 Robot1뿐 아니라 AVSim의 `team_07`, Unity 브릿지와 지정 prefix도 함께 검사한다. AVSim 없이 YOLO만 설치한 새 PC에서 이 전체 진단은 NOT_READY가 나올 수 있다. 이 경우 위 패키지 조회와 실제 colcon 빌드 결과를 우선 확인하며, 팀 AVSim 연동이 필요할 때 해당 프로젝트 설치까지 진행한다. 이 일반 안내 작성 당시 새 PC 설치·빌드는 미실행이었다. 현재 native 장비의 기존 설치본 재사용과 빌드 결과는 문서 첫 절에 기록했다.
 
 ### 5. 실제 장치를 사용할 때 추가할 것
 
@@ -120,10 +172,10 @@ ros2 pkg prefix yolo_ros
 | 포함 | 제외 |
 | --- | --- |
 | `src/`, `config/requirements/`, `package.xml`, 설치 스크립트·문서 | `.venv*/`, `.runtime/`, `.cache/`, site-packages, wheel/deb/rpm |
-| 원본 `assets/`, 데이터셋·가중치·실행 이력·보정 | `output/colcon/`, build/install/log, 컴파일된 라이브러리, loader 캐시 |
+| 원본 `assets/`, 가중치·실행 이력·보정 | `output/datasets/`, `output/colcon/`, build/install/log, 컴파일된 라이브러리, loader 캐시 |
 | `.gitignore`, README, 시행착오 | 자격증명, 로컬 VS Code 설정, 실행 lock |
 
-라이브러리 제외만으로 데이터셋·모델 용량이 작아지지는 않는다. 데이터·가중치는 원래 포함 정책을 유지했고, 이번에는 LFS 설정이나 원격 업로드를 실행하지 않았다. 업로드 전에 README의 추적 파일 확인과 LFS 안내를 따른다.
+현재 정책은 `output/datasets/` 전체 Git 제외·별도 이전이다. 다만 이 clone의 HEAD는 데이터셋 61,200경로를 여전히 추적한다. 환경 준비에서 원본은 복원하며 Git 이력·추적 해제·원격 업로드는 변경하지 않는다.
 
 ## 전역 ROS와 AVSim을 함께 사용
 

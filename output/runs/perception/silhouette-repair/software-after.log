@@ -1,0 +1,2 @@
+0 [('B5', 4660, 4660), ('C3', 6608, 6608)] {'antialias_samples': 0, 'sampling': 'pixel_center', 'shared_grid': 'ideal_RGB_optical_depth_and_instance_mask'}
+1 [('B5', 4660, 4660), ('C3', 6608, 6608)] {'antialias_samples': 0, 'sampling': 'pixel_center', 'shared_grid': 'ideal_RGB_optical_depth_and_instance_mask'}

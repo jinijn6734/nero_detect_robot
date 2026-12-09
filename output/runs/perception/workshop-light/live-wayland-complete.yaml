@@ -1,0 +1,38 @@
+committed_images: 24
+error: null
+manifest_sha256: b607a4b8dfe431073f81b53c0913c7510eabed9a77f5c8d7aecd126710f83e72
+originals: shards/shard-*/samples.zip
+png_directory: /tmp/nero-workshop-light.j5k0CE/live-desktop/images
+pngs_restored_this_run: 0
+pngs_written_this_run: 17
+seconds: 50.76348703599979
+snapshot_time_ns: 1796556696979827683
+status: complete
+target: 24
+viewer_displayed_count: 17
+viewer_enabled: true
+viewer_engine_version: 4.0.1
+viewer_gl_renderer: GFX1103_R1 (gfx1103_r1, LLVM 15.0.7, DRM 3.57, 6.8.1-1065-realtime)
+viewer_last_panel_display:
+  frames: 12
+  last_center_work_m:
+  - 0.4865909571834892
+  - -0.18426509509940403
+  - 1.2208649685719426
+  max_distance_from_shutter_m: 0.20094965607572396
+  measured_display_fps: 10.785850032371814
+  seconds_from_shutter: 1.0041902209995897
+  shutter_center_work_m:
+  - 0.3020086711780048
+  - -0.10677558296408735
+  - 1.2033858530630874
+viewer_last_sample_id: 23
+viewer_last_simulation_steps: 500
+viewer_last_simulation_time_seconds: 1.0000000000000007
+viewer_max_static_position_change_m: 0.0
+viewer_max_static_rotation_change: 0.0
+viewer_min_simulation_steps: 374
+viewer_min_simulation_time_seconds: 0.7480000000000006
+viewer_mode: desktop
+viewer_requested_mode: desktop
+viewer_screenshot_path: null

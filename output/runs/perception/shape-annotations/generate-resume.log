@@ -1,0 +1,219 @@
+MuJoCo offscreen dataset generation. For the 3D window, use the live command.
+committed [3, 4)
+[데이터 준비] 수집본 출처 읽기: collection-01d9dbace3860bfc8a92
+[데이터 준비] collection-01d9dbace3860bfc8a92 / train: 이미지·정답 검사 0/1
+[데이터 준비] collection-01d9dbace3860bfc8a92 / train: 이미지·정답 검사 1/1
+[데이터 준비] collection-01d9dbace3860bfc8a92 / val: 이미지·정답 검사 0/1
+[데이터 준비] collection-01d9dbace3860bfc8a92 / val: 이미지·정답 검사 1/1
+[데이터 준비] collection-01d9dbace3860bfc8a92 / test: 이미지·정답 검사 0/1
+[데이터 준비] collection-01d9dbace3860bfc8a92 / test: 이미지·정답 검사 1/1
+[데이터 준비] 수집본 출처 읽기: collection-4a0a468f5738ee262c49
+[데이터 준비] collection-4a0a468f5738ee262c49 / train: 이미지·정답 검사 0/2
+[데이터 준비] collection-4a0a468f5738ee262c49 / train: 이미지·정답 검사 2/2
+[데이터 준비] collection-4a0a468f5738ee262c49 / val: 이미지·정답 검사 0/1
+[데이터 준비] collection-4a0a468f5738ee262c49 / val: 이미지·정답 검사 1/1
+[데이터 준비] collection-4a0a468f5738ee262c49 / test: 이미지·정답 검사 0/1
+[데이터 준비] collection-4a0a468f5738ee262c49 / test: 이미지·정답 검사 1/1
+[데이터 준비] 수집본 출처 읽기: collection-4a0a468f5738ee262c49
+[데이터 준비] collection-4a0a468f5738ee262c49 / train: 이미지·정답 검사 0/2
+[데이터 준비] collection-4a0a468f5738ee262c49 / train: 이미지·정답 검사 2/2
+[데이터 준비] collection-4a0a468f5738ee262c49 / val: 이미지·정답 검사 0/1
+[데이터 준비] collection-4a0a468f5738ee262c49 / val: 이미지·정답 검사 1/1
+[데이터 준비] collection-4a0a468f5738ee262c49 / test: 이미지·정답 검사 0/1
+[데이터 준비] collection-4a0a468f5738ee262c49 / test: 이미지·정답 검사 1/1
+[데이터 준비] 수집본 출처 읽기: handling-collection-4d523b7eb99a7301d418
+[데이터 준비] handling-collection-4d523b7eb99a7301d418 / train: 이미지·정답 검사 0/1
+[데이터 준비] handling-collection-4d523b7eb99a7301d418 / train: 이미지·정답 검사 1/1
+[데이터 준비] handling-collection-4d523b7eb99a7301d418 / val: 이미지·정답 검사 0/2
+[데이터 준비] handling-collection-4d523b7eb99a7301d418 / val: 이미지·정답 검사 2/2
+[데이터 준비] handling-collection-4d523b7eb99a7301d418 / test: 이미지·정답 검사 0/0
+[데이터 준비] 수집본 출처 읽기: handling-collection-e8701939dbc52ab2aeed
+[데이터 준비] handling-collection-e8701939dbc52ab2aeed / train: 이미지·정답 검사 0/2
+[데이터 준비] handling-collection-e8701939dbc52ab2aeed / train: 이미지·정답 검사 2/2
+[데이터 준비] handling-collection-e8701939dbc52ab2aeed / val: 이미지·정답 검사 0/2
+[데이터 준비] handling-collection-e8701939dbc52ab2aeed / val: 이미지·정답 검사 2/2
+[데이터 준비] handling-collection-e8701939dbc52ab2aeed / test: 이미지·정답 검사 0/0
+[데이터 준비] 수집본 출처 읽기: handling-collection-e8701939dbc52ab2aeed
+[데이터 준비] handling-collection-e8701939dbc52ab2aeed / train: 이미지·정답 검사 0/2
+[데이터 준비] handling-collection-e8701939dbc52ab2aeed / train: 이미지·정답 검사 2/2
+[데이터 준비] handling-collection-e8701939dbc52ab2aeed / val: 이미지·정답 검사 0/2
+[데이터 준비] handling-collection-e8701939dbc52ab2aeed / val: 이미지·정답 검사 2/2
+[데이터 준비] handling-collection-e8701939dbc52ab2aeed / test: 이미지·정답 검사 0/0
+archive_bytes: 8344017
+archive_bytes_per_new_sample: 1962228.0
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+committed_images: 4
+estimates:
+  '100000':
+    archive_bytes: 196222800000
+    seconds: 582718.8813998874
+  '1000000':
+    archive_bytes: 1962228000000
+    seconds: 5827188.813998873
+  '500000':
+    archive_bytes: 981114000000
+    seconds: 2913594.4069994367
+generated_this_run: 1
+images_per_second: 0.17160933546509813
+manifest_compatibility: null
+manifest_sha256: 1535a087f4a758a10e8715bf0c98b98f1403331a189f56c8c657df21bd4b7284
+max_worker_peak_rss_kib: 499712
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 0a05806d3fd9a4888523cf09d9b539ae4e6f21b7de1951a015ba4fa78639565f
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+  workshop_light.py: c95e5c39b481f966c1476257f7674a9e9863b0a4c74e826409b41b6f731a445a
+seconds: 5.827188813998873
+shape_ground_truth:
+  class_schema: robot1-shape-v1
+  empty_frames: 0
+  files_written:
+    images: 1
+    labels: 1
+    labels_bbox: 1
+  frames: 4
+  instances: 12
+  instances_by_class:
+    B: 8
+    C: 3
+    H: 1
+  minimum_polygon_iou: 1.0
+shards: 3
+target: 4
+unique_scenes: 4
+workers: 2
+counts:
+  test:
+    images: 1
+    instances: 3
+    instances_by_class:
+      B: 2
+      C: 0
+      H: 1
+  train:
+    images: 2
+    instances: 6
+    instances_by_class:
+      B: 4
+      C: 2
+      H: 0
+  val:
+    images: 1
+    instances: 3
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 0
+data: /tmp/nero-shape-annotations.mbmSK9/batch-project/output/datasets/prepared/accumulated-shape-b1b29541fdc6b275c189/segment/data.yaml
+duplicates: 0
+handling:
+  counts:
+    test:
+      images: 0
+      instances: 0
+      instances_by_class:
+        F: 0
+        H: 0
+        N: 0
+    train:
+      images: 2
+      instances: 0
+      instances_by_class:
+        F: 0
+        H: 0
+        N: 0
+    val:
+      images: 2
+      instances: 0
+      instances_by_class:
+        F: 0
+        H: 0
+        N: 0
+  data: /tmp/nero-shape-annotations.mbmSK9/batch-project/output/datasets/prepared/accumulated-handling-d00c91d6a92640d0ed70/data.yaml
+  duplicates: 0
+  included_sources:
+  - captured_at_utc: '2026-12-06T11:51:21.651446+00:00'
+    counts:
+      test:
+        images: 0
+        instances: 0
+        instances_by_class:
+          F: 0
+          H: 0
+          N: 0
+      train:
+        images: 2
+        instances: 0
+        instances_by_class:
+          F: 0
+          H: 0
+          N: 0
+      val:
+        images: 2
+        instances: 0
+        instances_by_class:
+          F: 0
+          H: 0
+          N: 0
+    export: /tmp/nero-shape-annotations.mbmSK9/batch-project/output/datasets/prepared/handling-collection-e8701939dbc52ab2aeed
+    fingerprint:
+      content_sha256: c7f8652d21d107c2787709fdc8a4a135b402817c9630275fb70b59897d9d6e30
+      export_sha256: 8abf8e3a2d8b8def9b5faae6642dcc4a824b2db8d426b59bb5c0963162a9d9aa
+      provenance_sha256: a3b6107d8d5c0946e087e645998ec37f699bfb469a44625f701e0a46d3105065
+      source_snapshot_sha256: e8caa501f88b3f1253075525913c5e3b5e28e4b9c8e05e69836f8b5be44e4d63
+    manifest_sha256: 1535a087f4a758a10e8715bf0c98b98f1403331a189f56c8c657df21bd4b7284
+    samples: 4
+    source_root: /tmp/nero-shape-annotations.mbmSK9/batch-project/output/datasets/mujoco/collection
+    unique_scenes: 3
+  prepared: /tmp/nero-shape-annotations.mbmSK9/batch-project/output/datasets/prepared/accumulated-handling-d00c91d6a92640d0ed70
+  promoted: false
+  reason: Accumulated data needs images and labelled instances in train and val; previous
+    selection retained
+  unique_scenes: 3
+included_sources:
+- captured_at_utc: '2026-12-06T11:51:21.008467+00:00'
+  counts:
+    test:
+      images: 1
+      instances: 3
+      instances_by_class:
+        B: 2
+        C: 0
+        H: 1
+    train:
+      images: 2
+      instances: 6
+      instances_by_class:
+        B: 4
+        C: 2
+        H: 0
+    val:
+      images: 1
+      instances: 3
+      instances_by_class:
+        B: 2
+        C: 1
+        H: 0
+  export: /tmp/nero-shape-annotations.mbmSK9/batch-project/output/datasets/prepared/collection-4a0a468f5738ee262c49
+  fingerprint:
+    content_sha256: 5758761c32ce2de16ab2ffbf042b71f2cefb4eaaa346333f4857db74432cfc7f
+    export_sha256: 48b4a7d1c05971c7531f0eb1b3c4fc88e3fdd2a78c3e85cf1f472a187888badc
+    provenance_sha256: null
+    source_snapshot_sha256: 72c62f4885d42a95174d87b1ca330d5948f2c601fef5a0094d43c42ff8ac4595
+  manifest_sha256: 1535a087f4a758a10e8715bf0c98b98f1403331a189f56c8c657df21bd4b7284
+  samples: 4
+  source_root: /tmp/nero-shape-annotations.mbmSK9/batch-project/output/datasets/mujoco/collection
+  unique_scenes: 4
+prepared: /tmp/nero-shape-annotations.mbmSK9/batch-project/output/datasets/prepared/accumulated-shape-b1b29541fdc6b275c189
+promoted: true
+unique_scenes: 4

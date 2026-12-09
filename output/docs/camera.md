@@ -1,4 +1,4 @@
-# 실제 D435i와 상부 마운트
+# 실제 D435/D435i와 상부 마운트
 
 현재 설치 방식은 고정 카메라 **Eye-to-Hand**다. 좌표 경로는 native depth optical→RGB optical→work_surface→NERO base이며 마지막 두 변환은 실측·관측시각 TF로 연결한다. 현재는 native→RGB 변환 및 camera→work_surface 보정 도구를 재사용한다. 측정되지 않은 NERO base/TCP 변환은 만들지 않으며, 기하 중심을 바로 TCP 목표로 보내지 않는다. 기울여 잡은 물체의 top/bottom 라벨 관측과 지지평면 기반 공급 기하 추정은 별도 입력 조건이다.
 
@@ -7,9 +7,65 @@
 
 합성 카메라와 실물 어댑터는 같은 장치 프로필에서 보정 RGB의 해상도, 초점거리, 주점, 광학 프레임을 읽는다. 640×480 예제에 들어 있는 숫자는 합성 시험값이다. 1280×720 본생성에는 해당 해상도로 스트리밍한 실제 D435i 프로필이 필요하다.
 
+## 발표 피드백 반영: 보정 A와 평면 B
+
+현재 연결 이력의 장치는 **D435**다. D435i라고 이름을 바꾸어 보정을 통과시키지 않는다. camera/import 도구는 실제 이름에서 D435와 D435i를 구분하고, 장치별 serial·활성 프로필을 보존한다. 아래 과거 D435i 명령은 해당 장치를 사용할 때의 예시다. RGB만 저장한 기존 1장은 깊이 보정 자료가 아니다.
+
+A는 기존 `robot1.mount`의 기준점 solvePnP와 독립 기준점 검증이다. 실제 치수를 아는 판의 점을 입력한다. 자동 ChArUco 검출기는 이번에 추가하지 않았으며 수동으로 식별한 알려진 기준점 경로를 사용한다. B는 **빈 공급판 내부 ROI**의 canonical RGB optical Z를 RANSAC으로 피팅한다. B는 A의 XY 원점/yaw 및 NERO base/TCP를 대신하지 않는다.
+
+전체 native-depth 보정 파일을 확보한 뒤 기존 camera workspace의 드라이버와 adapter를 사용한다. SDK 캡처를 할 때만 기존 serial 소유 드라이버를 사용자가 종료하고, 캡처 후 다시 시작한다. 새 드라이버를 복제하지 않는다. ROS source/build는 직접 수행한다.
+
+```bash
+source /opt/ros/humble/setup.bash
+source /home/polar/realsense_ws/install/local_setup.bash
+source output/colcon/install/local_setup.bash
+# 아래 .001은 ROS 16UC1이 mm 단위임을 확인한 경우에만 사용
+PYTHONNOUSERSITE=1 /usr/bin/python3 -m robot1.camera_adapter \
+  --camera config/calibration/source-camera.yaml --input-prefix /camera/camera \
+  --depth-unit-m .001 --capture-out output/runs/perception/empty-board
+```
+
+`--capture-out`은 첫 신선한 동기 RGB-D 한 쌍을 `rgb.png`, `depth.npy`, `camera_info.yaml`, `observation.yaml`로 저장하고 발행은 계속한다. 실제 촬영은 미실행이다. 저장 helper는 실제 ROS 메시지/CvBridge에 합성 배열을 넣어 확인했다. 기존 출력은 거절하며, 2초 초과·미래 stamp·동기 차이·프로필 변경도 거절한다. 파일에 RGB/depth 각각의 stamp와 SHA를 남긴다. `use_sim_time=true`에서는 실측 저장을 거절한다.
+
+빈 판 촬영 뒤 observation YAML의 `calibration_id`, `roi_polygon_px`, `alignment_limits`를 실측 기록으로 채우고 `empty_board_confirmed: true`로 확인한다. ROI는 픽셀 polygon `[[u,v], ...]`이며 물체·은색 바닥을 제외한다. `work_frame: work_surface`, `camera_optical_frame`, `source: measured`, `units: m`, `depth_semantics: rectified_rgb_optical_z`, camera profile SHA는 저장된 실제 값과 유지한다. `alignment_limits`는 `max_origin_distance_m`, `max_normal_tilt_rad` 두 양의 실측 허용치다. 기준점 `points.yaml`의 validation과 보정 ID/frame/source가 같아야 한다.
+
+```bash
+PYTHONNOUSERSITE=1 /usr/bin/python3 -m robot1.mount \
+  --camera config/calibration/source-camera.yaml --points config/calibration/points.yaml \
+  --plane-observation output/runs/perception/empty-board/observation.yaml \
+  --plane-out config/calibration/support-plane.yaml \
+  > output/runs/perception/mount-and-plane.yaml
+```
+
+출력에는 A 독립 XY/Z/방향 오차, B inlier 비율·RMS/P95·법선, A/B 원점 거리·각도 비교를 구분한다. A 독립 검증이 없으면 B 평면을 계산해도 profile은 NOT_READY다. 예제/합성 보정을 실측 PASS로 바꾸지 않는다. 실제 native depth 정보가 없는 RGB CameraInfo만으로 adapter를 시작할 수 없다.
+
+별도로 물체가 있는 정지 RGB-D를 다른 `--capture-out`에 저장하고 동일 보정 ID/ROI를 채운 뒤 mount에 `--object-observation <그 observation.yaml>`을 추가하면, B 평면 제거와 연결요소 후보를 YOLO 없이 산출한다. 결과는 `UNKNOWN`이며 접촉 물체의 합쳐진 cluster와 검정 표면 결측을 사람이 확인한다. 후보의 관측 표면 평균은 파지점이 아니다.
+
+완성된 실측 profile은 `source_perception.launch.py`의 `support_plane_profile`로 연결한다. 이미 canonical RGB-D adapter가 발행 중이면 `start_camera_adapter:=false`로 지정한다. 이 경우에도 camera_profile의 보정 문맥 검증은 유지한다. 노드는 실제 CameraInfo의 K/격자·optical frame·관측시각 TF와 저장한 값이 일치하는지 확인한다. 원점/기울기가 바뀌면 재보정 사유로 invalid가 된다. `T_nero_workcell`, TCP, 그리퍼 실측·IK/충돌·놓기 경로는 별도이며 자동 로봇 이동은 구현 검증 범위 밖이다.
+
+## YOLO가 부족할 때 CV·depth 후보 확인
+
+`robot1-cv-depth`는 학습 가중치 없이 고정 카메라의 빈 보드와 현재 깊이를 비교한다. OpenCV 연결 영역으로 후보를 찾고 RGB 위에 `UNKNOWN`과 관측 표면의 카메라 optical XYZ(m)를 표시한다. B/C/H·취급 라벨·물체 기하 중심·파지점은 출력하지 않는다. 떨어진 물체는 분리할 수 있지만 서로 붙은 물체는 한 후보가 될 수 있다. 검정 표면의 깊이 누락은 보간하지 않으며 화면의 유효 깊이 비율과 실제 누락을 함께 확인한다.
+
+입력은 기존 `camera_adapter`의 `/pbl/source_camera`다. RealSense의 native depth K·depth→color extrinsics·발행 단위를 확인해 RGB optical Z로 변환한 32FC1(m)만 받는다. SDK의 aligned 토픽을 직접 대입하지 않는다. 카메라 내부 보정은 필요하지만 이 후보 화면에는 작업대/로봇 외부 TF가 필요하지 않다. [RealSense 투영·좌표계 설명](https://dev.realsenseai.com/docs/projection-in-realsense-sdk-2-0/)
+
+아래는 README의 ROS 환경을 source한 터미널 두 개에서 실행한다. `CAMERA`는 아래 장치 캡처 절차로 얻은 실제 프로필, `ROS_DEPTH_UNIT`는 원본 ROS 16UC1의 확인된 m/count다. `X0 Y0 X1 Y1`은 실제 보드의 보정 RGB 픽셀 ROI로 바꾼다(오른쪽·아래 끝 미포함). 드라이버는 color/image_raw와 depth/image_rect_raw 및 각각의 CameraInfo를 같은 프로필로 발행해야 한다.
+
+```bash
+# 터미널 1. 이미 같은 canonical adapter를 실행 중이면 추가로 시작하지 않는다.
+ros2 run robot1 robot1-camera-adapter --camera "$CAMERA" \
+  --input-prefix /camera/camera --depth-unit-m "$ROS_DEPTH_UNIT"
+# 터미널 2. X0 Y0 X1 Y1을 실제 숫자로 바꾼다.
+ros2 run robot1 robot1-cv-depth --camera "$CAMERA" --roi X0 Y0 X1 Y1
+```
+
+카메라와 보드를 고정하고 **ROI를 비운 뒤 B**를 눌러 배경 깊이를 저장한다. 그다음 물체를 놓아 후보를 확인한다. 기본 깊이 차이는 4–300 mm이며 보드 수직 높이가 아닌 RGB 광축 Z 차이다. 현장의 노이즈와 물체 두께에 따라 `--min-delta-mm`, `--max-delta-mm`, `--min-pixels`를 조정한다. 카메라/보드를 움직이면 빈 보드로 B를 다시 누른다. 오래된 프레임·K/격자/frame 변경은 배경을 폐기하며, Q/Esc로 화면만 종료한다. 콘솔 YAML에 관측 시각·frame·유효 깊이·후보를 출력한다. 실제 D435 성능은 아직 확인하지 않았다.
+
 ## 장치에서 프로필 캡처
 
 카메라를 사용할 장비에서 librealsense Python 바인딩, NumPy와 OpenCV가 있는 환경으로 실행한다. 다른 프로세스가 해당 장치를 사용하고 있다면 스트림을 종료한 상태에서 캡처한다. 장치를 여러 대 사용할 때는 `--serial`을 지정한다.
+
+12/09 검사에서는 시스템·사용자 Python의 `pyrealsense2`가 발견되지 않았다. ROS C++ 드라이버 빌드와는 별개이며, 아래 SDK 프로필 캡처 전에 바인딩을 준비해야 한다. 현재 실측 native RGB-D 프로필도 없어 CV·depth 실물 실행은 아직 완료되지 않았다. 바인딩 없이 컬러 CameraInfo만 가져온 프로필로 native 깊이 보정을 대신하지 않는다.
 
 ```bash
 # 새 실행 예시

@@ -1,0 +1,58 @@
+/yolo/yolo_node:
+  ros__parameters:
+    plugins:
+    - detection
+    - detection3d
+    - debug
+    cameras:
+    - cam0
+    cam0:
+      rgb:
+        topic: /pbl/source_camera/color/image_rect
+        reliability: 2
+      depth:
+        topic: /pbl/source_camera/aligned_depth_to_color/image_raw
+        info_topic: /pbl/source_camera/color/camera_info
+        reliability: 2
+    detection:
+      plugin: yolo_ros/DetectionPlugin
+      cameras:
+      - cam0
+      model:
+        type: segment
+        path: /home/polar/nero_detect_robot/output/runs/perception/revision/train8/best.onnx
+        repo: ''
+        filename: ''
+      inference:
+        threshold: 0.25
+        iou: 0.45
+      provider: cpu
+      device: cpu
+      cpu:
+        n_threads: 4
+      input:
+        width: 640
+        height: 640
+    debug:
+      plugin: yolo_ros/DebugPlugin
+      cameras:
+      - cam0
+    detection3d:
+      plugin: yolo_ros/Detect3DPlugin
+      cameras:
+      - cam0
+      target_frame: work_surface
+      orientation:
+        enable: true
+        min_seg_points: 20
+/pbl_replay_check:
+  ros__parameters:
+    class_schema: robot1-shape-v1
+    class_names:
+    - B
+    - C
+    - H
+    input_height: 640
+    input_width: 640
+    model_sha256: 10b3ca27302e9f63a24266addfa2a8e5b615515f4c7f46a362ef888cd31cbfbc
+    upstream_3d_scope: observed surface bbox/PCA only; not geometric center or grasp

@@ -1,0 +1,99 @@
+# Explicit model-based supply scene. Select --scene; legacy scene_mujoco is preserved.
+backend: mujoco
+mujoco_version: 4.0.1
+mujoco_gl: egl
+scene_policy: stable_support_realsim_v1
+appearance_profile: workshop_panel_v3
+geometry_profile: source_stl
+body_color_policy: black_white_v1
+# The design height is 625 mm. This visual fit assumes a 390 mm mat width
+# and the example K. It aligns the photographed back and side edges at 640x480.
+height_min_m: 0.636
+height_max_m: 0.652
+mount_status: simulation_only_D435_mat_edges_example_K_nominal_width_unmeasured
+camera_tilt_jitter_deg: 0.65
+# Source pixels (top-left, top-right, side edges at row 469):
+# (99,199), (469,206), (87,469), (469,469). No physical TF is published.
+T_work_from_camera:
+  - [0.9997985889626302, 0.018448337802594424, 0.007901920061285012, 0.03255332552960313]
+  - [0.01782008946973816, -0.9971502238066515, 0.07330672256781914, 0.029236006472872195]
+  - [0.009231788538744819, -0.07315114486230576, -0.9972781377758712, 0.6441317555944066]
+  - [0.0, 0.0, 0.0, 1.0]
+supply_plate_size_m: [0.390, 0.230]
+object_center_roi_size_m: [0.280, 0.120]
+supply_plate_rgb: [9, 58, 65]
+supply_plate_color_source: visual_fit_to_D435_RGB_not_measured_reflectance
+min_objects: 1
+max_objects: 6
+asset_sampling: with_replacement
+edge_margin_m: 0.006
+object_gap_m: 0.006
+# Shape and handling label are independent; include bare objects.
+sticker_probability: 0.5
+support_plane_verified: true
+support_plane_z_m: 0.0
+support_plane_source: synthetic_work_surface
+# Dimensionless renderer light strength, not measured lux. Exposure is separate.
+light_intensity_range: [0.88, 1.12]
+light_direction_jitter_deg: 4.0
+exposure_gain_range: [0.9024, 0.9776]
+lighting:
+  # Broad room bounce reaches shadowed faces; panel power and camera exposure vary separately.
+  ambient: 0.44
+  fill_diffuse: 0.16
+  room_rgb: [0.79, 0.98, 1.0]
+  fill_direction_work: [-0.45, 0.32, 0.85]
+  bounce_position_work_m: [0.30, -0.22, 0.32]
+  bounce_diffuse: 0.28
+  bounce_specular: 0.48
+  key_diffuse: 0.48
+  key_specular: 0.24
+  rgb: [0.92, 1.0, 1.0]
+  # From the work origin towards the panel anchor. Metres and period are simulation inputs.
+  direction_work: [0.16, -0.20, 1.0]
+  panel_size_m: [0.46, 0.30]
+  # Four native shadow passes at one instant, six equal-power emitters each.
+  panel_samples: 24
+  panel_height_range_m: [1.10, 1.35]
+  panel_yaw_deg: -20.0
+  reference_distance_m: 1.20
+  motion_amplitude_m: [0.29, 0.18, 0.12]
+  motion_period_s: 8.0
+workshop:
+  # Photo-based context geometry, not an as-built cell or robot collision model.
+  table_size_m: [0.64, 0.80]
+  extrusion_pitch_m: 0.04
+  plate_thickness_m: 0.003
+  # The D435 photo cuts off the near edge. Extend the visible mat from the nominal supply region towards -Y.
+  mat_extension_towards_negative_y_m: 0.105
+  aluminium_rgb: [207, 216, 213]
+  fixture_rgb: [24, 27, 29]
+  floor_rgb: [108, 110, 110]
+  body_specular: 0.02
+  plate_specular: 0.28
+  aluminium_specular: 0.65
+settling:
+  initial_drop_m: 0.002
+  max_seconds: 2.0
+  quiet_window_s: 0.15
+  linear_speed_max_m_s: 0.002
+  angular_speed_max_rad_s: 0.02
+  penetration_max_m: 0.0005
+  contact_height_max_m: 0.0005
+rgb_noise:
+  contrast_range: [0.97, 1.03]
+  # Approximate camera tone response; not a measured D435 transfer curve.
+  gamma_range: [1.03, 1.11]
+  sensor_sigma_max_rgb: 1.2
+  blur_sigma_max_px: 0.45
+  # v2 surface texture is native MuJoCo material, visible in the 3D viewer too.
+  plate_texture_sigma: 0.0
+  plate_scratch_count: 0
+noisy_depth: true
+depth_noise:
+  calibrated: false
+  sigma_base_m: 0.0005
+  sigma_per_m2: 0.001
+  edge_dropout_probability: 0.20
+  background_dropout_probability: 0.005
+  black_object_dropout_probability: 0.08

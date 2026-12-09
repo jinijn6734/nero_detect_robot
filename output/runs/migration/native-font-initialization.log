@@ -1,0 +1,15 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Could not save font_manager cache JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_mpl/fontlist-v390.json
+matplotlib 3.10.9 /home/polar/.local/lib/python3.10/site-packages/matplotlib/__init__.py
+Dataset initialization PASS shape {0: 'B', 1: 'C', 2: 'H'}
+Dataset initialization PASS handling {0: 'N', 1: 'H', 2: 'F'}
+Resolved font /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/Arial.ttf
+/home/polar/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+Actual Ultralytics results PNG PASS (4000, 1200) 452282
+Could not save font_manager cache JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_mpl/fontlist-v390.json
+JSON files=0; data/registry/model hashes unchanged; optimizer/epochs not invoked

@@ -1,0 +1,13 @@
+collection: /home/polar/nero_detect_robot/output/datasets/mujoco/workshop_collection
+committed_samples_before: 0
+contract_change: only renderer_sha256.mj_backend.py
+new_manifest_sha256: 819048dcb2e7353aa4c5faf2b4b03972c680fa84990e10a88cb399247e28a380
+old_manifest_preserved: output/runs/perception/silhouette-repair/failed-manifest.yaml
+old_manifest_sha256: fe7bf4c0fedb80dac693187987d8e6f91910a08b3d2e0c0b089d8d8b46987c76
+pngs_before: 0
+preserved_failed_live_records:
+  output/datasets/mujoco/workshop_collection/live-1796553051107670686.yaml: 82c67859f2a484cbb12bda722867584cf56830bb836ae20a201019be9f5df4bf
+  output/datasets/mujoco/workshop_collection/live-1796553057839865256.yaml: 9090471a0defcd91b441771d0489c2b2a2cd6ecd1cbae1d46b27761ee31a2636
+published: true
+reason: explicit_repair_of_empty_collection_after_NVIDIA_MSAA_instance_ID_bug
+time_KST: '2026-12-06T19:40:06.737566+09:00'

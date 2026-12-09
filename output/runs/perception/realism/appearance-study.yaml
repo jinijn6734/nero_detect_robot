@@ -1,0 +1,84 @@
+appearance_seed: 54
+camera_calibrated: false
+cases:
+- body_specular: 0.05
+  camera_optics:
+    K_status: example_unmeasured
+    fov_x_deg: 54.9781930597014
+    fov_y_deg: 42.63582455092311
+    height: 480
+    model: native_MuJoCo_rectified_pinhole_no_added_lens_distortion
+    rectified: true
+    source: example
+    width: 640
+  case: reference
+  geometry_checks_passed: true
+  mask_depth_identical_to_reference: true
+  native_light_multiplier_relative_to_reference: 1.0
+  object_luma_median: 220.1102
+  rgb_abs_mean_difference: 0.0
+- body_specular: 0.05
+  camera_optics:
+    K_status: example_unmeasured
+    fov_x_deg: 54.9781930597014
+    fov_y_deg: 42.63582455092311
+    height: 480
+    model: native_MuJoCo_rectified_pinhole_no_added_lens_distortion
+    rectified: true
+    source: example
+    width: 640
+  case: light_low
+  geometry_checks_passed: true
+  mask_depth_identical_to_reference: true
+  native_light_multiplier_relative_to_reference: 0.7
+  object_luma_median: 163.458
+  rgb_abs_mean_difference: 34.35731553819444
+- body_specular: 0.05
+  camera_optics:
+    K_status: example_unmeasured
+    fov_x_deg: 54.9781930597014
+    fov_y_deg: 42.63582455092311
+    height: 480
+    model: native_MuJoCo_rectified_pinhole_no_added_lens_distortion
+    rectified: true
+    source: example
+    width: 640
+  case: light_high
+  geometry_checks_passed: true
+  mask_depth_identical_to_reference: true
+  native_light_multiplier_relative_to_reference: 1.3
+  object_luma_median: 244.7874
+  rgb_abs_mean_difference: 31.10508029513889
+- body_specular: 0.8
+  camera_optics:
+    K_status: example_unmeasured
+    fov_x_deg: 54.9781930597014
+    fov_y_deg: 42.63582455092311
+    height: 480
+    model: native_MuJoCo_rectified_pinhole_no_added_lens_distortion
+    rectified: true
+    source: example
+    width: 640
+  case: glossy_body
+  geometry_checks_passed: true
+  mask_depth_identical_to_reference: true
+  native_light_multiplier_relative_to_reference: 1.0
+  object_luma_median: 240.32279999999997
+  rgb_abs_mean_difference: 0.9432248263888889
+- camera_optics:
+    K_status: simulation_only_unmeasured
+    fov_x_deg: 69.00000000002095
+    fov_y_deg: 41.99999999999054
+    height: 720
+    model: native_MuJoCo_rectified_pinhole_no_added_lens_distortion
+    rectified: true
+    source: example
+    width: 1280
+  case: existing_wide_nominal_1280
+  geometry_checks_passed: true
+  note: different_example_camera_grid_not_measured_D435
+  object_poses_identical: true
+comparison_kind: same_settled_physical_scene_controlled_parameters
+lighting_calibrated: false
+material_calibrated: false
+seed: 20261220

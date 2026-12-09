@@ -1,0 +1,7 @@
+keys {'sample_id': 0, 'scene_id': 0, 'variant_id': 0, 'seed': 5591039826159235273, 'appearance_seed': 13368830524568959795, 'split': 'train'} objects [(1, 'B5'), (2, 'C3')]
+full/fresh/missing_shadow pixel differences 0 0
+{'id': 1, 'asset': 'B5', 'full': 4660, 'isolated': 4660, 'full_outside_isolated': 0, 'diff_yx': [], 'isolated_no_shadow': 4660}
+{'id': 2, 'asset': 'C3', 'full': 6608, 'isolated': 6608, 'full_outside_isolated': 0, 'diff_yx': [], 'isolated_no_shadow': 6608}
+AA0 1 4660 4660 outside 0
+AA0 2 6608 6608 outside 0
+production reproduction unexpectedly passed

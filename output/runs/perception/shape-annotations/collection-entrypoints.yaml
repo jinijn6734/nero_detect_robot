@@ -1,0 +1,29 @@
+batch:
+  raw_and_split_export_match: true
+  three_splits:
+    train: 2
+    val: 1
+    test: 1
+  frames: 4
+  instances: 12
+  labels_written_on_resume:
+    images: 1
+    labels: 1
+    labels_bbox: 1
+live:
+  raw_and_split_export_match: true
+  three_splits:
+    train: 2
+    val: 1
+    test: 1
+  frames: 4
+  instances: 12
+  labels_written_on_resume:
+    images: 1
+    labels: 1
+    labels_bbox: 1
+  viewer: offscreen
+  last_viewer_sample: 3
+prior_archives_and_fingerprints: report.yaml
+interrupted_at_each_file: multiframe-interrupt.yaml
+corrupt_mask_and_empty: boundaries.yaml

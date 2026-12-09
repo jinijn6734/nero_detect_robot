@@ -1,0 +1,10 @@
+.codex/config.toml: Git HEAD/source/installed bytes equal; TOML PASS; SHA256 eb41acc90e43ba3f7e49c1f0cfb0d0a75afe8d07aa99cb78eafbd0d8cf7e1cd2
+.codex/agents/cooperative_manager.toml: Git HEAD/source/installed bytes equal; TOML PASS; SHA256 8ce07f970385e7f7f76ecd2f42a8a7f79a75327108e7cc03539f110bb3e1e9ee
+Role cooperative_manager: gpt-6.1-sol/xhigh; required instructions present
+.codex/agents/critical_manager.toml: Git HEAD/source/installed bytes equal; TOML PASS; SHA256 9bee8a2945731da0655249b9f3890b3d4773ece8dba943ab1004a9d9fc046230
+Role critical_manager: gpt-6.1-sol/xhigh; required instructions present
+Actual project CLI strict-config startup exit: 0
+WARNING: proceeding, even though we could not create PATH aliases: Read-only file system (os error 30)
+Startup output keys (memory only): appServerVersion, configRequirements
+Preservation PASS: 53 source/config/instructions/global-config/dataset-registry/link entries unchanged
+AGENTS.md -> agents.md intact. No actual agent role invocation or model session started.

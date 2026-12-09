@@ -1,0 +1,14 @@
+observations:
+- - first
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 0.002 s - light +0.00 s
+    play
+- - hold
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 0.102 s - light +0.22 s
+    play - HOLD
+- - saved_shutter
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 0.168 s - light +0.00 s
+    paused - HOLD
+- - held_beyond_minimum
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 1.608 s - light +0.00 s
+    paused - HOLD
+process_returncode: 130

@@ -1,0 +1,35 @@
+all_6500_source_shard_and_receipt_hashes_match_original_snapshot: true
+all_exported_label_bytes_and_image_stems_verified: true
+complete_class_coverage_by_split: true
+counts:
+  test: 1276
+  train: 12170
+  val: 1448
+excluded_by_reason:
+  other_instance_sticker_in_crop: 726
+  sticker_below_readability_threshold: 76
+  sticker_not_visible: 6221
+  sticker_truncated_by_instance_mask: 716
+export_version: robot1-handling-export-v2
+instances: 4217
+instances_by_class_by_split:
+  test:
+    F: 104
+    H: 88
+    N: 104
+  train:
+    F: 1220
+    H: 1126
+    N: 1178
+  val:
+    F: 127
+    H: 127
+    N: 143
+negative_images_by_split:
+  test: 980
+  train: 8646
+  val: 1051
+original_instances: 0
+original_sample_and_snapshot_hashes_preserved: true
+prepared: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/handling-workshop_panel_collection-2b7dd59b7eeacdaa5a6d
+shape_code_ast_unchanged: true

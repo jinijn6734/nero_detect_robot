@@ -1,0 +1,30 @@
+schema: robot1-camera-preview-v1
+status: stopped
+started_at_utc: '2026-12-05T11:50:18.100849+00:00'
+topic: /camera/camera/color/image_raw
+ros_domain_id: '0'
+shape_model:
+  path: /home/polar/nero_detect_robot/output/runs/mujoco/train-5/weights/best.pt
+  sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+  training_completion_verified: true
+label_model: null
+device: cpu
+label_model_status: model_not_ready
+conf: 0.25
+label_conf: 0.5
+imgsz: 640
+label_imgsz: 640
+frames_processed: 15
+rgb_status: ready
+scope: Live RGB preview; pixel coordinates only; no depth or robot commands
+rgb_age_ms: 52.15592199965613
+latest_objects: []
+image_width: 640
+image_height: 480
+frame_id: camera_color_optical_frame
+ros_stamp:
+  sec: 1796471422
+  nanosec: 43513428
+display_fps: 0.2919078196954573
+receive_to_display_ms: 52.15592199965613
+ended_at_utc: '2026-12-05T11:50:22.314777+00:00'

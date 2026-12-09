@@ -1,0 +1,46 @@
+live PNGs: /tmp/nero-scene-realism.1zaIdt/live/images (0 already committed)
+MuJoCo 4.0.1 viewer: offscreen
+committed [0, 1)
+saved /tmp/nero-scene-realism.1zaIdt/live/images/000000000.png
+displayed sample 0: 76 MuJoCo simulation steps (0.152 s)
+committed [1, 2)
+saved /tmp/nero-scene-realism.1zaIdt/live/images/000000001.png
+displayed sample 1: 48 MuJoCo simulation steps (0.096 s)
+archive_bytes: 3892844
+archive_bytes_per_new_sample: 1946422.0
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+committed_images: 2
+estimates:
+  '100000':
+    archive_bytes: 194642200000
+    seconds: 422872.9921499962
+  '1000000':
+    archive_bytes: 1946422000000
+    seconds: 4228729.921499962
+  '500000':
+    archive_bytes: 973211000000
+    seconds: 2114364.960749981
+generated_this_run: 2
+images_per_second: 0.23647762296564273
+manifest_compatibility: null
+manifest_sha256: 88a47d305d69978b561fcd175f2fd67e26a06d3377223b1eed9e43c3866b58f1
+max_worker_peak_rss_kib: 655512
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 751cc599bae21a725f549cc14691f200f398b4e39b1b5ab0ab4a421e636f7358
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+seconds: 8.457459842999924
+shards: 2
+target: 2
+unique_scenes: 1
+workers: 1

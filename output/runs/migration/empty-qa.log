@@ -1,0 +1,142 @@
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/qa.py", line 204, in audit
+    compatibility = check_manifest_compatibility(manifest, local_manifest)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/dataset.py", line 206, in check_manifest_compatibility
+    raise ValueError("dataset manifest, renderer, runtime or generation policy changed; choose a new output root")
+ValueError: dataset manifest, renderer, runtime or generation policy changed; choose a new output root
+all_source_assets_observed: false
+appearance_variants_per_scene: 2
+asset_coverage_required: false
+asset_ids:
+- B1
+- B2
+- B3
+- B4
+- B5
+- B6
+- C1
+- C2
+- C3
+- C4
+- H1
+- H2
+- H3
+body_material_contract:
+  assignment: independent_per_instance_equal_probability
+  illumination: neutral_base_reflectance_before_lighting_and_exposure
+  palette_rgb:
+    black:
+    - 24
+    - 24
+    - 24
+    white:
+    - 230
+    - 230
+    - 230
+  policy: black_white_v1
+camera_height_observed_m:
+- 0.6360606208200502
+- 0.6519380905603288
+camera_source: example
+class_names:
+- B
+- C
+- H
+class_schema: robot1-shape-v1
+contact_sheet_images: 100
+depth_backprojection_and_pose_checks: 0
+depth_noise_calibrated: false
+duplicate_layout_checks: 100
+empty_layout_identity: camera_transform_and_ideal_depth_mask
+empty_physical_scenes: 100
+exposure_gain_observed:
+- 0.9024324610179106
+- 0.977598328210555
+full_dataset_qa_passed: false
+grid_checks: 200
+image_size:
+- 640
+- 480
+images: 200
+images_by_object_count:
+  0: 200
+images_by_split:
+  test: 26
+  train: 152
+  val: 22
+instances: 0
+instances_by_asset: {}
+instances_by_body_color: {}
+instances_by_class: {}
+instances_by_label_design: {}
+instances_by_shape_and_stable_role: {}
+instances_by_stable_pose: {}
+instances_by_stable_role: {}
+manifest_compatibility: null
+manifest_sha256: 1e6d333e7cbf15e1b876ddf66374655ecc8df6b658fe19775cca9c2bb1eaacc7
+maximum_settling_penetration_m: 0.0
+mean_polygon_iou: null
+minimum_polygon_iou: null
+minimum_visible_fraction: null
+missing_assets:
+- B1
+- B2
+- B3
+- B4
+- B5
+- B6
+- C1
+- C2
+- C3
+- C4
+- H1
+- H2
+- H3
+missing_classes:
+- B
+- C
+- H
+missing_shape_and_stable_roles:
+- B/side
+- B/upright
+- B/upside_down
+- C/side
+- C/upright
+- C/upside_down
+- H/side
+- H/upright
+- H/upside_down
+missing_splits: []
+noisy_depth_grid_checks: 200
+noisy_depth_invalid_fraction: 0.0050037272135416665
+partially_occluded_instances: 0
+passed: true
+physical_scenes: 100
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 0a05806d3fd9a4888523cf09d9b539ae4e6f21b7de1951a015ba4fa78639565f
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+  workshop_light.py: c95e5c39b481f966c1476257f7674a9e9863b0a4c74e826409b41b6f731a445a
+repeated_class_physical_scenes: 0
+reproduced_sample_ids:
+- 0
+- 100
+- 199
+robot_clearance_status: unmeasured_not_evaluated
+scene_policy: stable_support_realsim_v1
+settling_seconds_range:
+- 0.1500000000000001
+- 0.1500000000000001
+shard_sha256_checks: 10
+simulation_only: true
+support_plane_source: synthetic_work_surface
+support_plane_verified: true
+support_plane_z_m: 0.0
+validation_scope: boundary_only

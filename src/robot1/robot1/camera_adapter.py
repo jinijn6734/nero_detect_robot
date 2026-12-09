@@ -1,10 +1,14 @@
 """ROS 2 Humble adapter from native D435i depth to rectified RGB optical Z."""
 import argparse
 from copy import deepcopy
+from datetime import datetime, timezone
+from hashlib import sha256
+from pathlib import Path
 import sys
 
 import cv2
 import numpy as np
+import yaml
 
 from .camera import (load_camera, native_depth_rays, native_depth_to_color_z, pinhole,
                      rectify_maps, require_native_depth_calibration)
@@ -183,6 +187,97 @@ def adapt_messages(color, depth, raw_info, profile, maps, bridge, depth_unit_m=N
     return rgb_msg, z_msg, info
 
 
+def capture_canonical_frame(out, trio, bridge, profile_path, profile_sha256, *, now_ns, slop_ms):
+    """Save one fresh adapter output; the final observation YAML commits the trio.
+
+    Calibration identity, empty-board confirmation, ROI and acceptance limits
+    remain operator inputs. This records RGB optical Z without claiming a TF.
+    """
+    out, profile_path = Path(out), Path(profile_path).resolve(strict=True)
+    rgb_msg, depth_msg, info = trio
+    stamps = [stamp_ns(message.header) for message in trio]
+    ages = [now_ns - stamp for stamp in stamps]
+    if any(stamp <= 0 for stamp in stamps) or any(age < 0 or age > 2_000_000_000 for age in ages):
+        raise ValueError("capture_requires_ROS_headers_from_the_last_two_seconds")
+    if max(stamps) - min(stamps) > slop_ms * 1_000_000:
+        raise ValueError("capture_requires_synchronized_RGB_depth_CameraInfo")
+    frame = rgb_msg.header.frame_id
+    if not frame or any(message.header.frame_id != frame for message in trio):
+        raise ValueError("capture_requires_one_RGB_optical_frame")
+    grid = (rgb_msg.height, rgb_msg.width)
+    if any((message.height, message.width) != grid for message in trio):
+        raise ValueError("capture_requires_one_rectified_RGB_grid")
+    if rgb_msg.encoding != "rgb8":
+        raise ValueError("capture_requires_rectified_rgb8")
+    k = rectified_intrinsics(info)
+    rgb = bridge.imgmsg_to_cv2(rgb_msg, "rgb8")
+    depth = decode_depth(depth_msg)
+    if rgb.dtype != np.uint8 or rgb.shape != (*grid, 3):
+        raise ValueError("capture_has_invalid_RGB_layout")
+    if sha256(profile_path.read_bytes()).hexdigest() != profile_sha256:
+        raise ValueError("camera_profile_changed_since_adapter_start")
+    ok, encoded = cv2.imencode(".png", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+    if not ok:
+        raise OSError("Cannot encode canonical RGB PNG")
+    camera_info = dict(header=dict(stamp=dict(sec=info.header.stamp.sec, nanosec=info.header.stamp.nanosec),
+                                   frame_id=frame),
+                       width=info.width, height=info.height, distortion_model=info.distortion_model,
+                       d=list(map(float, info.d)), k=list(map(float, info.k)),
+                       r=list(map(float, info.r)), p=list(map(float, info.p)),
+                       binning_x=info.binning_x, binning_y=info.binning_y,
+                       roi={key: getattr(info.roi, key) for key in
+                            ("x_offset", "y_offset", "height", "width", "do_rectify")})
+    observation = dict(schema="robot1-canonical-rgbd-observation-v1", source="measured",
+                       rgb_path="rgb.png", depth_path="depth.npy", camera_info_path="camera_info.yaml",
+                       camera_profile_path=str(profile_path), camera_profile_sha256=profile_sha256,
+                       camera_optical_frame=frame, work_frame="work_surface", calibration_id=None,
+                       depth_semantics="rectified_rgb_optical_z", units="m",
+                       rgb_grid=[grid[1], grid[0]], K_rect=k.ravel().tolist(),
+                       observed_utc=datetime.fromtimestamp(stamps[0] / 1e9, timezone.utc).isoformat(),
+                       observed_utc_source="RGB_ROS_header_stamp; use_sim_time=false",
+                       saved_at_utc=datetime.now(timezone.utc).isoformat(),
+                       ros_headers={name: dict(stamp=dict(sec=message.header.stamp.sec,
+                                                          nanosec=message.header.stamp.nanosec),
+                                               frame_id=message.header.frame_id)
+                                    for name, message in zip(("rgb", "depth", "camera_info"), trio)},
+                       header_age_ms={name: age / 1e6 for name, age in
+                                      zip(("rgb", "depth", "camera_info"), ages)},
+                       synchronization=dict(delta_ms=(max(stamps) - min(stamps)) / 1e6, slop_ms=slop_ms),
+                       empty_board_confirmed=False, roi_polygon_px=None, alignment_limits=None,
+                       calibration_status="NOT_READY: supply calibration_id, ROI, empty-board evidence and limits")
+    # mkdir is exclusive: no previously captured frame or user file is replaced.
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.mkdir()
+    created = []
+    try:
+        for filename, payload in (("rgb.png", encoded.tobytes()),
+                                  ("camera_info.yaml", yaml.safe_dump(camera_info, sort_keys=False).encode())):
+            path = out / filename
+            with path.open("xb") as stream:
+                created.append(path)
+                stream.write(payload)
+        path = out / "depth.npy"
+        with path.open("xb") as stream:
+            created.append(path)
+            np.save(stream, depth, allow_pickle=False)
+        observation.update(rgb_sha256=sha256((out / "rgb.png").read_bytes()).hexdigest(),
+                           depth_sha256=sha256(path.read_bytes()).hexdigest(),
+                           camera_info_sha256=sha256((out / "camera_info.yaml").read_bytes()).hexdigest())
+        path = out / "observation.yaml"
+        with path.open("x") as stream:
+            created.append(path)
+            yaml.safe_dump(observation, stream, sort_keys=False)
+        return observation
+    except BaseException:
+        for path in reversed(created):
+            path.unlink(missing_ok=True)
+        try:
+            out.rmdir()
+        except OSError:
+            pass  # Preserve any unrelated file created after this capture began.
+        raise
+
+
 def main():
     from cv_bridge import CvBridge, CvBridgeError
     from message_filters import ApproximateTimeSynchronizer, Subscriber
@@ -197,12 +292,19 @@ def main():
     p.add_argument("--depth-unit-m", type=float,
                    help="Verified meters per native ROS 16UC1 count (required for 16UC1; SDK scale is separate)")
     p.add_argument("--slop-ms", type=float, default=20)
+    p.add_argument("--capture-out", type=Path,
+                   help="Save the first fresh canonical RGB-D frame to a new directory; publishing continues")
     args = p.parse_args(rclpy.utilities.remove_ros_args(sys.argv)[1:])
     values = [args.slop_ms] + ([] if args.depth_unit_m is None else [args.depth_unit_m])
     if min(values) <= 0 or not np.isfinite(values).all():
         p.error("Depth unit and sync window must be positive finite numbers")
+    capture_out = args.capture_out.expanduser().resolve() if args.capture_out is not None else None
+    if capture_out is not None and (capture_out.exists() or capture_out.is_symlink()):
+        p.error("--capture-out must name a new directory")
     try:
-        profile = load_camera(args.camera)
+        camera_path = Path(args.camera).expanduser().resolve(strict=True)
+        camera_sha = sha256(camera_path.read_bytes()).hexdigest()
+        profile = load_camera(camera_path)
         maps = rectify_maps(profile)
         rays = native_depth_rays(profile)
     except (ValueError, OSError, KeyError, TypeError) as error:
@@ -210,6 +312,10 @@ def main():
     bridge = CvBridge()
     rclpy.init()
     node = Node("pbl_camera_adapter")
+    if capture_out is not None and node.get_parameter("use_sim_time").value:
+        node.destroy_node()
+        rclpy.try_shutdown()
+        p.error("Measured RGB-D capture requires use_sim_time=false")
     topics = ("color/image_raw", "depth/image_rect_raw", "color/camera_info", "depth/camera_info")
     types = (Image, Image, CameraInfo, CameraInfo)
     subs = [Subscriber(node, msg_type, f"{args.input_prefix.rstrip('/')}/{topic}", qos_profile=qos_profile_sensor_data)
@@ -219,6 +325,7 @@ def main():
             for msg_type, topic in zip(types[:3], output_topics)]
 
     def callback(color, depth, info, depth_info):
+        nonlocal capture_out
         try:
             trio = adapt_messages(color, depth, info, profile, maps, bridge, args.depth_unit_m, depth_info, rays)
         except (ValueError, cv2.error, CvBridgeError) as error:
@@ -226,6 +333,18 @@ def main():
             return
         for pub, msg in zip(pubs, trio):
             pub.publish(msg)
+        if capture_out is not None:
+            try:
+                capture_canonical_frame(capture_out, trio, bridge, camera_path, camera_sha,
+                                        now_ns=node.get_clock().now().nanoseconds, slop_ms=args.slop_ms)
+            except ValueError as error:
+                node.get_logger().warning(str(error), throttle_duration_sec=2)
+            except (OSError, cv2.error, CvBridgeError, yaml.YAMLError) as error:
+                node.get_logger().error(f"RGB-D capture failed; publishing continues: {error}")
+                capture_out = None
+            else:
+                node.get_logger().info(f"Saved canonical RGB-D: {capture_out / 'observation.yaml'}; calibration inputs pending")
+                capture_out = None
 
     sync = ApproximateTimeSynchronizer(subs, 10, args.slop_ms / 1000)
     sync.registerCallback(callback)

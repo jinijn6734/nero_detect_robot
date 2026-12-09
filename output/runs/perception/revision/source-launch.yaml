@@ -1,0 +1,11 @@
+software_startup_passed: true
+camera_started: false
+robot_started: false
+depth_input_replayed: false
+calibration: unspecified / NOT_READY
+plugins:
+- detection
+- detection3d
+- debug
+ros_domain_id: 78
+scope: installed launch and nodes only; no measured 3D validation

@@ -1,0 +1,7 @@
+Inspecting handling:collection
+Inspecting shape:collection
+Inspecting shape:live_bw
+Preparing union shape
+PASS shape {'train': 3031, 'val': 380, 'test': 418}
+Preparing union handling
+PASS handling {'train': 374, 'val': 42, 'test': 48}

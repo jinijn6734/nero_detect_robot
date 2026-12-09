@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/qa.py", line 400, in <module>
+    main()
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/qa.py", line 395, in main
+    print(yaml_bytes(audit(args.data, args.out, args.count, args.reference, args.minimum_iou,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/qa.py", line 312, in audit
+    raise ValueError(f"seed reproduction failed at {idx}")
+ValueError: seed reproduction failed at 0

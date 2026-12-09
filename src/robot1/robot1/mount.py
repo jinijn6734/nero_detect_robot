@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime
 import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -205,6 +206,79 @@ def fit(camera, xy_m, pixel_uv, max_rms_px=1.0, *, validation=None):
     return result
 
 
+def read_depth_observation(path, camera, camera_sha):
+    """Read canonical RGB optical Z without interpreting native/aligned depth as Z."""
+    path = Path(path).resolve()
+    record = yaml.safe_load(path.read_text())
+    if not isinstance(record, dict):
+        raise ValueError("Depth observation must be a YAML mapping")
+    for key in ("calibration_id", "camera_optical_frame", "observed_utc"):
+        if not isinstance(record.get(key), str) or not record[key].strip():
+            raise ValueError(f"Depth observation requires {key}")
+    moment = datetime.fromisoformat(record["observed_utc"].replace("Z", "+00:00"))
+    if moment.utcoffset() is None:
+        raise ValueError("Depth observation observed_utc requires a timezone")
+    if record.get("source") not in ("measured", "synthetic") or record.get("work_frame") != "work_surface":
+        raise ValueError("Depth observation requires measured/synthetic source and work_surface frame")
+    if record.get("depth_semantics") != "rectified_rgb_optical_z" or record.get("units") != "m":
+        raise ValueError("Depth must be rectified RGB optical Z in metres")
+    if record.get("camera_profile_sha256") != camera_sha:
+        raise ValueError("Depth observation camera profile SHA differs from the fitted camera")
+    if record["source"] == "measured" and camera["source"] != "device":
+        raise ValueError("Measured depth requires an actual device calibration profile")
+    source = Path(record["depth_path"])
+    source = (path.parent / source).resolve() if not source.is_absolute() else source.resolve()
+    payload = source.read_bytes()
+    digest = hashlib.sha256(payload).hexdigest()
+    if record.get("depth_sha256") is not None and record["depth_sha256"] != digest:
+        raise ValueError("Stored depth SHA differs from the captured observation")
+    depth = np.load(io.BytesIO(payload), allow_pickle=False)
+    if depth.dtype != np.float32 or depth.shape != (camera["height"], camera["width"]):
+        raise ValueError("Depth NPY must be float32 and use the camera RGB grid")
+    record.update(depth_path=str(source), depth_sha256=digest,
+                  observation_path=str(path), observation_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    return record, depth
+
+
+def fit_plane_observation(camera, mount_result, observation_path):
+    """Combine independent A validation and empty-board B fit without inventing TF."""
+    from .support_plane import fit_support_plane
+    digest = mount_result["provenance"]["camera_profile_sha256"]
+    observation, depth = read_depth_observation(observation_path, camera, digest)
+    if observation.get("empty_board_confirmed") is not True:
+        raise ValueError("Plane B requires operator-confirmed empty supply-board ROI")
+    limits = observation.get("alignment_limits", {})
+    keys = ("max_origin_distance_m", "max_normal_tilt_rad")
+    if not isinstance(limits, dict) or set(limits) != set(keys) or any(type(limits[key]) not in (float, int) or
+                                      not np.isfinite(limits[key]) or limits[key] <= 0 for key in keys):
+        raise ValueError("Supply explicit positive plane-to-A distance/angle acceptance limits")
+    fit_result = fit_support_plane(depth, pinhole(camera), mount_result["T_work_from_camera"],
+                                   observation["roi_polygon_px"])
+    if not fit_result["valid"]:
+        raise ValueError(f"Plane B NOT_READY: {fit_result['reason']}")
+    distance, angle = abs(fit_result["offset_m"]), fit_result["normal_tilt_rad"]
+    aligned = distance <= limits[keys[0]] and angle <= limits[keys[1]]
+    validation = mount_result["validation"]
+    evidence = validation.get("provenance", {})
+    for key in ("calibration_id", "work_frame", "camera_optical_frame", "source"):
+        if evidence and evidence.get(key) != observation[key]:
+            raise ValueError(f"Plane observation {key} differs from independent A validation")
+    plane = {key: fit_result[key] for key in ("normal_work", "offset_m")}
+    ready = validation["status"] == "PASS" and observation["source"] == "measured" and aligned
+    return dict(schema="robot1-support-plane-v1", units="m", status="READY" if ready else "NOT_READY",
+                source=observation["source"], calibration_id=observation["calibration_id"],
+                work_frame=observation["work_frame"], camera_optical_frame=observation["camera_optical_frame"],
+                observed_utc=observation["observed_utc"], empty_board_confirmed=True,
+                camera_profile_sha256=digest, K_rect=pinhole(camera).ravel().tolist(),
+                rgb_grid=[camera["width"], camera["height"]],
+                T_work_from_camera=mount_result["T_work_from_camera"], plane=plane, fit=fit_result,
+                independent_validation=dict(status=validation["status"], source=evidence.get("source"),
+                                            evidence=validation, scope="A independent metric validation"),
+                plane_alignment=dict(passed=bool(aligned), distance_from_work_origin_m=float(distance),
+                                     normal_tilt_rad=float(angle), limits=limits),
+                observation=observation)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--camera", type=Path, required=True)
@@ -212,7 +286,16 @@ def main():
                         help="YAML (legacy JSON accepted) with xy_m/pixel_uv and optional independent validation observations")
     parser.add_argument("--max-rms-px", type=float, default=1.0)
     parser.add_argument("--allow-example", action="store_true", help="Allow a simulation-only camera profile")
+    parser.add_argument("--plane-observation", type=Path,
+                        help="Empty-board canonical depth observation YAML for independent RANSAC plane B")
+    parser.add_argument("--plane-out", type=Path, help="New support-plane YAML consumed by source_perception launch")
+    parser.add_argument("--object-observation", type=Path,
+                        help="Optional separate canonical depth observation YAML for UNKNOWN depth candidates")
     a = parser.parse_args()
+    if bool(a.plane_observation) != bool(a.plane_out) or (a.object_observation and not a.plane_observation):
+        parser.error("--plane-observation and --plane-out are required together; object observation requires plane B")
+    if a.plane_out and (a.plane_out.suffix != ".yaml" or a.plane_out.exists()):
+        parser.error("--plane-out must be a new .yaml file")
     profile = load_camera(a.camera, allow_example=a.allow_example)
     raw = a.points.read_text()
     try:
@@ -229,6 +312,22 @@ def main():
         fit_frame="work_surface", fit_input_units=dict(xy_m="m", pixel_uv="rectified_rgb_pixel"),
         fit_xy_span_m=np.ptp(np.asarray(measured["xy_m"], np.float64), axis=0).tolist(),
         reprojection_scope="fitting_points_only; not_independent_metric_accuracy")
+    if a.plane_observation:
+        from .dataset import atomic_yaml
+        plane_profile = fit_plane_observation(profile, result, a.plane_observation)
+        a.plane_out.parent.mkdir(parents=True, exist_ok=True)
+        atomic_yaml(a.plane_out, plane_profile)
+        result["support_plane"] = dict(profile_path=str(a.plane_out.resolve()), **plane_profile)
+        if a.object_observation:
+            from .support_plane import depth_candidates
+            observation, depth = read_depth_observation(a.object_observation, profile,
+                                                       result["provenance"]["camera_profile_sha256"])
+            for key in ("source", "calibration_id", "work_frame", "camera_optical_frame"):
+                if observation[key] != plane_profile[key]:
+                    raise ValueError(f"Object observation {key} differs from the plane profile")
+            result["depth_fallback"] = depth_candidates(depth, pinhole(profile), result["T_work_from_camera"],
+                                                       plane_profile["plane"], observation["roi_polygon_px"])
+            result["depth_fallback"]["observation"] = observation
     print(yaml.safe_dump(result, allow_unicode=True, sort_keys=False), end="")
 
 

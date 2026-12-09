@@ -1,0 +1,18 @@
+appearance_seed: 54
+backend:
+  depth: Renderer_metric_optical_axial_Z
+  engine_version_required: 4.0.1
+  gl_backend: egl
+  image_origin: top_left_pixel_center
+  implementation_version: 2
+  name: mujoco
+  stickers: source_top_face_depth_and_normal_checked_RGB_composite
+camera_source: example
+native_texture_files:
+- aluminium_surface.png
+- plate_surface.png
+physical_validation: false
+runtime_rendered: false
+seed: 20261220
+xml_poses: prepared_initial_unsettled_object_poses
+xml_written: true

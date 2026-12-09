@@ -1,0 +1,11 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Preview: /home/polar/nero_detect_robot/output/runs/perception/d435-20261205-205018-100656
+Shape: /home/polar/nero_detect_robot/output/runs/mujoco/train-5/weights/best.pt
+Labels: model_not_ready | Device: cpu
+Q / Escape / close: exit preview only. S: save current annotated frame.
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+ROS reader: /camera/camera/color/image_raw; user_site=False; numpy=/usr/lib/python3/dist-packages/numpy/__init__.py

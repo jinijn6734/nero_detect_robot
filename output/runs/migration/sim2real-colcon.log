@@ -1,0 +1,39 @@
+Starting >>> pbl_interfaces
+Finished <<< pbl_interfaces [9.29s]
+Starting >>> pbl_replay
+--- stderr: pbl_replay
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+---
+Finished <<< pbl_replay [11.0s]
+Starting >>> robot1
+--- stderr: robot1
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+Finished <<< robot1 [0.65s]
+Starting >>> pbl_handoff
+--- stderr: pbl_handoff
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+Finished <<< pbl_handoff [0.65s]
+Starting >>> pbl_perception
+--- stderr: pbl_perception
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+Finished <<< pbl_perception [0.64s]
+
+Summary: 5 packages finished [22.4s]
+  4 packages had stderr output: pbl_handoff pbl_perception pbl_replay robot1

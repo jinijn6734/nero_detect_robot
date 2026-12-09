@@ -1,0 +1,8 @@
+INPUT archived displayed real RGB without 54px banner; offline helper check, not new sensor capture
+PASS raw pixels, PNG SHA, same frame metadata, no labels, RGB duplicate
+PASS stale input rejected
+PASS PNG failure leaves metadata/count/files unchanged
+PASS YAML failure rolls back new PNG; metadata/count unchanged
+PASS owned temporary directory cleaned
+learning.py AST PASS
+camera_preview.py AST PASS

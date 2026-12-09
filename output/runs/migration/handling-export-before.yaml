@@ -1,0 +1,39 @@
+instance_id: 1
+label_design_id: N4
+old_reason: inconsistent_object_top_plane
+pose_z_row:
+- -3.0814879110195774e-33
+- 1.9031435095846472e-17
+- 1.0
+- -6.989998274239865e-06
+preserved:
+  output/datasets/mujoco/workshop_panel_collection/manifest.yaml: 7e9c135b5b775579c98a89e3ef4a848f0094ebc6fd8e9fac82664b596722b418
+  output/datasets/mujoco/workshop_panel_collection/shards/shard-000000013-000000014/receipt.yaml: bdb3b844dbacb45c3772b0a279658cf96e4d23adbe7c646ecf789880e49ca73e
+  output/datasets/mujoco/workshop_panel_collection/shards/shard-000000013-000000014/samples.zip: 669dd2fcc488ec22f69a8dbae709d1ff6fa1d60821f11605057d17efcf429e33
+  output/datasets/prepared/handling-workshop_panel_collection-4f367562985b6aebe8c9/export.yaml: 8637623766e99154ea94392d124a505cd548cf1fed0506068d12c6a31412c839
+  output/datasets/prepared/handling-workshop_panel_collection-4f367562985b6aebe8c9/provenance.yaml: cdeb21d4948e294916d7cbd7cca34182ffb53260c9fe9e18c66fc8d3ad2bb466
+rendered_visible_pixels: 1518
+sample_id: 13
+shape_code_ast_sha256:
+  ShapeLabelView: 11eb6a7f79787f5d2b39c75987d878fb7adf1400e68c6c9e10d414e4ac1f279b
+  annotate_collection: 0e7c2c3dc8244add15c6c6db5dc3e28219be8906c47181db6d7f4aaac5b49f34
+  detect_label: b11e76af56897a5381718e2265d127dfd576ffdbcf266d9b89827351c6dadb65
+  export: 13e5946a77071342587a14208555223f7a48c1ff699041576991b6559fea594f
+  segment_label: 988d7b74eed6d877163430403000195c118b75ecb3402a40b607b34c65153bec
+  shape_label_bytes: a4efe3cc7305a2817d94cfaece91f7754ea7358f3f078291dda47dc20346fbcd
+shape_detect_sha256: 137ce969d31e903c7daaeaac24cd3e631bf9103bf80bbf991ee1ebd350d06265
+shape_segment_sha256: 7d1aa441bc4d79ee36d8ef2a90cf82618394ce03c30d81c1f5e093dd0c42ba1d
+source_min_z_m:
+  B1: 0.0
+  B2: 0.0
+  B3: 0.0
+  B4: 0.0
+  B5: 0.0
+  B6: 0.0
+  C1: 0.0
+  C2: 0.0
+  C3: 0.0
+  C4: 0.0
+  H1: 0.0
+  H2: 0.0
+  H3: 0.0

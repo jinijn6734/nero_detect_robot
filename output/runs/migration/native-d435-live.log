@@ -1,0 +1,55 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Preview: /home/polar/nero_detect_robot/output/runs/perception/d435-20261205-205152-604276
+Shape: /home/polar/nero_detect_robot/output/runs/mujoco/train-5/weights/best.pt
+Labels: model_not_ready | Device: 0
+Q / Escape / close: exit preview only. S: save current annotated frame.
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+ROS reader: /camera/camera/color/image_raw; user_site=False; numpy=/usr/lib/python3/dist-packages/numpy/__init__.py
+frames=80 fps=25.0 topic=/camera/camera/color/image_raw
+frames=223 fps=30.3 topic=/camera/camera/color/image_raw
+frames=345 fps=29.6 topic=/camera/camera/color/image_raw
+frames=442 fps=21.0 topic=/camera/camera/color/image_raw
+frames=575 fps=29.9 topic=/camera/camera/color/image_raw
+frames=681 fps=25.8 topic=/camera/camera/color/image_raw
+frames=823 fps=29.7 topic=/camera/camera/color/image_raw
+frames=928 fps=17.9 topic=/camera/camera/color/image_raw
+frames=1041 fps=25.9 topic=/camera/camera/color/image_raw
+frames=1154 fps=23.3 topic=/camera/camera/color/image_raw
+frames=1278 fps=11.2 topic=/camera/camera/color/image_raw
+frames=1409 fps=28.8 topic=/camera/camera/color/image_raw
+frames=1501 fps=7.5 topic=/camera/camera/color/image_raw
+frames=1611 fps=26.8 topic=/camera/camera/color/image_raw
+frames=1748 fps=25.0 topic=/camera/camera/color/image_raw
+frames=1890 fps=30.1 topic=/camera/camera/color/image_raw
+frames=2024 fps=28.2 topic=/camera/camera/color/image_raw
+frames=2168 fps=28.9 topic=/camera/camera/color/image_raw
+frames=2301 fps=28.3 topic=/camera/camera/color/image_raw
+frames=2407 fps=27.8 topic=/camera/camera/color/image_raw
+frames=2540 fps=25.0 topic=/camera/camera/color/image_raw
+frames=2661 fps=22.3 topic=/camera/camera/color/image_raw
+frames=2800 fps=26.8 topic=/camera/camera/color/image_raw
+frames=2932 fps=27.0 topic=/camera/camera/color/image_raw
+frames=3061 fps=28.2 topic=/camera/camera/color/image_raw
+frames=3168 fps=21.4 topic=/camera/camera/color/image_raw
+frames=3283 fps=17.8 topic=/camera/camera/color/image_raw
+frames=3397 fps=28.2 topic=/camera/camera/color/image_raw
+frames=3507 fps=27.0 topic=/camera/camera/color/image_raw
+frames=3619 fps=25.0 topic=/camera/camera/color/image_raw
+frames=3726 fps=19.8 topic=/camera/camera/color/image_raw
+frames=3838 fps=28.3 topic=/camera/camera/color/image_raw
+frames=3973 fps=28.0 topic=/camera/camera/color/image_raw
+frames=4120 fps=30.1 topic=/camera/camera/color/image_raw
+frames=4267 fps=29.1 topic=/camera/camera/color/image_raw
+frames=4409 fps=23.9 topic=/camera/camera/color/image_raw
+frames=4542 fps=29.2 topic=/camera/camera/color/image_raw
+frames=4677 fps=26.9 topic=/camera/camera/color/image_raw
+frames=4817 fps=29.9 topic=/camera/camera/color/image_raw
+frames=4944 fps=27.9 topic=/camera/camera/color/image_raw
+frames=5089 fps=27.9 topic=/camera/camera/color/image_raw
+frames=5210 fps=14.2 topic=/camera/camera/color/image_raw
+frames=5326 fps=25.0 topic=/camera/camera/color/image_raw
+frames=5465 fps=28.0 topic=/camera/camera/color/image_raw

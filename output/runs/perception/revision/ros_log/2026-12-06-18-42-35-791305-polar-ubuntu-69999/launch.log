@@ -1,0 +1,9 @@
+1796550155.7920554 [INFO] [launch]: All log files can be found below /home/polar/nero_detect_robot/output/runs/perception/revision/ros_log/2026-12-06-18-42-35-791305-polar-ubuntu-69999
+1796550155.7921836 [INFO] [launch]: Default logging verbosity is set to INFO
+1796550156.0001230 [INFO] [center_node-1]: process started with pid [70013]
+1796550156.0002542 [INFO] [yolo_node-2]: process started with pid [70015]
+1796550156.2187328 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796550156.2200365 [INFO] [yolo_node-2]: sending signal 'SIGINT' to process[yolo_node-2]
+1796550156.2203138 [INFO] [center_node-1]: sending signal 'SIGINT' to process[center_node-1]
+1796550156.2280278 [ERROR] [center_node-1]: process has died [pid 70013, exit code -2, cmd '/home/polar/nero_detect_robot/output/colcon/install/pbl_perception/lib/pbl_perception/center_node --ros-args --params-file /home/polar/nero_detect_robot/output/colcon/install/pbl_perception/share/pbl_perception/config/center.yaml --params-file /tmp/launch_params_jljym59o'].
+1796550156.3530028 [INFO] [yolo_node-2]: process has finished cleanly [pid 70015]

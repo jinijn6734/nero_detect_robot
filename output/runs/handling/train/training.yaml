@@ -1,0 +1,99 @@
+status: in_progress
+started_at_utc: '2026-12-09T16:10:40.676253+00:00'
+target: handling
+class_schema: robot1-handling-v1
+classes:
+- N
+- H
+- F
+initialization_only: true
+initialization: compatible_weight_transfer_into_new_detect_model
+initial_architecture: yolo11n.yaml
+data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-handling-5428dd7c4217eb802f25/data.yaml
+initial_weights: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train_16e640/weights/best.pt
+initial_weights_sha256: fd1ac0312331895a31b5b2cca824d66348addc2cf449ab718c6c9cead0a81bb4
+options:
+  model: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train_16e640/weights/best.pt
+  data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-handling-5428dd7c4217eb802f25/data.yaml
+  project: /home/polar/nero_system/nero_detect_robot/output/runs/handling
+  name: train
+  epochs: 500
+  time: null
+  patience: 30
+  batch: 8
+  imgsz: 640
+  device: cuda
+  workers: 0
+  cache: ram
+  fraction: 1.0
+  seed: 20261205
+  deterministic: true
+  verbose: true
+  pretrained: true
+  cls_remap: true
+  freeze: null
+  amp: false
+  compile: false
+  channels_last: null
+  multi_scale: 0.0
+  profile: false
+  quantize: null
+  distill_model: null
+  dis: 6.0
+  optimizer: auto
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  cos_lr: false
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  nbs: 64
+  box: 7.5
+  cls: 0.5
+  cls_pw: 0.0
+  dfl: 1.5
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.0
+  scale: 0.0
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.0
+  bgr: 0.0
+  mosaic: 0.0
+  close_mosaic: 10
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  copy_paste_mode: flip
+  augmentations: null
+  rect: false
+  conf: null
+  iou: null
+  max_det: 300
+  nms: null
+  tile: false
+  agnostic_nms: false
+  augment: false
+  plots: true
+  visualize: true
+  show_labels: true
+  show_conf: true
+  save_txt: false
+  save_conf: false
+  save_period: -1
+  task: detect
+  mode: train
+  single_cls: false
+  classes: null
+  split: val
+  resume: false
+  exist_ok: false
+  save: true
+  val: true
+  save_json: false

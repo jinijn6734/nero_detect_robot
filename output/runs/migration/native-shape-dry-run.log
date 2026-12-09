@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/learning.py", line 1014, in <module>
+    main()
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/learning.py", line 1011, in main
+    args.run(args)
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/learning.py", line 574, in configured_train
+    counts = validate_training_data(Path(options["data"]), splits=("train", "val", "test"),
+  File "/home/polar/nero_detect_robot/src/robot1/robot1/learning.py", line 332, in validate_training_data
+    raise ValueError(f"data.yaml must refer to its immutable export directory: {data}")
+ValueError: data.yaml must refer to its immutable export directory: /home/polar/nero_detect_robot/output/datasets/prepared/accumulated-shape-7544e8b5cec460a4283d/segment/data.yaml

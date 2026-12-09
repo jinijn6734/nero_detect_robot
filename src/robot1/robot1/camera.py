@@ -2,11 +2,22 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import re
 from pathlib import Path
 
 import cv2
 import numpy as np
 import yaml
+
+
+def realsense_model(device_name):
+    """Preserve the actual D435/D435i identity; RGB-D calibration is per unit."""
+    if not isinstance(device_name, str):
+        raise ValueError("Supply the actual D435 or D435i device name")
+    match = re.search(r"\bD435(I)?\b", device_name.upper())
+    if match is None:
+        raise ValueError("Supply the actual D435 or D435i device name")
+    return "D435i" if match.group(1) else "D435"
 
 
 def pinhole(profile):
@@ -159,11 +170,11 @@ def _validate_camera_info_profile(camera):
 
 
 def validate_camera(camera, allow_example=False):
-    if camera["schema"] != 1 or camera["model"] != "D435i":
-        raise ValueError("Expected a Robot 1 schema 1 D435i camera profile")
+    if camera["schema"] != 1 or camera["model"] not in ("D435", "D435i"):
+        raise ValueError("Expected a Robot 1 schema 1 D435/D435i camera profile")
     if camera["source"] == "device":
-        if not camera.get("serial") or "D435I" not in camera.get("device_name", "").upper():
-            raise ValueError("Device calibration requires D435i identity")
+        if not camera.get("serial") or realsense_model(camera.get("device_name")) != camera["model"]:
+            raise ValueError("Device calibration model/name/serial must match the actual D435/D435i")
         method = camera.get("acquisition_method", "librealsense")
         if method == "ros_camera_info":
             _validate_camera_info_profile(camera)
@@ -275,8 +286,7 @@ def capture(args):
     try:
         device = profile.get_device()
         name = device.get_info(rs.camera_info.name)
-        if "D435I" not in name.upper():
-            raise ValueError(f"Expected D435i, connected to {name}")
+        model = realsense_model(name)
         frames = pipe.wait_for_frames(10000)
         color, depth = frames.get_color_frame(), frames.get_depth_frame()
         if not color or not depth or (depth.get_width(), depth.get_height()) != tuple(args.depth):
@@ -285,7 +295,7 @@ def capture(args):
         depth_stream = profile.get_stream(rs.stream.depth)
         raw = _intrinsics(color_stream)
         extr = depth_stream.get_extrinsics_to(color_stream)
-        camera = dict(rectified_profile(raw), schema=1, model="D435i", source="device", device_name=name,
+        camera = dict(rectified_profile(raw), schema=1, model=model, source="device", device_name=name,
                       acquisition_method="librealsense",
                       serial=device.get_info(rs.camera_info.serial_number),
                       firmware=device.get_info(rs.camera_info.firmware_version),

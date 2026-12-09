@@ -1,0 +1,28 @@
+gpu: NVIDIA GeForce RTX 4050 Laptop GPU/PCIe/SSE2
+samples:
+- annotation_MSAA: 0
+  geometry_passed: true
+  instances:
+  - instance_id: 1
+    isolated: 4660
+    outside: 0
+    visible: 4660
+  - instance_id: 2
+    isolated: 6608
+    outside: 0
+    visible: 6608
+  rgb_MSAA: 4
+  sample_id: 0
+- annotation_MSAA: 0
+  geometry_passed: true
+  instances:
+  - instance_id: 1
+    isolated: 4660
+    outside: 0
+    visible: 4660
+  - instance_id: 2
+    isolated: 6608
+    outside: 0
+    visible: 6608
+  rgb_MSAA: 4
+  sample_id: 1

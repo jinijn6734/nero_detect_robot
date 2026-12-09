@@ -1,0 +1,406 @@
+camera_source: example
+center_axis_error_mm:
+  x:
+    absolute:
+      count: 416
+      maximum: 0.30688726810843003
+      mean: 0.12772705052552208
+      median: 0.11936163545064188
+      minimum: 0.0016865935631438234
+      p95: 0.28787347304495836
+    signed:
+      count: 416
+      maximum: 0.3063979565699759
+      mean: 0.004816575831956577
+      median: -0.003026117120488378
+      minimum: -0.30688726810843003
+      p95: 0.2624589736357763
+  y:
+    absolute:
+      count: 416
+      maximum: 0.19980514889978568
+      mean: 0.053422118032266326
+      median: 0.04676789495487721
+      minimum: 0.00017884306973813685
+      p95: 0.12623565606872944
+    signed:
+      count: 416
+      maximum: 0.19980514889978568
+      mean: 0.0022910273314956696
+      median: 0.004317586792107302
+      minimum: -0.19969369905480788
+      p95: 0.10033342532716344
+  z:
+    absolute:
+      count: 416
+      maximum: 0.007040087594018668
+      mean: 0.0024687190433121493
+      median: 0.0024181761079811875
+      minimum: 4.309195651697184e-05
+      p95: 0.005352832597775581
+    signed:
+      count: 416
+      maximum: 0.003823557360504992
+      mean: -0.00029178059694939524
+      median: 0.00014981264669089445
+      minimum: -0.007040087594018668
+      p95: 0.003498710205940281
+center_error_mm:
+  count: 416
+  maximum: 0.3259605944556783
+  mean: 0.14493099039230273
+  median: 0.13417098195589017
+  minimum: 0.0039055207916855773
+  p95: 0.29854890566924064
+center_error_mm_by_asset:
+  B1:
+    count: 30
+    maximum: 0.29169076213573125
+    mean: 0.1494919171022244
+    median: 0.09726201037754362
+    minimum: 0.00674405571128669
+    p95: 0.29139313736172356
+  B2:
+    count: 40
+    maximum: 0.3047025686907064
+    mean: 0.12582472718568552
+    median: 0.10940978392317252
+    minimum: 0.00859720096284212
+    p95: 0.2511720696203697
+  B3:
+    count: 26
+    maximum: 0.2638536809968204
+    mean: 0.09929020990937144
+    median: 0.08744934449203996
+    minimum: 0.0039055207916855773
+    p95: 0.25459159874169096
+  B4:
+    count: 40
+    maximum: 0.302687002506071
+    mean: 0.11563088124072629
+    median: 0.0807708276995785
+    minimum: 0.00975564633586025
+    p95: 0.26227937447982913
+  B5:
+    count: 58
+    maximum: 0.31435354065481314
+    mean: 0.16666116177141174
+    median: 0.17372398308607162
+    minimum: 0.0053240536477111595
+    p95: 0.29854890566924064
+  B6:
+    count: 34
+    maximum: 0.2959493326853161
+    mean: 0.16302146801033834
+    median: 0.1496199152898569
+    minimum: 0.01603781493115073
+    p95: 0.2958848187330219
+  C1:
+    count: 26
+    maximum: 0.2970640389657578
+    mean: 0.11305054848248491
+    median: 0.08010407139704562
+    minimum: 0.022508223510515173
+    p95: 0.2880635999003673
+  C2:
+    count: 24
+    maximum: 0.2706499086404827
+    mean: 0.1585876817725661
+    median: 0.20182995189035052
+    minimum: 0.009928297552606675
+    p95: 0.26964131252108514
+  C3:
+    count: 22
+    maximum: 0.3259605944556783
+    mean: 0.14630664291109172
+    median: 0.1038556313196225
+    minimum: 0.012807990715664883
+    p95: 0.3244660002579522
+  C4:
+    count: 28
+    maximum: 0.2585856409576476
+    mean: 0.11260286399328624
+    median: 0.08213331863562467
+    minimum: 0.006096345222906218
+    p95: 0.2510706963535438
+  H1:
+    count: 32
+    maximum: 0.31445483835891175
+    mean: 0.20260970089162694
+    median: 0.2406302404144019
+    minimum: 0.012718036866540041
+    p95: 0.30873527324725397
+  H2:
+    count: 24
+    maximum: 0.3036311626407905
+    mean: 0.1574750426180829
+    median: 0.19560773926466168
+    minimum: 0.007893127288699455
+    p95: 0.2990633971358284
+  H3:
+    count: 32
+    maximum: 0.28872683247946296
+    mean: 0.15555409343841908
+    median: 0.1599893601241425
+    minimum: 0.02253425711379387
+    p95: 0.2831988545465982
+center_error_mm_by_class:
+  B:
+    count: 228
+    maximum: 0.31435354065481314
+    mean: 0.14005966931079056
+    median: 0.1209204204015493
+    minimum: 0.0039055207916855773
+    p95: 0.2943943190406671
+  C:
+    count: 100
+    maximum: 0.3259605944556783
+    mean: 0.13117044958942226
+    median: 0.10401052284884495
+    minimum: 0.006096345222906218
+    p95: 0.2960687105011561
+  H:
+    count: 88
+    maximum: 0.31445483835891175
+    mean: 0.17318911865222117
+    median: 0.18361667907855406
+    minimum: 0.007893127288699455
+    p95: 0.3036311626407905
+coverage_by_asset:
+  B1:
+    ground_truth_instances: 30
+    valid_center_fraction: 1.0
+    valid_centers: 30
+  B2:
+    ground_truth_instances: 40
+    valid_center_fraction: 1.0
+    valid_centers: 40
+  B3:
+    ground_truth_instances: 26
+    valid_center_fraction: 1.0
+    valid_centers: 26
+  B4:
+    ground_truth_instances: 40
+    valid_center_fraction: 1.0
+    valid_centers: 40
+  B5:
+    ground_truth_instances: 58
+    valid_center_fraction: 1.0
+    valid_centers: 58
+  B6:
+    ground_truth_instances: 34
+    valid_center_fraction: 1.0
+    valid_centers: 34
+  C1:
+    ground_truth_instances: 40
+    valid_center_fraction: 0.65
+    valid_centers: 26
+  C2:
+    ground_truth_instances: 30
+    valid_center_fraction: 0.8
+    valid_centers: 24
+  C3:
+    ground_truth_instances: 32
+    valid_center_fraction: 0.6875
+    valid_centers: 22
+  C4:
+    ground_truth_instances: 42
+    valid_center_fraction: 0.6666666666666666
+    valid_centers: 28
+  H1:
+    ground_truth_instances: 40
+    valid_center_fraction: 0.8
+    valid_centers: 32
+  H2:
+    ground_truth_instances: 36
+    valid_center_fraction: 0.6666666666666666
+    valid_centers: 24
+  H3:
+    ground_truth_instances: 40
+    valid_center_fraction: 0.8
+    valid_centers: 32
+coverage_by_class:
+  B:
+    ground_truth_instances: 228
+    valid_center_fraction: 1.0
+    valid_centers: 228
+  C:
+    ground_truth_instances: 144
+    valid_center_fraction: 0.6944444444444444
+    valid_centers: 100
+  H:
+    ground_truth_instances: 116
+    valid_center_fraction: 0.7586206896551724
+    valid_centers: 88
+depth: ideal_axial_m
+dimension_error_mm_by_class:
+  B:
+    height:
+      absolute:
+        count: 228
+        maximum: 0.028062257895124232
+        mean: 0.01468573517268853
+        median: 0.013701540920684624
+        minimum: 0.006917870345929389
+        p95: 0.025022986244934913
+      signed:
+        count: 228
+        maximum: -0.006917870345929389
+        mean: -0.01468573517268853
+        median: -0.013701540920684624
+        minimum: -0.028062257895124232
+        p95: -0.006980075117697659
+    length:
+      absolute:
+        count: 228
+        maximum: 0.5813390016555786
+        mean: 0.14761933370640404
+        median: 0.0741276890039444
+        minimum: 0.00038743019104003906
+        p95: 0.4720240831375113
+      signed:
+        count: 228
+        maximum: 0.5813390016555786
+        mean: 0.13328814192822105
+        median: 0.07081404328346252
+        minimum: -0.2970173954963684
+        p95: 0.4720240831375113
+    width:
+      absolute:
+        count: 228
+        maximum: 0.5938969552516937
+        mean: 0.16019542358423533
+        median: 0.12161396443843842
+        minimum: 1.4901161193847656e-05
+        p95: 0.5235400050878521
+      signed:
+        count: 228
+        maximum: 0.5938969552516937
+        mean: 0.13790668494868696
+        median: 0.09873509407043457
+        minimum: -0.42717158794403076
+        p95: 0.5235400050878521
+  C:
+    diameter:
+      absolute:
+        count: 100
+        maximum: 0.5852408871940412
+        mean: 0.3924334529072196
+        median: 0.3961557685170647
+        minimum: 0.095608293787533
+        p95: 0.5800804291214157
+      signed:
+        count: 100
+        maximum: -0.095608293787533
+        mean: -0.3924334529072196
+        median: -0.3961557685170647
+        minimum: -0.5852408871940412
+        p95: -0.1833634836376427
+    height:
+      absolute:
+        count: 100
+        maximum: 0.025379775851180897
+        mean: 0.013339970590957316
+        median: 0.011781186616856287
+        minimum: 0.006954003973727585
+        p95: 0.02266690910764091
+      signed:
+        count: 100
+        maximum: -0.006954003973727585
+        mean: -0.013339970590957316
+        median: -0.011781186616856287
+        minimum: -0.025379775851180897
+        p95: -0.006998489425494303
+  H:
+    across_corners:
+      absolute:
+        count: 88
+        maximum: 0.4265372923371036
+        mean: 0.2402762777452274
+        median: 0.2680070124917028
+        minimum: 0.0009768851931893363
+        p95: 0.41453689717912967
+      signed:
+        count: 88
+        maximum: 0.4265372923371036
+        mean: 0.24023187387280967
+        median: 0.2680070124917028
+        minimum: -0.0009768851931893363
+        p95: 0.41453689717912967
+    across_flats:
+      absolute:
+        count: 88
+        maximum: 0.36938955797809203
+        mean: 0.20808579949938358
+        median: 0.23209830836291856
+        minimum: 0.0008419483369867531
+        p95: 0.3589969109158292
+      signed:
+        count: 88
+        maximum: 0.36938955797809203
+        mean: 0.20804752912042962
+        median: 0.23209830836291856
+        minimum: -0.0008419483369867531
+        p95: 0.3589969109158292
+    height:
+      absolute:
+        count: 88
+        maximum: 0.027344755489225325
+        mean: 0.016771837256574853
+        median: 0.017114995719519355
+        minimum: 0.007651582708496918
+        p95: 0.02564548810501943
+      signed:
+        count: 88
+        maximum: -0.007651582708496918
+        mean: -0.016771837256574853
+        median: -0.017114995719519355
+        minimum: -0.027344755489225325
+        p95: -0.007857224712568
+dimension_measure_axes:
+  B:
+    height: 2
+    length: 0
+    width: 1
+  C:
+    diameter: 0
+    height: 2
+  H:
+    across_corners: 1
+    across_flats: 0
+    height: 2
+dimensions_source: rgbd_shape_fit_verified_support_plane
+images: 100
+input_ids: synthetic_shape_ground_truth
+input_masks: synthetic_ground_truth
+instances: 488
+manifest_sha256: a233344578c62f08700ab49f13bdcbae4f3b597391ba5e673b21f47b1c0a10d0
+max_axis_dimension_error_mm:
+  count: 416
+  maximum: 0.5938969552516937
+  mean: 0.28335354745728136
+  median: 0.2898096696045682
+  minimum: 0.007763000208840798
+  p95: 0.554114580154419
+occlusion_limit: A straight occlusion can form a smaller valid rectangle; fit agreement
+  cannot prove full visibility.
+quality_gate_scope: estimator configuration; not measured physical accuracy
+rejected_by_reason:
+  weak_top_plane: 72
+rejected_by_reason_and_class:
+  B: {}
+  C:
+    weak_top_plane: 44
+  H:
+    weak_top_plane: 28
+support_plane_mode: explicit_synthetic_support_plane
+support_plane_z_m: 0.0
+valid_center_fraction: 0.8524590163934426
+valid_centers: 416
+yaw_error_deg_modulo_shape_symmetry:
+  count: 316
+  maximum: 0.2605227269922516
+  mean: 0.044754708859861055
+  median: 0.01163914972955223
+  minimum: 0.0002442074031162778
+  p95: 0.20894009779579908

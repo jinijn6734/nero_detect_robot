@@ -119,9 +119,11 @@ usage() {
 Usage: bash src/robot1/scripts/prepare_mujoco.sh [fetch|install|check|all|qa100]
        bash src/robot1/scripts/prepare_mujoco.sh live [--trials N | --count N] [--variants N] [--out DIR]
        bash src/robot1/scripts/prepare_mujoco.sh generate [--trials N | --count N] [--variants N] [--out DIR]
+       bash src/robot1/scripts/prepare_mujoco.sh annotate --data DIR
 
-live opens the 3D worktable and saves each camera image under DIR/images as it runs.
-generate uses offscreen rendering and writes batches. Both read config/generation.yaml.
+live opens the 3D worktable. generate renders batches offscreen. Both read config/generation.yaml.
+Each committed frame gets images/ID.png, labels/ID.txt (B/C/H polygons), and labels_bbox/ID.txt (boxes).
+annotate restores these files from saved shards without rendering or starting training.
 On completion or a normal viewer close, committed data is exported for train.sh.
 Training starts only when you explicitly run train.sh. ROS source/build is manual.
 --trials counts physical layouts;
@@ -130,7 +132,7 @@ EOF
 }
 action=${1:-all}
 if (( $# )); then shift; fi
-if [[ "$action" != generate && "$action" != live && $# -gt 0 ]]; then
+if [[ "$action" != generate && "$action" != live && "$action" != annotate && $# -gt 0 ]]; then
     usage >&2
     exit 2
 fi
@@ -141,8 +143,9 @@ case "$action" in
     all) fetch; install_local; smoke ;;
     qa100) fetch; install_local; smoke; qa100 ;;
     live) generate robot1.live output/datasets/mujoco/collection "$@" ;;
+    annotate) "$env_dir/bin/python" -m robot1.export --annotate "$@" ;;
     generate)
-        echo "MuJoCo offscreen dataset generation. For a 3D window and individual PNGs, use the live command." >&2
+        echo "MuJoCo offscreen dataset generation. For the 3D window, use the live command." >&2
         generate robot1.dataset output/datasets/mujoco/collection --shard-size 20 "$@" ;;
     -h|--help) usage ;;
     *) usage >&2; exit 2 ;;

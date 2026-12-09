@@ -1,0 +1,92 @@
+live PNGs: /tmp/nero-workshop-light.j5k0CE/live-desktop/images (7 already committed)
+MuJoCo 4.0.1 viewer: desktop (GFX1103_R1 (gfx1103_r1, LLVM 15.0.7, DRM 3.57, 6.8.1-1065-realtime))
+committed [7, 8)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000007.png
+displayed sample 7: 492 MuJoCo simulation steps (0.984 s)
+committed [8, 9)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000008.png
+displayed sample 8: 524 MuJoCo simulation steps (1.048 s)
+committed [9, 10)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000009.png
+displayed sample 9: 496 MuJoCo simulation steps (0.992 s)
+committed [10, 11)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000010.png
+displayed sample 10: 527 MuJoCo simulation steps (1.054 s)
+committed [11, 12)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000011.png
+displayed sample 11: 522 MuJoCo simulation steps (1.044 s)
+committed [12, 13)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000012.png
+displayed sample 12: 508 MuJoCo simulation steps (1.016 s)
+committed [13, 14)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000013.png
+displayed sample 13: 529 MuJoCo simulation steps (1.058 s)
+committed [14, 15)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000014.png
+displayed sample 14: 524 MuJoCo simulation steps (1.048 s)
+committed [15, 16)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000015.png
+displayed sample 15: 478 MuJoCo simulation steps (0.956 s)
+committed [16, 17)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000016.png
+displayed sample 16: 487 MuJoCo simulation steps (0.974 s)
+committed [17, 18)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000017.png
+displayed sample 17: 374 MuJoCo simulation steps (0.748 s)
+committed [18, 19)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000018.png
+displayed sample 18: 502 MuJoCo simulation steps (1.004 s)
+committed [19, 20)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000019.png
+displayed sample 19: 505 MuJoCo simulation steps (1.010 s)
+committed [20, 21)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000020.png
+displayed sample 20: 524 MuJoCo simulation steps (1.048 s)
+committed [21, 22)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000021.png
+displayed sample 21: 536 MuJoCo simulation steps (1.072 s)
+committed [22, 23)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000022.png
+displayed sample 22: 520 MuJoCo simulation steps (1.040 s)
+committed [23, 24)
+saved /tmp/nero-workshop-light.j5k0CE/live-desktop/images/000000023.png
+displayed sample 23: 500 MuJoCo simulation steps (1.000 s)
+archive_bytes: 49944528
+archive_bytes_per_new_sample: 2095261.1764705882
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+committed_images: 24
+estimates:
+  '100000':
+    archive_bytes: 209526117647
+    seconds: 291150.47115293937
+  '1000000':
+    archive_bytes: 2095261176471
+    seconds: 2911504.711529393
+  '500000':
+    archive_bytes: 1047630588235
+    seconds: 1455752.3557646966
+generated_this_run: 17
+images_per_second: 0.3434650117652418
+manifest_compatibility: null
+manifest_sha256: b607a4b8dfe431073f81b53c0913c7510eabed9a77f5c8d7aecd126710f83e72
+max_worker_peak_rss_kib: 782964
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 0a05806d3fd9a4888523cf09d9b539ae4e6f21b7de1951a015ba4fa78639565f
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+  workshop_light.py: c95e5c39b481f966c1476257f7674a9e9863b0a4c74e826409b41b6f731a445a
+seconds: 49.495580095999685
+shards: 24
+target: 24
+unique_scenes: 12
+workers: 1

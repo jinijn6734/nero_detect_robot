@@ -1,0 +1,29 @@
+observations:
+- - first
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 0.002 s - light +0.00 s
+    play
+- - hold
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 0.074 s - light +0.07 s
+    play - HOLD
+- - saved_shutter
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 0.174 s - light +0.00 s
+    paused - HOLD
+- - held_beyond_minimum
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 1.626 s - light +0.00 s
+    paused - HOLD
+- - light_play
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 1.726 s - light +0.03 s
+    play - HOLD
+- - light_pause
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 1.796 s - light +0.07 s
+    paused - HOLD
+- - step_forward
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 1.972 s - light +0.50 s
+    paused - HOLD
+- - step_back
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 2.072 s - light +0.00 s
+    paused - HOLD
+- - continue_collection
+  - Robot 1 live - sample 0 scene 0 variant 0 - simulation 2.246 s - light +0.10 s
+    play
+process_returncode: 0

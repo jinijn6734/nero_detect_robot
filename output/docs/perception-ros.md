@@ -1,6 +1,37 @@
 # B/C/H segmentation과 깊이 기반 중심 추정
 
-현재 계약은 `robot1-shape-v1`, 공용 ROS 패키지는 `pbl_interfaces` **0.4.0**이다. 아래 과거 13규격 모델의 수치는 이번 3클래스 모델 성능이 아니다. 3클래스 사용자 학습 시도와 파일 추론은 있으나, 정상 완료모델의 새 ONNX·ROS replay는 아직 없다.
+현재 계약은 `robot1-shape-v1`, 공용 ROS 패키지는 `pbl_interfaces` **0.4.0**이다. 2026-12-06 새 설계서 반영에서도 사용자 선택에 따라 B/C/H 3클래스를 유지한다. train-5와 완료 train-8은 보존하며 최신 train-8의 동일 실물 RGB PT/ONNX raw parity를 확인했다. 판 위 3개 물체의 미검출은 여전히 남아 있고, ONNX 일치가 실물 인식 성공은 아니다.
+
+저장 실물 RGB 한 장을 domain78의 별도 C++ 노드에 Reliable QoS로 전달해 원본 stamp/frame이 일치하는 DetectionArray를 받았다. PT 대비 score 차이5.36e-7, bbox 최대 차이1.91e-6px, polygon mask IoU0.91898다. 배경 오검출1개를 서로 비교한 값이며 정답 IoU가 아니다. 최초 BestEffort 단발 발행은 응답이 없었고 첫 추론 로그도 없었다. Reliable 확인으로 실제 프로세스 간 전달은 확인했지만 손실 원인을 확정하지 않았으며, 기존 센서 QoS를 변경하지 않았다. 원시 로그/영수증은 `output/runs/perception/revision/train8/`에 보존한다.
+
+## 재구축된 경로와 보류 조건
+
+기존 yolo_ros **5.0.0 / 3fa2c094…** 설치를 재사용한다. `robot1.replay config --enable-3d --target-frame work_surface`는 설치본의 `detection3d` plugin과 `orientation.enable=true`, `min_seg_points=20`을 실제 YAML에 넣는다. 20은 연산 최소값이며 파지 기준이 아니다. 원격 model repo/filename은 비워 로컬 검증 ONNX를 사용한다.
+
+```bash
+env -u PYTHONNOUSERSITE /usr/bin/python3 -m robot1.replay config \
+  --model output/runs/perception/revision/train8/best.onnx \
+  --out output/runs/perception/revision/train8/yolo-3d.yaml \
+  --enable-3d --target-frame work_surface
+```
+
+카메라 adapter의 canonical RGB/깊이/CameraInfo를 사용한다. upstream 3D는 관측 표면 bbox/PCA이며 설치 소스에서 **latest TF 조회·실패 detection 제외**를 확인했다. 따라서 원시 `/yolo/cam0/detections`를 `pbl_perception`의 입력으로 유지하고, 프로젝트 중심 추정은 관측시각 TF·깊이 동기·A/B 평면 프로필을 따로 검증한다. upstream 3D 중심을 그대로 TCP로 사용하지 않는다.
+
+평면 프로필은 [카메라 A/B 절차](camera.md#발표-피드백-반영-보정-a와-평면-b)에서 생성한다. `camera_profile`과 `support_plane_profile`은 실제 절대 경로로 launch에 전달하고 `calibration_source`는 profile의 ID와 같게 지정한다. 입력 누락은 invalid/NOT_READY다. 이미 canonical 입력을 발행하는 adapter가 있으면 `start_camera_adapter:=false`를 추가하여 중복 시작을 피한다. `allow_synthetic_support_plane`만 켠다고 독립 검증 없는 synthetic 자료가 실측으로 승격되지 않는다.
+
+```bash
+ros2 launch pbl_perception source_perception.launch.py \
+  camera_profile:=/actual/path/source-camera.yaml \
+  support_plane_profile:=/actual/path/support-plane.yaml \
+  calibration_source:=ACTUAL_CALIBRATION_ID depth_unit_m:=0.001 \
+  yolo_config:=/actual/path/yolo-3d.yaml
+```
+
+일반 평면에서 `dimensions_m.x/y`는 지지평면 내 길이, `z`는 법선 높이다. B는 긴 지지면 변을 x로 둔다. 중심은 work frame 좌표, yaw는 주방향을 work XY로 투영한 값, `top_height_m`는 상단 중심의 **work Z**다. 전체 3D pose가 아니며 `ObjectEstimateArray.dimensions_profile_sha256`은 사용하는 support-plane YAML을 식별한다. B의 안정 직사각 지지면은 측정하지만 누운 C/H의 모호한 윤곽은 거절한다. CAD 실측 불일치가 남아 있어 13자산 중 하나를 추측해 치수를 대입하지 않는다.
+
+RGB HSV 보조 후보는 `predict`/`preview --candidate-roi x0 y0 x1 y1`에서 직접 소비한다. 수동으로 지정한 청록판 내부 ROI의 흑백 후보이며 `UNKNOWN`, YOLO 객체 수와 별도다. 동일 참고사진에서 후보 3개를 찾은 것은 그 사진을 보고 ROI를 지정한 탐색 결과다. 독립 recall/정확도 수치로 사용하지 않는다. depth 보조 후보는 mount의 `--object-observation`에서 같은 평면·K·TF로 계산한다. 두 경로는 파지 승인을 하지 않는다.
+
+파지 후보·TCP·IK·충돌·운반/세우기/놓기 경로 및 실물 허용치는 실측 입력이 없어 NOT_READY다. 현 handoff 계약과 실제 팔/그리퍼 제어는 바꾸지 않는다.
 
 ## 현재 처리 경로
 
@@ -11,8 +42,8 @@
 | class_id/name | 0/B 직육면체, 1/C 원기둥, 2/H 육각기둥. 이름·번호 모두 일치해야 함 |
 | asset_id B1…H3 | 크기가 다른13개 합성 STL의 출처. 실물 예측 클래스가 아니며 치수 lookup에 사용하지 않음 |
 | depth | RGB 격자의 32FC1 광축 Z(m). RealSense aligned native Z를 직접 넣지 않음 |
-| support plane | 수평 지지평면 Z와 보정 출처를 명시. 미확인이면 center invalid |
-| center | 지지평면 위에 똑바로 놓인 물체의 기하 중심. bbox/mask 평균·표면점·TCP와 다름 |
+| support plane | 기존 수평 Z 또는 A/B 검증 일반 평면·카메라 문맥. 미확인이면 center invalid |
+| center | B의 안정 직사각 지지면 또는 C/H의 확인 가능한 끝면 기반 기하 중심. bbox/mask 평균·표면점·TCP와 다름 |
 | dimensions | 관측 윗면 윤곽의 폭·지름·대변거리와 top Z−support Z로 추정 |
 | yaw | B는 직사각π/근정사각π/2 대칭, H는π/3, C는 관측 불가(NaN) |
 

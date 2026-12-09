@@ -22,6 +22,7 @@ from robot1.center import DIMENSIONS_SOURCE, estimate
 from robot1.taxonomy import SHAPE_CLASSES
 from robot1.camera_adapter import (stamp_ns, transform_matrix, decode_depth,
                                    rectified_intrinsics, detection_mask)
+from .profiles import load_support_plane_profile
 
 
 class CenterNode(Node):
@@ -33,6 +34,8 @@ class CenterNode(Node):
                         output_topic="/pbl/perception/objects", work_frame="work_surface",
                         dimensions_profile="", calibration_source="unspecified",
                         support_plane_verified=False, support_plane_z_m=0.0, support_plane_source="",
+                        support_plane_profile="", camera_profile="", allow_synthetic_support_plane=False,
+                        support_tf_translation_tolerance_m=.002, support_tf_rotation_tolerance_rad=.002,
                         sync_tolerance_sec=.02, input_wait_sec=.5, cache_size=120)
         for name, value in defaults.items():
             self.declare_parameter(name, value)
@@ -41,8 +44,22 @@ class CenterNode(Node):
             raise ValueError("dimensions_profile is retired: B/C/H dimensions are fitted from RGB-D, not STL size classes")
         if not math.isfinite(self.config["support_plane_z_m"]):
             raise ValueError("support_plane_z_m must be finite metres in work_frame")
-        if self.config["support_plane_verified"] and not self.config["support_plane_source"].strip():
+        if (self.config["support_plane_verified"] and not self.config["support_plane_profile"]
+                and not self.config["support_plane_source"].strip()):
             raise ValueError("verified support plane requires an explicit calibration/source identity")
+        tolerances = [self.config["support_tf_translation_tolerance_m"],
+                      self.config["support_tf_rotation_tolerance_rad"]]
+        if not np.isfinite(tolerances).all() or min(tolerances) <= 0:
+            raise ValueError("support TF comparison tolerances must be finite and positive")
+        self.support_profile, self.support_error = None, ""
+        if self.config["support_plane_profile"]:
+            self.support_profile, self.support_error = load_support_plane_profile(
+                self.config["support_plane_profile"], work_frame=self.config["work_frame"],
+                calibration_id=self.config["calibration_source"],
+                camera_profile=self.config["camera_profile"],
+                allow_synthetic=self.config["allow_synthetic_support_plane"])
+            if self.support_error:
+                self.get_logger().warning("NOT_READY: " + self.support_error)
         self.tolerance_ns = round(self.config["sync_tolerance_sec"] * 1e9)
         self.wait_sec = float(self.config["input_wait_sec"])
         size = int(self.config["cache_size"])
@@ -51,7 +68,7 @@ class CenterNode(Node):
             raise ValueError("Invalid sync, wait, cache or work-frame parameters")
         self.depths, self.infos, self.pending = deque(maxlen=size), deque(maxlen=size), deque()
         self.max_pending = size
-        if not self.config["support_plane_verified"]:
+        if not self.config["support_plane_verified"] and not self.support_profile:
             self.get_logger().warning("support_plane_not_verified: observations remain NOT_READY")
         self.buffer = Buffer(cache_time=Duration(seconds=30.))
         self.listener = TransformListener(self.buffer, self, spin_thread=False)
@@ -127,11 +144,15 @@ class CenterNode(Node):
         array.source_header = copy.deepcopy(detections.header)
         array.calibration_source = self.config["calibration_source"]
         array.dimensions_profile_type = "rgbd_shape_fit"
-        if self.config["support_plane_verified"]:
+        if self.support_profile:
+            array.dimensions_source = (DIMENSIONS_SOURCE + ":" + self.support_profile["calibration_id"]
+                                       + ";support_profile=" + self.support_profile["profile_sha256"])
+        elif self.config["support_plane_verified"] and not self.config["support_plane_profile"]:
             array.dimensions_source = (DIMENSIONS_SOURCE + ":" + self.config["support_plane_source"]
                 + ";z_m=" + str(self.config["support_plane_z_m"])
                 + ";calibration=" + self.config["calibration_source"])
-        array.dimensions_profile_sha256 = ""
+        array.dimensions_profile_sha256 = (self.support_profile["profile_sha256"]
+                                          if self.support_profile else "")
         array.camera_height_m = math.nan
         if depth_message is not None:
             array.depth_header = copy.deepcopy(depth_message.header)
@@ -148,7 +169,21 @@ class CenterNode(Node):
                 array.camera_height_m = float(tf[2, 3])
             except ValueError as exc:
                 reason = str(exc)
-        if not reason and not self.config["support_plane_verified"]:
+        if not reason and self.support_error:
+            reason = self.support_error
+        if not reason and self.support_profile:
+            profile = self.support_profile
+            saved_tf = np.asarray(profile["T_work_from_camera"], float)
+            rotation_delta = saved_tf[:3, :3].T @ tf[:3, :3]
+            angle = float(np.arccos(np.clip((np.trace(rotation_delta)-1)/2, -1, 1)))
+            if (detections.header.frame_id != profile["camera_optical_frame"]
+                    or list(depth.shape[::-1]) != profile["rgb_grid"]
+                    or not np.allclose(k, np.asarray(profile["K_rect"]).reshape(3, 3), atol=1e-4, rtol=0)):
+                reason = "support_plane_camera_context_mismatch"
+            elif (np.linalg.norm(saved_tf[:3, 3]-tf[:3, 3]) > self.config["support_tf_translation_tolerance_m"]
+                    or angle > self.config["support_tf_rotation_tolerance_rad"]):
+                reason = "support_plane_tf_changed_recalibration_required"
+        if not reason and not self.config["support_plane_verified"] and not self.support_profile:
             reason = "support_plane_not_verified"
         if not reason and (not self.config["calibration_source"].strip()
                            or self.config["calibration_source"] == "unspecified"):
@@ -175,8 +210,9 @@ class CenterNode(Node):
                 if not failure:
                     try:
                         mask = detection_mask(detection, depth.shape)
-                        result = estimate(depth, mask, k, tf, name,
-                                          support_plane_z_m=self.config["support_plane_z_m"])
+                        support = ({"support_plane": self.support_profile["plane"]} if self.support_profile else
+                                   {"support_plane_z_m": self.config["support_plane_z_m"]})
+                        result = estimate(depth, mask, k, tf, name, **support)
                         if not result["valid"]:
                             failure = result["reason"]
                     except ValueError as exc:

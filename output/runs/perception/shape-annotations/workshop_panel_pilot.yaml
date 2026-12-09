@@ -1,0 +1,15 @@
+class_schema: robot1-shape-v1
+collection: /home/polar/nero_detect_robot/output/datasets/mujoco/workshop_panel_pilot
+empty_frames: 0
+files_written:
+  images: 100
+  labels: 100
+  labels_bbox: 100
+frames: 100
+instances: 336
+instances_by_class:
+  B: 156
+  C: 102
+  H: 78
+manifest_sha256: cb65bf3a26c7e40ae709f36ad0b217f9f8c5f34d6a51716cf0dfb96ec34f6009
+minimum_polygon_iou: 1.0

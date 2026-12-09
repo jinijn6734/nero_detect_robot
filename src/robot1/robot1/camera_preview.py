@@ -1,0 +1,417 @@
+"""Display trained recognition on RGB from the existing camera workspace."""
+
+import os
+from pathlib import Path
+import socket
+import struct
+import subprocess
+import sys
+import threading
+import time
+
+# Local socket only: height, width, byte count, frame-id bytes, arrival, ROS stamp.
+_HEADER = struct.Struct("<IIIIdqI")
+
+
+def _ros_reader(fd, topic):
+    """System Python ROS subscriber; no user-site ML imports or camera ownership."""
+    import numpy as np
+    import rclpy
+    from rclpy.executors import ExternalShutdownException
+    from rclpy._rclpy_pybind11 import RCLError
+    from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
+    from sensor_msgs.msg import Image
+
+    channel = socket.socket(fileno=fd)
+    rclpy.init()
+    node = rclpy.create_node(f"nero_rgb_preview_{os.getpid()}")
+    qos = QoSProfile(depth=1, history=HistoryPolicy.KEEP_LAST,
+                     reliability=ReliabilityPolicy.BEST_EFFORT)
+
+    def receive(msg):
+        arrived = time.monotonic()
+        if msg.encoding not in ("rgb8", "bgr8"):
+            raise ValueError(f"Expected rgb8/bgr8, received {msg.encoding}")
+        if msg.step < msg.width * 3 or len(msg.data) != msg.height * msg.step:
+            raise ValueError("Invalid RGB row stride or payload")
+        rows = np.frombuffer(msg.data, dtype=np.uint8).reshape(msg.height, msg.step)
+        bgr = rows[:, :msg.width * 3].reshape(msg.height, msg.width, 3)
+        if msg.encoding == "rgb8":
+            bgr = bgr[:, :, ::-1]
+        payload = bgr.tobytes()
+        frame_id = msg.header.frame_id.encode("utf-8")
+        channel.sendall(_HEADER.pack(msg.height, msg.width, len(payload), len(frame_id),
+                                     arrived, msg.header.stamp.sec, msg.header.stamp.nanosec))
+        channel.sendall(frame_id)
+        channel.sendall(payload)
+
+    node.create_subscription(Image, topic, receive, qos)
+    print(f"ROS reader: {topic}; user_site={__import__('site').ENABLE_USER_SITE}; numpy={np.__file__}",
+          file=sys.stderr, flush=True)
+    try:
+        rclpy.spin(node)
+    except (ExternalShutdownException, KeyboardInterrupt):
+        pass
+    except RCLError:
+        if rclpy.ok():
+            raise
+    finally:
+        channel.close()
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+def _read_exact(channel, count):
+    result = bytearray()
+    while len(result) < count:
+        part = channel.recv(count - len(result))
+        if not part:
+            raise EOFError("ROS RGB reader disconnected")
+        result.extend(part)
+    return result
+
+
+def save_capture_frame(directory, manifest, frame, scene_id):
+    """Save one fresh, unmodified processed RGB frame for human annotation.
+
+    ``frame`` is the reader tuple (sequence, BGR, arrival, sec, nsec, frame_id).
+    The PNG is committed before its manifest record; no annotation is inferred.
+    """
+    from datetime import datetime, timezone
+    from hashlib import sha256
+    from copy import deepcopy
+    import tempfile
+    import cv2
+    import numpy as np
+    from .learning import read_yaml, write_yaml
+
+    sequence, bgr, arrival, sec, nsec, frame_id = frame
+    age = time.monotonic() - arrival
+    if not 0 <= age <= 2:
+        raise ValueError("Raw capture requires a processed frame received within two seconds")
+    if (bgr.dtype != np.uint8 or bgr.ndim != 3 or bgr.shape[2] != 3
+            or not all(bgr.shape[:2])):
+        raise ValueError("Raw capture requires a nonempty uint8 BGR frame")
+    directory = Path(directory)
+    # Include the original grid, then RGB channel bytes, independent of PNG encoding.
+    digest = sha256(str(bgr.shape).encode() + bgr[:, :, ::-1].tobytes()).hexdigest()
+    for record in manifest["records"]:
+        if record["decoded_rgb_sha256"] == digest:
+            updated = deepcopy(manifest)
+            updated["duplicate_captures"] += 1
+            write_yaml(directory / "capture_manifest.yaml", updated)
+            manifest.update(updated)
+            return dict(status="duplicate", image=record["image"],
+                        scene_id=record["scene_id"], duplicate_captures=manifest["duplicate_captures"])
+    image = Path("images") / f"{manifest['session_id']}-frame-{len(manifest['records']) + 1:06d}.png"
+    destination = directory / image
+    if destination.exists():
+        raise FileExistsError(f"Refusing to replace a captured image: {destination}")
+    with tempfile.NamedTemporaryFile(dir=destination.parent, prefix=".capture-", suffix=".png", delete=False) as file:
+        temporary = Path(file.name)
+    published = False
+    try:
+        if not cv2.imwrite(str(temporary), bgr):
+            raise OSError(f"Could not save raw RGB: {destination}")
+        record = dict(image=image.as_posix(), annotation_status="unlabelled",
+                      session_id=manifest["session_id"], preview_session_id=manifest["preview_session_id"],
+                      scene_id=scene_id, split=manifest["split"], topic=manifest["topic"],
+                      source_sequence=sequence, ros_stamp=dict(sec=sec, nanosec=nsec), frame_id=frame_id,
+                      image_width=bgr.shape[1], image_height=bgr.shape[0],
+                      saved_at_utc=datetime.now(timezone.utc).isoformat(),
+                      rgb_age_ms=age * 1000, decoded_rgb_sha256=digest,
+                      png_sha256=sha256(temporary.read_bytes()).hexdigest())
+        updated = deepcopy(manifest)
+        updated["records"].append(record)
+        updated["images_saved"] = len(updated["records"])
+        os.replace(temporary, destination)
+        published = True
+        write_yaml(directory / "capture_manifest.yaml", updated)
+    except (Exception, KeyboardInterrupt):
+        if published or destination.exists():
+            # Cancellation can arrive just after write_yaml's atomic replace.
+            # Keep the PNG if its record already reached the manifest.
+            try:
+                committed = read_yaml(directory / "capture_manifest.yaml") == updated
+            except (OSError, ValueError):
+                committed = False
+            if committed:
+                manifest.update(updated)
+            else:
+                destination.unlink(missing_ok=True)
+        raise
+    finally:
+        temporary.unlink(missing_ok=True)
+    manifest.update(updated)
+    return dict(status="saved", image=record["image"], scene_id=scene_id,
+                images_saved=manifest["images_saved"])
+
+
+def run(args):
+    from datetime import datetime, timezone
+    import numpy as np
+    from .learning import (configure_runtime_paths, selected_checkpoint, completed_checkpoint,
+                           load_yolo, class_names, sha256, write_yaml)
+    from .recognition import infer_frame
+    from .taxonomy import CLASS_SCHEMA, SHAPE_CLASSES
+    from .handling import HANDLING_CLASSES
+
+    configure_runtime_paths(args.project_root)
+    import cv2
+
+    if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        raise RuntimeError("A desktop display is required for the live recognition window")
+    if (any(size is not None and size < 1 for size in (args.imgsz, args.label_imgsz))
+            or not np.isfinite(args.seconds) or args.seconds < 0):
+        raise ValueError("Image sizes must be positive; seconds must be nonnegative")
+    if any(conf is not None and not 0 <= conf <= 1 for conf in (args.conf, args.label_conf)):
+        raise ValueError("Confidence must be within [0, 1]")
+    if (args.capture_dir is None) != (args.capture_split is None):
+        raise ValueError("Raw capture requires both --capture-dir and --capture-split")
+    if args.capture_first and args.capture_dir is None:
+        raise ValueError("--capture-first requires --capture-dir and --capture-split")
+    models, records = [], []
+    for target, explicit, task, names in (
+            ("shape", args.shape_model, "segment", SHAPE_CLASSES),
+            ("handling", args.label_model, "detect", HANDLING_CLASSES)):
+        if explicit:
+            path = explicit.expanduser().resolve(strict=True)
+            selection = dict(status="explicit_candidate", reason="Model supplied by operator; independent evaluation not implied")
+        else:
+            path, selection = selected_checkpoint(args.project_root, target=target)
+        if path is None:
+            if target == "shape":
+                raise ValueError("No selected B/C/H model; select-model after evaluation or specify a completed --shape-model candidate")
+            models.append(None)
+            records.append(None)
+            continue
+        completed_checkpoint(path, target=target)
+        digest = sha256(path)
+        model = load_yolo(path)
+        if sha256(path) != digest or model.task != task or class_names(model.names) != list(names):
+            raise ValueError(f"Changed or incompatible {target} checkpoint: {path}")
+        models.append(model)
+        records.append(dict(path=str(path), sha256=digest, training_completion_verified=True,
+                            deployment_selection=selection))
+
+    # Default operating points follow the evaluation used to select each model.
+    # Explicit model/options still support candidate inspection before promotion.
+    for index, confidence_name, size_name, fallback in ((0, "conf", "imgsz", .25),
+                                                       (1, "label_conf", "label_imgsz", .5)):
+        settings = records[index]["deployment_selection"].get("settings", {}) if records[index] else {}
+        if getattr(args, confidence_name) is None:
+            setattr(args, confidence_name, settings.get("decision_confidence", fallback))
+        if getattr(args, size_name) is None:
+            setattr(args, size_name, settings.get("input_size", 640))
+        if records[index]:
+            records[index]["operating_point_matches_evaluation"] = bool(settings) and (
+                getattr(args, confidence_name) == settings["decision_confidence"]
+                and getattr(args, size_name) == settings["input_size"]
+                and (index == 1 or args.roi is None))
+
+    import torch
+    device = ("0" if torch.cuda.is_available() else "cpu") if args.device == "auto" else args.device
+    output = args.out or (args.project_root / "output/runs/perception" /
+                          datetime.now().strftime("d435-%Y%m%d-%H%M%S-%f"))
+    output = output.expanduser().resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    summary = dict(schema="robot1-camera-preview-v1", status="starting",
+                   started_at_utc=datetime.now(timezone.utc).isoformat(),
+                   topic=args.topic, ros_domain_id=os.environ.get("ROS_DOMAIN_ID", "0"),
+                   shape_model=records[0], label_model=records[1], device=device,
+                   label_model_status="ready" if models[1] else "model_not_ready",
+                   conf=args.conf, label_conf=args.label_conf, imgsz=args.imgsz,
+                   letterbox="square", nms_iou=0.45,
+                   shape_roi_source_xyxy=args.roi, candidate_roi_source_xyxy=args.candidate_roi,
+                   label_imgsz=args.label_imgsz, frames_processed=0, rgb_status="waiting",
+                   scope="Live RGB preview; pixel coordinates only; no depth or robot commands")
+    capture_directory, capture_manifest = None, None
+    scene_id = 0
+    if args.capture_dir is not None:
+        capture_directory = args.capture_dir.expanduser().resolve() / output.name
+        capture_directory.mkdir(parents=True, exist_ok=False)
+        (capture_directory / "images").mkdir()
+        capture_manifest = dict(schema="robot1-real-rgb-capture-v1", session_id=output.name,
+                                preview_session_id=output.name, preview_directory=str(output),
+                                started_at_utc=summary["started_at_utc"], topic=args.topic,
+                                split=args.capture_split, split_policy="one split for the complete capture session",
+                                class_schema=CLASS_SCHEMA, classes=list(SHAPE_CLASSES),
+                                annotation_status="unlabelled", current_scene_id=scene_id,
+                                images_saved=0, duplicate_captures=0, records=[])
+        write_yaml(capture_directory / "capture_manifest.yaml", capture_manifest)
+        summary["capture"] = dict(directory=str(capture_directory), split=args.capture_split,
+                                  scene_id=scene_id, images_saved=0, duplicate_captures=0)
+    write_yaml(output / "session.yaml", summary)
+    print(f"Preview: {output}\nShape: {records[0]['path']}\n"
+          f"Labels: {summary['label_model_status']} | Device: {device}\n"
+          "Q / Escape / close: exit preview only. S: save current annotated frame.", flush=True)
+    if capture_directory is not None:
+        print(f"Raw capture: {capture_directory} | split={args.capture_split}\n"
+              "C: save unlabelled original RGB. N: next scene after rearranging objects.", flush=True)
+    for name, record in zip(("Shape", "Labels"), records):
+        if record is not None:
+            print(f"{name} selection: {record['deployment_selection']['status']}", flush=True)
+
+    def capture(processed_frame):
+        try:
+            saved = save_capture_frame(capture_directory, capture_manifest, processed_frame, scene_id)
+        finally:
+            summary["capture"].update(scene_id=scene_id, images_saved=capture_manifest["images_saved"],
+                                      duplicate_captures=capture_manifest["duplicate_captures"])
+        print(f"Raw {saved['status']}: {capture_directory / saved['image']} "
+              f"| scene={saved['scene_id']} | duplicates={capture_manifest['duplicate_captures']}", flush=True)
+        write_yaml(output / "session.yaml", summary)
+
+    parent, child = socket.socketpair()
+    environment = dict(os.environ, PYTHONNOUSERSITE="1", PYTHONUNBUFFERED="1")
+    environment.pop("PYTHONHOME", None)
+    environment["ROS_LOG_DIR"] = str(output / "ros_log")
+    process = subprocess.Popen(
+        ["/usr/bin/python3", "-s", str(Path(__file__).resolve()), "--ros-reader",
+         str(child.fileno()), args.topic], env=environment, pass_fds=(child.fileno(),),
+        start_new_session=True)
+    child.close()
+    state, lock = {"frame": None, "error": None}, threading.Lock()
+
+    def receive_latest():
+        try:
+            sequence = 0
+            while True:
+                height, width, size, frame_len, arrival, sec, nsec = _HEADER.unpack(
+                    _read_exact(parent, _HEADER.size))
+                if not (0 < size <= 32 * 1024 * 1024 and size == height * width * 3
+                        and frame_len <= 1024):
+                    raise ValueError("Invalid local RGB frame")
+                frame_id = _read_exact(parent, frame_len).decode("utf-8")
+                frame = np.frombuffer(_read_exact(parent, size), np.uint8).reshape(height, width, 3)
+                sequence += 1
+                with lock:
+                    state["frame"] = (sequence, frame, arrival, sec, nsec, frame_id)
+        except Exception as exc:
+            with lock:
+                state["error"] = str(exc)
+
+    reader = threading.Thread(target=receive_latest, daemon=True)
+    reader.start()
+    title = "NERO | D435 | B/C/H recognition"
+    started = last_report = rate_start = time.monotonic()
+    last_sequence, rate_count, fps = 0, 0, 0.0
+    first_saved = first_captured = False
+    processed_frame = None
+    capture_after_sequence = 0
+    shown = np.zeros((480, 850, 3), np.uint8)
+    cv2.putText(shown, "Waiting for RGB: " + args.topic, (15, 50),
+                cv2.FONT_HERSHEY_SIMPLEX, .6, (255, 255, 255), 1)
+    try:
+        cv2.namedWindow(title, cv2.WINDOW_NORMAL)
+        cv2.imshow(title, shown)
+        while True:
+            now = time.monotonic()
+            with lock:
+                frame, error = state["frame"], state["error"]
+            if error:
+                raise RuntimeError(error)
+            summary["rgb_status"] = ("waiting" if frame is None else
+                                      "stale" if now - frame[2] > 2 else "ready")
+            summary["rgb_age_ms"] = (now - frame[2]) * 1000 if frame else None
+            if summary["rgb_status"] != "ready":
+                summary["latest_objects"] = []
+                summary["latest_fallback_candidates"] = []
+            if frame is not None and frame[0] != last_sequence and now - frame[2] <= 2:
+                last_sequence, bgr, arrival, sec, nsec, frame_id = frame
+                result = infer_frame(bgr, *models, device=device, conf=args.conf,
+                                     label_conf=args.label_conf, imgsz=args.imgsz,
+                                     label_imgsz=args.label_imgsz, roi=args.roi,
+                                     candidate_roi=args.candidate_roi)
+                shown = cv2.copyMakeBorder(result["annotated_bgr"], 54, 0, 0, 0,
+                                           cv2.BORDER_CONSTANT, value=(25, 25, 25))
+                rate_count += 1
+                finished = time.monotonic()
+                if finished - rate_start >= 1:
+                    fps = rate_count / (finished - rate_start)
+                    rate_count, rate_start = 0, finished
+                delay_ms = (finished - arrival) * 1000
+                fresh = delay_ms <= 2000
+                processed_frame = frame if fresh else None
+                lines = [f"B/C/H | {device} | {fps:.1f} FPS | YOLO {len(result['objects'])} | HSV {len(result['fallback']['candidates'])} | Q: exit",
+                         f"RGB receive-to-display {delay_ms:.0f} ms | labels: {summary['label_model_status']}"]
+                for i, line in enumerate(lines):
+                    cv2.putText(shown, line, (10, 21 + i * 24), cv2.FONT_HERSHEY_SIMPLEX,
+                                .5, (240, 240, 240), 1, cv2.LINE_AA)
+                summary.update(status="running", frames_processed=summary["frames_processed"] + 1,
+                               image_width=bgr.shape[1], image_height=bgr.shape[0],
+                               frame_id=frame_id, ros_stamp=dict(sec=sec, nanosec=nsec),
+                               latest_objects=result["objects"] if fresh else [], display_fps=fps,
+                               latest_fallback_candidates=result["fallback"]["candidates"] if fresh else [],
+                               rgb_status="ready" if fresh else "stale", rgb_age_ms=delay_ms,
+                               receive_to_display_ms=delay_ms)
+                if fresh and not first_saved:
+                    if not cv2.imwrite(str(output / "first-frame.png"), shown):
+                        raise OSError("Could not save first annotated frame")
+                    first_saved = True
+                    write_yaml(output / "session.yaml", summary)
+                if fresh:
+                    cv2.imshow(title, shown)
+                    if args.capture_first and not first_captured:
+                        capture(processed_frame)
+                        first_captured = True
+            if summary["rgb_status"] == "stale" or (frame is None and now - started > 2):
+                stale = np.zeros_like(shown)
+                cv2.putText(stale, "WAITING / STALE RGB: " + args.topic, (15, 60),
+                            cv2.FONT_HERSHEY_SIMPLEX, .6, (0, 170, 255), 1)
+                cv2.imshow(title, stale)
+            if now - last_report > 5:
+                print(f"frames={summary['frames_processed']} fps={fps:.1f} topic={args.topic}", flush=True)
+                write_yaml(output / "session.yaml", summary)
+                last_report = now
+            key = cv2.waitKey(10) & 0xFF
+            if key in (27, ord("q")) or cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
+                break
+            processed_fresh = (processed_frame is not None
+                               and time.monotonic() - processed_frame[2] <= 2)
+            if key == ord("s") and processed_fresh:
+                snapshot = output / datetime.now().strftime("frame-%H%M%S-%f.png")
+                if not cv2.imwrite(str(snapshot), shown):
+                    raise OSError(f"Could not save {snapshot}")
+                print(f"Saved: {snapshot}", flush=True)
+            if key == ord("n") and capture_manifest is not None:
+                scene_id += 1
+                capture_after_sequence = last_sequence
+                capture_manifest["current_scene_id"] = scene_id
+                summary["capture"]["scene_id"] = scene_id
+                write_yaml(capture_directory / "capture_manifest.yaml", capture_manifest)
+                write_yaml(output / "session.yaml", summary)
+                print(f"Raw capture scene: {scene_id}; waiting for the next processed frame", flush=True)
+            if key == ord("c") and capture_manifest is not None:
+                if processed_fresh and processed_frame[0] > capture_after_sequence:
+                    capture(processed_frame)
+                else:
+                    print("Raw capture skipped: waiting for a fresh processed frame", flush=True)
+            if args.seconds and time.monotonic() - started >= args.seconds:
+                break
+        summary["status"] = "stopped"
+    except KeyboardInterrupt:
+        summary["status"] = "stopped"
+    except Exception as exc:
+        summary.update(status="failed", error=f"{type(exc).__name__}: {exc}")
+        raise
+    finally:
+        if process.poll() is None:
+            process.terminate()
+            try:
+                process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=3)
+        parent.close()
+        reader.join(timeout=1)
+        cv2.destroyAllWindows()
+        summary["ended_at_utc"] = datetime.now(timezone.utc).isoformat()
+        write_yaml(output / "session.yaml", summary)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4 or sys.argv[1] != "--ros-reader":
+        raise SystemExit("Use learning.py preview for the live recognition window")
+    _ros_reader(int(sys.argv[2]), sys.argv[3])

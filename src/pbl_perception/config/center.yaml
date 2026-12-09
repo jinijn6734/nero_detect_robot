@@ -10,6 +10,13 @@
     support_plane_verified: false
     support_plane_z_m: 0.0
     support_plane_source: ""
+    # RANSAC profiles also require the matching camera_profile file, observed
+    # CameraInfo and timestamped TF. Incomplete evidence keeps objects invalid.
+    support_plane_profile: ""
+    camera_profile: ""
+    allow_synthetic_support_plane: false
+    support_tf_translation_tolerance_m: 0.002
+    support_tf_rotation_tolerance_rad: 0.002
     sync_tolerance_sec: 0.02
     input_wait_sec: 0.5
     cache_size: 120

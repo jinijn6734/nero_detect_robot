@@ -1,0 +1,59 @@
+live RGB: /tmp/nero-shape-annotations.mbmSK9/interrupted/images; B/C/H polygons: /tmp/nero-shape-annotations.mbmSK9/interrupted/labels; boxes: /tmp/nero-shape-annotations.mbmSK9/interrupted/labels_bbox (2 previously committed frames checked)
+committed [2, 3)
+saved images/000000002.png + labels/000000002.txt + labels_bbox/000000002.txt
+committed [3, 4)
+saved images/000000003.png + labels/000000003.txt + labels_bbox/000000003.txt
+committed [4, 5)
+saved images/000000004.png + labels/000000004.txt + labels_bbox/000000004.txt
+archive_bytes: 718425
+archive_bytes_per_new_sample: 146416.0
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+committed_images: 5
+estimates:
+  '100000':
+    archive_bytes: 14641600000
+    seconds: 77768.77763329442
+  '1000000':
+    archive_bytes: 146416000000
+    seconds: 777687.7763329443
+  '500000':
+    archive_bytes: 73208000000
+    seconds: 388843.88816647214
+generated_this_run: 3
+images_per_second: 1.285863080830885
+manifest_compatibility: null
+manifest_sha256: 20dcb21dc770db26609b8c57c9ed5681eea94c9b61260173484f4c2a8ee7f5ea
+max_worker_peak_rss_kib: 435216
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 0a05806d3fd9a4888523cf09d9b539ae4e6f21b7de1951a015ba4fa78639565f
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+seconds: 2.3330633289988327
+shape_ground_truth:
+  class_schema: robot1-shape-v1
+  empty_frames: 0
+  files_written:
+    images: 4
+    labels: 4
+    labels_bbox: 4
+  frames: 5
+  instances: 26
+  instances_by_class:
+    B: 13
+    C: 8
+    H: 5
+  minimum_polygon_iou: 1.0
+shards: 5
+target: 5
+unique_scenes: 5
+workers: 1

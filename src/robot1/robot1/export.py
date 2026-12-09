@@ -8,12 +8,14 @@ import os
 from pathlib import Path
 import shutil
 import tempfile
+from zipfile import ZipFile
 
 import cv2
 import numpy as np
 
-from .dataset import (CLASSES, atomic_yaml, file_hash, iter_samples, manifest_id, metadata_path,
-                      read_manifest, read_metadata, renderer_sources, scan, validate, yaml_bytes)
+from .dataset import (CLASSES, atomic_bytes, atomic_yaml, file_hash, iter_samples, manifest_id, metadata_path,
+                      read_archived_sample, read_manifest, read_metadata, renderer_sources, scan,
+                      sync_dir, validate, writer_lock, yaml_bytes)
 from .handling import HANDLING_CLASSES, HANDLING_EXPORT_VERSION, HANDLING_SCHEMA, object_crop_box
 from .paths import resource_path
 from .taxonomy import ASSET_IDS, CLASS_SCHEMA
@@ -22,6 +24,7 @@ from .taxonomy import ASSET_IDS, CLASS_SCHEMA
 HANDLING_DESIGN_IDS = tuple(f"{family}{index}" for family in HANDLING_CLASSES for index in range(1, 6))
 HANDLING_MINIMUM_SIDE_PX = 8
 HANDLING_MINIMUM_PIXELS = 64
+MINIMUM_POLYGON_IOU = 0.98
 
 
 def _pixel_summary(values):
@@ -93,7 +96,115 @@ def detect_label(obj, shape):
     return f"{obj['class_id']} {(x0+x1)/(2*w):.8f} {(y0+y1)/(2*h):.8f} {(x1-x0)/w:.8f} {(y1-y0)/h:.8f}"
 
 
-def export(data, out, minimum_iou=0.98, *, require_complete=False):
+def shape_label_bytes(mask, objects, minimum_iou):
+    """Build both YOLO targets in the same instance order, including true negatives."""
+    polygons, boxes, ious = [], [], []
+    for obj in objects:
+        polygon, iou = segment_label(mask, obj, minimum_iou)
+        polygons.append(polygon + "\n")
+        boxes.append(detect_label(obj, mask.shape) + "\n")
+        ious.append(iou)
+    return "".join(polygons).encode("ascii"), "".join(boxes).encode("ascii"), ious
+
+
+class ShapeLabelView:
+    """Publish raw PNGs and matching GT from immutable shards under the collection writer lock."""
+
+    def __init__(self, root):
+        self.root = Path(root)
+        self.checked_shards = {}
+        self.writes = dict(images=0, labels=0, labels_bbox=0)
+
+    def prepare_folders(self):
+        for name, suffix in (("images", ".png"), ("labels", ".txt"), ("labels_bbox", ".txt")):
+            folder = self.root / name
+            if folder.is_symlink():
+                raise ValueError(f"expected a collection-local directory: {folder}")
+            folder.mkdir(exist_ok=True)
+            for pending in folder.glob(suffix + "-*"):
+                pending.unlink()
+        sync_dir(self.root)
+
+    def _publish_file(self, folder, filename, contents):
+        path = self.root / folder / filename
+        if path.is_symlink():
+            raise ValueError(f"expected a regular collection file: {path}")
+        if path.is_file() and path.read_bytes() == contents:
+            return
+        written = self.writes[folder] + 1
+        try:
+            atomic_bytes(path, contents)
+            self.writes[folder] = written
+        except KeyboardInterrupt:
+            # rename may already have published the file when the interrupt arrived.
+            if path.is_file() and path.read_bytes() == contents:
+                sync_dir(path.parent)
+                self.writes[folder] = written
+            raise
+
+    def publish(self, manifest, records):
+        for start, stop, archive in records:
+            if (start, stop) in self.checked_shards:
+                continue
+            counts = Counter()
+            empty = 0
+            minimum_iou = 1.0
+            with ZipFile(archive) as store:
+                for index in range(start, stop):
+                    png, sample = read_archived_sample(store, manifest, index)
+                    validate(sample, manifest["camera"], manifest["scene"])
+                    _, _, mask, meta = sample
+                    if meta.get("body_material_contract") != manifest.get("body_material_contract"):
+                        raise ValueError(f"sample {index} uses a different body material policy")
+                    objects = meta["objects"]
+                    try:
+                        polygons, boxes, ious = shape_label_bytes(mask, objects, MINIMUM_POLYGON_IOU)
+                    except ValueError as exc:
+                        raise ValueError(f"sample {index}: {exc}") from exc
+                    stem = f"{index:09d}"
+                    # On first publication the appearance of the PNG signals that both labels exist.
+                    self._publish_file("labels", stem + ".txt", polygons)
+                    self._publish_file("labels_bbox", stem + ".txt", boxes)
+                    self._publish_file("images", stem + ".png", png)
+                    counts.update(obj["class_name"] for obj in objects)
+                    if ious:
+                        minimum_iou = min(minimum_iou, min(ious))
+                    else:
+                        empty += 1
+            # An interrupted partial shard can be repeated without counting any instance twice.
+            self.checked_shards[start, stop] = counts, empty, minimum_iou
+
+    def summary(self):
+        classes = Counter()
+        frames = empty_frames = 0
+        minimum_iou = 1.0
+        for (start, stop), (counts, empty, iou) in self.checked_shards.items():
+            frames += stop - start
+            empty_frames += empty
+            classes.update(counts)
+            minimum_iou = min(minimum_iou, iou)
+        return dict(frames=frames, empty_frames=empty_frames, instances=sum(classes.values()),
+                    instances_by_class={c: classes[c] for c in CLASSES}, class_schema=CLASS_SCHEMA,
+                    minimum_polygon_iou=minimum_iou if classes else None, files_written=dict(self.writes))
+
+
+def annotate_collection(data):
+    """Restore GT for an existing collection without rerendering or registering it for training."""
+    data = Path(data)
+    if not metadata_path(data, "manifest").is_file():
+        raise ValueError(f"no simulation collection manifest at {data}")
+    with writer_lock(data):
+        manifest = read_manifest(data)
+        records = scan(data, manifest, deep=True)
+        if not records:
+            raise ValueError(f"no committed samples at {data}")
+        labels = ShapeLabelView(data)
+        labels.prepare_folders()
+        labels.publish(manifest, records)
+        return dict(collection=str(data.resolve()), manifest_sha256=manifest_id(manifest), **labels.summary())
+
+
+def export(data, out, minimum_iou=MINIMUM_POLYGON_IOU, *, require_complete=False):
     if not 0 < minimum_iou <= 1:
         raise ValueError("minimum IoU must be in (0,1]")
     if out.exists():
@@ -130,19 +241,16 @@ def export(data, out, minimum_iou=0.98, *, require_complete=False):
             if not cv2.imwrite(str(img), cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_PNG_COMPRESSION, 2]):
                 raise OSError(f"cannot write {img}")
             os.link(img, scratch / "detect" / "images" / split / img.name)
-            detect, segment = [], []
+            polygons, boxes, ious = shape_label_bytes(mask, meta["objects"], minimum_iou)
             for obj in meta["objects"]:
                 classes[split][obj["class_name"]] += 1
                 assets[split][obj["asset_id"]] += 1
-                label, iou = segment_label(mask, obj, minimum_iou)
-                min_iou = min(min_iou, iou)
-                iou_sum += iou
-                instances += 1
-                segment.append(label)
-                detect.append(detect_label(obj, mask.shape))
-            for task, lines in (("detect", detect), ("segment", segment)):
-                (scratch / task / "labels" / split / (name + ".txt")).write_text(
-                    "\n".join(lines) + ("\n" if lines else ""))
+            if ious:
+                min_iou = min(min_iou, min(ious))
+                iou_sum += sum(ious)
+                instances += len(ious)
+            for task, contents in (("detect", boxes), ("segment", polygons)):
+                (scratch / task / "labels" / split / (name + ".txt")).write_bytes(contents)
         if sum(counts.values()) != snapshot["samples"]:
             raise ValueError("exported sample count differs from the frozen source snapshot")
         missing = {split: [name for name in CLASSES if not classes[split][name]] for split in classes}
@@ -248,12 +356,14 @@ def _handling_camera(meta, manifest):
     return view, np.array([k[0, 0], k[1, 1], k[0, 2], k[1, 2]])
 
 
-def _handling_annotation(obj, mask, view, k, dimensions, sticker_probability):
+def _handling_annotation(obj, mask, view, k, dimensions, sticker_probability, *, depth=None):
     """Recover exactly the RGB pixels painted by Renderer._sticker.
 
     The recognized renderer uses a 35 mm object-top square. Its fixed-point
-    polygon raster is clipped by the original visible instance mask. The box is
-    the tight, exclusive bbox of those painted pixels, never the object's bbox.
+    polygon raster follows the saved rigid pose, including settling translation.
+    For the depth/normal-checked MuJoCo contract, ``depth`` is the original ideal
+    axial depth used by _visible_face_sticker to isolate the source +Z face.
+    The box is the tight, exclusive bbox of painted pixels, never the object's bbox.
     A reason marks excluded/ambiguous GT; only an explicit absent design is a
     clean negative. Projection masks are retained locally to catch other labels
     appearing in the background of an object's padded RGB crop.
@@ -278,7 +388,6 @@ def _handling_annotation(obj, mask, view, k, dimensions, sticker_probability):
         dims = np.asarray(obj["dimensions_m"], dtype=float)
         if (dims.shape != (3,) or not np.isfinite(dims).all() or np.any(dims <= 0)
                 or not np.allclose(dims, dimensions[obj["asset_id"]], rtol=0, atol=1e-7)
-                or not np.allclose(pose[2], [0, 0, 1, 0], rtol=0, atol=1e-6)
                 or obj.get("geometry_profile") != "source_stl"):
             return {**result, "reason": "inconsistent_object_top_plane"}
     except (KeyError, TypeError, ValueError):
@@ -304,6 +413,21 @@ def _handling_annotation(obj, mask, view, k, dimensions, sticker_probability):
     local_projected -= [x0, y0]
     cv2.fillConvexPoly(polygon, np.rint(local_projected*16).astype(np.int32), 1, shift=4)
     visible = (polygon == 1) & (mask[y0:y1, x0:x1] == obj["instance_id"])
+    if depth is not None:
+        # Match MuJoCo._visible_face_sticker: the original +Z face can be
+        # back-facing, on the side, or hidden by another face of this instance.
+        center = pose[:3, :3] @ [0, 0, dims[2]] + pose[:3, 3]
+        normal_camera = view[:3, :3] @ pose[:3, 2]
+        center_camera = _camera_points(center, view)
+        if np.dot(normal_camera, -center_camera) <= 1e-8:
+            visible[:] = False
+        else:
+            rows, cols = np.nonzero(visible)
+            u, v = cols+x0, rows+y0
+            rays = np.column_stack([(u-k[2])/k[0], (v-k[3])/k[1], np.ones(len(v))])
+            work = (rays * depth[v, u, None] - view[:3, 3]) @ view[:3, :3]
+            local = (work-pose[:3, 3]) @ pose[:3, :3]
+            visible[rows, cols] = abs(local[:, 2]-dims[2]) < .0005
     total, count = int(np.count_nonzero(polygon)), int(np.count_nonzero(visible))
     result.update(region_xyxy=(int(x0), int(y0), int(x1), int(y1)), visible_mask=visible,
                   projected_pixels_in_image=total, visible_sticker_pixels=count)
@@ -387,7 +511,7 @@ def export_handling(data, out, *, require_complete=False):
             provenance.write(b"format: robot1-handling-provenance-v1\nrecords:\n")
             for sample in iter_samples(data, records=shards, manifest=manifest):
                 validate(sample, manifest["camera"], manifest["scene"])
-                rgb, _, mask, meta = sample
+                rgb, depth, mask, meta = sample
                 if meta.get("body_material_contract") != manifest.get("body_material_contract"):
                     raise ValueError(f"sample {meta['sample_id']} uses a different body material policy")
                 sample_id, split = meta["sample_id"], meta["split"]
@@ -399,8 +523,11 @@ def export_handling(data, out, *, require_complete=False):
                 source_shard = snapshot["shards"][shard_index]["archive"]
                 try:
                     view, k = _handling_camera(meta, manifest)
+                    checked_depth = (depth if manifest.get("renderer_backend", {}).get("stickers")
+                                     == "source_top_face_depth_and_normal_checked_RGB_composite" else None)
                     annotations = [_handling_annotation(obj, mask, view, k, dimensions,
-                                                       manifest["scene"].get("sticker_probability", 1))
+                                                       manifest["scene"].get("sticker_probability", 1),
+                                                       depth=checked_depth)
                                    for obj in meta["objects"]]
                 except (KeyError, TypeError, ValueError):
                     annotations = [dict(reason="missing_or_invalid_camera_provenance") for _ in meta["objects"]]
@@ -492,7 +619,8 @@ def export_handling(data, out, *, require_complete=False):
                 task="handling_sticker_detection_on_original_object_crop", class_schema=HANDLING_SCHEMA,
                 class_id_meaning="0=N, 1=H, 2=F; handling families independent of B/C/H object shape",
                 design_ids=list(HANDLING_DESIGN_IDS), sticker_side_m=0.035,
-                projection="render.Renderer._sticker top-plane quad; 1/16-pixel raster intersected with original instance mask",
+                projection="render.Renderer._sticker source +Z quad at the saved rigid pose; 1/16-pixel raster",
+                source_face_policy="MuJoCo depth/normal-checked contract: camera-facing source +Z face and ideal-depth local Z within 0.5 mm of its top; legacy: original instance mask",
                 bbox="exclusive tight bounds of visible sticker pixels, translated into original RGB crop coordinates",
                 crop_padding_px=8, crop_background="original RGB retained without masking or resizing",
                 minimum_sticker_side_px=HANDLING_MINIMUM_SIDE_PX,
@@ -513,16 +641,24 @@ def export_handling(data, out, *, require_complete=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
+    destination = parser.add_mutually_exclusive_group(required=True)
+    destination.add_argument("--out", type=Path, help="publish a new split training export")
+    destination.add_argument("--annotate", action="store_true",
+                             help="restore images/, labels/ and labels_bbox/ in the committed collection")
     parser.add_argument("--task", choices=("shapes", "handling"), default="shapes",
                         help="shapes exports B/C/H detect+segment; handling exports N/H/F crop detection")
-    parser.add_argument("--minimum-iou", type=float, default=0.98)
+    parser.add_argument("--minimum-iou", type=float, default=MINIMUM_POLYGON_IOU)
     parser.add_argument("--require-complete", action="store_true",
                         help="require nonempty train/val/test splits containing every selected task class")
     args = parser.parse_args()
-    report = (export_handling(args.data, args.out, require_complete=args.require_complete)
-              if args.task == "handling" else
-              export(args.data, args.out, args.minimum_iou, require_complete=args.require_complete))
+    if args.annotate:
+        if args.task != "shapes" or args.require_complete or args.minimum_iou != MINIMUM_POLYGON_IOU:
+            parser.error("--annotate restores B/C/H ground truth with the same policy as collection")
+        report = annotate_collection(args.data)
+    elif args.task == "handling":
+        report = export_handling(args.data, args.out, require_complete=args.require_complete)
+    else:
+        report = export(args.data, args.out, args.minimum_iou, require_complete=args.require_complete)
     print(yaml_bytes(report).decode("utf-8"), end="")
 
 

@@ -1,0 +1,17 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+/home/polar/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+actual_board_objects_detected: 0
+background_false_positive: 1
+bbox_max_abs_difference_px: 1.9073486328125e-06
+classes_match: true
+cpp_mask_polygon_points: 19
+mask_polygon_iou: 0.9189842805320435
+preprocessing: square640, RGB, NMS .45, conf .25
+scope: same recorded real RGB PT vs separate-process C++ ROS; no real GT
+score_abs_difference: 5.364418029785156e-07
+

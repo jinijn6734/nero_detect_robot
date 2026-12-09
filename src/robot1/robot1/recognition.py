@@ -17,6 +17,7 @@ from .taxonomy import CLASS_SCHEMA, SHAPE_CLASSES
 
 
 MIN_MASK_OVERLAP = 0.8
+LABEL_OWNERSHIP_POLICY = "exclusive_foreground_share_v2"
 LABEL_CANDIDATE_CONF = 0.001
 
 
@@ -42,9 +43,10 @@ def assign_label_candidate(candidate, owner_mask, other_masks=(), crop_box_xyxy=
                            min_mask_overlap=MIN_MASK_OVERLAP):
     """Map one crop-local label box to source pixels and check mask ownership.
 
-    ``candidate`` contains label, confidence and bbox_crop_xyxy. A label belongs
-    to this object only when its center and at least 80% of its pixel rectangle
-    lie in this mask, with no pixels or center belonging to another object.
+    ``candidate`` contains label, confidence and bbox_crop_xyxy. Its center must
+    belong only to this object, and at least 80% of the object-mask pixels in
+    its rectangle must belong exclusively to the owner. Background corners of
+    an axis-aligned box do not describe the footprint of a rotated sticker.
     The returned candidate retains rejected evidence for YAML inspection.
     """
     minimum = _probability(min_mask_overlap, "min_mask_overlap")
@@ -83,12 +85,16 @@ def assign_label_candidate(candidate, owner_mask, other_masks=(), crop_box_xyxy=
         other_region |= other[y0:y1, x0:x1].astype(bool)
         center_in_other |= bool(other[center_y, center_x])
     other_overlap = float(np.count_nonzero(other_region) / area)
+    owner_region = mask[y0:y1, x0:x1]
+    foreground_pixels = int(np.count_nonzero(owner_region | other_region))
+    exclusive_owner_pixels = int(np.count_nonzero(owner_region & ~other_region))
+    foreground_share = exclusive_owner_pixels / foreground_pixels if foreground_pixels else 0.0
     if not center_in_owner:
         reason = "center_outside_object_mask"
-    elif overlap < minimum:
-        reason = "insufficient_object_mask_overlap"
-    elif center_in_other or other_overlap > 0:
+    elif center_in_other:
         reason = "overlaps_other_object_mask"
+    elif foreground_share < minimum:
+        reason = "insufficient_exclusive_foreground_share"
     else:
         reason = None
     return {
@@ -97,6 +103,8 @@ def assign_label_candidate(candidate, owner_mask, other_masks=(), crop_box_xyxy=
         "center_source_xy": [(source[0] + source[2]) / 2,
                              (source[1] + source[3]) / 2],
         "mask_overlap": overlap, "other_mask_overlap": other_overlap,
+        "ownership_policy": LABEL_OWNERSHIP_POLICY,
+        "exclusive_foreground_share": foreground_share,
         "center_in_owner_mask": center_in_owner,
         "center_in_other_mask": center_in_other,
         "owned": reason is None, "rejection_reason": reason,
@@ -149,7 +157,7 @@ def _prediction(model, bgr, *, device, confidence, imgsz, segment=False, timings
     # Ultralytics treats NumPy inputs as BGR, unlike PIL RGB inputs.
     started = perf_counter()
     results = model.predict(source=bgr, device=device, conf=confidence, imgsz=imgsz,
-                            retina_masks=segment, save=False, save_txt=False,
+                            rect=False, iou=0.45, retina_masks=segment, save=False, save_txt=False,
                             save_conf=False, save_crop=False, save_json=False,
                             verbose=False, stream=False)
     if len(results) != 1 or tuple(results[0].orig_shape) != bgr.shape[:2]:
@@ -317,6 +325,181 @@ def _caption_box(bbox, image_shape, caption_size, occupied):
     return min(positions, key=lambda item: item[0])[1]
 
 
+def hsv_candidates(source_bgr, roi):
+    """Independent black/white candidates inside an explicit supply-board ROI.
+
+    These are observations for inspection, never shape classes, object IDs or
+    grasp targets. Thresholds are an initial teal-board appearance hypothesis.
+    Shadows and touching objects may remain or merge and require RGB-D review.
+    """
+    import cv2
+
+    bounds = _box(roi, source_bgr.shape)
+    if any(v != int(v) for v in bounds):
+        raise ValueError("Candidate ROI must use integer source-image coordinates")
+    x0, y0, x1, y1 = map(int, bounds)
+    hsv = cv2.cvtColor(source_bgr[y0:y1, x0:x1], cv2.COLOR_BGR2HSV)
+    saturation, value = hsv[:, :, 1], hsv[:, :, 2]
+    candidate = (((value <= 95) & (saturation <= 150)) |
+                 ((value >= 145) & (saturation <= 70))).astype(np.uint8)
+    candidate = cv2.morphologyEx(candidate, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    count, components, stats, _ = cv2.connectedComponentsWithStats(candidate, connectivity=8)
+    minimum = max(32, round(candidate.size * .001))
+    records = []
+    for index in range(1, count):
+        x, y, w, h, area = map(int, stats[index])
+        if not minimum <= area <= candidate.size * .5:
+            continue
+        mask = (components[y:y+h, x:x+w] == index).astype(np.uint8)
+        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        contour = max(contours, key=cv2.contourArea).reshape(-1, 2) + [x+x0, y+y0]
+        clipped = x == 0 or y == 0 or x+w == x1-x0 or y+h == y1-y0
+        records.append(dict(candidate_index=len(records), source="hsv", status="UNKNOWN",
+                            shape_class=None, handling_label="UNKNOWN", grasp_ready=False,
+                            reason="roi_boundary_or_occlusion" if clipped else "shape_and_depth_unverified",
+                            bbox_source_xyxy=[x+x0, y+y0, x+x0+w, y+y0+h],
+                            polygon_source_xy=contour.tolist(), mask_pixel_count=area,
+                            touches_roi_boundary=clipped))
+    return dict(enabled=True, roi_source_xyxy=list(map(int, bounds)),
+                scope="independent appearance candidates; excluded from YOLO detection counts",
+                thresholds_opencv_hsv=dict(black_max_v=95, black_max_s=150,
+                                           white_min_v=145, white_max_s=70),
+                minimum_component_pixels=minimum, candidates=records)
+
+
+def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf=0.25,
+                label_conf=0.5, imgsz=640, label_imgsz=640, roi=None, candidate_roi=None):
+    """Infer and annotate one uint8 BGR frame without file or ledger writes.
+
+    Callers own already loaded, class-validated B/C/H and optional N/H/F models.
+    Returns objects, annotated_bgr, timings and original-pixel ROI metadata.
+    Input pixels stay unchanged; detection indices refer only to this frame.
+    """
+    import cv2
+
+    if (not isinstance(source_bgr, np.ndarray) or source_bgr.dtype != np.uint8
+            or source_bgr.ndim != 3 or source_bgr.shape[2] != 3
+            or not all(source_bgr.shape[:2])):
+        raise ValueError("source_bgr must be a nonempty uint8 HxWx3 BGR image")
+    confidence = _probability(conf, "conf")
+    label_confidence = _probability(label_conf, "label_conf")
+    image_size, label_size = imgsz, label_imgsz
+    if any(type(size) is not int or size < 1 for size in (image_size, label_size)):
+        raise ValueError("imgsz and label_imgsz must be positive integers")
+    source_rgb = cv2.cvtColor(source_bgr, cv2.COLOR_BGR2RGB)
+    height, width = source_rgb.shape[:2]
+    requested_roi = roi
+    roi = [0, 0, width, height] if roi is None else _box(roi, source_rgb.shape)
+    if any(coordinate != int(coordinate) for coordinate in roi):
+        raise ValueError("ROI must use integer source-image coordinates")
+    roi = list(map(int, roi))
+    rx0, ry0, rx1, ry1 = roi
+    inference_bgr = source_bgr[ry0:ry1, rx0:rx1].copy()
+    candidate_floor = min(LABEL_CANDIDATE_CONF, label_confidence)
+    timings = {"unit": "milliseconds", "shape": {}, "handling": [],
+               "scope": "one in-memory frame; cold first calls include predictor setup; excludes acquisition, display and model loading",
+               "ultralytics_speed_scope": "per-call model-reported preprocess/inference/postprocess; excluded Python crop/ownership/caption and model loading"}
+    pipeline_started = perf_counter()
+    shape_result = _prediction(shape_model, inference_bgr, device=device, confidence=confidence,
+                               imgsz=image_size, segment=True, timings=timings["shape"])
+    shape_post_started = perf_counter()
+    shapes = _detections(shape_result, SHAPE_CLASSES)
+    roi_height, roi_width = inference_bgr.shape[:2]
+    if shapes:
+        if shape_result.masks is None:
+            raise ValueError("Shape detections have no instance masks")
+        mask_data = _array(shape_result.masks.data)
+        if mask_data.shape != (len(shapes), roi_height, roi_width) or not np.all(np.isfinite(mask_data)):
+            raise ValueError("retina_masks must return one finite mask per object on the original RGB grid")
+        masks = mask_data > 0.5
+        if any(not mask.any() for mask in masks):
+            raise ValueError("A shape detection has an empty mask")
+    else:
+        masks = np.empty((0, roi_height, roi_width), dtype=bool)
+    shapes, masks = restore_roi_prediction(shapes, masks, roi, source_rgb.shape)
+    timings["shape_source_grid_postprocess_ms"] = (perf_counter() - shape_post_started) * 1000
+
+    records, captions = [], []
+    annotated = source_bgr.copy()
+    for index, shape in enumerate(shapes):
+        crop_started = perf_counter()
+        crop_box = object_crop_box(shape["bbox_xyxy"], source_rgb.shape, padding=8)
+        x0, y0, x1, y1 = crop_box
+        crop_rgb = source_rgb[y0:y1, x0:x1].copy()
+        mask = masks[index]
+        candidates = []
+        label_timing = {"detection_index": index,
+                        "crop_preparation_ms": (perf_counter() - crop_started) * 1000}
+        if label_model is None:
+            handling = {"handling_label": "UNKNOWN", "label_status": "model_not_ready",
+                        "label_reason": "label_model_not_configured", "label_confidence": None,
+                        "best_candidate_confidence": None, "accepted_candidate_count": 0}
+        else:
+            label_result = _prediction(label_model, cv2.cvtColor(crop_rgb, cv2.COLOR_RGB2BGR),
+                                       device=device, confidence=candidate_floor, imgsz=label_size,
+                                       timings=label_timing)
+            post_started = perf_counter()
+            for detection in _detections(label_result, HANDLING_CLASSES):
+                candidate = {"detection_index": detection["detection_index"],
+                             "label_class_id": detection["class_id"],
+                             "label": detection["class_name"],
+                             "confidence": detection["confidence"],
+                             "bbox_crop_xyxy": detection["bbox_xyxy"]}
+                candidates.append(assign_label_candidate(
+                    candidate, mask, (other for j, other in enumerate(masks) if j != index),
+                    crop_box, MIN_MASK_OVERLAP))
+            handling = resolve_handling(candidates, label_confidence)
+            label_timing["ownership_resolution_ms"] = (perf_counter() - post_started) * 1000
+        label_timing["model_status"] = "supplied" if label_model is not None else "model_not_ready"
+        timings["handling"].append(label_timing)
+        records.append({
+            "detection_index": shape["detection_index"],
+            "shape_class_id": shape["class_id"], "shape_class": shape["class_name"],
+            "shape_confidence": shape["confidence"], "bbox_source_xyxy": shape["bbox_xyxy"],
+            "crop_source_xyxy": list(crop_box),
+            "mask_pixel_count": int(np.count_nonzero(mask)),
+            "mask_grid": "source_rgb", "handling_schema": HANDLING_SCHEMA,
+            **handling, "label_candidates": candidates,
+        })
+        bx0, by0, bx1, by1 = map(int, shape["bbox_xyxy"])
+        color = (50, 210, 50) if handling["handling_label"] != "UNKNOWN" else (0, 170, 255)
+        cv2.rectangle(annotated, (bx0, by0), (bx1, by1), color, 2)
+        text = f"{shape['class_name']} | label: {handling['handling_label']}"
+        if handling["label_confidence"] is not None:
+            text += f" ({handling['label_confidence']:.2f})"
+        captions.append(((bx0, by0, bx1, by1), text, color))
+
+    fallback = dict(enabled=False, candidates=[])
+    if candidate_roi is not None:
+        fallback = hsv_candidates(source_bgr, candidate_roi)
+        for item in fallback["candidates"]:
+            bx0, by0, bx1, by1 = item["bbox_source_xyxy"]
+            cv2.rectangle(annotated, (bx0, by0), (bx1-1, by1-1), (255, 180, 40), 1)
+            captions.append(((bx0, by0, bx1, by1),
+                             f"HSV candidate {item['candidate_index']} | UNKNOWN", (255, 180, 40)))
+
+    occupied_captions = []
+    for bbox, text, color in captions:
+        (text_width, text_height), baseline = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1)
+        caption = _caption_box(bbox, source_rgb.shape, (text_width + 4, text_height + baseline + 6),
+                               occupied_captions)
+        occupied_captions.append(caption)
+        cx0, cy0, cx1, cy1 = caption
+        anchor_x = max(bbox[0], min((cx0 + cx1) // 2, bbox[2]))
+        if cy0 >= bbox[3]:
+            cv2.line(annotated, (anchor_x, bbox[3]), (anchor_x, cy0), color, 1)
+        elif cy1 < bbox[1] - 5:
+            cv2.line(annotated, (anchor_x, bbox[1]), (anchor_x, cy1), color, 1)
+        cv2.rectangle(annotated, (cx0, cy0), (cx1, cy1), (20, 20, 20), -1)
+        cv2.putText(annotated, text, (cx0 + 2, cy0 + text_height + 3),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 1,
+                    cv2.LINE_AA)
+
+    timings["frame_pipeline_wall_ms"] = (perf_counter() - pipeline_started) * 1000
+    return {"objects": records, "annotated_bgr": annotated, "timings": timings, "fallback": fallback,
+            "shape_roi_source_xyxy": roi, "roi_used": requested_roi is not None}
+
+
 def run(args):
     """Run actual local-file inference and write a new annotated/YAML result.
 
@@ -366,15 +549,12 @@ def run(args):
     source_bgr = cv2.imdecode(np.frombuffer(image_bytes, dtype=np.uint8), cv2.IMREAD_COLOR)
     if source_bgr is None:
         raise ValueError(f"Could not decode image: {image_path}")
-    source_rgb = cv2.cvtColor(source_bgr, cv2.COLOR_BGR2RGB)
-    height, width = source_rgb.shape[:2]
+    height, width = source_bgr.shape[:2]
     requested_roi = getattr(args, "roi", None)
-    roi = [0, 0, width, height] if requested_roi is None else _box(requested_roi, source_rgb.shape)
+    roi = [0, 0, width, height] if requested_roi is None else _box(requested_roi, source_bgr.shape)
     if any(coordinate != int(coordinate) for coordinate in roi):
         raise ValueError("ROI must use integer source-image coordinates")
     roi = list(map(int, roi))
-    rx0, ry0, rx1, ry1 = roi
-    inference_bgr = source_bgr[ry0:ry1, rx0:rx1].copy()
     timings["input_preparation_ms"] = (perf_counter() - preparation_started) * 1000
     load_started = perf_counter()
     shape_sha = hashlib.sha256(shape_path.read_bytes()).hexdigest()
@@ -383,8 +563,11 @@ def run(args):
                "label_model_sha256": label_sha, "shape_roi_source_xyxy": roi,
                "object_detection_index": ledger_options["object_detection_index"] if ledger_options else None,
                "conf": confidence, "label_conf": label_confidence, "label_candidate_conf": candidate_floor,
-               "min_label_mask_overlap": MIN_MASK_OVERLAP, "imgsz": image_size,
+               "min_label_mask_overlap": MIN_MASK_OVERLAP, "label_ownership_policy": LABEL_OWNERSHIP_POLICY,
+               "imgsz": image_size,
                "label_imgsz": label_size, "device": str(device)}
+    request.update(letterbox="square", nms_iou=0.45,
+                   candidate_roi=getattr(args, "candidate_roi", None))
     if ledger_options is not None and ledger_options["path"].exists():
         from .learning import read_yaml
         # The writer replaces a whole YAML atomically; readers see one snapshot.
@@ -407,98 +590,20 @@ def run(args):
                                    or class_names(label_model.names) != list(HANDLING_CLASSES)):
         raise ValueError("label_model must detect exact N/H/F classes in handling order")
     timings["model_load_and_sha256_ms"] = (perf_counter() - load_started) * 1000
-    pipeline_started = perf_counter()
-    shape_result = _prediction(shape_model, inference_bgr, device=device, confidence=confidence,
-                               imgsz=image_size, segment=True, timings=timings["shape"])
-    shape_post_started = perf_counter()
-    shapes = _detections(shape_result, SHAPE_CLASSES)
-    roi_height, roi_width = inference_bgr.shape[:2]
-    if shapes:
-        if shape_result.masks is None:
-            raise ValueError("Shape detections have no instance masks")
-        mask_data = _array(shape_result.masks.data)
-        if mask_data.shape != (len(shapes), roi_height, roi_width) or not np.all(np.isfinite(mask_data)):
-            raise ValueError("retina_masks must return one finite mask per object on the original RGB grid")
-        masks = mask_data > 0.5
-        if any(not mask.any() for mask in masks):
-            raise ValueError("A shape detection has an empty mask")
-    else:
-        masks = np.empty((0, roi_height, roi_width), dtype=bool)
-    shapes, masks = restore_roi_prediction(shapes, masks, roi, source_rgb.shape)
-    timings["shape_source_grid_postprocess_ms"] = (perf_counter() - shape_post_started) * 1000
-    if ledger_options is not None and ledger_options["object_detection_index"] >= len(shapes):
-        raise ValueError("explicit object-detection-index has no shape detection; object association is not observed")
-
-    records, captions = [], []
-    annotated = source_bgr.copy()
-    for index, shape in enumerate(shapes):
-        crop_started = perf_counter()
-        crop_box = object_crop_box(shape["bbox_xyxy"], source_rgb.shape, padding=8)
-        x0, y0, x1, y1 = crop_box
-        crop_rgb = source_rgb[y0:y1, x0:x1].copy()
-        mask = masks[index]
-        candidates = []
-        label_timing = {"detection_index": index,
-                        "crop_preparation_ms": (perf_counter() - crop_started) * 1000}
-        if label_model is None:
-            handling = {"handling_label": "UNKNOWN", "label_status": "model_not_ready",
-                        "label_reason": "label_model_not_configured", "label_confidence": None,
-                        "best_candidate_confidence": None, "accepted_candidate_count": 0}
-        else:
-            label_result = _prediction(label_model, cv2.cvtColor(crop_rgb, cv2.COLOR_RGB2BGR),
-                                       device=device, confidence=candidate_floor, imgsz=label_size,
-                                       timings=label_timing)
-            post_started = perf_counter()
-            for detection in _detections(label_result, HANDLING_CLASSES):
-                candidate = {"detection_index": detection["detection_index"],
-                             "label_class_id": detection["class_id"],
-                             "label": detection["class_name"],
-                             "confidence": detection["confidence"],
-                             "bbox_crop_xyxy": detection["bbox_xyxy"]}
-                candidates.append(assign_label_candidate(
-                    candidate, mask, (other for j, other in enumerate(masks) if j != index),
-                    crop_box, MIN_MASK_OVERLAP))
-            handling = resolve_handling(candidates, label_confidence)
-            label_timing["ownership_resolution_ms"] = (perf_counter() - post_started) * 1000
-        label_timing["model_status"] = "supplied" if label_model is not None else "model_not_ready"
-        timings["handling"].append(label_timing)
-        records.append({
-            "detection_index": shape["detection_index"],
-            "shape_class_id": shape["class_id"], "shape_class": shape["class_name"],
-            "shape_confidence": shape["confidence"], "bbox_source_xyxy": shape["bbox_xyxy"],
-            "crop_source_xyxy": list(crop_box),
-            "mask_pixel_count": int(np.count_nonzero(mask)),
-            "mask_grid": "source_rgb", "handling_schema": HANDLING_SCHEMA,
-            **handling, "label_candidates": candidates,
-        })
-        if ledger_options is not None and shape["detection_index"] == ledger_options["object_detection_index"]:
-            records[-1].update(object_id=ledger_options["object_id"], face=ledger_options["face"],
-                               association_source="explicit_cli_and_capture_context",
-                               observed_at_utc=ledger_options["context"]["observed_at_utc"])
-        bx0, by0, bx1, by1 = map(int, shape["bbox_xyxy"])
-        color = (50, 210, 50) if handling["handling_label"] != "UNKNOWN" else (0, 170, 255)
-        cv2.rectangle(annotated, (bx0, by0), (bx1, by1), color, 2)
-        text = f"{shape['class_name']} | label: {handling['handling_label']}"
-        if handling["label_confidence"] is not None:
-            text += f" ({handling['label_confidence']:.2f})"
-        captions.append(((bx0, by0, bx1, by1), text, color))
-
-    occupied_captions = []
-    for bbox, text, color in captions:
-        (text_width, text_height), baseline = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1)
-        caption = _caption_box(bbox, source_rgb.shape, (text_width + 4, text_height + baseline + 6),
-                               occupied_captions)
-        occupied_captions.append(caption)
-        cx0, cy0, cx1, cy1 = caption
-        anchor_x = max(bbox[0], min((cx0 + cx1) // 2, bbox[2]))
-        if cy0 >= bbox[3]:
-            cv2.line(annotated, (anchor_x, bbox[3]), (anchor_x, cy0), color, 1)
-        elif cy1 < bbox[1] - 5:
-            cv2.line(annotated, (anchor_x, bbox[1]), (anchor_x, cy1), color, 1)
-        cv2.rectangle(annotated, (cx0, cy0), (cx1, cy1), (20, 20, 20), -1)
-        cv2.putText(annotated, text, (cx0 + 2, cy0 + text_height + 3),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 1,
-                    cv2.LINE_AA)
+    frame = infer_frame(source_bgr, shape_model, label_model, device=device,
+                        conf=confidence, label_conf=label_confidence,
+                        imgsz=image_size, label_imgsz=label_size, roi=requested_roi,
+                        candidate_roi=getattr(args, "candidate_roi", None))
+    records, annotated = frame["objects"], frame["annotated_bgr"]
+    for key in ("shape", "handling", "shape_source_grid_postprocess_ms", "frame_pipeline_wall_ms"):
+        timings[key] = frame["timings"][key]
+    if ledger_options is not None:
+        if ledger_options["object_detection_index"] >= len(records):
+            raise ValueError("explicit object-detection-index has no shape detection; object association is not observed")
+        records[ledger_options["object_detection_index"]].update(
+            object_id=ledger_options["object_id"], face=ledger_options["face"],
+            association_source="explicit_cli_and_capture_context",
+            observed_at_utc=ledger_options["context"]["observed_at_utc"])
 
     result = {
         "schema": "robot1-two-stage-prediction-v1", "status": "completed",
@@ -514,13 +619,15 @@ def run(args):
         "label_model_status": "supplied" if label_model is not None else "model_not_ready",
         "conf": confidence, "label_conf": label_confidence,
         "label_candidate_conf": candidate_floor, "min_label_mask_overlap": MIN_MASK_OVERLAP,
+        "label_ownership_policy": LABEL_OWNERSHIP_POLICY,
         "crop_padding_pixels": 8, "imgsz": image_size, "label_imgsz": label_size,
+        "letterbox": "square", "nms_iou": 0.45,
         "shape_roi_source_xyxy": roi, "roi_used": requested_roi is not None,
+        "fallback": frame["fallback"],
         "roi_policy": "original pixels; shape boxes and masks translated exactly to source RGB; handling crops use source RGB",
         "device": device, "object_count": len(records), "objects": records,
         "annotated_image": "annotated.png",
     }
-    timings["frame_pipeline_wall_ms"] = (perf_counter() - pipeline_started) * 1000
     result["timings"] = timings
     selected = records[ledger_options["object_detection_index"]] if ledger_options is not None else None
     result = _save_result(output, result, ledger_options, selected, request, annotated)

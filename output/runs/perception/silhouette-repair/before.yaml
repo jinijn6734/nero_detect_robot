@@ -1,0 +1,22 @@
+keys:
+  appearance_seed: 13368830524568959795
+  sample_id: 0
+  scene_id: 0
+  seed: 5591039826159235273
+  split: train
+  variant_id: 0
+objects:
+- asset: B5
+  diff_yx: []
+  full: 4660
+  full_outside_isolated: 0
+  id: 1
+  isolated: 4660
+  isolated_no_shadow: 4660
+- asset: C3
+  diff_yx: []
+  full: 6608
+  full_outside_isolated: 0
+  id: 2
+  isolated: 6608
+  isolated_no_shadow: 6608

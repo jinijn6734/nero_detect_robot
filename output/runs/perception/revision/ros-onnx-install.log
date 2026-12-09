@@ -1,0 +1,45 @@
+패키지 목록을 읽는 중입니다...
+의존성 트리를 만드는 중입니다...
+상태 정보를 읽는 중입니다...
+다음의 추가 패키지가 설치될 것입니다 :
+  python3-typing-extensions
+다음 새 패키지를 설치할 것입니다:
+  python3-onnx python3-typing-extensions
+0개 업그레이드, 2개 새로 설치, 0개 제거 및 0개 업그레이드 안 함.
+966 k바이트 아카이브를 받아야 합니다.
+이 작업 후 4,966 k바이트의 디스크 공간을 더 사용하게 됩니다.
+받기:1 http://archive.ubuntu.com/ubuntu jammy/universe amd64 python3-typing-extensions all 3.10.0.2-1 [35.7 kB]
+받기:2 http://archive.ubuntu.com/ubuntu jammy/universe amd64 python3-onnx amd64 1.7.0+dfsg-3ubuntu2 [930 kB]
+dpkg-preconfigure: 표준입력을 다시 열 수 없음: No such file or directory
+내려받기 966 k바이트, 소요시간 3초 (284 k바이트/초)
+Selecting previously unselected package python3-typing-extensions.
+(데이터베이스 읽는중 ...
+(데이터베이스 읽는중 ...5%
+(데이터베이스 읽는중 ...10%
+(데이터베이스 읽는중 ...15%
+(데이터베이스 읽는중 ...20%
+(데이터베이스 읽는중 ...25%
+(데이터베이스 읽는중 ...30%
+(데이터베이스 읽는중 ...35%
+(데이터베이스 읽는중 ...40%
+(데이터베이스 읽는중 ...45%
+(데이터베이스 읽는중 ...50%
+(데이터베이스 읽는중 ...55%
+(데이터베이스 읽는중 ...60%
+(데이터베이스 읽는중 ...65%
+(데이터베이스 읽는중 ...70%
+(데이터베이스 읽는중 ...75%
+(데이터베이스 읽는중 ...80%
+(데이터베이스 읽는중 ...85%
+(데이터베이스 읽는중 ...90%
+(데이터베이스 읽는중 ...95%
+(데이터베이스 읽는중 ...100%
+(데이터베이스 읽는중 ...현재 483776개의 파일과 디렉터리가 설치되어 있습니다.)
+Preparing to unpack .../python3-typing-extensions_3.10.0.2-1_all.deb ...
+Unpacking python3-typing-extensions (3.10.0.2-1) ...
+Selecting previously unselected package python3-onnx.
+Preparing to unpack .../python3-onnx_1.7.0+dfsg-3ubuntu2_amd64.deb ...
+Unpacking python3-onnx (1.7.0+dfsg-3ubuntu2) ...
+python3-typing-extensions (3.10.0.2-1) 설정하는 중입니다 ...
+python3-onnx (1.7.0+dfsg-3ubuntu2) 설정하는 중입니다 ...
+

@@ -1,0 +1,62 @@
+export_version: robot1-handling-export-v2
+records:
+- annotation_pixels: 1518
+  asset_id: B4
+  bbox:
+  - 258
+  - 332
+  - 311
+  - 386
+  design: N4
+  instance_id: 1
+  reason: null
+  rendered_metadata_pixels: 1518
+  renderer_footprint_exact: true
+  role: upright
+  sample_id: 13
+- annotation_pixels: null
+  asset_id: B3
+  bbox: null
+  design: null
+  instance_id: 2
+  reason: null
+  rendered_metadata_pixels: null
+  role: upright
+  sample_id: 13
+- annotation_pixels: 0
+  asset_id: C3
+  bbox: null
+  design: F4
+  instance_id: 2
+  reason: sticker_not_visible
+  rendered_metadata_pixels: 0
+  renderer_footprint_exact: true
+  role: upside_down
+  sample_id: 0
+- annotation_pixels: 70
+  asset_id: B5
+  bbox:
+  - 207
+  - 282
+  - 246
+  - 293
+  design: N5
+  instance_id: 1
+  reason: sticker_truncated_by_instance_mask
+  rendered_metadata_pixels: 70
+  renderer_footprint_exact: true
+  role: side
+  sample_id: 1
+- annotation_pixels: 0
+  asset_id: C3
+  bbox: null
+  design: H3
+  instance_id: 2
+  reason: sticker_not_visible
+  rendered_metadata_pixels: 0
+  renderer_footprint_exact: true
+  role: side
+  sample_id: 42
+shape_functions_ast_unchanged: true
+shape_sample13_existing_export_bytes_equal: true
+source_and_existing_export_hashes_preserved: true

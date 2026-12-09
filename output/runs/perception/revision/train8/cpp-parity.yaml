@@ -1,0 +1,9 @@
+scope: same recorded real RGB PT vs separate-process C++ ROS; no real GT
+classes_match: true
+score_abs_difference: 5.364418029785156e-07
+bbox_max_abs_difference_px: 1.9073486328125e-06
+mask_polygon_iou: 0.9189842805320435
+cpp_mask_polygon_points: 19
+actual_board_objects_detected: 0
+background_false_positive: 1
+preprocessing: square640, RGB, NMS .45, conf .25

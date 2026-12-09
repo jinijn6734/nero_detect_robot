@@ -1,0 +1,3 @@
+[INFO] [1796549209.311220106] [yolo.yolo_node]: Configured 1 plugin(s)
+[INFO] [1796549209.387324896] [yolo.yolo_node]: Activated
+[INFO] [1796549224.519365915] [rclcpp]: signal_handler(SIGINT/SIGTERM)

@@ -1,0 +1,63 @@
+committed [0, 20)
+committed [20, 40)
+committed [40, 60)
+committed [60, 80)
+committed [80, 100)
+committed [100, 120)
+committed [120, 140)
+committed [140, 160)
+committed [160, 180)
+committed [180, 200)
+archive_bytes: 414088288
+archive_bytes_per_new_sample: 2070441.44
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+committed_images: 200
+estimates:
+  '100000':
+    archive_bytes: 207044144000
+    seconds: 156098.2253835
+  '1000000':
+    archive_bytes: 2070441440000
+    seconds: 1560982.2538349999
+  '500000':
+    archive_bytes: 1035220720000
+    seconds: 780491.1269174999
+generated_this_run: 200
+images_per_second: 0.640622273279029
+manifest_compatibility: null
+manifest_sha256: 1e6d333e7cbf15e1b876ddf66374655ecc8df6b658fe19775cca9c2bb1eaacc7
+max_worker_peak_rss_kib: 751432
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 0a05806d3fd9a4888523cf09d9b539ae4e6f21b7de1951a015ba4fa78639565f
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+  workshop_light.py: c95e5c39b481f966c1476257f7674a9e9863b0a4c74e826409b41b6f731a445a
+seconds: 312.196450767
+shape_ground_truth:
+  class_schema: robot1-shape-v1
+  empty_frames: 200
+  files_written:
+    images: 200
+    labels: 200
+    labels_bbox: 200
+  frames: 200
+  instances: 0
+  instances_by_class:
+    B: 0
+    C: 0
+    H: 0
+  minimum_polygon_iou: null
+shards: 10
+target: 200
+unique_scenes: 100
+workers: 1

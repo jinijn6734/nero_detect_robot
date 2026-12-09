@@ -16,6 +16,82 @@ STL_RECORD = np.dtype([("normal", "<f4", 3), ("v", "<f4", (3, 3)), ("tag", "<u2"
 STICKERS = resource_path("assets/stickers")
 BODY_COLOR_POLICY = "black_white_v1"
 BODY_COLORS_RGB = {"black": (24, 24, 24), "white": (230, 230, 230)}
+REALSIM_POLICY = "stable_support_realsim_v1"
+
+
+def realsim_policy(config):
+    policy = config.get("scene_policy", "upright_xy_yaw_asset_sampling_v1")
+    if policy not in ("upright_xy_yaw_asset_sampling_v1", REALSIM_POLICY):
+        raise ValueError(f"Unsupported scene_policy: {policy}")
+    return policy == REALSIM_POLICY
+
+
+def support_poses(mesh, asset_id):
+    """Planar STL support faces; cylinder side supports remain explicitly neutral.
+
+    Opposite end faces retain their identity because the label is on source +Z.
+    Rotationally equivalent cylinder side facets collapse to one candidate.
+    """
+    vertices = mesh.vertices.reshape(-1, 3).astype(float)
+    center = (vertices.min(0) + vertices.max(0)) / 2
+    normals = []
+    for normal in mesh.normals:
+        if np.linalg.norm(normal) < .9 or any(np.dot(normal, n) > .99999 for n in normals):
+            continue
+        normal = np.asarray(normal, dtype=float)
+        normal /= np.linalg.norm(normal)
+        # These assets are convex prisms. Keep real end/side faces, not bevels.
+        if abs(normal[2]) < .99999 and abs(normal[2]) > 1e-5:
+            continue
+        if asset_id.startswith("C") and abs(normal[2]) < .1 and any(abs(n[2]) < .1 for n in normals):
+            continue
+        normals.append(normal)
+    candidates = []
+    for normal in normals:
+        target = np.array([0., 0., -1.])
+        cross = np.cross(normal, target)
+        cosine = float(np.dot(normal, target))
+        if cosine > 1 - 1e-9:
+            rotation = np.eye(3)
+        elif cosine < -1 + 1e-9:
+            rotation = np.diag([1., -1., -1.])
+        else:
+            skew = np.array([[0, -cross[2], cross[1]], [cross[2], 0, -cross[0]],
+                             [-cross[1], cross[0], 0]])
+            rotation = np.eye(3) + skew + skew @ skew / (1 + cosine)
+        points = vertices @ rotation.T
+        bottom = float(points[:, 2].min())
+        contact = points[points[:, 2] <= bottom + 2e-6, :2].astype(np.float32)
+        hull = cv2.convexHull(contact).reshape(-1, 2)
+        neutral = asset_id.startswith("C") and abs(normal[2]) < .1
+        projected = center @ rotation.T
+        margin = cv2.pointPolygonTest(hull, tuple(projected[:2]), True) if len(hull) >= 3 else 0.
+        if not neutral and (len(hull) < 3 or margin <= 1e-6):
+            continue
+        role = "upright" if normal[2] < -.9 else "upside_down" if normal[2] > .9 else "side"
+        extent_xy = cv2.minAreaRect(points[:, :2].astype(np.float32))[1]
+        key = (role, *np.round(sorted(extent_xy), 6), round(float(np.ptp(points[:, 2])), 6))
+        equivalent = next((p for p in candidates if p["symmetry_key"] == key), None)
+        if equivalent is not None:
+            equivalent["equivalent_support_faces"] += 1
+            continue
+        candidates.append(dict(stable_pose_id=f"{asset_id}_{role}_{len(candidates)}", role=role,
+                               rotation=rotation, support_normal_source=normal.tolist(),
+                               stability="neutral_rolling" if neutral else "planar_support",
+                               support_margin_m=float(margin), symmetry_key=key, equivalent_support_faces=1))
+    if not candidates:
+        raise ValueError(f"No supported source-STL poses for {asset_id}")
+    return candidates
+
+
+def footprint_gap(first, second):
+    """Minimum distance between two disjoint convex projected source meshes."""
+    a, b = (np.asarray(p, np.float32) for p in (first, second))
+    area, _ = cv2.intersectConvexConvex(a, b)
+    if area > 1e-10:
+        return -float(np.sqrt(area))
+    return min([-cv2.pointPolygonTest(b, (float(p[0]), float(p[1])), True) for p in a] +
+               [-cv2.pointPolygonTest(a, (float(p[0]), float(p[1])), True) for p in b])
 
 
 def scene_object_policy(config):
@@ -34,7 +110,7 @@ def scene_object_policy(config):
 
 
 def support_plane_contract(config):
-    """The synthetic upright meshes rest on the work-surface z=0 plane."""
+    """Synthetic contact references the work-surface z=0 plane, never a real calibration."""
     expected = dict(support_plane_verified=True, support_plane_z_m=0.0,
                     support_plane_source="synthetic_work_surface")
     for key, value in expected.items():
@@ -101,6 +177,9 @@ class Renderer:
     def __init__(self, camera, config, reference_dir=None):
         cv2.setNumThreads(1)
         self.config = config
+        self.realsim = realsim_policy(config)
+        if self.realsim and config.get("backend") != "mujoco":
+            raise ValueError("stable support scenes require the MuJoCo settling backend")
         self.body_material = body_material_contract(config)
         self.support_plane = support_plane_contract(config)
         if config.get("geometry_profile", "source_stl") != "source_stl":
@@ -112,11 +191,11 @@ class Renderer:
             raise ValueError("Renderer requires rectified pinhole intrinsics and zero distortion")
         self.cam = camera
         self.height_range = np.array([config["height_min_m"], config["height_max_m"]], float)
-        robot_z = float(config["robot_max_height_m"])
-        clearance = float(config["clearance_m"])
+        robot_z = float(config.get("robot_max_height_m", 0))
+        clearance = float(config.get("clearance_m", 0))
         if (not np.isfinite([*self.height_range, robot_z, clearance]).all()
                 or min(clearance, robot_z) < 0 or self.height_range[0] <= 0.11
-                or self.height_range[0] + 1e-9 < robot_z + clearance
+                or (not self.realsim and self.height_range[0] + 1e-9 < robot_z + clearance)
                 or self.height_range[1] < self.height_range[0]):
             raise ValueError("Height range must clear the robot envelope and clearance above the work surface")
         minimum, maximum, self.asset_sampling = scene_object_policy(config)
@@ -127,6 +206,14 @@ class Renderer:
         if not (0 <= self.edge < min(HALF_TABLE) and 0 <= self.gap < 1
                 and 0 <= self.sticker_probability <= 1):
             raise ValueError("Invalid placement margin, gap or sticker probability")
+        if self.realsim:
+            self.supply_half = np.asarray(config["supply_plate_size_m"], float) / 2
+            self.center_half = np.asarray(config["object_center_roi_size_m"], float) / 2
+            if (self.supply_half.shape != (2,) or self.center_half.shape != (2,)
+                    or not np.isfinite([*self.supply_half, *self.center_half]).all()
+                    or np.any(self.center_half <= 0) or np.any(self.center_half > self.supply_half)
+                    or self.edge >= self.supply_half.min()):
+                raise ValueError("Invalid supply plate/center ROI dimensions")
 
         # The first two translation components and orientation are kept fixed.
         mount = config.get("T_work_from_camera", np.diag([1., -1., -1., 1.]))
@@ -161,6 +248,8 @@ class Renderer:
             self.hulls[name] = hull
             self.radii[name] = float(np.linalg.norm(hull, axis=1).max())
         self.stickers = {}
+        if self.realsim:
+            self.support_candidates = {name: support_poses(mesh, name) for name, mesh in self.meshes.items()}
         if self.sticker_probability > 0:
             for family in "NHF":
                 for index in range(1, 6):

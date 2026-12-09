@@ -1,0 +1,47 @@
+[데이터 준비] 수집본 출처 읽기: collection-native-8a51c754efaa7c9a6d1e
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / train: 이미지·정답 검사 0/80
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / train: 이미지·정답 검사 80/80
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / val: 이미지·정답 검사 0/10
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / val: 이미지·정답 검사 10/10
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / test: 이미지·정답 검사 0/10
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / test: 이미지·정답 검사 10/10
+[데이터 준비] 수집본 출처 읽기: live_bw-native-edcf3f1d180ffab0f950
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 0/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 500/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 1000/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 1500/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 2000/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 2500/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 2951/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / val: 이미지·정답 검사 0/370
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / val: 이미지·정답 검사 370/370
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / test: 이미지·정답 검사 0/410
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / test: 이미지·정답 검사 410/410
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / train: 이미지·정답 검사 0/3031
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / train: 이미지·정답 검사 500/3031
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / train: 이미지·정답 검사 1000/3031
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / train: 이미지·정답 검사 1500/3031
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / train: 이미지·정답 검사 2000/3031
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / train: 이미지·정답 검사 2500/3031
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / train: 이미지·정답 검사 3000/3031
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / train: 이미지·정답 검사 3031/3031
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / val: 이미지·정답 검사 0/380
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / val: 이미지·정답 검사 380/380
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / test: 이미지·정답 검사 0/418
+[데이터 준비] accumulated-shape-b03c94313dc0c68c9088 / test: 이미지·정답 검사 418/418
+PREPARE PASS shape 76.981 seconds {'train': 3031, 'val': 380, 'test': 418}
+[데이터 준비] 수집본 출처 읽기: handling-collection-native-01a9043b070f76bd0031
+[데이터 준비] handling-collection-native-01a9043b070f76bd0031 / train: 이미지·정답 검사 0/374
+[데이터 준비] handling-collection-native-01a9043b070f76bd0031 / train: 이미지·정답 검사 374/374
+[데이터 준비] handling-collection-native-01a9043b070f76bd0031 / val: 이미지·정답 검사 0/42
+[데이터 준비] handling-collection-native-01a9043b070f76bd0031 / val: 이미지·정답 검사 42/42
+[데이터 준비] handling-collection-native-01a9043b070f76bd0031 / test: 이미지·정답 검사 0/48
+[데이터 준비] handling-collection-native-01a9043b070f76bd0031 / test: 이미지·정답 검사 48/48
+[데이터 준비] accumulated-handling-5a64f976e79adbdaa6a7 / train: 이미지·정답 검사 0/374
+[데이터 준비] accumulated-handling-5a64f976e79adbdaa6a7 / train: 이미지·정답 검사 374/374
+[데이터 준비] accumulated-handling-5a64f976e79adbdaa6a7 / val: 이미지·정답 검사 0/42
+[데이터 준비] accumulated-handling-5a64f976e79adbdaa6a7 / val: 이미지·정답 검사 42/42
+[데이터 준비] accumulated-handling-5a64f976e79adbdaa6a7 / test: 이미지·정답 검사 0/48
+[데이터 준비] accumulated-handling-5a64f976e79adbdaa6a7 / test: 이미지·정답 검사 48/48
+PREPARE PASS handling 4.592 seconds {'train': 374, 'val': 42, 'test': 48}
+Registry, both current links, dataset metadata and completed model unchanged

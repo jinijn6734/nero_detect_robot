@@ -1,0 +1,6 @@
+PASS RGB/depth/K/header/SHA roundtrip; existing output unchanged
+PASS rejected stale with no output
+PASS rejected profile_changed with no output
+PASS rejected unsynchronized with no output
+PASS partial files cleaned after IO failure and KeyboardInterrupt; JSON 0
+AST PASS; inline synthetic message fixtures only; no node, camera, device or measured RGB-D capture

@@ -1,0 +1,173 @@
+all_six_control_depth_and_masks_bit_identical: true
+appearance_seed: 54
+control_asset: B2
+method: native RGB luma [.2126,.7152,.0722], ratio to same receiver pixel with instance
+  casting disabled; affected >5% loss, partial 20..80% of 95th-percentile loss
+reference:
+  median_yp:
+  - 43.7992
+  - 85.6102
+  rgb_sha256: 586b9ebe49d5f73872e1e0723fcdb22a83457ca08a5441015ac409b42285a597
+  shadow_neighbor_3x3_centers_xy:
+  - - 262
+    - 303
+  - - 260
+    - 293
+  shadow_neighbor_ratio: 0.5116119340919656
+renderer: NVIDIA GeForce RTX 4050 Laptop GPU/PCIe/SSE2
+results:
+  high:
+    affected_px: 1504
+    core_median_rgb:
+    - 15.0
+    - 58.0
+    - 62.0
+    core_median_unoccluded_rgb:
+    - 22.0
+    - 80.0
+    - 85.0
+    deepest_5pct_shadow_to_unoccluded_ratio: 0.7179844081364437
+    partial_shadow_px: 590
+    shadow_centroid_minus_body_px:
+    - -32.169170362028694
+    - -5.179666885424183
+    shadow_centroid_uv:
+    - 319.77647593326606
+    - 309.9433725953763
+  left:
+    affected_px: 2869
+    core_median_rgb:
+    - 17.0
+    - 64.0
+    - 67.0
+    core_median_unoccluded_rgb:
+    - 29.0
+    - 103.0
+    - 107.0
+    deepest_5pct_shadow_to_unoccluded_ratio: 0.5993579786683236
+    partial_shadow_px: 1073
+    shadow_centroid_minus_body_px:
+    - 34.347739075891695
+    - -4.720897218127391
+    shadow_centroid_uv:
+    - 386.29338537118645
+    - 310.40214226267307
+  low_bounce:
+    affected_px: 3479
+    core_median_rgb:
+    - 7.0
+    - 29.0
+    - 31.0
+    core_median_unoccluded_rgb:
+    - 19.0
+    - 66.0
+    - 69.0
+    deepest_5pct_shadow_to_unoccluded_ratio: 0.4254272406648303
+    partial_shadow_px: 1050
+    shadow_centroid_minus_body_px:
+    - -39.05105787937998
+    - -3.521363724978812
+    shadow_centroid_uv:
+    - 312.89458841591477
+    - 311.60167575582165
+  narrow:
+    affected_px: 2786
+    core_median_rgb:
+    - 15.0
+    - 58.0
+    - 61.0
+    core_median_unoccluded_rgb:
+    - 27.0
+    - 94.0
+    - 98.0
+    deepest_5pct_shadow_to_unoccluded_ratio: 0.6000179656182979
+    partial_shadow_px: 173
+    shadow_centroid_minus_body_px:
+    - -39.340801660876764
+    - -3.8237849981003933
+    shadow_centroid_uv:
+    - 312.604844634418
+    - 311.29925448270006
+  right:
+    affected_px: 3194
+    core_median_rgb:
+    - 15.0
+    - 58.0
+    - 62.0
+    core_median_unoccluded_rgb:
+    - 27.0
+    - 95.0
+    - 100.0
+    deepest_5pct_shadow_to_unoccluded_ratio: 0.595784443486063
+    partial_shadow_px: 1050
+    shadow_centroid_minus_body_px:
+    - -38.739551854373815
+    - -3.640776379284489
+    shadow_centroid_uv:
+    - 313.20609444092094
+    - 311.48226310151597
+  v2:
+    affected_px: 1176
+    core_median_rgb:
+    - 6.0
+    - 22.0
+    - 23.0
+    core_median_unoccluded_rgb:
+    - 31.0
+    - 102.0
+    - 105.0
+    deepest_5pct_shadow_to_unoccluded_ratio: 0.21049913863859793
+    partial_shadow_px: 0
+    shadow_centroid_uv:
+    - 257.8048931231238
+    - 328.66101015033615
+  v2_lights_on_v3_geometry:
+    affected_px: 1085
+    core_median_rgb:
+    - 5.0
+    - 21.0
+    - 22.0
+    core_median_unoccluded_rgb:
+    - 32.0
+    - 101.0
+    - 104.0
+    deepest_5pct_shadow_to_unoccluded_ratio: 0.20278366315465812
+    partial_shadow_px: 0
+    shadow_centroid_uv:
+    - 245.98838707288067
+    - 327.7946177641454
+  v3:
+    affected_px: 4800
+    core_median_rgb:
+    - 14.0
+    - 57.0
+    - 60.0
+    core_median_unoccluded_rgb:
+    - 26.0
+    - 91.0
+    - 94.0
+    deepest_5pct_shadow_to_unoccluded_ratio: 0.6232391817740739
+    partial_shadow_px: 3196
+    shadow_centroid_uv:
+    - 222.6858440194802
+    - 303.64585606780736
+  wide:
+    affected_px: 3539
+    core_median_rgb:
+    - 15.0
+    - 59.0
+    - 62.0
+    core_median_unoccluded_rgb:
+    - 27.0
+    - 96.0
+    - 101.0
+    deepest_5pct_shadow_to_unoccluded_ratio: 0.5906914116858796
+    partial_shadow_px: 1763
+    shadow_centroid_minus_body_px:
+    - -37.91552435699333
+    - -2.731502032873607
+    shadow_centroid_uv:
+    - 314.0301219383014
+    - 312.39153744792685
+scene_sha256: dbbe55252c3cb5081328fa811f754731357c971ddd3328cfe8bdc4c0548ac256
+seed: 20261220

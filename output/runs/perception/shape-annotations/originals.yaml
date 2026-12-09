@@ -1,0 +1,54 @@
+roots:
+  collection:
+    label_dirs: []
+    manifest: 73090c64f30a93b8a76a3f9147c950c97d2df0e91d295f5c407916edae7ba83f
+    original_png_digests: 11a560c576cede74745fc4f833e283cbe49f94e37e0ed2e0bd89bd2d128f9013
+    pngs: 100
+    receipts: d3870795d930ee7e09fbdfbfe242eeef125a7b299fb7ab13390f05d8ac871f46
+  generated:
+    label_dirs: []
+    manifest: f116afbeb45dd01419684a273923773361ff5f08a38c9f0372695b71ec6bae85
+    original_png_digests: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    pngs: 0
+    receipts: 63eaaf8e3694571eb6e4a3b29ee403a212fdb9d4fee79fe6f65592b2296a39a6
+  live_bw:
+    label_dirs: []
+    manifest: d4924cd59ed48a27d259d20af8d460947d060a1c626de2fa69f39a9a00fdcfcc
+    original_png_digests: 1ad6a9d6454bc6b18dd76dd82066e890ec4ee4eec42d25c4df9177efdcd2f94e
+    pngs: 3731
+    receipts: 58902bba97076ec29499257afd76883390599b0d1a3fddd15f2ab60cbe98ebe6
+  live_bw_demo:
+    label_dirs: []
+    manifest: a1af609b3e319294a9d693b0522f88eb365c97515e339dbc0555d86cde17cd5c
+    original_png_digests: 57853c0a3a6d7c7c3ab371d100c32d1e9a334dc083f96233d7aa98f3e4f929f3
+    pngs: 5
+    receipts: 630c0c3cfa91efb65dd88c4431f02c18956326e23ab912a2ec30617a012bd242
+  live_bw_verified:
+    label_dirs: []
+    manifest: 3c92c4887e0fdb5c2530fa96fe0bb38b5a89143f62a096ece5d19c9e763f30e9
+    original_png_digests: 70e88bd0125997b5bee6750b26864a9c71f3b42feca2d2494eb304d08a278aa5
+    pngs: 6
+    receipts: 27ed3ac6ef0e591858d4f6bb37d2fb980ea5fb046c486a93b7f677a3efa89272
+  realsim_collection:
+    label_dirs: []
+    manifest: 16be29352157b25ff7da3398c9cee2736641b7cb756918fe2d77428f6b9e21ce
+    original_png_digests: e3fc7ff093fe206047999808373a58679d73f2b05391b039f5ef09961b9436a2
+    pngs: 100
+    receipts: e8dc4d40da6cd13a7f4a5f93fe07f7e64810a4488193a440f0e2fb5d254332e1
+  workshop_collection:
+    label_dirs: []
+    manifest: 819048dcb2e7353aa4c5faf2b4b03972c680fa84990e10a88cb399247e28a380
+    original_png_digests: ea44c5cdbdd5b7312d2d95389b3c6c656bf0b8f08bef1f32a1d13c5c87db3a31
+    pngs: 22
+    receipts: 77c36e2c027215e3a1d85ef12ccbbcc638eaeb2fec5c0257f3cd8597ef48534c
+  workshop_panel_pilot:
+    label_dirs: []
+    manifest: cb65bf3a26c7e40ae709f36ad0b217f9f8c5f34d6a51716cf0dfb96ec34f6009
+    original_png_digests: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    pngs: 0
+    receipts: 12508582274835276910fb82ad18dd4f26d38526758843120c7da92a9a44e374
+selection:
+  output/datasets/collections.yaml: af15386c62aab81709de3f3e552cffbb51374371bdd2129d0e1a6bb5be06dec1
+  output/datasets/current: prepared/accumulated-shape-63cc81495d2359ce8441
+  output/datasets/handling_current: prepared/accumulated-handling-3e97badf9c6031949d02
+  output/runs/mujoco/best.pt: train-8/weights/best.pt

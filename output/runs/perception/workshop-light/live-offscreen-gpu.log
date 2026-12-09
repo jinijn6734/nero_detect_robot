@@ -1,0 +1,53 @@
+live PNGs: /tmp/nero-workshop-light.j5k0CE/live-shutter/images (0 already committed)
+MuJoCo 4.0.1 viewer: offscreen (NVIDIA GeForce RTX 4050 Laptop GPU/PCIe/SSE2)
+committed [0, 1)
+saved /tmp/nero-workshop-light.j5k0CE/live-shutter/images/000000000.png
+displayed sample 0: 519 MuJoCo simulation steps (1.038 s)
+committed [1, 2)
+saved /tmp/nero-workshop-light.j5k0CE/live-shutter/images/000000001.png
+displayed sample 1: 506 MuJoCo simulation steps (1.012 s)
+committed [2, 3)
+saved /tmp/nero-workshop-light.j5k0CE/live-shutter/images/000000002.png
+displayed sample 2: 515 MuJoCo simulation steps (1.030 s)
+committed [3, 4)
+saved /tmp/nero-workshop-light.j5k0CE/live-shutter/images/000000003.png
+displayed sample 3: 503 MuJoCo simulation steps (1.006 s)
+archive_bytes: 8261999
+archive_bytes_per_new_sample: 2065499.75
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+committed_images: 4
+estimates:
+  '100000':
+    archive_bytes: 206549975000
+    seconds: 288331.1676499943
+  '1000000':
+    archive_bytes: 2065499750000
+    seconds: 2883311.6764999432
+  '500000':
+    archive_bytes: 1032749875000
+    seconds: 1441655.8382499716
+generated_this_run: 4
+images_per_second: 0.3468234142532595
+manifest_compatibility: null
+manifest_sha256: b607a4b8dfe431073f81b53c0913c7510eabed9a77f5c8d7aecd126710f83e72
+max_worker_peak_rss_kib: 618060
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 0a05806d3fd9a4888523cf09d9b539ae4e6f21b7de1951a015ba4fa78639565f
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+  workshop_light.py: c95e5c39b481f966c1476257f7674a9e9863b0a4c74e826409b41b6f731a445a
+seconds: 11.533246705999773
+shards: 4
+target: 4
+unique_scenes: 2
+workers: 1

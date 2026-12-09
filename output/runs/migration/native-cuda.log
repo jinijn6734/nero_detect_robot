@@ -1,0 +1,4 @@
+torch 2.14.1+cu130 torchvision 0.29.2+cu132 numpy 1.26.4
+cuda True NVIDIA GeForce RTX 4050 Laptop GPU
+cpu torchvision NMS PASS [0, 2]
+cuda torchvision NMS PASS [0, 2]

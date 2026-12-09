@@ -1,0 +1,57 @@
+checked_at_kst: '2026-12-09T23:35:28.023381+09:00'
+scope: synthetic YOLO preparation and camera perception fallback; NERO control deferred
+training_preparation: PASS
+required_software:
+  ros: PASS
+  learning: PASS
+  mujoco: PASS
+datasets:
+  shape:
+    images: 10629
+    counts:
+      test: 1028
+      train: 8625
+      val: 976
+    instances: 42552
+    added_empty_frames: 200
+    existing_data_preserved: true
+  handling:
+    images: 15488
+    counts:
+      test: 1343
+      train: 12651
+      val: 1494
+    positive: 4681
+    negative: 10807
+    all_splits_have_NHF: true
+dry_run:
+  shape: PASS
+  handling: PASS
+  training_executed: false
+build:
+  realsense_packages: 11
+  nero_packages: 5
+  broken_realsense_install_symlinks: 0
+selected_shape:
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-8/weights/best.pt
+  sha256: 46c326d7577249650c4f4739212fec73e0ea2440f8f219fdc1ff2a44ed587b2d
+  changed: false
+  real_evaluation: NOT_VERIFIED
+cv_depth:
+  installed_cli: robot1-cv-depth
+  canonical_message_checks: PASS
+  invalid_input_rejections: 10
+  hardware_window_run: false
+  point_semantics: visible surface median in camera optical frame; UNKNOWN class
+reviews:
+  cooperative: no source blocker; README corrections applied
+  critical: no source blocker; three documentation findings corrected
+pending:
+- User-run CUDA training
+- pyrealsense2 Python binding for SDK profile capture
+- Measured native RGB-D camera profile
+- D435 live detection and independent real B/C/H ground-truth evaluation
+hardware:
+  gpu: not exposed to tool sandbox; no CUDA training verified
+  camera: not exposed to tool sandbox
+  robot: deferred; no control executed

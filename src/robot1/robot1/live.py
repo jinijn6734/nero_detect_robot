@@ -1,43 +1,19 @@
-"""Show each generated MuJoCo scene and publish its RGB PNG immediately.
+"""Show each generated MuJoCo scene and publish its RGB PNG and shape ground truth.
 
 The immutable one-frame shards remain the dataset of record: RGB, metric axial
 depth, instance masks, camera transforms and centers are committed together.
-``images/`` is an exact, repairable PNG view of those archives.
+``images/``, ``labels/`` and ``labels_bbox/`` are recoverable from those archives.
 """
 
 import math
-import os
 from pathlib import Path
-import tempfile
 import time
 from zipfile import ZipFile
 
 from . import dataset
+from .export import ShapeLabelView
 from .live_view import ViewerClosed, ViewerError
 from .paths import resource_path
-
-
-def publish_png(root, index, contents):
-    """Atomically publish the archived RGB bytes; return whether a write was needed."""
-    folder = root / "images"
-    target = folder / f"{index:09d}.png"
-    if target.is_file() and target.read_bytes() == contents:
-        return False
-    with tempfile.NamedTemporaryFile(dir=folder, prefix=".png-", delete=False) as output:
-        pending = Path(output.name)
-        try:
-            output.write(contents)
-            output.flush()
-            os.fsync(output.fileno())
-        except BaseException:
-            pending.unlink(missing_ok=True)
-            raise
-    try:
-        os.replace(pending, target)
-        dataset.sync_dir(folder)
-    finally:
-        pending.unlink(missing_ok=True)
-    return True
 
 
 class LiveRun:
@@ -46,13 +22,13 @@ class LiveRun:
     def __init__(self, args):
         self.args = args
         self.viewer = None
+        self.labels = ShapeLabelView(args.out)
         self.catch_up_writes = 0
-        self.new_png_writes = 0
-        self.committed = 0
         self.ready = False
         self.final_snapshot = None
         self.viewer_mode = "disabled"
         self.viewer_engine_version = None
+        self.viewer_gl_renderer = None
         self.viewer_displayed_count = 0
         self.viewer_last_ack = None
         self.viewer_min_simulation_time_seconds = None
@@ -65,27 +41,13 @@ class LiveRun:
     def on_ready(self, root, manifest, records):
         if manifest["scene"].get("backend") != "mujoco":
             raise ValueError("live generation requires a MuJoCo scene")
-        if records and records[-1][1] > self.args.count:
-            raise ValueError("target is below an already committed id")
-        folder = root / "images"
-        if not folder.exists():
-            folder.mkdir()
-            dataset.sync_dir(root)
-        # Generation holds its writer lock here, so scratch files can only be
-        # remnants of this live view's interrupted publication.
-        for pending in folder.glob(".png-*"):
-            pending.unlink()
-        for start, stop, archive in records:
-            with ZipFile(archive) as store:
-                for index in range(start, stop):
-                    self.catch_up_writes += publish_png(root, index, store.read(f"{index:09d}.rgb.png"))
-            self.committed += stop - start
+        self.catch_up_writes = self.labels.writes["images"]
+        committed = sum(stop - start for start, stop, _ in records)
         self.ready = True
-        if self.catch_up_writes:
-            print(f"restored {self.catch_up_writes} PNGs from committed shards", flush=True)
-        print(f"live PNGs: {folder.resolve()} ({self.committed} already committed)", flush=True)
-        if self.committed == self.args.count:
-            print("target already complete; PNG view checked", flush=True)
+        print(f"live RGB: {root / 'images'}; B/C/H polygons: {root / 'labels'}; boxes: {root / 'labels_bbox'} "
+              f"({committed} previously committed frames checked)", flush=True)
+        if committed == self.args.count:
+            print("target already complete; images and ground truth checked", flush=True)
             return
         if not self.args.no_viewer:
             from .live_view import LiveViewer
@@ -100,17 +62,16 @@ class LiveRun:
             self.viewer.__enter__()
             self.viewer_mode = self.viewer.mode
             self.viewer_engine_version = self.viewer.engine_version
-            print(f"MuJoCo {self.viewer_engine_version} viewer: {self.viewer_mode}", flush=True)
+            self.viewer_gl_renderer = self.viewer.gl_renderer
+            print(f"MuJoCo {self.viewer_engine_version} viewer: {self.viewer_mode} ({self.viewer_gl_renderer})", flush=True)
 
     def on_commit(self, root, manifest, receipt):
         start, stop = receipt["start"], receipt["stop"]
-        self.committed += stop - start
         archive = root / "shards" / dataset.shard_name(start, stop) / "samples.zip"
         with ZipFile(archive) as store:
             for index in range(start, stop):
                 stem = f"{index:09d}"
-                self.new_png_writes += publish_png(root, index, store.read(stem + ".rgb.png"))
-                print(f"saved {root / 'images' / (stem + '.png')}", flush=True)
+                print(f"saved images/{stem}.png + labels/{stem}.txt + labels_bbox/{stem}.txt", flush=True)
                 if self.viewer is not None:
                     self.viewer.poll()
                     ack = self.viewer.update(dataset.read_sample_metadata(store, stem),
@@ -199,7 +160,8 @@ def run_live(args):
     status = "failed"
     error = None
     try:
-        report = dataset.generate(args, on_ready=run.on_ready, on_commit=run.on_commit, on_finish=run.on_finish)
+        report = dataset.generate(args, on_ready=run.on_ready, on_commit=run.on_commit, on_finish=run.on_finish,
+                                  label_view=run.labels)
         status = "complete"
         return report
     except KeyboardInterrupt:
@@ -222,18 +184,21 @@ def run_live(args):
                 dataset.atomic_yaml(args.out / f"live-{time.time_ns()}.yaml", dict(
                     status=status, error=error, target=args.count,
                     **run.final_snapshot,
-                    pngs_written_this_run=run.new_png_writes,
+                    pngs_written_this_run=run.labels.writes["images"] - run.catch_up_writes,
                     pngs_restored_this_run=run.catch_up_writes,
                     png_directory=str((args.out / "images").resolve()),
+                    shape_ground_truth=run.labels.summary(),
                     viewer_enabled=not args.no_viewer,
                     viewer_requested_mode=("disabled" if args.no_viewer else
                                            "offscreen" if getattr(args, "offscreen_preview", False) else "desktop"),
                     viewer_mode=run.viewer_mode,
                     viewer_engine_version=run.viewer_engine_version,
+                    viewer_gl_renderer=run.viewer_gl_renderer,
                     viewer_displayed_count=run.viewer_displayed_count,
                     viewer_last_sample_id=ack.get("sample_id"),
                     viewer_last_simulation_time_seconds=ack.get("simulation_time_seconds"),
                     viewer_last_simulation_steps=ack.get("simulation_steps"),
+                    viewer_last_panel_display=ack.get("panel_display"),
                     viewer_min_simulation_time_seconds=run.viewer_min_simulation_time_seconds,
                     viewer_min_simulation_steps=run.viewer_min_simulation_steps,
                     viewer_max_static_position_change_m=run.viewer_max_static_position_change_m,

@@ -16,7 +16,7 @@ import numpy as np
 
 HANDLING_CLASSES = ("N", "H", "F")
 HANDLING_SCHEMA = "robot1-handling-v1"
-HANDLING_EXPORT_VERSION = "robot1-handling-export-v1"
+HANDLING_EXPORT_VERSION = "robot1-handling-export-v2"
 OBJECT_FACES = ("original_top", "original_bottom")
 OBSERVATION_SCHEMA = "robot1-handling-observations-v1"
 

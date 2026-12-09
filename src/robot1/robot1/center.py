@@ -88,7 +88,52 @@ def _fit_outline(contour, family, resolution):
 
 
 def estimate(depth_m, instance_mask, k_rect, T_work_from_camera, class_name, dimensions_m=None,
-             *, support_plane_z_m=None):
+             *, support_plane_z_m=None, support_plane=None):
+    """Measure a supported shape; a supplied plane uses its normal as the height axis.
+
+    A box can rest on any complete rectangular face. C/H require their observed
+    end-face outline; curved or side-facing observations remain invalid. This
+    returns measured geometry, never an asset identity, mass center or grasp.
+    """
+    if support_plane is None:
+        return _estimate_horizontal(depth_m, instance_mask, k_rect, T_work_from_camera,
+                                    class_name, dimensions_m, support_plane_z_m=support_plane_z_m)
+    if support_plane_z_m is not None:
+        return _reject("conflicting_support_plane_inputs")
+    from .support_plane import plane_frame
+    try:
+        work_from_plane = plane_frame(support_plane)
+        work_from_camera = np.asarray(T_work_from_camera, float)
+        if work_from_camera.shape != (4, 4):
+            return _reject("missing_calibration")
+        plane_from_work = np.linalg.inv(work_from_plane)
+    except (ValueError, TypeError, KeyError, np.linalg.LinAlgError):
+        return _reject("invalid_support_plane")
+    result = _estimate_horizontal(depth_m, instance_mask, k_rect,
+                                  plane_from_work @ work_from_camera, class_name,
+                                  dimensions_m, support_plane_z_m=0.)
+    if not result["valid"]:
+        return result
+    center_plane = np.asarray(result["center_world_m"])
+    center_work = work_from_plane[:3, :3] @ center_plane + work_from_plane[:3, 3]
+    top_plane = center_plane.copy()
+    top_plane[2] = result["top_height_m"]
+    top_work = work_from_plane[:3, :3] @ top_plane + work_from_plane[:3, 3]
+    result["center_world_m"] = center_work.tolist()
+    result["top_height_m"] = float(top_work[2])
+    if result["yaw_rad"] is not None:
+        yaw = result["yaw_rad"]
+        direction = work_from_plane[:3, :3] @ [np.cos(yaw), np.sin(yaw), 0]
+        result["yaw_rad"] = float(np.arctan2(direction[1], direction[0]) % result["yaw_period_rad"])
+    result["support_plane"] = dict(normal_work=list(support_plane["normal_work"]),
+                                    offset_m=float(support_plane["offset_m"]))
+    result["support_pose_scope"] = ("observed_rectangular_support_face" if class_name == "B"
+                                     else "verified_end_face_outline_required")
+    return result
+
+
+def _estimate_horizontal(depth_m, instance_mask, k_rect, T_work_from_camera, class_name, dimensions_m=None,
+                         *, support_plane_z_m=None):
     """Fit an upright B/C/H shape without a CAD size prior, in metres.
 
     The caller must verify the horizontal support plane in the calibrated work
@@ -222,17 +267,40 @@ def geometry_errors(result, truth):
     """Compare a completed fit with GT; no reference value enters estimation."""
     delta = (np.asarray(result["center_world_m"]) - truth["center_world_m"]) * 1000
     measured = dict(center_error_mm=float(np.linalg.norm(delta)), center_error_xyz_mm=delta.tolist())
-    if "dimensions_m" in truth:
-        dimensions = np.asarray(truth["dimensions_m"], dtype=float).copy()
+    dimensions = np.asarray(truth["dimensions_m"], dtype=float).copy() if "dimensions_m" in truth else None
+    truth_yaw = truth.get("yaw_rad")
+    if truth.get("stable_pose_id"):
+        # Source dimensions and pre-settling yaw remain immutable GT metadata.
+        # Only the evaluator projects the final CAD pose into the support frame.
+        rotation = np.asarray(truth["T_work_from_object"], float)[:3, :3]
+        if result.get("support_plane"):
+            from .support_plane import plane_frame
+            rotation_support = plane_frame(result["support_plane"])[:3, :3].T @ rotation
+        else:
+            rotation_support = rotation
+        vertical = int(np.argmax(abs(rotation_support[2])))
+        if abs(rotation_support[2, vertical]) < .999 or (
+                result["class_name"] in ("C", "H") and vertical != 2):
+            dimensions, truth_yaw = None, None
+            measured["geometry_metric_status"] = "unsupported_GT_support_pose; center_error_still_evaluated"
+        elif dimensions is not None:
+            horizontal = [axis for axis in range(3) if axis != vertical]
+            if result["class_name"] == "B":
+                horizontal.sort(key=lambda axis: dimensions[axis], reverse=True)
+            dimensions = dimensions[horizontal + [vertical]]
+            direction = rotation[:, horizontal[0]]
+            truth_yaw = float(np.arctan2(direction[1], direction[0]))
+            measured["geometry_metric_status"] = "final_CAD_pose_in_support_frame"
+    if dimensions is not None:
         if result["class_name"] == "B":
             dimensions[:2] = np.sort(dimensions[:2])[::-1]
         delta = (np.asarray(result["dimensions_m"]) - dimensions) * 1000
         measured["max_axis_dimension_error_mm"] = float(np.max(abs(delta)))
         measured["dimension_error_mm"] = {name: float(delta[axis]) for name, axis in
                                            DIMENSION_MEASURE_AXES[result["class_name"]].items()}
-    if result["yaw_rad"] is not None:
-        truth_yaw = truth["yaw_rad"]
+    if result["yaw_rad"] is not None and truth_yaw is not None:
         if (result["class_name"] == "B" and "dimensions_m" in truth
+                and not truth.get("stable_pose_id")
                 and truth["dimensions_m"][1] > truth["dimensions_m"][0]):
             # B yaw follows the fitted long axis, not the source asset's X axis.
             truth_yaw += np.pi / 2

@@ -1,14 +1,22 @@
 """Train shape segmentation or handling-label detection; predict both on one RGB image."""
 
-import numpy as np
 # ==================== 사용자 학습 설정: 이 블록만 수정 ====================
-# 설치된 Ultralytics 버전은 시작 요약에 표시한다. 물체 클래스는 B/C/H 3개다.
-# 우선순위: TRAIN_PARAMS < 명시 --config YAML < 명령줄 key=value.
-# 첫 학습은 initial_model로 3클래스 출력층을 재구성한다. 이후 완료 best 자동 선택.
+# F5 / 이 파일 직접 실행 / train.sh의 기본 학습 대상. --target 인자가 우선한다.
+TRAIN_TARGET = "handling"  # "handling": N/H/F 스티커, "shape": B/C/H 물체 마스크
+AUTO_UPDATE_BEST = True    # 정상 완료 뒤 해당 task의 best.pt 링크 갱신; 이전 run은 보존
+
+# TRAIN_PARAMS는 두 task의 공통 학습값과 shape 기본 경로다.
+# label도 epochs/batch/lr0/증강 등을 아래에서 수정한다.
+# label에서만 다른 값은 HANDLING_TRAIN_PARAMS에 같은 key로 추가한다.
+# 우선순위: TRAIN_PARAMS < HANDLING_TRAIN_PARAMS(label) < --config YAML < key=value.
+# 설치된 YOLO11 detect/segment 학습 옵션을 모았다. 고정 계약값은 마지막 구역에 있다.
+# 첫 학습은 initial_model로 출력층을 재구성한다. 이후 최신 완료 후보로 새 학습을 시작한다.
+# 자동 best 갱신은 최신 완료 모델 선택이다. 실물 성능 검증은 evaluate/select-model로 별도 기록한다.
 # B1..H3은 크기별 STL 자산이며 학습 클래스가 아니다. N/H/F는 별도 detect task다.
+# 수집 종료 후 data의 current 링크가 자동 갱신된다. 최신 자료 사용 시 --data는 생략한다.
 TRAIN_PARAMS = {
     # 모델·데이터·결과 경로 (프로젝트 루트 기준; 자동 선택 경로는 유지 권장)
-    "model": "output/runs/mujoco/best.pt", # 같은 task의 정상 완료 best 자동 선택
+    "model": "output/runs/mujoco/best.pt", # 학습 시 최신 완료 후보 자동 선택; 배포 링크와 분리
     "initial_model": "output/runs/mujoco/train_16e640/weights/best.pt",  # 최초 초기화용
     "data": "output/datasets/current/segment/data.yaml", # 자동 누적 데이터; --data로 고정 snapshot 선택
     "project": "output/runs/mujoco", # task별 학습 결과의 상위 경로
@@ -18,13 +26,13 @@ TRAIN_PARAMS = {
     "epochs": 500,                   # 시간 모드가 아닐 때의 최대 epoch
     "time": None,                 # None=epochs 상한. 시간(h)을 지정하면 epochs보다 우선
     "patience": 30,               # 검증 fitness가 30 epoch 개선되지 않으면 종료; 0=비활성
-    "batch": -1,                    # 양의 정수; -1=자동, 0~1 실수=GPU 메모리 비율
+    "batch": 12,                    # 양의 정수; -1=자동, 0~1 실수=GPU 메모리 비율
     "imgsz": 640,                   # 학습은 정수 정사각 입력; ONNX 배포 경로는 640
     "device": 'cuda',                 # 자동 / 0 / "cpu" / "mps"; 현재 진입점은 단일 장치
     "workers": 0,                   # 데이터 로더 작업자 수
     "cache": 'ram',                 # False / "ram" / "disk"
     "fraction": 1.0,                # 사용할 데이터 비율/장수; 지원되는 split별 목록도 가능
-    "seed": 20261202,             # 같은 설정 비교를 위한 고정 시드
+    "seed": 20261205,             # 같은 설정 비교를 위한 고정 시드
     "deterministic": True,           # 재현 가능한 연산 우선; 일부 연산은 느려질 수 있음
     "verbose": True,                 # 학습 진행과 상세 설정 출력
 
@@ -55,7 +63,8 @@ TRAIN_PARAMS = {
     "warmup_bias_lr": 0.1,           # warmup 시작 bias 학습률
     "nbs": 64,                      # gradient accumulation 기준 배치 크기
 
-    # Segmentation·loss: cls는 B/C/H 분류, 스티커 판독 loss가 아님
+    # Loss: cls는 shape에서 B/C/H, handling에서 N/H/F 분류 손실이다.
+    # overlap_mask/mask_ratio는 shape만 사용하고 handling에서는 자동 제외한다.
     "overlap_mask": True,            # 겹친 instance 정답 mask의 배치 표현
     "mask_ratio": 1,                # 학습 정답 mask 축소율: 640/1=640; 추론 출력 해상도와 별개
     "box": 7.5,                      # bbox 회귀 loss 가중치
@@ -115,11 +124,13 @@ TRAIN_PARAMS = {
 }
 # --target handling: 공통 하이퍼파라미터는 위 TRAIN_PARAMS를 사용한다.
 # 아래는 라벨 task에 필요한 차이만 덮어쓴다. UNKNOWN은 학습 클래스가 아니다.
+# label 전용 조정 예: 아래 dict에 "batch": 4 또는 "epochs": 100을 추가한다.
+# 같은 key가 없으면 TRAIN_PARAMS 값을 그대로 사용한다. 아래 경로는 자동 연결용이다.
 # 첫 라벨 학습은 설치된 YOLO11n detect 구조에 기존 로컬 모델의 호환 가중치만
 # 옮겨 시작한다. 초기화된 모델은 N/H/F 학습 완료 모델이 아니다.
 HANDLING_TRAIN_PARAMS = {
     "task": "detect",                # 물체는 segmentation, handling은 detect로 override
-    "model": "output/runs/handling/best.pt", # 같은 task의 정상 완료 best 자동 선택
+    "model": "output/runs/handling/best.pt", # 학습 시 최신 완료 후보 자동 선택; 배포 링크와 분리
     "initial_model": "output/runs/mujoco/train_16e640/weights/best.pt",
     "initial_architecture": "yolo11n.yaml", # 설치된 YOLO11n detection 구조; 다운로드 없음
     "data": "output/datasets/handling_current/data.yaml", # 자동 누적 데이터; --data로 고정 snapshot 선택
@@ -139,7 +150,10 @@ import hashlib
 import os
 from pathlib import Path
 import sys
+from time import perf_counter
 import uuid
+
+import numpy as np
 
 if not __package__:
     # File execution (including debugpy/F5 and spawn) still uses this package.
@@ -180,7 +194,7 @@ def training_contract(target):
 
 def read_yaml(path):
     import yaml
-    return yaml.safe_load(Path(path).read_text())
+    return yaml.load(Path(path).read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
 
 
 def yaml_value(value):
@@ -459,7 +473,8 @@ def completed_checkpoint(weights, *, target="shape"):
     return completed
 
 
-def latest_checkpoint(project_root, *, target="shape", promote=True):
+def latest_checkpoint(project_root, *, target="shape"):
+    """Choose warm-start weights by completion time without changing deployment."""
     runs = project_root / training_contract(target)["runs"]
     valid, rejected = [], []
     candidates = set(runs.glob("*/weights/best.pt"))
@@ -473,9 +488,52 @@ def latest_checkpoint(project_root, *, target="shape", promote=True):
     if not valid:
         return None  # First three-shape training uses an explicitly separate initializer.
     weights = max(valid)[2]
-    if promote:
-        atomic_symlink(runs / "best.pt", weights)
     return weights
+
+
+def selected_checkpoint(project_root, *, target="shape"):
+    """Read the fixed deployment link; never substitute a newer training run."""
+    runs = Path(project_root) / training_contract(target)["runs"]
+    link = runs / "best.pt"
+    if not link.exists():
+        if link.is_symlink():
+            raise ValueError(f"Selected {target} checkpoint link is broken: {link}")
+        return None, dict(status="not_selected")
+    weights = link.resolve(strict=True)
+    completed_checkpoint(weights, target=target)
+    receipt = weights.parent.parent / "selection.yaml"
+    if not receipt.is_file():
+        return weights, dict(status="legacy_selection_unverified", weights_sha256=sha256(weights),
+                             reason="Preserved existing best.pt; independent real evaluation has not been recorded")
+    record = read_yaml(receipt)
+    if (record.get("schema") != "robot1-model-selection-v1" or record.get("target") != target
+            or record.get("weights_sha256") != sha256(weights)):
+        raise ValueError(f"Selected checkpoint differs from its evaluation receipt: {receipt}")
+    return weights, record
+
+
+def publish_completed_best(project_root, weights, *, target):
+    """Select finalized weights while the caller holds the task training lock.
+
+    Training completion is required; real-world evaluation is not implied.
+    Only the task link changes. Previous run files remain available.
+    """
+    contract = training_contract(target)
+    weights = Path(weights).resolve(strict=True)
+    completed_checkpoint(weights, target=target)
+    link = Path(project_root) / contract["runs"] / "best.pt"
+    if link.exists() and not link.is_symlink():
+        raise FileExistsError(f"Preserving existing non-symlink: {link}")
+    previous = str(link.resolve()) if link.is_symlink() else None
+    record = dict(schema="robot1-model-selection-v1", status="training_completed_auto_selected",
+                  selected_at_utc=datetime.now(timezone.utc).isoformat(), target=target,
+                  task=contract["task"], class_schema=contract["schema"], classes=contract["classes"],
+                  weights=str(weights), weights_sha256=sha256(weights), previous_weights=previous,
+                  real_evaluation_verified=False, settings={},
+                  reason="Latest normally completed training; real held-out performance is not verified")
+    write_yaml(weights.parent.parent / "selection.yaml", record)
+    atomic_symlink(link, weights)
+    return record
 
 
 def configure_runtime_paths(project_root):
@@ -489,13 +547,19 @@ def configure_runtime_paths(project_root):
 
 
 def configured_train(args):
+    preparation_started = perf_counter()
     project_root = args.project_root.resolve(strict=True)
-    target = getattr(args, "target", "shape")
+    target = getattr(args, "target", TRAIN_TARGET)
     contract = training_contract(target)
+    if type(AUTO_UPDATE_BEST) is not bool:
+        raise ValueError("AUTO_UPDATE_BEST must be True or False")
+    auto_update_best = AUTO_UPDATE_BEST
     configure_runtime_paths(project_root)
     # This lock covers preparation, selection and the entire actual training.
     with exclusive_lock(project_root / contract["runs"] / ".training.lock"):
+        print(f"[학습 준비] {target}: 설정과 입력 경로 확인", file=sys.stderr, flush=True)
         if args.prepare is not None or args.prepare_only:
+            print("[학습 준비] 지정 수집본 준비", file=sys.stderr, flush=True)
             prepared = prepare_training(project_root, args.prepare, target=target)
             if args.prepare_only:
                 import yaml
@@ -506,7 +570,7 @@ def configured_train(args):
         options = deepcopy(TRAIN_PARAMS)
         if target == "handling":
             options.update(deepcopy(HANDLING_TRAIN_PARAMS))
-        data_explicit = False
+        data_explicit = model_explicit = False
         if args.config is not None:
             config = args.config if args.config.is_absolute() else project_root / args.config
             custom = read_yaml(config)
@@ -514,6 +578,7 @@ def configured_train(args):
                 raise ValueError("--config must contain a YAML mapping of training overrides")
             options.update(custom)
             data_explicit = "data" in custom
+            model_explicit = "model" in custom
         for override in args.overrides:
             key, separator, value = override.partition("=")
             if not separator or not key or key == "cfg":
@@ -521,6 +586,7 @@ def configured_train(args):
             import yaml
             options[key] = yaml.safe_load(value)
             data_explicit |= key == "data"
+            model_explicit |= key == "model"
         if getattr(args, "data", None) is not None:
             if any(override.partition("=")[0] == "data" for override in args.overrides):
                 raise ValueError("Specify data once: use --data PATH or data=PATH")
@@ -564,20 +630,24 @@ def configured_train(args):
         default_data = f"output/datasets/{contract['current']}/{contract['data_suffix']}"
         selection = None
         if options["data"] == default_data and not data_explicit and not args.dry_run:
+            print("[학습 준비] 등록된 수집본과 누적 데이터 검사", file=sys.stderr, flush=True)
             selection = prepare_training(project_root, target=target)
             if not selection["promoted"]:
                 raise ValueError(selection.get("reason", "Accumulated training data is not ready"))
-        automatic_model = options["model"] == contract["runs"] + "/best.pt"
+        automatic_model = not model_explicit and options["model"] == contract["runs"] + "/best.pt"
         for key in ("data", "model", "project"):
             path = Path(options[key])
             options[key] = str((project_root / path).resolve() if not path.is_absolute() else path.resolve())
+        print("[학습 준비] train/val/test 라벨과 클래스 확인", file=sys.stderr, flush=True)
         counts = validate_training_data(Path(options["data"]), splits=("train", "val", "test"),
                                         required_splits=("train", "val"), target=target)
         from .training_data import scene_coverage
+        print("[학습 준비] 수집 출처와 장면별 분할 집계", file=sys.stderr, flush=True)
         coverage = scene_coverage(options["data"], target=target)
+        print("[학습 준비] 완료 가중치 선택과 모델 설정 확인", file=sys.stderr, flush=True)
         initialization_only = False
         if automatic_model:
-            completed = latest_checkpoint(project_root, target=target, promote=not args.dry_run)
+            completed = latest_checkpoint(project_root, target=target)
             if completed is None:
                 if not initial_model:
                     raise ValueError(f"No completed {target} checkpoint; configure a local initial_model")
@@ -663,6 +733,10 @@ def configured_train(args):
                        missing_label_sources=missing_label_sources,
                        settings_source=str(Path(__file__).resolve()),
                        initialization_only=initialization_only, initialization=initialization,
+                       model_selection="latest_completed_candidate" if automatic_model else "explicit_checkpoint",
+                       auto_update_best=auto_update_best,
+                       deployment_selection=("update best.pt after normal completion; real evaluation remains separate"
+                                             if auto_update_best else "unchanged; automatic best update disabled"),
                        resume=False, optimizer_state="fresh; selected weights initialize a new run",
                        initial_architecture=initial_architecture if initialization_only else None,
                        handling_label_training=target == "handling", stop_policy=stop_policy,
@@ -676,11 +750,14 @@ def configured_train(args):
                                                        for name in contract["classes"]}),
                        ultralytics_version=__import__("ultralytics").__version__, options=options)
         import yaml
+        print(f"[학습 준비] 준비 완료 ({perf_counter() - preparation_started:.1f}초)",
+              file=sys.stderr, flush=True)
         print(yaml.safe_dump(summary, sort_keys=False), end="", flush=True)
         if args.dry_run:
             return
         record = dict(status="in_progress", started_at_utc=datetime.now(timezone.utc).isoformat(),
                       target=target, class_schema=contract["schema"], classes=contract["classes"],
+                      auto_update_best=auto_update_best,
                       initialization_only=initialization_only, initialization=initialization,
                       initial_architecture=initial_architecture if initialization_only else None,
                       data=options["data"], initial_weights=options["model"],
@@ -709,14 +786,24 @@ def configured_train(args):
             record.update(status="completed", completed_at_utc=datetime.now(timezone.utc).isoformat(),
                           best=str(best), best_sha256=sha256(best))
             write_yaml(Path(model.trainer.save_dir) / "training.yaml", record)
-            atomic_symlink(project_root / contract["runs"] / "best.pt", best)
-            print(f"Checkpoint: {best}")
         except BaseException as exc:
             record.update(status="interrupted" if isinstance(exc, (KeyboardInterrupt, SystemExit)) else "failed",
                           error=f"{type(exc).__name__}: {exc}")
             if getattr(model, "trainer", None) is not None:
                 write_yaml(Path(model.trainer.save_dir) / "training.yaml", record)
             raise
+        # Publishing failure must not turn a successfully completed run into a
+        # failed training record. The previous best link remains the fallback.
+        if auto_update_best:
+            try:
+                selection = publish_completed_best(project_root, best, target=target)
+            except Exception as exc:
+                print(f"Training completed: {best}\nAutomatic best.pt update failed: {exc}", file=sys.stderr)
+                raise
+            print(f"Updated {project_root / contract['runs'] / 'best.pt'} -> {best}\n"
+                  f"Selection: {selection['status']} (real evaluation not verified)")
+        else:
+            print(f"Candidate checkpoint: {best}\nAutomatic best.pt update disabled.")
 
 
 def class_names(names):
@@ -754,53 +841,87 @@ def train(args):
 def export_and_compare(args):
     configure_runtime_paths(args.project_root.resolve(strict=True))
     enable_yaml_storage()
+    from shutil import copyfile
+    from tempfile import TemporaryDirectory
     import onnx
     import onnxruntime as ort
     import torch
     from PIL import Image
-    net = load_yolo(args.weights)
     from ultralytics.data.augment import LetterBox
 
-    torch.set_num_threads(args.threads)
-    if net.task != "segment" or class_names(net.names) != CLASSES:
-        raise ValueError("Expected the trained three-shape B/C/H segmentation checkpoint")
-    path = Path(net.export(format="onnx", opset=12, simplify=False, imgsz=640, batch=1, dynamic=False,
-                           device="cpu", half=False, nms=False))
-    graph = onnx.load(path)
-    onnx.checker.check_model(graph)
-    opts = ort.SessionOptions()
-    opts.intra_op_num_threads = args.threads
-    session = ort.InferenceSession(str(path), opts, providers=["CPUExecutionProvider"])
-    inp = session.get_inputs()[0]
-    shapes = [item.shape for item in session.get_outputs()]
-    if inp.shape != [1, 3, 640, 640] or inp.type != "tensor(float)" or shapes != [[1, 39, 8400], [1, 32, 160, 160]]:
-        raise ValueError(f"Unexpected FP32 segmentation graph: {inp.shape}, {shapes}")
-    metadata = session.get_modelmeta().custom_metadata_map
-    if class_names(ast.literal_eval(metadata["names"])) != CLASSES:
-        raise ValueError("Wrong ONNX names metadata")
-    # Identical RGB letterbox tensor for both engines. Compare pre-NMS boxes,
-    # all three scores, 32 mask coefficients and the complete prototype map.
-    rgb = np.asarray(Image.open(args.image).convert("RGB"))
-    padded = LetterBox(new_shape=(640, 640), auto=False)(image=rgb)
-    tensor = np.ascontiguousarray(padded.transpose(2, 0, 1)[None], dtype=np.float32) / 255
-    with torch.inference_mode():
-        model = load_yolo(args.weights).model.float().eval().fuse()
-        head = model.model[-1]
-        head.export, head.format, head.dynamic = True, "onnx", False
-        expected = model(torch.from_numpy(tensor))
-    actual = session.run(None, {inp.name: tensor})
-    errors = []
-    for reference, observed in zip(expected, actual):
-        ref = reference.detach().cpu().numpy()
-        if not np.isfinite(observed).all() or not np.isfinite(ref).all():
-            raise ValueError("Nonfinite segmentation output")
-        np.testing.assert_allclose(observed, ref, rtol=2e-4, atol=5e-4)
-        errors.append(float(np.max(np.abs(ref - observed))))
-    report = dict(model=str(path), weights_sha256=sha256(args.weights), onnx_sha256=sha256(path),
-                  sample=str(args.image), sample_sha256=sha256(args.image), classes=CLASSES,
-                  input_shape=inp.shape, output_shapes=shapes, opset=12, provider=session.get_providers(),
-                  max_abs_error=errors, atol=5e-4, rtol=2e-4, onnxruntime=ort.__version__)
+    if args.threads < 1:
+        raise ValueError("--threads must be positive")
+    weights = args.weights.resolve(strict=True)
+    image = args.image.resolve(strict=True)
+    weights_sha, image_sha = sha256(weights), sha256(image)
+    completed = completed_checkpoint(weights, target="shape")
+    path = (args.out if args.out is not None else weights.with_suffix(".onnx")).resolve()
+    if path.suffix != ".onnx":
+        raise ValueError("ONNX output requires an .onnx suffix")
     report_path = path.with_suffix(".parity.yaml")
+    if path.exists() or report_path.exists():
+        raise FileExistsError(f"Choose new ONNX and parity output paths: {path}")
+    torch.set_num_threads(args.threads)
+    # Ultralytics writes beside the checkpoint it loads. Stage one temporary
+    # copy so neither the source weights directory nor an existing ONNX changes.
+    with TemporaryDirectory(prefix="robot1-export-") as temporary:
+        staged_weights = Path(temporary) / weights.name
+        copyfile(weights, staged_weights)
+        if sha256(staged_weights) != weights_sha:
+            raise ValueError("Checkpoint changed while staging ONNX export")
+        net = load_yolo(staged_weights)
+        exported = Path(net.export(format="onnx", opset=12, simplify=False, imgsz=640, batch=1,
+                                   dynamic=False, device="cpu", half=False, nms=False))
+        graph = onnx.load(exported)
+        onnx.checker.check_model(graph)
+        opts = ort.SessionOptions()
+        opts.intra_op_num_threads = args.threads
+        session = ort.InferenceSession(str(exported), opts, providers=["CPUExecutionProvider"])
+        inp = session.get_inputs()[0]
+        shapes = [item.shape for item in session.get_outputs()]
+        if inp.shape != [1, 3, 640, 640] or inp.type != "tensor(float)" or shapes != [[1, 39, 8400], [1, 32, 160, 160]]:
+            raise ValueError(f"Unexpected FP32 segmentation graph: {inp.shape}, {shapes}")
+        metadata = session.get_modelmeta().custom_metadata_map
+        if metadata.get("task") != "segment" or class_names(ast.literal_eval(metadata["names"])) != CLASSES:
+            raise ValueError("Wrong ONNX task or names metadata")
+        # Identical RGB letterbox tensor for both engines: pre-NMS boxes,
+        # three scores, 32 mask coefficients and the complete prototype map.
+        rgb = np.asarray(Image.open(image).convert("RGB"))
+        padded = LetterBox(new_shape=(640, 640), auto=False)(image=rgb)
+        tensor = np.ascontiguousarray(padded.transpose(2, 0, 1)[None], dtype=np.float32) / 255
+        with torch.inference_mode():
+            model = load_yolo(weights).model.float().eval().fuse()
+            head = model.model[-1]
+            head.export, head.format, head.dynamic = True, "onnx", False
+            expected = model(torch.from_numpy(tensor))
+        actual = session.run(None, {inp.name: tensor})
+        if len(expected) != len(actual):
+            raise ValueError("PyTorch and ONNX output counts differ")
+        errors = []
+        for reference, observed in zip(expected, actual):
+            ref = reference.detach().cpu().numpy()
+            if not np.isfinite(observed).all() or not np.isfinite(ref).all():
+                raise ValueError("Nonfinite segmentation output")
+            np.testing.assert_allclose(observed, ref, rtol=2e-4, atol=5e-4)
+            errors.append(float(np.max(np.abs(ref - observed))))
+        if sha256(weights) != weights_sha or sha256(image) != image_sha:
+            raise ValueError("Checkpoint or RGB input changed during export/parity")
+        report = dict(schema="robot1-onnx-parity-v1", passed=True, model=str(path),
+                      weights=str(weights), weights_sha256=weights_sha, onnx_sha256=sha256(exported),
+                      training_completion_verified=True,
+                      training_completed_at_utc=datetime.fromtimestamp(completed, timezone.utc).isoformat(),
+                      sample=str(image), sample_sha256=image_sha, sample_width=rgb.shape[1], sample_height=rgb.shape[0],
+                      class_schema=CLASS_SCHEMA, classes=CLASSES, task="segment",
+                      preprocessing="RGB uint8 -> centered LetterBox640 auto=False -> FP32 NCHW /255",
+                      comparison_scope="same RGB tensor; raw pre-NMS detection head and mask prototypes",
+                      input_shape=inp.shape, output_shapes=shapes, opset=12, provider=session.get_providers(),
+                      max_abs_error=errors, atol=5e-4, rtol=2e-4, onnxruntime=ort.__version__)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # Exclusive creation protects previous outputs even if another export
+        # selected the same destination while this one was computing parity.
+        with exported.open("rb") as source, path.open("xb") as destination:
+            from shutil import copyfileobj
+            copyfileobj(source, destination)
     write_yaml(report_path, report)
     print(report_path.read_text())
 
@@ -832,7 +953,7 @@ def evaluate_handling_decisions(model, args):
         started = perf_counter()
         results = model.predict(source=bgr, device=args.device,
                                 conf=min(LABEL_CANDIDATE_CONF, args.label_conf),
-                                iou=args.iou, imgsz=args.imgsz, save=False, save_txt=False,
+                                iou=.45, rect=False, imgsz=args.imgsz, save=False, save_txt=False,
                                 save_conf=False, save_crop=False, save_json=False,
                                 verbose=False, stream=False)
         if len(results) != 1 or tuple(results[0].orig_shape) != bgr.shape[:2]:
@@ -855,7 +976,8 @@ def evaluate_handling_decisions(model, args):
         return numerator / denominator if denominator else None
 
     return dict(scope="exported GT object-crop class decisions; excludes shape misses, source-mask ownership and box localization",
-                confidence_threshold=args.label_conf, candidate_confidence_floor=min(LABEL_CANDIDATE_CONF, args.label_conf),
+                confidence_threshold=args.label_conf, nms_iou=.45,
+                candidate_confidence_floor=min(LABEL_CANDIDATE_CONF, args.label_conf),
                 decision_policy="same resolve_handling as file inference; multiple accepted candidates become UNKNOWN",
                 decision_matrix=matrix, unknown_reasons=dict(reasons),
                 counts=dict(positive_crops=positives, correct=correct, misclassified=misclassified,
@@ -871,10 +993,126 @@ def evaluate_handling_decisions(model, args):
                 latency_scope="predict plus class decision per crop; includes first predictor setup, excludes disk read, model loading and full RGB pipeline")
 
 
+def evaluation_inputs(data, *, target, project_root, weights):
+    """Bind metrics to the complete test RGB/GT and check training overlap."""
+    import cv2
+    data = Path(data).resolve(strict=True)
+    definition = read_yaml(data)
+
+    def inventory(definition_path, splits):
+        spec = read_yaml(definition_path)
+        pixels, entries = set(), []
+        for split in splits:
+            images = definition_path.parent / spec[split]
+            for image in sorted(images.iterdir()):
+                if image.suffix.lower() not in (".png", ".jpg", ".jpeg"):
+                    continue
+                bgr = cv2.imread(str(image), cv2.IMREAD_COLOR)
+                if bgr is None:
+                    raise ValueError(f"Could not decode evaluation/training image: {image}")
+                pixels.add(hashlib.sha256(str(bgr.shape).encode() + bgr.tobytes()).hexdigest())
+                label = definition_path.parent / "labels" / split / (image.stem + ".txt")
+                entries.append((split, image.name, sha256(image), sha256(label)))
+        return pixels, entries
+
+    test_pixels, entries = inventory(data, ("test",))
+    other_splits = tuple(s for s in ("train", "val") if s in definition)
+    overlap = bool(test_pixels & inventory(data, other_splits)[0]) if other_splits else False
+    if overlap:
+        raise ValueError("Test RGB also occurs in this dataset's train/val split")
+    weights = Path(weights).resolve(strict=True)
+    run = weights.parent.parent
+    receipt = run / "training.yaml"
+    receipt = receipt if receipt.is_file() else run / "args.yaml"
+    recorded = read_yaml(receipt) if receipt.is_file() else {}
+    training_data = Path(recorded["data"]) if recorded.get("data") else None
+    if training_data is not None and not training_data.is_absolute():
+        training_data = Path(project_root) / training_data
+    if training_data is not None and not training_data.is_file() and "/output/datasets/" in str(training_data):
+        # Read-only relocation of a receipt from the previous workspace root.
+        training_data = Path(project_root) / "output/datasets" / str(training_data).split("/output/datasets/", 1)[1]
+    independence = dict(confirmed=False, training_data=str(training_data),
+                        scope="exact decoded RGB excluded from recorded model train/val; scene/session separation is declared by dataset author")
+    if training_data is not None and training_data.is_file():
+        training_pixels, training_entries = inventory(training_data.resolve(), ("train", "val"))
+        independence.update(confirmed=bool(training_pixels) and not bool(test_pixels & training_pixels),
+                            overlapping_rgb=len(test_pixels & training_pixels),
+                            training_inputs_sha256=hashlib.sha256(repr(training_entries).encode()).hexdigest())
+    else:
+        independence["reason"] = "Recorded training data is unavailable; cannot check holdout overlap"
+    declaration = definition.get("evaluation", {})
+    return dict(schema="robot1-evaluation-inputs-v1", split="test", sample_range=[0, len(entries)],
+                test_sha256=hashlib.sha256(repr(entries).encode()).hexdigest(),
+                data_yaml_sha256=sha256(data), images=len(entries),
+                first_image=entries[0][1], last_image=entries[-1][1],
+                domain=declaration.get("domain", "unspecified"),
+                annotation_status=declaration.get("annotation_status", "unspecified"),
+                split_unit=declaration.get("split_unit", "unspecified"),
+                declaration_source="data.yaml evaluation mapping; supplied by dataset author",
+                independence=independence)
+
+
+def evaluate_shape_decisions(model, args):
+    """Count class-correct mask matches and empty-frame FP at preview settings."""
+    import cv2
+    from .recognition import _array, _detections, _prediction
+    data = args.data.resolve()
+    definition = read_yaml(data)
+    instances = matched = empty = empty_fp = predictions = 0
+    for image in sorted((data.parent / definition["test"]).iterdir()):
+        if image.suffix.lower() not in (".png", ".jpg", ".jpeg"):
+            continue
+        bgr = cv2.imread(str(image), cv2.IMREAD_COLOR)
+        if bgr is None:
+            raise ValueError(f"Could not decode shape image: {image}")
+        rows = [list(map(float, line.split())) for line in
+                (data.parent / "labels/test" / (image.stem + ".txt")).read_text().splitlines() if line.strip()]
+        result = _prediction(model, bgr, device=args.device, confidence=args.deployment_conf,
+                             imgsz=args.imgsz, segment=True)
+        detections = _detections(result, CLASSES)
+        masks = (_array(result.masks.data) >= .5 if result.masks is not None
+                 else np.zeros((0, *bgr.shape[:2]), dtype=bool))
+        if masks.shape != (len(detections), *bgr.shape[:2]):
+            raise ValueError("Shape evaluation requires one original-grid mask per detection")
+        instances += len(rows)
+        predictions += len(detections)
+        if not rows:
+            empty += 1
+            empty_fp += bool(detections)
+            continue
+        overlaps = []
+        height, width = bgr.shape[:2]
+        for truth_index, row in enumerate(rows):
+            polygon = np.asarray(row[1:]).reshape(-1, 2) * [width, height]
+            truth = np.zeros((height, width), dtype=np.uint8)
+            cv2.fillPoly(truth, [np.rint(polygon).astype(np.int32)], 1)
+            truth = truth.astype(bool)
+            for prediction_index, detection in enumerate(detections):
+                if detection["class_id"] == int(row[0]):
+                    union = np.count_nonzero(truth | masks[prediction_index])
+                    overlap = np.count_nonzero(truth & masks[prediction_index]) / union if union else 0
+                    if overlap >= .5:
+                        overlaps.append((overlap, truth_index, prediction_index))
+        used_truth, used_predictions = set(), set()
+        for _, truth_index, prediction_index in sorted(overlaps, reverse=True):
+            if truth_index not in used_truth and prediction_index not in used_predictions:
+                used_truth.add(truth_index)
+                used_predictions.add(prediction_index)
+        matched += len(used_truth)
+    return dict(scope="class-correct one-to-one mask IoU>=0.5 on all test instances; empty frames have no GT polygons",
+                confidence_threshold=args.deployment_conf, nms_iou=.45,
+                counts=dict(instances=instances, matched_instances=matched, predictions=predictions,
+                            empty_frames=empty, empty_frames_with_false_positive=empty_fp),
+                rates=dict(detection_coverage=matched / instances if instances else None,
+                           empty_frame_false_positive_rate=empty_fp / empty if empty else None))
+
+
 def evaluate(args):
     configure_runtime_paths(args.project_root.resolve(strict=True))
     if args.out.suffix not in (".yaml", ".yml"):
         raise ValueError("Evaluation --out must end in .yaml or .yml")
+    if args.out.exists() or args.out.is_symlink():
+        raise FileExistsError(f"Preserving existing evaluation; choose a new --out: {args.out}")
     contract = training_contract(args.target)
     # Reject incompatible labels before loading a model or producing metrics.
     counts = validate_training_data(args.data, splits=("test",), target=args.target)
@@ -884,8 +1122,9 @@ def evaluate(args):
     import torch
 
     if (args.threads < 1 or args.imgsz < 1 or not 0 < args.conf < 1
-            or not 0 < args.iou <= 1 or not 0 <= args.label_conf <= 1):
-        raise ValueError("Evaluation needs positive threads/imgsz, 0<conf<1, 0<iou<=1 and 0<=label-conf<=1")
+            or not 0 < args.iou <= 1 or not 0 <= args.label_conf <= 1
+            or not 0 < args.deployment_conf < 1):
+        raise ValueError("Evaluation needs positive threads/imgsz, 0<conf/deployment-conf<1, 0<iou<=1 and 0<=label-conf<=1")
     torch.set_num_threads(args.threads)
     weights_sha = sha256(args.weights)
     model = load_yolo(args.weights)
@@ -897,14 +1136,19 @@ def evaluate(args):
         completion = dict(confirmed=True, reason="Completed checkpoint contract verified")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         completion = dict(confirmed=False, reason=str(exc))
+    inputs = evaluation_inputs(args.data, target=args.target, project_root=args.project_root, weights=args.weights)
     result = model.val(data=str(args.data.resolve()), split="test", imgsz=args.imgsz, rect=False,
                        batch=1, device=args.device, conf=args.conf, iou=args.iou, plots=False, workers=0,
                        save_json=False,
                        project=str(args.out.resolve().parent), name=args.out.stem, exist_ok=True)
     decisions = evaluate_handling_decisions(model, args) if args.target == "handling" else None
+    shape_decisions = evaluate_shape_decisions(model, args) if args.target == "shape" else None
     if sha256(args.weights) != weights_sha:
         raise ValueError(f"Checkpoint changed during evaluation: {args.weights}")
-    report = dict(target=args.target, class_schema=contract["schema"], classes=contract["classes"],
+    if evaluation_inputs(args.data, target=args.target, project_root=args.project_root, weights=args.weights) != inputs:
+        raise ValueError("Evaluation RGB/GT or recorded training inputs changed during evaluation")
+    report = dict(schema="robot1-model-evaluation-v1", target=args.target, task=contract["task"],
+                  class_schema=contract["schema"], classes=contract["classes"], evaluation_inputs=inputs,
                   data=str(args.data.resolve()), input_counts=counts, scene_coverage=coverage,
                   ultralytics_version=__import__("ultralytics").__version__,
                   split="test", input_size=args.imgsz, device=args.device, threads=args.threads,
@@ -918,17 +1162,112 @@ def evaluate(args):
                   speed_ms_per_image=result.speed,
                   latency_scope="Ultralytics validation stage means; excludes loading, warmup, image reading and the two-stage RGB pipeline",
                   instances=int(sum(result.nt_per_class)),
-                  handling_decisions=decisions,
+                  handling_decisions=decisions, shape_decisions=shape_decisions,
                   metrics=result.results_dict, per_class=result.summary())
     write_yaml(args.out, report)
     print(args.out)
+
+
+def select_model(args):
+    """Promote a completed model using comparable, labelled real holdout results."""
+    project_root = args.project_root.resolve(strict=True)
+    contract = training_contract(args.target)
+    configure_runtime_paths(project_root)
+    limits = (args.min_map, args.min_coverage, args.max_negative_fp_rate)
+    if not all(np.isfinite(value) and 0 <= value <= 1 for value in limits):
+        raise ValueError("Selection thresholds must be finite probabilities within [0, 1]")
+
+    def checked_report(path):
+        report = read_yaml(path)
+        if (report.get("schema") != "robot1-model-evaluation-v1" or report.get("target") != args.target
+                or report.get("task") != contract["task"] or report.get("class_schema") != contract["schema"]
+                or report.get("classes") != contract["classes"] or report.get("split") != "test"
+                or not report.get("completion", {}).get("confirmed") or report.get("diagnostic_only")
+                or not report.get("checkpoint_finalized")):
+            raise ValueError(f"Selection requires a completed, compatible test evaluation: {path}")
+        weights = Path(report["weights"]).resolve(strict=True)
+        if sha256(weights) != report["weights_sha256"]:
+            raise ValueError(f"Evaluation checkpoint SHA no longer matches: {weights}")
+        completed_checkpoint(weights, target=args.target)
+        inputs = evaluation_inputs(Path(report["data"]), target=args.target,
+                                   project_root=project_root, weights=weights)
+        if inputs != report.get("evaluation_inputs"):
+            raise ValueError(f"Evaluation data, scope or training inputs changed: {path}")
+        if (inputs["domain"] != "real" or inputs["annotation_status"] != "human_verified"
+                or inputs["split_unit"] not in ("scene", "session") or not inputs["independence"]["confirmed"]):
+            raise ValueError("No verified real held-out evaluation; retain this candidate and best.pt. "
+                             "Label a separate scene/session test set and declare data.yaml evaluation: "
+                             "{domain: real, annotation_status: human_verified, split_unit: session}")
+        counts = report["input_counts"]["test"]
+        if any(counts["instances_by_class"].get(name, 0) < 1 for name in contract["classes"]):
+            raise ValueError(f"Real test set must include all {contract['classes']}: {path}")
+        if args.target == "shape":
+            decisions = report["shape_decisions"]
+            rates = decisions["rates"]
+            scores = dict(map50_95=report["metrics"]["metrics/mAP50-95(M)"],
+                          coverage=rates["detection_coverage"],
+                          negative_false_positive_rate=rates["empty_frame_false_positive_rate"])
+        else:
+            decisions = report["handling_decisions"]
+            rates = decisions["rates"]
+            scores = dict(map50_95=report["metrics"]["metrics/mAP50-95(B)"],
+                          coverage=rates["correct_among_positive"],
+                          negative_false_positive_rate=rates["false_accept_among_negative"])
+        if any(value is None or not np.isfinite(value) or not 0 <= value <= 1 for value in scores.values()):
+            raise ValueError("Selection needs finite AP/coverage and negative examples (shape: empty board; handling: no-label crops)")
+        settings = {key: report[key] for key in ("input_size", "ap_confidence_floor", "nms_iou", "ultralytics_version")}
+        settings["decision_confidence"] = decisions["confidence_threshold"]
+        settings["decision_nms_iou"] = decisions["nms_iou"]
+        return report, weights, inputs, scores, settings
+
+    with exclusive_lock(project_root / contract["runs"] / ".training.lock"):
+        evaluation = args.evaluation.expanduser().resolve(strict=True)
+        evaluation_sha = sha256(evaluation)
+        report, weights, inputs, scores, settings = checked_report(evaluation)
+        if (scores["map50_95"] < args.min_map or scores["coverage"] < args.min_coverage
+                or scores["negative_false_positive_rate"] > args.max_negative_fp_rate):
+            raise ValueError(f"Candidate failed selection thresholds; best.pt unchanged: {scores}")
+        current, _ = selected_checkpoint(project_root, target=args.target)
+        baseline = None
+        if current is not None and sha256(current) != report["weights_sha256"]:
+            if args.baseline_evaluation is None:
+                raise ValueError("Evaluate the current best.pt on the same real test set and pass --baseline-evaluation")
+            baseline_path = args.baseline_evaluation.expanduser().resolve(strict=True)
+            baseline_sha = sha256(baseline_path)
+            baseline_report, baseline_weights, baseline_inputs, baseline_scores, baseline_settings = checked_report(baseline_path)
+            comparable = ("schema", "split", "sample_range", "test_sha256", "data_yaml_sha256", "images",
+                          "first_image", "last_image", "domain", "annotation_status", "split_unit")
+            if (sha256(baseline_weights) != sha256(current) or baseline_settings != settings
+                    or any(inputs[key] != baseline_inputs[key] for key in comparable)):
+                raise ValueError("Baseline must describe current best.pt with identical test RGB/GT, split scope and evaluation settings")
+            if (scores["map50_95"] < baseline_scores["map50_95"] or scores["coverage"] < baseline_scores["coverage"]
+                    or scores["negative_false_positive_rate"] > baseline_scores["negative_false_positive_rate"]):
+                raise ValueError(f"Candidate regressed against current best.pt; deployment unchanged: {scores}")
+            if sha256(baseline_path) != baseline_sha:
+                raise ValueError("Baseline evaluation changed during selection")
+            baseline = dict(evaluation=str(baseline_path), evaluation_sha256=baseline_sha,
+                            weights_sha256=baseline_report["weights_sha256"], scores=baseline_scores)
+        if sha256(evaluation) != evaluation_sha or sha256(weights) != report["weights_sha256"]:
+            raise ValueError("Candidate evaluation or checkpoint changed during selection")
+        receipt = weights.parent.parent / "selection.yaml"
+        record = dict(schema="robot1-model-selection-v1", status="independent_evaluation_passed",
+                      selected_at_utc=datetime.now(timezone.utc).isoformat(), target=args.target,
+                      task=contract["task"], class_schema=contract["schema"], classes=contract["classes"],
+                      weights=str(weights), weights_sha256=report["weights_sha256"],
+                      evaluation=str(evaluation), evaluation_sha256=evaluation_sha,
+                      evaluation_inputs=inputs, settings=settings, scores=scores, baseline=baseline,
+                      thresholds=dict(min_map50_95=args.min_map, min_coverage=args.min_coverage,
+                                      max_negative_false_positive_rate=args.max_negative_fp_rate))
+        write_yaml(receipt, record)
+        atomic_symlink(project_root / contract["runs"] / "best.pt", weights)
+        print(f"Selected {args.target}: {weights}\nEvidence: {receipt}")
 
 
 def parse_args(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     if not arguments or arguments[0].startswith("-") or "=" in arguments[0]:
         arguments.insert(0, "configured-train")
-    if arguments[0] in ("configured-train", "predict", "evaluate", "export") and not any(
+    if arguments[0] in ("configured-train", "predict", "preview", "evaluate", "select-model", "export") and not any(
             arg == "--project-root" or arg.startswith("--project-root=") for arg in arguments):
         workspace = Path(__file__).resolve().parents[3]
         if (workspace / "src/robot1/package.xml").is_file():
@@ -937,8 +1276,8 @@ def parse_args(argv=None):
     sub = parser.add_subparsers(dest="action", required=True)
     configured = sub.add_parser("configured-train", help="Select prepared data and completed weights; train only when requested")
     configured.add_argument("--project-root", type=Path, required=True)
-    configured.add_argument("--target", choices=("shape", "handling"), default="shape",
-                            help="shape=B/C/H segmentation; handling=N/H/F crop detection")
+    configured.add_argument("--target", choices=("shape", "handling"), default=TRAIN_TARGET,
+                            help=f"shape=B/C/H segmentation; handling=N/H/F crop detection (TRAIN_TARGET={TRAIN_TARGET})")
     configured.add_argument("--config", type=Path, help="Optional YAML overrides; defaults are TRAIN_PARAMS at the top of learning.py")
     configured.add_argument("--data", type=Path,
                             help="Use this immutable data.yaml explicitly; preserves current and bypasses accumulated selection")
@@ -966,6 +1305,7 @@ def parse_args(argv=None):
     e.add_argument("--project-root", type=Path, required=True)
     e.add_argument("--weights", type=Path, required=True)
     e.add_argument("--image", type=Path, required=True, help="Held-out validation RGB")
+    e.add_argument("--out", type=Path, help="New .onnx output path; default is beside the checkpoint")
     e.set_defaults(run=export_and_compare)
     v = sub.add_parser("evaluate", help="Evaluate shape masks or handling crop boxes on the selected test split")
     v.add_argument("--project-root", type=Path, required=True)
@@ -979,7 +1319,18 @@ def parse_args(argv=None):
     v.add_argument("--iou", type=float, default=.7, help="NMS IoU threshold")
     v.add_argument("--label-conf", type=float, default=.5,
                    help="handling only: fixed decision threshold for UNKNOWN/misclassification rates")
+    v.add_argument("--deployment-conf", type=float, default=.25,
+                   help="shape only: fixed mask coverage/empty-board FP threshold; NMS IoU=0.45 as in preview")
     v.set_defaults(run=evaluate)
+    selection = sub.add_parser("select-model", help="Select best.pt after independent real test evaluation; never trains")
+    selection.add_argument("--project-root", type=Path, required=True)
+    selection.add_argument("--target", choices=("shape", "handling"), default="shape")
+    selection.add_argument("--evaluation", type=Path, required=True, help="Candidate evaluate YAML")
+    selection.add_argument("--baseline-evaluation", type=Path, help="Current best.pt evaluated on identical test data/settings")
+    selection.add_argument("--min-map", type=float, required=True, help="Minimum mask AP50-95 (shape) or box AP50-95 (handling)")
+    selection.add_argument("--min-coverage", type=float, required=True, help="Minimum correct mask/crop coverage among GT instances")
+    selection.add_argument("--max-negative-fp-rate", type=float, required=True, help="Maximum false-positive fraction among empty-board/no-label images")
+    selection.set_defaults(run=select_model)
     from .recognition import run as recognize
     p = sub.add_parser("predict", help="Object segmentation -> original RGB crops -> N/H/F bbox status")
     p.add_argument("--project-root", type=Path, required=True)
@@ -996,12 +1347,38 @@ def parse_args(argv=None):
     p.add_argument("--roi", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"),
                    help="Optional original RGB crop; bbox/masks are restored to the full image")
     p.add_argument("--object-id", help="Explicit process object ID for one selected detection")
+    p.add_argument("--candidate-roi", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"),
+                   help="Explicit supply-board ROI for independent HSV UNKNOWN candidates; never counted as YOLO objects")
     p.add_argument("--object-detection-index", type=int,
                    help="Detection index explicitly associated with --object-id in this frame")
     p.add_argument("--face", choices=("original_top", "original_bottom"))
     p.add_argument("--capture-context", type=Path, help="Observed capture identity/time/calibration YAML")
     p.add_argument("--observation-ledger", type=Path, help="Fixed YAML path for same-object face observations")
     p.set_defaults(run=recognize)
+    from .camera_preview import run as preview_camera
+    preview = sub.add_parser("preview", help="Display recognition on RGB from the existing ROS camera workspace")
+    preview.add_argument("--project-root", type=Path, required=True)
+    preview.add_argument("--topic", default="/camera/camera/color/image_raw")
+    preview.add_argument("--shape-model", type=Path, help="Explicit completed B/C/H candidate; default: fixed best.pt selection")
+    preview.add_argument("--label-model", type=Path, help="Completed N/H/F checkpoint; missing model displays UNKNOWN")
+    preview.add_argument("--out", type=Path, help="New session directory; default: output/runs/perception/d435-<time>")
+    preview.add_argument("--device", default="auto", help="auto selects CUDA when available; cpu or 0 also supported")
+    preview.add_argument("--conf", type=float, help="Default: selected evaluation threshold, otherwise 0.25")
+    preview.add_argument("--label-conf", type=float, help="Default: selected evaluation threshold, otherwise 0.5")
+    preview.add_argument("--imgsz", type=int, help="Default: selected evaluation input size, otherwise 640")
+    preview.add_argument("--label-imgsz", type=int, help="Default: selected evaluation input size, otherwise 640")
+    preview.add_argument("--seconds", type=float, default=0, help="Stop after this many seconds; 0 keeps window open")
+    preview.add_argument("--roi", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"),
+                         help="Optional shape inference ROI in original RGB pixels")
+    preview.add_argument("--candidate-roi", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"),
+                         help="Explicit supply-board ROI for independent HSV UNKNOWN candidates")
+    preview.add_argument("--capture-dir", type=Path,
+                         help="Save unannotated raw RGB with C into a new session below this directory")
+    preview.add_argument("--capture-split", choices=("train", "val", "test"),
+                         help="Fixed intended split for this entire capture session; required with --capture-dir")
+    preview.add_argument("--capture-first", action="store_true",
+                         help="With --capture-dir: save the first fresh raw RGB once, then continue preview")
+    preview.set_defaults(run=preview_camera)
     for p in (t, e, v):
         p.add_argument("--threads", type=int, default=None if p is t else 4)
     return parser.parse_args(arguments)

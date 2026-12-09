@@ -1,0 +1,54 @@
+[데이터 준비] 수집본 출처 읽기: collection-native-8a51c754efaa7c9a6d1e
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / train: 이미지·정답 검사 0/80
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / train: 이미지·정답 검사 80/80
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / val: 이미지·정답 검사 0/10
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / val: 이미지·정답 검사 10/10
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / test: 이미지·정답 검사 0/10
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / test: 이미지·정답 검사 10/10
+[데이터 준비] 수집본 출처 읽기: live_bw-native-edcf3f1d180ffab0f950
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 0/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 500/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 1000/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 1500/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 2000/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 2500/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / train: 이미지·정답 검사 2951/2951
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / val: 이미지·정답 검사 0/370
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / val: 이미지·정답 검사 370/370
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / test: 이미지·정답 검사 0/410
+[데이터 준비] live_bw-native-edcf3f1d180ffab0f950 / test: 이미지·정답 검사 410/410
+select_sources_seconds 44.393 sources 2 rejected 0
+         31805117 function calls (31726303 primitive calls) in 44.381 seconds
+
+   Ordered by: cumulative time
+   List reduced from 275 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.011    0.011   44.382   44.382 training_data.py:353(_select_sources)
+        2    0.009    0.004   41.925   20.962 training_data.py:187(_source)
+        2    2.820    1.410   39.488   19.744 training_data.py:121(_inspect_data)
+     3831   23.769    0.006   23.769    0.006 {imread}
+     3831    0.972    0.000    4.883    0.001 training_data.py:85(_canonical_label)
+       15    0.005    0.000    4.839    0.323 training_data.py:38(_read)
+       15    0.081    0.005    4.829    0.322 __init__.py:103(load)
+       15    0.001    0.000    4.748    0.317 constructor.py:47(get_single_data)
+    26823    4.721    0.000    4.721    0.000 {built-in method _hashlib.openssl_sha256}
+       15    1.725    0.115    3.296    0.220 {method 'get_single_node' of 'yaml._yaml.CParser' objects}
+     3831    0.019    0.000    1.534    0.000 dataset.py:55(yaml_bytes)
+     3831    0.016    0.000    1.481    0.000 __init__.py:300(safe_dump)
+     3831    0.046    0.000    1.465    0.000 __init__.py:252(dump_all)
+       15    0.027    0.002    1.451    0.097 constructor.py:54(construct_document)
+81398/48582    0.026    0.000    1.404    0.000 constructor.py:410(construct_yaml_map)
+
+
+coverage_seconds 2.077 groups 374
+[데이터 준비] 수집본 출처 읽기: collection-native-8a51c754efaa7c9a6d1e
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / train: 이미지·정답 검사 0/80
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / train: 이미지·정답 검사 80/80
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / val: 이미지·정답 검사 0/10
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / val: 이미지·정답 검사 10/10
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / test: 이미지·정답 검사 0/10
+[데이터 준비] collection-native-8a51c754efaa7c9a6d1e / test: 이미지·정답 검사 10/10
+Changed registry fingerprint rejected
+SafeLoader rejects Python object tag
+CSafeLoader rejects Python object tag

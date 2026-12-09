@@ -1,0 +1,73 @@
+keys:
+  appearance_seed: 13368830524568959795
+  sample_id: 0
+  scene_id: 0
+  seed: 5591039826159235273
+  split: train
+  variant_id: 0
+renderer: NVIDIA GeForce RTX 4050 Laptop GPU/PCIe/SSE2
+rows:
+- AA: 4
+  diff_yx:
+  - - 321
+    - 343
+  - - 321
+    - 344
+  - - 321
+    - 345
+  - - 321
+    - 351
+  - - 321
+    - 352
+  - - 321
+    - 353
+  - - 322
+    - 339
+  - - 322
+    - 357
+  - - 322
+    - 358
+  - - 323
+    - 336
+  - - 323
+    - 361
+  - - 324
+    - 363
+  - - 325
+    - 365
+  - - 326
+    - 330
+  - - 326
+    - 367
+  - - 327
+    - 328
+  - - 327
+    - 368
+  - - 328
+    - 327
+  - - 329
+    - 371
+  - - 330
+    - 372
+  id: 1
+  isolated: 4657
+  outside: 32
+  visible: 4689
+- AA: 4
+  diff_yx: []
+  id: 2
+  isolated: 6598
+  outside: 0
+  visible: 6576
+- AA: 0
+  diff_yx: []
+  id: 1
+  isolated: 4660
+  outside: 0
+  visible: 4660
+- AA: 0
+  diff_yx: []
+  id: 2
+  isolated: 6608
+  outside: 0
+  visible: 6608

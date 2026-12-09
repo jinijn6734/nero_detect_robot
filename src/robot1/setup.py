@@ -27,7 +27,7 @@ def shared_resources():
 
 
 CLI_MODULES = (
-    "assets", "benchmark", "camera", "camera_adapter", "center", "compare_ros",
+    "assets", "benchmark", "camera", "camera_adapter", "center", "compare_ros", "cv_depth",
     "dataset", "export", "import_camera_info", "learning", "live", "mj_backend", "mount",
     "qa", "replay", "score_centers",
 )

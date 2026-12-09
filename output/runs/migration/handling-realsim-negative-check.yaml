@@ -1,0 +1,13 @@
+accepted_crops: 130
+all_label_files_empty: true
+counts:
+  test: 19
+  train: 107
+  val: 4
+existing_export: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/handling-realsim_collection-119e054676a25c80ebe9
+existing_negative_targets_valid: true
+explicit_absence_in_source_and_provenance: 130
+positive_instances: 0
+reexport_attempt: blocked by original renderer hash guard; no output published
+renderer_guard_preserved: true
+status: PASS

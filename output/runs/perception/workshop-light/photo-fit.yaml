@@ -1,0 +1,174 @@
+T_work_from_camera:
+- - 0.9997985889626302
+  - 0.018448337802594424
+  - 0.007901920061285012
+  - 0.03255332552960313
+- - 0.01782008946973816
+  - -0.9971502238066515
+  - 0.07330672256781914
+  - 0.029236006472872195
+- - 0.009231788538744819
+  - -0.07315114486230576
+  - -0.9972781377758712
+  - 0.6441317555944066
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+camera_mode: example K615 downward optical, fitted mat edge intersection and assumed
+  390 mm width
+comparison_sample_is_static_visual_only: true
+fitted_mat_edge_pixels:
+- - 99
+  - 199
+- - 469
+  - 206
+- - 87
+  - 469
+- - 469
+  - 469
+light_center_work_m:
+- 0.1
+- -0.17
+- 1.22
+mat_edge_checks_same_photo:
+- image_row: 260
+  observed_edge_x:
+  - 96
+  - 468
+  simulated_edge_x:
+  - 97
+  - 468
+- image_row: 330
+  observed_edge_x:
+  - 91
+  - 468
+  simulated_edge_x:
+  - 94
+  - 468
+- image_row: 420
+  observed_edge_x:
+  - 88
+  - 468
+  simulated_edge_x:
+  - 90
+  - 468
+mat_height_m: 0.6441317555944066
+optical_axis_tilt_deg: 4.228333714752023
+purpose: visual fit on the calibration photo; not measured geometry or an independent
+  test
+reference_proxies:
+- T_work_from_proxy:
+  - - 0.9989876708478425
+    - 0.044984814037660234
+    - 0.0
+    - 0.06918864165115637
+  - - -0.044984814037660234
+    - 0.9989876708478425
+    - 0.0
+    - 0.024369617399269173
+  - - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  simulated_mesh: B6
+  top_face_center_observed_uv:
+  - 356
+  - 291
+- T_work_from_proxy:
+  - - 0.9800665778412416
+    - -0.19866933079506122
+    - 0.0
+    - -0.01358507049426886
+  - - 0.19866933079506122
+    - 0.9800665778412416
+    - 0.0
+    - -0.01715055949279059
+  - - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  simulated_mesh: H1
+  top_face_center_observed_uv:
+  - 263
+  - 334
+- T_work_from_proxy:
+  - - 1.0
+    - -0.0
+    - 0.0
+    - -0.057513244161902996
+  - - 0.0
+    - 1.0
+    - 0.0
+    - -0.11449835993491841
+  - - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  simulated_mesh: C2
+  top_face_center_observed_uv:
+  - 214
+  - 438
+relative_camera_appearance_ROIs:
+  aluminium:
+    real_Yprime: 199.26500000000001
+    roi_xyxy:
+    - 286
+    - 34
+    - 368
+    - 157
+    simulation_Yprime: 195.91199999999998
+  black_B:
+    real_Yprime: 32.2506
+    roi_xyxy:
+    - 338
+    - 276
+    - 373
+    - 305
+    simulation_Yprime: 35.0092
+  lower_right_mat:
+    real_Yprime: 101.252
+    roi_xyxy:
+    - 313
+    - 391
+    - 441
+    - 462
+    simulation_Yprime: 91.61819999999999
+  upper_left_mat:
+    real_Yprime: 55.754599999999996
+    roi_xyxy:
+    - 119
+    - 227
+    - 188
+    - 279
+    simulation_Yprime: 56.16019999999999
+  white_C:
+    real_Yprime: 221.273
+    roi_xyxy:
+    - 198
+    - 420
+    - 235
+    - 452
+    simulation_Yprime: 229.4488
+  white_H:
+    real_Yprime: 219.143
+    roi_xyxy:
+    - 250
+    - 321
+    - 276
+    - 341
+    simulation_Yprime: 229.23620000000003
+source_rgb: output/datasets/real/d435/d435-20261205-221111-122391/images/d435-20261205-221111-122391-frame-000001.png
+source_sha256: 586b9ebe49d5f73872e1e0723fcdb22a83457ca08a5441015ac409b42285a597

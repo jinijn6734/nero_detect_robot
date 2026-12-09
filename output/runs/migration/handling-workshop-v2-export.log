@@ -1,0 +1,177 @@
+accepted_scenes_by_split:
+  test: 44
+  train: 412
+  val: 44
+class_names:
+- N
+- H
+- F
+class_schema: robot1-handling-v1
+complete_class_coverage_by_split: true
+counts:
+  test: 1276
+  train: 12170
+  val: 1448
+excluded_by_reason:
+  other_instance_sticker_in_crop: 726
+  sticker_below_readability_threshold: 76
+  sticker_not_visible: 6221
+  sticker_truncated_by_instance_mask: 716
+excluded_by_reason_by_split:
+  test:
+    other_instance_sticker_in_crop: 68
+    sticker_below_readability_threshold: 8
+    sticker_not_visible: 541
+    sticker_truncated_by_instance_mask: 83
+  train:
+    other_instance_sticker_in_crop: 599
+    sticker_below_readability_threshold: 64
+    sticker_not_visible: 5083
+    sticker_truncated_by_instance_mask: 570
+  val:
+    other_instance_sticker_in_crop: 59
+    sticker_below_readability_threshold: 4
+    sticker_not_visible: 597
+    sticker_truncated_by_instance_mask: 63
+excluded_objects: 7739
+export_version: robot1-handling-export-v2
+exporter_sha256: b2e622df49023951299eb75ec195e5f2a7d4e251d2a2c5d76926d751d5e8d835
+handling_contract_sha256: b84d08df69da0ab27b2ac384aa587a6e85455a446dbccefb1126dcc1fcb6035e
+instances: 4217
+instances_by_class_by_split:
+  test:
+    F: 104
+    H: 88
+    N: 104
+  train:
+    F: 1220
+    H: 1126
+    N: 1178
+  val:
+    F: 127
+    H: 127
+    N: 143
+manifest_sha256: 7e9c135b5b775579c98a89e3ef4a848f0094ebc6fd8e9fac82664b596722b418
+missing_classes_by_split:
+  test: []
+  train: []
+  val: []
+negative_images_by_split:
+  test: 980
+  train: 8646
+  val: 1051
+original_pixel_distribution:
+  crop_height:
+    count: 14894
+    max: 154.0
+    median: 99.0
+    min: 61.0
+    p05: 73.0
+    p95: 118.0
+  crop_long_side:
+    count: 14894
+    max: 154.0
+    median: 104.0
+    min: 67.0
+    p05: 80.0
+    p95: 130.0
+  crop_width:
+    count: 14894
+    max: 153.0
+    median: 100.0
+    min: 61.0
+    p05: 76.0
+    p95: 126.0
+  sticker_short_side:
+    count: 4217
+    max: 59.0
+    median: 48.0
+    min: 8.0
+    p05: 14.0
+    p95: 56.0
+  sticker_short_side_over_crop_long_side:
+    count: 4217
+    max: 0.7638888888888888
+    median: 0.45045045045045046
+    min: 0.06504065040650407
+    p05: 0.14563106796116504
+    p95: 0.6235294117647059
+  visible_sticker_pixels:
+    count: 4217
+    max: 1830.0
+    median: 1435.0
+    min: 70.0
+    p05: 142.0
+    p95: 1760.0
+provenance_file: provenance.yaml
+provenance_sha256: bd82498388b176e743f9626b0e440d964b09b182fb68b50a243d95d24a62432e
+require_complete: true
+sample_validation_checks: 6500
+source_images_by_split:
+  test: 572
+  train: 5356
+  val: 572
+source_objects: 22633
+source_objects_by_split:
+  test: 1976
+  train: 18486
+  val: 2171
+source_renderer_sha256:
+  mj_backend.py: 0a05806d3fd9a4888523cf09d9b539ae4e6f21b7de1951a015ba4fa78639565f
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+  workshop_light.py: c95e5c39b481f966c1476257f7674a9e9863b0a4c74e826409b41b6f731a445a
+source_sample_range:
+- 0
+- 6500
+source_scenes_by_split:
+  test: 44
+  train: 412
+  val: 44
+source_shard_sha256_checks: 6500
+source_snapshot_file: source_snapshot.yaml
+source_snapshot_sha256: fec6820e36352b45ebade982ccb3140efa571dd3bef111a6e3e1c3c69ba894b3
+task: detect
+training_targets:
+  bbox: exclusive tight bounds of visible sticker pixels, translated into original
+    RGB crop coordinates
+  class_id_meaning: 0=N, 1=H, 2=F; handling families independent of B/C/H object shape
+  class_schema: robot1-handling-v1
+  crop_background: original RGB retained without masking or resizing
+  crop_padding_px: 8
+  design_ids:
+  - N1
+  - N2
+  - N3
+  - N4
+  - N5
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  minimum_sticker_pixels: 64
+  minimum_sticker_side_px: 8
+  negative_policy: 'explicit label_design_id: null only; ambiguous or unreadable stickers
+    are excluded'
+  other_instance_policy: exclude crops containing another instance's sticker or ambiguous
+    overlapping instance
+  projection: render.Renderer._sticker source +Z quad at the saved rigid pose; 1/16-pixel
+    raster
+  source_face_policy: 'MuJoCo depth/normal-checked contract: camera-facing source
+    +Z face and ideal-depth local Z within 0.5 mm of its top; legacy: original instance
+    mask'
+  split_policy: unchanged source scene/sample split, including all appearance variants
+  sticker_side_m: 0.035
+  task: handling_sticker_detection_on_original_object_crop
+  truncated_sticker_policy: exclude any sticker pixels clipped by the image or instance
+    mask
+  unknown_policy: runtime fallback only; no fourth training class

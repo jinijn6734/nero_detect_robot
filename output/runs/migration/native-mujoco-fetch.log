@@ -1,0 +1,37 @@
+Collecting mujoco-core==4.0.1 (from mujoco-core[rendering]==4.0.1->-r config/requirements/mujoco.txt (line 2))
+  Downloading mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (233 kB)
+Collecting numpy<3,>=1.26 (from -r config/requirements/mujoco.txt (line 3))
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting opencv-python-headless<5,>=4.8 (from -r config/requirements/mujoco.txt (line 4))
+  Downloading opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+Collecting scipy<2,>=1.11 (from -r config/requirements/mujoco.txt (line 5))
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting PyYAML<7,>=6 (from -r config/requirements/mujoco.txt (line 6))
+  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting glfw (from mujoco-core[rendering]==4.0.1->-r config/requirements/mujoco.txt (line 2))
+  Downloading glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting pyopengl (from mujoco-core[rendering]==4.0.1->-r config/requirements/mujoco.txt (line 2))
+  Downloading pyopengl-3.1.10-py3-none-any.whl.metadata (3.3 kB)
+Downloading mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 1.2 MB/s  0:00:08
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 2.3 MB/s  0:00:06
+Downloading opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl (62.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.0/62.0 MB 2.3 MB/s  0:00:26
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 1.9 MB/s  0:00:18
+Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 2.3 MB/s  0:00:00
+Downloading glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl (248 kB)
+Downloading pyopengl-3.1.10-py3-none-any.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 2.3 MB/s  0:00:01
+Saved ./.cache/downloads/mujoco-cp312/mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved ./.cache/downloads/mujoco-cp312/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved ./.cache/downloads/mujoco-cp312/opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl
+Saved ./.cache/downloads/mujoco-cp312/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved ./.cache/downloads/mujoco-cp312/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved ./.cache/downloads/mujoco-cp312/glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl
+Saved ./.cache/downloads/mujoco-cp312/pyopengl-3.1.10-py3-none-any.whl
+Successfully downloaded mujoco-core numpy opencv-python-headless scipy PyYAML glfw pyopengl
+/home/polar/nero_detect_robot/.cache/downloads/mujoco-cp312/mujoco_core-4.0.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: 성공
+/home/polar/.local/bin/python3.12

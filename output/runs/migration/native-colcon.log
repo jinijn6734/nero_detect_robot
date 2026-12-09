@@ -1,0 +1,31 @@
+Starting >>> pbl_interfaces
+Starting >>> robot1
+Starting >>> pbl_replay
+Finished <<< robot1 [0.95s]
+--- stderr: pbl_replay
+CMake Error at CMakeLists.txt:9 (find_package):
+  By not providing "Findyolo_msgs.cmake" in CMAKE_MODULE_PATH this project
+  has asked CMake to find a package configuration file provided by
+  "yolo_msgs", but CMake did not find one.
+
+  Could not find a package configuration file provided by "yolo_msgs" with
+  any of the following names:
+
+    yolo_msgsConfig.cmake
+    yolo_msgs-config.cmake
+
+  Add the installation prefix of "yolo_msgs" to CMAKE_PREFIX_PATH or set
+  "yolo_msgs_DIR" to a directory containing one of the above files.  If
+  "yolo_msgs" provides a separate development package or SDK, be sure it has
+  been installed.
+
+
+---
+Failed   <<< pbl_replay [1.81s, exited with code 1]
+Aborted  <<< pbl_interfaces [2.11s]
+
+Summary: 1 package finished [2.36s]
+  1 package failed: pbl_replay
+  1 package aborted: pbl_interfaces
+  1 package had stderr output: pbl_replay
+  2 packages not processed

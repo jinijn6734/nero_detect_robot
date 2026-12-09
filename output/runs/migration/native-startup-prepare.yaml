@@ -1,0 +1,17 @@
+shape:
+  seconds: 76.98064643399994
+  counts:
+    train: 3031
+    val: 380
+    test: 418
+  duplicates: 2
+  data: /home/polar/nero_detect_robot/output/datasets/prepared/accumulated-shape-b03c94313dc0c68c9088/segment/data.yaml
+handling:
+  seconds: 4.592246169999271
+  counts:
+    train: 374
+    val: 42
+    test: 48
+  duplicates: 0
+  data: /home/polar/nero_detect_robot/output/datasets/prepared/accumulated-handling-5a64f976e79adbdaa6a7/data.yaml
+metadata_model_and_links_unchanged: true

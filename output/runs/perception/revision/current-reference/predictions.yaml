@@ -1,0 +1,609 @@
+schema: robot1-two-stage-prediction-v1
+status: completed
+purpose: offline_file_inference
+deployment_readiness: not_assessed
+created_at_utc: '2026-12-06T09:27:05.171104+00:00'
+image: /home/polar/nero_detect_robot/output/datasets/real/d435/d435-20261205-221111-122391/images/d435-20261205-221111-122391-frame-000001.png
+image_sha256: 586b9ebe49d5f73872e1e0723fcdb22a83457ca08a5441015ac409b42285a597
+image_width: 640
+image_height: 480
+coordinate_grid: source_rgb
+coordinate_convention: xyxy_pixels_with_exclusive_upper_bounds
+shape_schema: robot1-shape-v1
+shape_classes:
+- B
+- C
+- H
+handling_schema: robot1-handling-v1
+handling_classes:
+- N
+- H
+- F
+shape_model:
+  path: /home/polar/nero_detect_robot/output/runs/mujoco/train-8/weights/best.pt
+  sha256: 46c326d7577249650c4f4739212fec73e0ea2440f8f219fdc1ff2a44ed587b2d
+  task: segment
+  checkpoint_epoch: -1
+  checkpoint_finalized: true
+  training_completion_verified: false
+  diagnostic_only: true
+label_model: null
+label_model_status: model_not_ready
+conf: 0.25
+label_conf: 0.5
+label_candidate_conf: 0.001
+min_label_mask_overlap: 0.8
+crop_padding_pixels: 8
+imgsz: 640
+label_imgsz: 640
+letterbox: square
+nms_iou: 0.45
+shape_roi_source_xyxy:
+- 0
+- 0
+- 640
+- 480
+roi_used: false
+fallback:
+  enabled: true
+  roi_source_xyxy:
+  - 110
+  - 215
+  - 465
+  - 479
+  scope: independent appearance candidates; excluded from YOLO detection counts
+  thresholds_opencv_hsv:
+    black_max_v: 95
+    black_max_s: 150
+    white_min_v: 145
+    white_max_s: 70
+  minimum_component_pixels: 94
+  candidates:
+  - candidate_index: 0
+    source: hsv
+    status: UNKNOWN
+    shape_class: null
+    handling_label: UNKNOWN
+    grasp_ready: false
+    reason: shape_and_depth_unverified
+    bbox_source_xyxy:
+    - 330
+    - 270
+    - 384
+    - 319
+    polygon_source_xy:
+    - - 381
+      - 270
+    - - 381
+      - 273
+    - - 380
+      - 274
+    - - 378
+      - 274
+    - - 378
+      - 280
+    - - 377
+      - 281
+    - - 376
+      - 281
+    - - 375
+      - 280
+    - - 358
+      - 280
+    - - 357
+      - 279
+    - - 350
+      - 279
+    - - 349
+      - 278
+    - - 345
+      - 278
+    - - 343
+      - 276
+    - - 340
+      - 276
+    - - 338
+      - 274
+    - - 334
+      - 274
+    - - 333
+      - 275
+    - - 332
+      - 275
+    - - 332
+      - 281
+    - - 333
+      - 282
+    - - 333
+      - 284
+    - - 332
+      - 285
+    - - 332
+      - 290
+    - - 333
+      - 291
+    - - 332
+      - 292
+    - - 330
+      - 292
+    - - 330
+      - 294
+    - - 332
+      - 294
+    - - 333
+      - 295
+    - - 333
+      - 296
+    - - 334
+      - 297
+    - - 333
+      - 298
+    - - 330
+      - 298
+    - - 330
+      - 303
+    - - 331
+      - 303
+    - - 332
+      - 304
+    - - 332
+      - 306
+    - - 333
+      - 306
+    - - 334
+      - 307
+    - - 333
+      - 308
+    - - 332
+      - 308
+    - - 332
+      - 310
+    - - 333
+      - 310
+    - - 334
+      - 311
+    - - 334
+      - 313
+    - - 335
+      - 313
+    - - 336
+      - 314
+    - - 336
+      - 315
+    - - 341
+      - 315
+    - - 342
+      - 316
+    - - 343
+      - 316
+    - - 344
+      - 317
+    - - 375
+      - 317
+    - - 376
+      - 318
+    - - 381
+      - 318
+    - - 381
+      - 300
+    - - 382
+      - 299
+    - - 382
+      - 298
+    - - 383
+      - 297
+    - - 383
+      - 270
+    mask_pixel_count: 1790
+    touches_roi_boundary: false
+  - candidate_index: 1
+    source: hsv
+    status: UNKNOWN
+    shape_class: null
+    handling_label: UNKNOWN
+    grasp_ready: false
+    reason: shape_and_depth_unverified
+    bbox_source_xyxy:
+    - 236
+    - 308
+    - 290
+    - 361
+    polygon_source_xy:
+    - - 268
+      - 308
+    - - 267
+      - 309
+    - - 262
+      - 309
+    - - 261
+      - 310
+    - - 255
+      - 310
+    - - 254
+      - 311
+    - - 250
+      - 311
+    - - 249
+      - 312
+    - - 246
+      - 312
+    - - 244
+      - 314
+    - - 244
+      - 316
+    - - 243
+      - 317
+    - - 243
+      - 318
+    - - 242
+      - 319
+    - - 242
+      - 321
+    - - 241
+      - 322
+    - - 241
+      - 323
+    - - 240
+      - 324
+    - - 240
+      - 326
+    - - 239
+      - 327
+    - - 239
+      - 328
+    - - 238
+      - 329
+    - - 238
+      - 331
+    - - 237
+      - 332
+    - - 237
+      - 334
+    - - 236
+      - 335
+    - - 236
+      - 341
+    - - 240
+      - 345
+    - - 240
+      - 346
+    - - 244
+      - 350
+    - - 244
+      - 351
+    - - 247
+      - 354
+    - - 247
+      - 355
+    - - 250
+      - 358
+    - - 250
+      - 359
+    - - 251
+      - 359
+    - - 252
+      - 360
+    - - 258
+      - 360
+    - - 259
+      - 359
+    - - 264
+      - 359
+    - - 265
+      - 358
+    - - 271
+      - 358
+    - - 272
+      - 357
+    - - 277
+      - 357
+    - - 278
+      - 356
+    - - 280
+      - 356
+    - - 280
+      - 355
+    - - 281
+      - 354
+    - - 281
+      - 352
+    - - 282
+      - 351
+    - - 282
+      - 349
+    - - 283
+      - 348
+    - - 283
+      - 347
+    - - 284
+      - 346
+    - - 284
+      - 344
+    - - 285
+      - 343
+    - - 285
+      - 341
+    - - 286
+      - 340
+    - - 286
+      - 339
+    - - 287
+      - 338
+    - - 287
+      - 336
+    - - 288
+      - 335
+    - - 288
+      - 334
+    - - 289
+      - 333
+    - - 289
+      - 328
+    - - 287
+      - 326
+    - - 287
+      - 325
+    - - 284
+      - 322
+    - - 284
+      - 320
+    - - 283
+      - 320
+    - - 280
+      - 317
+    - - 280
+      - 316
+    - - 276
+      - 312
+    - - 276
+      - 310
+    - - 275
+      - 309
+    - - 274
+      - 309
+    - - 273
+      - 308
+    mask_pixel_count: 2137
+    touches_roi_boundary: false
+  - candidate_index: 2
+    source: hsv
+    status: UNKNOWN
+    shape_class: null
+    handling_label: UNKNOWN
+    grasp_ready: false
+    reason: shape_and_depth_unverified
+    bbox_source_xyxy:
+    - 184
+    - 400
+    - 246
+    - 470
+    polygon_source_xy:
+    - - 217
+      - 400
+    - - 216
+      - 401
+    - - 214
+      - 401
+    - - 213
+      - 402
+    - - 211
+      - 402
+    - - 210
+      - 403
+    - - 209
+      - 403
+    - - 206
+      - 406
+    - - 204
+      - 406
+    - - 200
+      - 410
+    - - 198
+      - 410
+    - - 196
+      - 412
+    - - 196
+      - 413
+    - - 190
+      - 419
+    - - 190
+      - 420
+    - - 188
+      - 422
+    - - 188
+      - 423
+    - - 187
+      - 424
+    - - 187
+      - 425
+    - - 186
+      - 426
+    - - 186
+      - 427
+    - - 185
+      - 428
+    - - 185
+      - 430
+    - - 184
+      - 431
+    - - 184
+      - 447
+    - - 185
+      - 448
+    - - 185
+      - 449
+    - - 186
+      - 450
+    - - 186
+      - 453
+    - - 188
+      - 455
+    - - 188
+      - 456
+    - - 190
+      - 458
+    - - 190
+      - 459
+    - - 191
+      - 459
+    - - 192
+      - 460
+    - - 192
+      - 461
+    - - 193
+      - 461
+    - - 196
+      - 464
+    - - 197
+      - 464
+    - - 199
+      - 466
+    - - 200
+      - 466
+    - - 201
+      - 467
+    - - 202
+      - 467
+    - - 203
+      - 468
+    - - 205
+      - 468
+    - - 206
+      - 469
+    - - 221
+      - 469
+    - - 222
+      - 468
+    - - 224
+      - 468
+    - - 225
+      - 467
+    - - 226
+      - 467
+    - - 227
+      - 466
+    - - 228
+      - 466
+    - - 229
+      - 465
+    - - 230
+      - 465
+    - - 232
+      - 463
+    - - 233
+      - 463
+    - - 237
+      - 459
+    - - 238
+      - 459
+    - - 238
+      - 457
+    - - 240
+      - 455
+    - - 240
+      - 454
+    - - 241
+      - 453
+    - - 241
+      - 452
+    - - 242
+      - 451
+    - - 242
+      - 450
+    - - 243
+      - 449
+    - - 243
+      - 447
+    - - 244
+      - 446
+    - - 244
+      - 443
+    - - 245
+      - 442
+    - - 245
+      - 432
+    - - 244
+      - 431
+    - - 245
+      - 430
+    - - 245
+      - 423
+    - - 244
+      - 422
+    - - 244
+      - 417
+    - - 242
+      - 415
+    - - 242
+      - 413
+    - - 241
+      - 412
+    - - 241
+      - 411
+    - - 240
+      - 411
+    - - 238
+      - 409
+    - - 238
+      - 408
+    - - 233
+      - 403
+    - - 232
+      - 403
+    - - 230
+      - 401
+    - - 229
+      - 401
+    - - 228
+      - 400
+    mask_pixel_count: 3441
+    touches_roi_boundary: false
+roi_policy: original pixels; shape boxes and masks translated exactly to source RGB;
+  handling crops use source RGB
+device: cpu
+object_count: 1
+objects:
+- detection_index: 0
+  shape_class_id: 0
+  shape_class: B
+  shape_confidence: 0.5422326922416687
+  bbox_source_xyxy:
+  - 0.0
+  - 295.5191650390625
+  - 26.92713737487793
+  - 334.29443359375
+  crop_source_xyxy:
+  - 0
+  - 287
+  - 35
+  - 343
+  mask_pixel_count: 812
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: model_not_ready
+  label_reason: label_model_not_configured
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+annotated_image: annotated.png
+timings:
+  unit: milliseconds
+  shape:
+    call_wall_ms: 1549.0111719998367
+    preprocess_ms: 2.471174999982395
+    inference_ms: 68.44419699996251
+    postprocess_ms: 5.2474289998372114
+  handling:
+  - detection_index: 0
+    crop_preparation_ms: 0.04461499997887586
+    model_status: model_not_ready
+  scope: single offline frame; cold first calls include predictor setup; no warmup
+    or camera/ROS latency
+  ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+    excluded Python crop/ownership/caption and model loading
+  input_preparation_ms: 6.537689999959184
+  model_load_and_sha256_ms: 1484.4850069998756
+  shape_source_grid_postprocess_ms: 0.3852020001886558
+  frame_pipeline_wall_ms: 1550.9321020001607

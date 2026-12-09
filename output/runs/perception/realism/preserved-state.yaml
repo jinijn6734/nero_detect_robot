@@ -1,0 +1,10 @@
+output/datasets/collections.yaml:
+  sha256: af15386c62aab81709de3f3e552cffbb51374371bdd2129d0e1a6bb5be06dec1
+output/datasets/current:
+  symlink: prepared/accumulated-shape-63cc81495d2359ce8441
+output/datasets/handling_current:
+  symlink: prepared/accumulated-handling-3e97badf9c6031949d02
+output/datasets/mujoco/realsim_collection/manifest.yaml:
+  sha256: 16be29352157b25ff7da3398c9cee2736641b7cb756918fe2d77428f6b9e21ce
+output/runs/mujoco/best.pt:
+  symlink: train-8/weights/best.pt

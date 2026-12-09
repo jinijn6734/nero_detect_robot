@@ -9,6 +9,7 @@ import fcntl
 from hashlib import sha256
 import io
 import inspect
+from itertools import chain
 import json
 import math
 import multiprocessing
@@ -98,14 +99,11 @@ def sync_dir(path):
         os.close(fd)
 
 
-def atomic_yaml(path, value):
-    path = Path(path)
-    if path.suffix.lower() != ".yaml":
-        raise ValueError(f"new metadata requires a .yaml output path: {path}")
-    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".yaml-", delete=False) as out:
+def atomic_bytes(path, contents):
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=f"{path.suffix}-", delete=False) as out:
         temp = Path(out.name)
         try:
-            out.write(yaml_bytes(value))
+            out.write(contents)
             out.flush()
             os.fsync(out.fileno())
         except BaseException:
@@ -116,6 +114,13 @@ def atomic_yaml(path, value):
         sync_dir(path.parent)
     finally:
         temp.unlink(missing_ok=True)
+
+
+def atomic_yaml(path, value):
+    path = Path(path)
+    if path.suffix.lower() != ".yaml":
+        raise ValueError(f"new metadata requires a .yaml output path: {path}")
+    atomic_bytes(path, yaml_bytes(value))
 
 
 @contextmanager
@@ -161,13 +166,15 @@ def sample_keys(manifest, index):
 
 def generation_policy(scene=None):
     """Fingerprint seed and split code in addition to the renderer scene code."""
-    from .render import scene_object_policy
+    from .render import scene_object_policy, realsim_policy, REALSIM_POLICY
     minimum, maximum, sampling = scene_object_policy({} if scene is None else scene)
     policy = dict(version="robot1-generation-v3", class_schema=CLASS_SCHEMA,
-                  scene_policy="upright_xy_yaw_asset_sampling_v1",
+                  scene_policy=REALSIM_POLICY if realsim_policy(scene or {}) else "upright_xy_yaw_asset_sampling_v1",
                   object_count_range=[minimum, maximum], asset_sampling=sampling,
                   source_sha256={fn.__name__: sha256(inspect.getsource(fn).encode()).hexdigest()
                                  for fn in (seed_for, sample_keys)})
+    if realsim_policy(scene or {}):
+        policy["source_sha256"]["illustrative_depth"] = sha256(inspect.getsource(illustrative_depth).encode()).hexdigest()
     return policy
 
 
@@ -179,6 +186,9 @@ def renderer_sources(scene):
     sources["taxonomy.py"] = file_hash(PACKAGE / "taxonomy.py")
     if scene.get("backend", "cpu") == "mujoco":
         sources["mj_backend.py"] = file_hash(PACKAGE / "mj_backend.py")
+        from .workshop_light import PROFILE
+        if scene.get("appearance_profile") == PROFILE:
+            sources["workshop_light.py"] = file_hash(PACKAGE / "workshop_light.py")
     return sources
 
 
@@ -205,6 +215,9 @@ def build_manifest(camera, scene, ref, seed, shard_size, variants):
               if p.is_file() and p.suffix.lower() == ".stl"}
     for p in sorted(resource_path("assets/stickers").glob("*.png")):
         assets["stickers/" + p.name] = file_hash(p)
+    if scene.get("appearance_profile") == "workshop_panel_v3":
+        from .mj_backend import MAT_DETAIL
+        assets[MAT_DETAIL] = file_hash(resource_path("assets") / MAT_DETAIL)
     sources = renderer_sources(scene)
     manifest = dict(format=FORMAT, camera=camera, scene=scene, seed=seed, shard_size=shard_size,
                     variants=variants, class_schema=CLASS_SCHEMA, classes=list(CLASSES),
@@ -351,6 +364,10 @@ def render_sample(renderer, manifest, index):
     keys = sample_keys(manifest, index)
     rgb, depth, mask, meta = renderer.render(keys["seed"], appearance_seed=keys["appearance_seed"])
     sample = (rgb, depth, mask, {**meta, **keys})
+    if meta.get("scene_policy") == "stable_support_realsim_v1":
+        sample[3]["depth_layers"] = dict(ideal="metric_RGB_optical_axial_Z_without_noise",
+                                        noisy="illustrative_uncalibrated_aligned_depth" if manifest["scene"].get("noisy_depth") else None,
+                                        noise_model=manifest["scene"].get("depth_noise"))
     validate(sample, manifest["camera"], manifest["scene"])
     return sample
 
@@ -382,10 +399,22 @@ def init_worker(manifest, ref, parent_pid=None, writer_lock_fd=None):
     _RENDERER = make_renderer(manifest, ref)
 
 
-def illustrative_depth(ideal, mask, seed):
+def illustrative_depth(ideal, mask, seed, scene=None, metadata=None):
     """Uncalibrated depth augmentation. Zero marks invalid depth on the same RGB grid."""
     rng = np.random.default_rng(seed)
     boundary = cv2.morphologyEx(mask, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) != 0
+    if scene is not None and scene.get("depth_noise") is not None:
+        settings = scene["depth_noise"]
+        probability = np.full(ideal.shape, settings["background_dropout_probability"], np.float32)
+        for obj in (metadata or {}).get("objects", []):
+            if obj.get("body_color") == "black":
+                probability[mask == obj["instance_id"]] = settings["black_object_dropout_probability"]
+        probability[boundary] = settings["edge_dropout_probability"]
+        sigma = settings["sigma_base_m"] + settings["sigma_per_m2"] * ideal**2
+        noisy = ideal + rng.normal(0, 1, ideal.shape).astype(np.float32) * sigma
+        missing = rng.random(ideal.shape) < probability
+        noisy[missing | (ideal <= 0) | ~np.isfinite(ideal) | (noisy <= 0)] = 0
+        return noisy.astype(np.float32)
     missing = rng.random(ideal.shape) < np.where(boundary, 0.20, 0.005)
     noisy = ideal + rng.normal(0, 0.001, ideal.shape).astype(np.float32)
     noisy[missing | (ideal <= 0) | ~np.isfinite(ideal) | (noisy <= 0)] = 0
@@ -416,7 +445,8 @@ def write_shard(root, manifest, start, stop):
                 store.writestr(stem + ".rgb.png", png_bytes(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)))
                 write_depth(store, stem + ".depth.npy", depth)
                 if manifest["scene"].get("noisy_depth", False):
-                    noisy = illustrative_depth(depth, mask, seed_for(manifest["seed"], "noise", idx))
+                    noisy = illustrative_depth(depth, mask, seed_for(manifest["seed"], "noise", idx),
+                                               manifest["scene"], meta)
                     write_depth(store, stem + ".noisy_depth.npy", noisy)
                 store.writestr(stem + ".mask.png", png_bytes(mask))
                 store.writestr(stem + ".yaml", yaml_bytes(meta), compress_type=ZIP_DEFLATED, compresslevel=1)
@@ -442,6 +472,26 @@ def write_shard(root, manifest, start, stop):
             shutil.rmtree(temp)
 
 
+def read_archived_sample(store, manifest, index, depth_suffix=".depth.npy"):
+    """Return the original PNG bytes and the decoded sample on its native RGB grid."""
+    stem = f"{index:09d}"
+    rgb_bytes = store.read(stem + ".rgb.png")
+    rgb = cv2.imdecode(np.frombuffer(rgb_bytes, np.uint8), cv2.IMREAD_UNCHANGED)
+    mask = cv2.imdecode(np.frombuffer(store.read(stem + ".mask.png"), np.uint8), cv2.IMREAD_UNCHANGED)
+    depth = np.load(io.BytesIO(store.read(stem + depth_suffix)), allow_pickle=False)
+    meta = read_sample_metadata(store, stem)
+    if manifest["format"] == LEGACY_FORMAT:
+        meta = {**meta, "class_schema": CLASS_SCHEMA,
+                "objects": [normalize_object(obj) for obj in meta["objects"]]}
+    elif meta.get("class_schema") != CLASS_SCHEMA:
+        raise ValueError(f"sample shape schema mismatch at {index}")
+    if any(meta[k] != v for k, v in sample_keys(manifest, index).items()):
+        raise ValueError(f"scene assignment mismatch at {index}")
+    if rgb is None or rgb.ndim != 3 or rgb.shape[2] != 3 or mask is None:
+        raise ValueError(f"unreadable RGB or instance mask at {index}")
+    return rgb_bytes, (cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB), depth, mask, meta)
+
+
 def iter_samples(root, split=None, depth_key="ideal", *, records=None, manifest=None):
     """Read samples, optionally from an already scanned immutable shard snapshot.
 
@@ -458,24 +508,10 @@ def iter_samples(root, split=None, depth_key="ideal", *, records=None, manifest=
     for start, stop, path in records:
         with ZipFile(path) as store:
             for idx in range(start, stop):
-                keys = sample_keys(manifest, idx)
-                if split is not None and split != keys["split"]:
+                if split is not None and split != sample_keys(manifest, idx)["split"]:
                     continue
-                stem = f"{idx:09d}"
-                def png(suffix):
-                    return cv2.imdecode(np.frombuffer(store.read(stem + suffix), np.uint8), cv2.IMREAD_UNCHANGED)
-                rgb = cv2.cvtColor(png(".rgb.png"), cv2.COLOR_BGR2RGB)
-                depth = np.load(io.BytesIO(store.read(stem + suffix)), allow_pickle=False)
-                mask = png(".mask.png")
-                meta = read_sample_metadata(store, stem)
-                if manifest["format"] == LEGACY_FORMAT:
-                    meta = {**meta, "class_schema": CLASS_SCHEMA,
-                            "objects": [normalize_object(obj) for obj in meta["objects"]]}
-                elif meta.get("class_schema") != CLASS_SCHEMA:
-                    raise ValueError(f"sample shape schema mismatch at {idx}")
-                if any(meta[k] != v for k, v in keys.items()):
-                    raise ValueError(f"scene assignment mismatch at {idx}")
-                yield rgb, depth, mask, meta
+                _, sample = read_archived_sample(store, manifest, idx, suffix)
+                yield sample
 
 
 def run_jobs(jobs, root, manifest, ref, workers, writer_lock_fd=None):
@@ -508,7 +544,7 @@ def run_jobs(jobs, root, manifest, ref, workers, writer_lock_fd=None):
                 yield future.result()
 
 
-def generate(args, *, on_ready=None, on_commit=None, on_finish=None):
+def generate(args, *, on_ready=None, on_commit=None, on_finish=None, label_view=None):
     """Generate durable shards, optionally observing them while holding the writer lock.
 
     ``on_ready(root, manifest, records)`` runs after existing shards are checked;
@@ -518,6 +554,7 @@ def generate(args, *, on_ready=None, on_commit=None, on_finish=None):
     Observer failures propagate without rolling back committed data.
     """
     from .camera import load_camera
+    from .export import ShapeLabelView
     from .render import BODY_COLOR_POLICY
     if min(args.count, args.shard_size, args.workers, args.variants) < 1:
         raise ValueError("count, shard size, workers and variants must be positive")
@@ -541,7 +578,9 @@ def generate(args, *, on_ready=None, on_commit=None, on_finish=None):
     if args.noisy_depth:
         scene["noisy_depth"] = True
     camera = load_camera(args.camera, allow_example=args.allow_example)
+    labels = label_view if label_view is not None else ShapeLabelView(root)
     with writer_lock(root) as writer_lock_fd:
+        label_folders_ready = False
         try:
             stored = read_manifest(root) if metadata_path(root, "manifest").exists() else None
             if stored is not None and stored["format"] != FORMAT:
@@ -567,23 +606,26 @@ def generate(args, *, on_ready=None, on_commit=None, on_finish=None):
             else:
                 atomic_yaml(root / "manifest.yaml", manifest)
             records = scan(root, manifest, deep=args.verify_existing)
-            jobs = iter(plan_shards(records, args.count, args.shard_size))
+            jobs = plan_shards(records, args.count, args.shard_size)
+            first_job = next(jobs, None)  # Validate the target before publishing any derived files.
+            labels.prepare_folders()
+            label_folders_ready = True
+            labels.publish(manifest, records)
             if on_ready is not None:
                 on_ready(root, manifest, records)
             began = time.monotonic()
             generated = written = peak_rss = 0
-            if sum(stop - start for start, stop, _ in records) != args.count:
-                for receipt in run_jobs(jobs, root, manifest, ref, args.workers, writer_lock_fd):
+            if first_job is not None:
+                remaining = chain((first_job,), jobs)
+                for receipt in run_jobs(remaining, root, manifest, ref, args.workers, writer_lock_fd):
                     generated += receipt["stop"] - receipt["start"]
                     written += receipt["bytes"]
                     peak_rss = max(peak_rss, receipt["worker_peak_rss_kib"])
+                    start, stop = receipt["start"], receipt["stop"]
+                    labels.publish(manifest, [(start, stop, root / "shards" / shard_name(start, stop) / "samples.zip")])
                     print(f"committed [{receipt['start']}, {receipt['stop']})", flush=True)
                     if on_commit is not None:
                         on_commit(root, manifest, receipt)
-            else:
-                # Trigger target/range validation even for a no-op resume.
-                if next(jobs, None) is not None:
-                    raise ValueError("target range inconsistent with committed sample count")
             elapsed = time.monotonic() - began
             final = scan(root, manifest)
             if list(plan_shards(final, args.count, args.shard_size)):
@@ -596,7 +638,8 @@ def generate(args, *, on_ready=None, on_commit=None, on_finish=None):
                           workers=args.workers, seconds=elapsed, images_per_second=generated / elapsed if generated else None,
                           archive_bytes_per_new_sample=written / generated if generated else None,
                           max_worker_peak_rss_kib=peak_rss if generated else None,
-                          shards=len(final), archive_bytes=sum(p.stat().st_size for _, _, p in final))
+                          shards=len(final), archive_bytes=sum(p.stat().st_size for _, _, p in final),
+                          shape_ground_truth=labels.summary())
             if generated:
                 report["estimates"] = {str(n): {"seconds": n * elapsed / generated, "archive_bytes": round(n * written / generated)}
                                        for n in (100_000, 500_000, 1_000_000)}
@@ -604,6 +647,11 @@ def generate(args, *, on_ready=None, on_commit=None, on_finish=None):
             atomic_yaml(root / f"generation-{time.time_ns()}.yaml", report)
             print(yaml_bytes(report).decode("utf-8"), end="")
             return report
+        except KeyboardInterrupt:
+            if label_folders_ready:
+                # A worker may have renamed its durable shard before delivering its receipt.
+                labels.publish(manifest, scan(root, manifest))
+            raise
         finally:
             if on_finish is not None:
                 on_finish(root)

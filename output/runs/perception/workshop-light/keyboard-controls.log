@@ -1,0 +1,10 @@
+key p code 33 title Robot 1 live - sample 0 scene 0 variant 0 - simulation 0.002 s - light +0.00 s play
+key 0 code 19 title Robot 1 live - sample 0 scene 0 variant 0 - simulation 0.108 s - light +0.11 s play - HOLD
+key l code 46 title Robot 1 live - sample 0 scene 0 variant 0 - simulation 1.660 s - light +0.00 s paused - HOLD
+key l code 46 title Robot 1 live - sample 0 scene 0 variant 0 - simulation 1.726 s - light +0.03 s play - HOLD
+key 0 code 19 title Robot 1 live - sample 0 scene 0 variant 0 - simulation 1.828 s - light +0.07 s paused - HOLD
+key Right code 114 title Robot 1 live - sample 0 scene 0 variant 0 - simulation 1.904 s - light +0.00 s paused - HOLD
+key Left code 113 title Robot 1 live - sample 0 scene 0 variant 0 - simulation 2.004 s - light +0.50 s paused - HOLD
+key l code 46 title Robot 1 live - sample 0 scene 0 variant 0 - simulation 2.072 s - light +0.00 s paused - HOLD
+key p code 33 title Robot 1 live - sample 0 scene 0 variant 0 - simulation 2.180 s - light +0.04 s play - HOLD
+DESKTOP_KEYS_AND_24_FRAMES_PASS NVIDIA GeForce RTX 4050 Laptop GPU/PCIe/SSE2 {'frames': 31, 'last_center_work_m': [0.48523155681708774, -0.18299395457990966, 1.2210664349728704], 'max_distance_from_shutter_m': 0.19922968897819573, 'measured_display_fps': 29.983564928697948, 'seconds_from_shutter': 0.9933981190006307, 'shutter_center_work_m': [0.3020086711780048, -0.10677558296408735, 1.2033858530630874]}

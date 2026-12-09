@@ -1,0 +1,222 @@
+live RGB: /tmp/nero-shape-annotations.mbmSK9/live-project/output/datasets/mujoco/collection/images; B/C/H polygons: /tmp/nero-shape-annotations.mbmSK9/live-project/output/datasets/mujoco/collection/labels; boxes: /tmp/nero-shape-annotations.mbmSK9/live-project/output/datasets/mujoco/collection/labels_bbox (3 previously committed frames checked)
+MuJoCo 4.0.1 viewer: offscreen (llvmpipe (LLVM 15.0.7, 256 bits))
+committed [3, 4)
+saved images/000000003.png + labels/000000003.txt + labels_bbox/000000003.txt
+displayed sample 3: 51 MuJoCo simulation steps (0.102 s)
+[데이터 준비] 수집본 출처 읽기: collection-1b53e8402db72155b43f
+[데이터 준비] collection-1b53e8402db72155b43f / train: 이미지·정답 검사 0/1
+[데이터 준비] collection-1b53e8402db72155b43f / train: 이미지·정답 검사 1/1
+[데이터 준비] collection-1b53e8402db72155b43f / val: 이미지·정답 검사 0/1
+[데이터 준비] collection-1b53e8402db72155b43f / val: 이미지·정답 검사 1/1
+[데이터 준비] collection-1b53e8402db72155b43f / test: 이미지·정답 검사 0/1
+[데이터 준비] collection-1b53e8402db72155b43f / test: 이미지·정답 검사 1/1
+[데이터 준비] 수집본 출처 읽기: collection-243b4a53547d84cd8514
+[데이터 준비] collection-243b4a53547d84cd8514 / train: 이미지·정답 검사 0/2
+[데이터 준비] collection-243b4a53547d84cd8514 / train: 이미지·정답 검사 2/2
+[데이터 준비] collection-243b4a53547d84cd8514 / val: 이미지·정답 검사 0/1
+[데이터 준비] collection-243b4a53547d84cd8514 / val: 이미지·정답 검사 1/1
+[데이터 준비] collection-243b4a53547d84cd8514 / test: 이미지·정답 검사 0/1
+[데이터 준비] collection-243b4a53547d84cd8514 / test: 이미지·정답 검사 1/1
+[데이터 준비] 수집본 출처 읽기: collection-243b4a53547d84cd8514
+[데이터 준비] collection-243b4a53547d84cd8514 / train: 이미지·정답 검사 0/2
+[데이터 준비] collection-243b4a53547d84cd8514 / train: 이미지·정답 검사 2/2
+[데이터 준비] collection-243b4a53547d84cd8514 / val: 이미지·정답 검사 0/1
+[데이터 준비] collection-243b4a53547d84cd8514 / val: 이미지·정답 검사 1/1
+[데이터 준비] collection-243b4a53547d84cd8514 / test: 이미지·정답 검사 0/1
+[데이터 준비] collection-243b4a53547d84cd8514 / test: 이미지·정답 검사 1/1
+[데이터 준비] 수집본 출처 읽기: handling-collection-5d563045ffec0e173819
+[데이터 준비] handling-collection-5d563045ffec0e173819 / train: 이미지·정답 검사 0/1
+[데이터 준비] handling-collection-5d563045ffec0e173819 / train: 이미지·정답 검사 1/1
+[데이터 준비] handling-collection-5d563045ffec0e173819 / val: 이미지·정답 검사 0/2
+[데이터 준비] handling-collection-5d563045ffec0e173819 / val: 이미지·정답 검사 2/2
+[데이터 준비] handling-collection-5d563045ffec0e173819 / test: 이미지·정답 검사 0/0
+[데이터 준비] 수집본 출처 읽기: handling-collection-0e73f5746b150f29b1d4
+[데이터 준비] handling-collection-0e73f5746b150f29b1d4 / train: 이미지·정답 검사 0/2
+[데이터 준비] handling-collection-0e73f5746b150f29b1d4 / train: 이미지·정답 검사 2/2
+[데이터 준비] handling-collection-0e73f5746b150f29b1d4 / val: 이미지·정답 검사 0/2
+[데이터 준비] handling-collection-0e73f5746b150f29b1d4 / val: 이미지·정답 검사 2/2
+[데이터 준비] handling-collection-0e73f5746b150f29b1d4 / test: 이미지·정답 검사 0/0
+[데이터 준비] 수집본 출처 읽기: handling-collection-0e73f5746b150f29b1d4
+[데이터 준비] handling-collection-0e73f5746b150f29b1d4 / train: 이미지·정답 검사 0/2
+[데이터 준비] handling-collection-0e73f5746b150f29b1d4 / train: 이미지·정답 검사 2/2
+[데이터 준비] handling-collection-0e73f5746b150f29b1d4 / val: 이미지·정답 검사 0/2
+[데이터 준비] handling-collection-0e73f5746b150f29b1d4 / val: 이미지·정답 검사 2/2
+[데이터 준비] handling-collection-0e73f5746b150f29b1d4 / test: 이미지·정답 검사 0/0
+archive_bytes: 8344039
+archive_bytes_per_new_sample: 1962228.0
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+committed_images: 4
+estimates:
+  '100000':
+    archive_bytes: 196222800000
+    seconds: 979498.1069999267
+  '1000000':
+    archive_bytes: 1962228000000
+    seconds: 9794981.069999266
+  '500000':
+    archive_bytes: 981114000000
+    seconds: 4897490.534999633
+generated_this_run: 1
+images_per_second: 0.10209310185017793
+manifest_compatibility: null
+manifest_sha256: 4a38461a221e09e3539c195353adfd8672f6cce1091db2a6b0f40ce5dde5a58f
+max_worker_peak_rss_kib: 503712
+renderer_runtime:
+  numpy: 2.5.5
+  opencv: 4.14.0
+renderer_sha256:
+  mj_backend.py: 0a05806d3fd9a4888523cf09d9b539ae4e6f21b7de1951a015ba4fa78639565f
+  paths.py: 6de67653346da2b35b73552ed9911083d03706b0fa7d426d2fb884acc91be522
+  raster.c: fd80089b9c50a3a35f16fa2a5e716e7b445e4da2c01d71804d233738bd29e655
+  raster.py: a78272723534ea1b0acf477fdff2cbd08513edb571f02860cfb9adda244ae984
+  render.py: b6b56c11fa0f19b273c0f7418ab1b651ee3fb6a0fb37c0b592c26ae5eb3f5dba
+  taxonomy.py: d8c953a9e9ab360737ffaa04962efc302a7bc6dea674df449e6d1c544ac25612
+  workshop_light.py: c95e5c39b481f966c1476257f7674a9e9863b0a4c74e826409b41b6f731a445a
+seconds: 9.794981069999267
+shape_ground_truth:
+  class_schema: robot1-shape-v1
+  empty_frames: 0
+  files_written:
+    images: 1
+    labels: 1
+    labels_bbox: 1
+  frames: 4
+  instances: 12
+  instances_by_class:
+    B: 8
+    C: 3
+    H: 1
+  minimum_polygon_iou: 1.0
+shards: 4
+target: 4
+unique_scenes: 4
+workers: 1
+counts:
+  test:
+    images: 1
+    instances: 3
+    instances_by_class:
+      B: 2
+      C: 0
+      H: 1
+  train:
+    images: 2
+    instances: 6
+    instances_by_class:
+      B: 4
+      C: 2
+      H: 0
+  val:
+    images: 1
+    instances: 3
+    instances_by_class:
+      B: 2
+      C: 1
+      H: 0
+data: /tmp/nero-shape-annotations.mbmSK9/live-project/output/datasets/prepared/accumulated-shape-d0e64cabe199d32642c8/segment/data.yaml
+duplicates: 0
+handling:
+  counts:
+    test:
+      images: 0
+      instances: 0
+      instances_by_class:
+        F: 0
+        H: 0
+        N: 0
+    train:
+      images: 2
+      instances: 0
+      instances_by_class:
+        F: 0
+        H: 0
+        N: 0
+    val:
+      images: 2
+      instances: 0
+      instances_by_class:
+        F: 0
+        H: 0
+        N: 0
+  data: /tmp/nero-shape-annotations.mbmSK9/live-project/output/datasets/prepared/accumulated-handling-0b8e7310f971289aec88/data.yaml
+  duplicates: 0
+  included_sources:
+  - captured_at_utc: '2026-12-06T11:51:27.234017+00:00'
+    counts:
+      test:
+        images: 0
+        instances: 0
+        instances_by_class:
+          F: 0
+          H: 0
+          N: 0
+      train:
+        images: 2
+        instances: 0
+        instances_by_class:
+          F: 0
+          H: 0
+          N: 0
+      val:
+        images: 2
+        instances: 0
+        instances_by_class:
+          F: 0
+          H: 0
+          N: 0
+    export: /tmp/nero-shape-annotations.mbmSK9/live-project/output/datasets/prepared/handling-collection-0e73f5746b150f29b1d4
+    fingerprint:
+      content_sha256: ddc54e28929051012829204040959e5dacfe8d52d00241c92e7863f48979b833
+      export_sha256: 9ad320c5ea9c40d9f15cd1f78460c34b0fe68c56ae6dbbe0e503d50dce49970f
+      provenance_sha256: 7f4647bf34a5ba370a65f0147cb7e634fd3c4b985d1581378e0de153eb99a958
+      source_snapshot_sha256: 6c71736f43daf9a5a8ac3637cc0e480bb2ddf9bc716140c8c0f9224594729a5f
+    manifest_sha256: 4a38461a221e09e3539c195353adfd8672f6cce1091db2a6b0f40ce5dde5a58f
+    samples: 4
+    source_root: /tmp/nero-shape-annotations.mbmSK9/live-project/output/datasets/mujoco/collection
+    unique_scenes: 3
+  prepared: /tmp/nero-shape-annotations.mbmSK9/live-project/output/datasets/prepared/accumulated-handling-0b8e7310f971289aec88
+  promoted: false
+  reason: Accumulated data needs images and labelled instances in train and val; previous
+    selection retained
+  unique_scenes: 3
+included_sources:
+- captured_at_utc: '2026-12-06T11:51:26.642454+00:00'
+  counts:
+    test:
+      images: 1
+      instances: 3
+      instances_by_class:
+        B: 2
+        C: 0
+        H: 1
+    train:
+      images: 2
+      instances: 6
+      instances_by_class:
+        B: 4
+        C: 2
+        H: 0
+    val:
+      images: 1
+      instances: 3
+      instances_by_class:
+        B: 2
+        C: 1
+        H: 0
+  export: /tmp/nero-shape-annotations.mbmSK9/live-project/output/datasets/prepared/collection-243b4a53547d84cd8514
+  fingerprint:
+    content_sha256: 5045569cf26eddc58e2b6a446f92df7825b3458e1105b2f1ea5d20e4755d6f2f
+    export_sha256: c4d6fe3c5f9f25762e6d88e06ce15ab500479d3ea1803ebde058cb461615533c
+    provenance_sha256: null
+    source_snapshot_sha256: a93024737cf9736c8af70fc46c2b33a10b5e6a5bca6aaae57f8b08cd486259b8
+  manifest_sha256: 4a38461a221e09e3539c195353adfd8672f6cce1091db2a6b0f40ce5dde5a58f
+  samples: 4
+  source_root: /tmp/nero-shape-annotations.mbmSK9/live-project/output/datasets/mujoco/collection
+  unique_scenes: 4
+prepared: /tmp/nero-shape-annotations.mbmSK9/live-project/output/datasets/prepared/accumulated-shape-d0e64cabe199d32642c8
+promoted: true
+unique_scenes: 4

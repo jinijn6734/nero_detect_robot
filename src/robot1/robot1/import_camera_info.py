@@ -149,8 +149,8 @@ def import_profile(path, *, serial, device_name, distortion_convention, native_r
         raise ValueError("Attest that CameraInfo describes native, unrectified color/image_raw with --native-rgb")
     if not isinstance(serial, str) or not serial.strip():
         raise ValueError("Supply the actual unit serial; CameraInfo does not contain it")
-    if not isinstance(device_name, str) or "D435I" not in device_name.upper():
-        raise ValueError("Supply the actual D435i device name")
+    from .camera import realsense_model
+    model = realsense_model(device_name)
     if distortion_convention not in CONVENTIONS:
         raise ValueError("Supply an explicit supported native RGB distortion convention")
     path = Path(path).resolve()
@@ -175,7 +175,7 @@ def import_profile(path, *, serial, device_name, distortion_convention, native_r
         return dict(width=info["width"], height=info["height"], fx=float(matrix[0, 0]),
                     fy=float(matrix[1, 1]), cx=float(matrix[0, 2]), cy=float(matrix[1, 2]))
 
-    camera = dict(intrinsics(rect), schema=1, model="D435i", source="device",
+    camera = dict(intrinsics(rect), schema=1, model=model, source="device",
                   acquisition_method="ros_camera_info", device_name=device_name.strip(), serial=serial.strip(),
                   device_identity_evidence="operator supplied; not checked against hardware by this importer",
                   captured_utc=captured_utc, K_rect=rect.ravel().tolist(),
@@ -199,7 +199,7 @@ def main():
     parser.add_argument("--input", type=Path, required=True, help="One native RGB CameraInfo YAML/JSON file")
     parser.add_argument("--out", type=Path, required=True, help="New camera YAML (.yaml/.yml); existing files are never overwritten")
     parser.add_argument("--serial", required=True, help="Actual D435i unit serial, supplied by operator")
-    parser.add_argument("--device-name", required=True, help="Actual device model/name containing D435i")
+    parser.add_argument("--device-name", required=True, help="Actual device model/name containing D435 or D435i")
     parser.add_argument("--native-rgb", action="store_true", required=True,
                         help="Attest source is full native color/image_raw CameraInfo, before rectification")
     parser.add_argument("--distortion-convention", choices=CONVENTIONS, required=True,
