@@ -4,6 +4,16 @@
 
 [Shape part·Label part 학습 및 실행 방법](output/docs/mujoco-learning.md#shape-part와-label-part의-학습실행-절차): 두 가중치의 역할과 분리 근거, 각 학습·평가 명령, 파일 추론 및 D435 결합 미리보기, 결과 해석을 정리했다.
 
+현재 사용자 실행 순서는 **label(N/H/F) 먼저**다. 준비된 GT 물체 crop을 사용하므로 신규 shape 학습을 기다릴 필요가 없다. 아래는 이번 dry-run에서 확인한 불변 데이터로 시작하는 명령이다. 학습 입력·초기화 검사는 통과했으며, 도구 실행 환경에서는 NVIDIA 드라이버 통신을 확인하지 못했다. 실제 학습 터미널에서 `nvidia-smi`가 성공하면 학습을 시작한다.
+
+```bash
+cd /home/polar/nero_system/nero_detect_robot
+nvidia-smi && bash src/robot1/scripts/train.sh --target handling \
+  --data output/datasets/prepared/accumulated-handling-5428dd7c4217eb802f25/data.yaml
+```
+
+출력은 `output/runs/handling/`의 새 run에 저장된다. 같은 명령에 `--dry-run`을 붙이면 학습 없이 입력을 다시 확인한다. 상세 평가·가중치 지정 방법은 위 문서의 Label part를 따른다.
+
 상부 카메라 아래의 500 × 350 mm 상판에 정지한 물체 4–6개를 놓고 B/C/H 3가지 형태를 인스턴스 분할한다. B1–B6/C1–C4/H1–H3은 크기가 다른 13개 STL 자산이다. 35 mm 스티커 15종은 제공된 스티커 PDF에서 가져와 물체 ID와 독립적으로 윗면에 배정한다. 별도 N/H/F 검출의 학습·파일 추론 경로가 있으며 라벨 모델 학습은 사용자 실행 단계다. [설계 원문](assets/reference/IC_PBL_Robot1_Design_20261201.pdf)
 
 ## 처음 사용하는 순서
