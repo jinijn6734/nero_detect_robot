@@ -79,6 +79,186 @@ MuJoCo는 물체의 안정 자세와 합성 영상을 생성하는 데 사용한
 
 N/H/F는 물체 crop에서 취급 스티커를 찾는 별도 detection 작업이다. 형상 모델의 정답 체계와 분리하며, 첫 모델이 놓친 물체는 두 번째 모델의 입력 crop에 포함되지 않는다. 현재 누적 handling 자료는 15,488개 crop으로 양성 4,681개와 무스티커 음성 10,807개를 포함한다. 분할은 train 12,651개, validation 1,494개, test 1,343개이며 모든 분할에 N/H/F 양성이 있다. `UNKNOWN`은 학습 클래스가 아니라 모델 부재·미검출·판독 불확실을 표시하는 운영 상태다.
 
+### Shape part와 Label part의 학습·실행 절차
+
+이 절은 2026-12-10의 로컬 소스를 기준으로 두 모델의 학습 목적과 실행 방법을 정리한 연구·실행 문서다. 현재 판단은 **shape 학습 → D435 형상 인식 확인 → label 학습 → 두 모델 결합 평가** 순으로 진행하는 것이다. 신규 합성 모델의 실물 성능과 아래 실행 예시의 결과는 아직 확보하지 않았다. 저장소에 문서를 반영하는 것과 해당 로컬 소스·학습 데이터·가중치를 배포하는 것은 별도 작업이다.
+
+#### 두 모델을 분리한 목적과 학습 순서의 근거
+
+여기서 label은 물체에 붙은 N/H/F 취급 스티커를 뜻한다. 학습용 정답 파일 자체를 별도 모델에 입력한다는 의미는 아니다. 두 모델 모두 RGB를 입력받고, 각 정답과 예측의 차이를 줄이는 지도학습으로 서로 다른 가중치를 갱신한다.
+
+| 항목 | Shape part | Label part |
+| --- | --- | --- |
+| CLI 학습 target | `shape` | `handling` |
+| 모델 | YOLO11n-seg | YOLO11n detection |
+| 입력 | 전체 장면 또는 지정 작업 영역의 RGB | 물체 하나의 원본 RGB crop |
+| 정답 | B/C/H 클래스와 물체별 가시 영역 polygon | N/H/F 스티커 클래스와 crop 내부 bbox |
+| 출력 | 물체 클래스·bbox·인스턴스 마스크 | 스티커 클래스·bbox |
+| 기본 데이터 진입점 | `output/datasets/current/segment/data.yaml` | `output/datasets/handling_current/data.yaml` |
+| run 저장 위치 | `output/runs/mujoco/` | `output/runs/handling/` |
+| 완료 후보 가중치 | 각 run의 `weights/best.pt` | 각 run의 `weights/best.pt` |
+
+형상 마스크는 깊이를 사용할 때 배경과 인접 물체의 픽셀을 구분하는 근거가 된다. 라벨 모델은 물체 crop을 입력 크기로 변환하므로 전체 영상에 비해 작은 스티커가 차지하는 비율을 높일 수 있다. 확대가 원본에 없는 세부 정보를 복원하지는 않으므로 실제 촬영에서 스티커의 픽셀 크기·흐림·가림을 함께 확인해야 한다. 분리 설계가 단일 모델보다 우수한지는 아직 비교하지 않았으며, 현재는 두 과제의 오류를 각각 측정할 수 있는 구성을 사용한다.
+
+학습에서는 합성 정답의 물체 bbox로 label crop을 생성한다. 따라서 label 학습은 shape 학습 완료와 독립적으로 시작할 수 있다. 반면 추론에서는 shape의 **예측 bbox**를 사용한다. 코드에서는 bbox에 8픽셀 여유를 주고 원본 RGB를 자르며, crop 안의 배경을 검게 지우지 않는다. 형상 마스크는 검출한 스티커가 어느 물체에 속하는지 확인하는 데 사용한다.
+
+```text
+D435 RGB → shape: B/C/H 검출·분할 → 원본 RGB 물체 crop
+         → label: N/H/F 스티커 검출 → 마스크로 물체 소속 확인 → 결과 연결
+```
+
+이 직렬 구조에서는 shape가 놓친 물체를 label 단계가 복구할 수 없다. 유효한 물체 검출을 S, 해당 물체에 올바른 라벨을 연결한 사건을 L이라고 하면 전체 성공 확률은 `P(S ∩ L) = P(S) × P(L | S)`다. 이는 두 모델의 오류가 독립이라는 가정 없이 성립한다. 현재 목표에서는 앞단의 실물 물체 누락을 먼저 줄이는 것이 전체 과정의 개선에 필요하다. 따라서 shape를 먼저 권하지만, 이는 연구 우선순위이며 label 학습의 기술적 선행 조건은 아니다.
+
+#### 공통 실행 환경과 경로 지정
+
+아래 명령은 현재 native Ubuntu 작업 경로 기준이다. 학습과 파일 추론은 ROS 실행 없이 사용할 수 있고, D435 미리보기에는 기존 ROS 카메라 드라이버가 필요하다. 기본 학습 Python은 `/usr/bin/python3`이며, 기본 설정은 `learning.py`의 `TRAIN_PARAMS`다. label은 `HANDLING_TRAIN_PARAMS`의 task·데이터·출력 경로 등을 덮어쓴다. 기본 학습 설정은 현재 `epochs=500`, `time=null`, `patience=30`, `batch=8`, `imgsz=640`, `device=cuda`다. 학습을 실행할 호스트의 CUDA 환경은 시작 전에 확인한다.
+
+이 절에서는 현재 준비된 두 데이터 링크를 절대 경로로 해석하여 **동일한 불변 snapshot을 학습과 평가에 사용**한다. `--data`를 지정하면 등록된 수집본의 자동 누적 선택을 건너뛰고 그 snapshot을 사용한다. 새 자료를 추가한 후 자동 누적을 이용하려면 기존 데이터 준비 절차를 따르거나 `--data`를 생략한 학습 경로를 사용하고, 실제 선택된 경로를 다시 기록한다.
+
+```bash
+cd /home/polar/nero_system/nero_detect_robot
+NERO_SHAPE_DATA="$(readlink -f output/datasets/current/segment/data.yaml)"
+NERO_LABEL_DATA="$(readlink -f output/datasets/handling_current/data.yaml)"
+```
+
+이하의 변수는 같은 터미널에서 이어서 사용한다. 터미널을 새로 열면 작업 경로와 필요한 변수를 다시 지정한다. `/실제/...`는 설명용 자리표시자이며, 실행 전에 존재하는 경로로 바꾼다. 평가·파일 추론 예시는 CPU 기준이고 CUDA 사용을 확인한 경우 `--device 0`으로 바꿀 수 있다. 후보와 기준 모델은 같은 장치·입력 크기·판정 문턱으로 비교한다.
+
+#### Shape part: 데이터 확인과 형상 모델 학습
+
+1. 아래 dry-run으로 데이터 경로, B/C/H 클래스 순서, train/val/test 수, 초기 가중치, 최종 설정을 확인한다. dry-run은 optimizer 학습을 수행하지 않는다.
+
+```bash
+bash src/robot1/scripts/train.sh --target shape \
+  --data "$NERO_SHAPE_DATA" --dry-run
+```
+
+2. 확인한 데이터로 실제 학습을 시작한다. 초기 가중치는 같은 task의 최신 정상 완료 후보에서 선택하며, `resume=False`로 새 run을 만든다. 신규 데이터로 학습한 후보를 기존 train-8과 비교한다.
+
+```bash
+bash src/robot1/scripts/train.sh --target shape \
+  --data "$NERO_SHAPE_DATA"
+```
+
+3. 종료 출력의 실제 run 경로를 기록한다. 새 실행에서는 `training.yaml`의 `status: completed`, 클래스 schema와 가중치 해시를 확인한다. 기본 `name=train`에서 이름이 충돌하면 새 이름이 배정되므로 다음 번호를 미리 가정하지 않는다. 파일이 존재한다는 이유만으로 중단된 run을 완료 모델로 사용하지 않는다.
+
+```bash
+# 실제 완료 run의 가중치 경로로 교체
+NERO_SHAPE_WEIGHTS='/실제/완료된/shape_run/weights/best.pt'
+```
+
+4. 합성 test를 평가한다. 학습 중 검증은 val을 사용하고, 이 명령은 test를 사용한다. `--out`은 새 YAML 파일이어야 하며 기존 파일을 덮어쓰지 않는다. 반복할 때 출력 이름을 바꾼다.
+
+```bash
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B src/robot1/robot1/learning.py evaluate \
+  --target shape --weights "$NERO_SHAPE_WEIGHTS" --data "$NERO_SHAPE_DATA" \
+  --imgsz 640 --device cpu --deployment-conf 0.25 \
+  --out output/runs/mujoco/shape-synthetic-evaluation-01.yaml
+```
+
+이 결과에서 bbox·mask AP와 고정 문턱의 물체 coverage, 빈판 오탐률을 구분해 읽는다. 합성 test 결과와 D435 실물 성능은 각각 보고한다. 다음 단계의 실물 파일 추론 및 미리보기로 누락·형상 혼동·경계 오류를 확인하고, 정량 비교에는 별도의 실물 정답 자료를 사용한다.
+
+#### Label part: 데이터 확인과 스티커 모델 학습
+
+label의 실행 target은 `handling`이다. 형상 클래스 H와 취급 라벨 H는 서로 다른 정답 체계에 속한다. 학습 입력은 스티커만 잘라낸 그림이 아니라 **물체 전체를 포함한 RGB crop**이며, crop 안의 스티커 위치와 N/H/F를 학습한다. 스티커가 없는 물체는 빈 정답 파일을 가진 음성 자료다. `UNKNOWN`을 네 번째 클래스로 추가하거나 N으로 바꾸지 않는다.
+
+1. 별도의 라벨 데이터와 초기화를 확인한다.
+
+```bash
+bash src/robot1/scripts/train.sh --target handling \
+  --data "$NERO_LABEL_DATA" --dry-run
+```
+
+첫 label 학습에서는 YOLO11n detection 구조를 만들고 기존 로컬 checkpoint의 호환 가중치를 초기값으로 사용한다. 이 초기화 파일이 이미 N/H/F를 학습했다는 의미는 아니다. 이후에는 완료된 handling 후보가 초기값으로 선택된다. shape 학습이 끝날 때마다 그 가중치를 label 모델로 자동 넘기는 구조는 아니다.
+
+2. label 학습을 시작한다. 현재 장비에서는 두 실제 학습을 한 GPU에서 동시에 실행하지 않고 순차 실행한다. task별 lock은 같은 task의 중복 실행을 막으며 서로 다른 task 사이의 GPU 메모리를 예약하지 않는다.
+
+```bash
+bash src/robot1/scripts/train.sh --target handling \
+  --data "$NERO_LABEL_DATA"
+```
+
+3. `output/runs/handling/` 아래 새 run의 완료 기록과 `weights/best.pt`를 확인한 뒤 경로를 지정한다. 현재 완료 N/H/F 모델은 아직 확보하지 않았으므로 이 변수는 실제 학습 이후 지정한다.
+
+```bash
+# 실제 완료 run의 가중치 경로로 교체
+NERO_LABEL_WEIGHTS='/실제/완료된/label_run/weights/best.pt'
+```
+
+4. GT 물체 crop으로 구성된 합성 test에서 라벨 모델 자체를 평가한다.
+
+```bash
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B src/robot1/robot1/learning.py evaluate \
+  --target handling --weights "$NERO_LABEL_WEIGHTS" --data "$NERO_LABEL_DATA" \
+  --imgsz 640 --device cpu --label-conf 0.5 \
+  --out output/runs/handling/label-synthetic-evaluation-01.yaml
+```
+
+box AP와 함께 N/H/F 오분류, UNKNOWN 비율, 무스티커 crop의 오탐을 확인한다. 이 평가는 정답 bbox로 만든 crop을 사용하므로 앞단 shape의 누락·crop 오차와 물체 소속 판정 오류를 포함하지 않는다. 전체 성능은 아래 결합 경로에서 별도로 확인한다.
+
+학습 설정을 명령에서 바꿀 때는 `epochs=100`, `batch=8`처럼 `key=value`를 사용한다. 설정 우선순위는 `TRAIN_PARAMS` → handling 전용 차이 → 명시 `--config` → `key=value`이며 `--data`도 명시 데이터 선택으로 작동한다. 예를 들어 초기 가중치를 고정하는 학습 인자는 `model=/실제/완료가중치.pt`다. `train.sh`에는 `--model` 옵션이 없으며, 명시 모델은 해당 task의 완료 조건을 충족해야 한다.
+
+#### 저장된 RGB 파일: shape 단독과 두 모델 결합
+
+실제 D435 원본 RGB 파일과 새 결과 디렉터리를 사용한다. 모델 결과가 덧그려진 화면 캡처를 평가 입력으로 사용하지 않는다. 다음 두 명령은 같은 RGB에서 형상 결과와 라벨 결합 결과를 비교한다.
+
+```bash
+NERO_RGB_IMAGE='/실제/D435/원본_RGB.png'
+
+# shape 단독: label은 UNKNOWN/model_not_ready로 표시
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B src/robot1/robot1/learning.py predict \
+  --image "$NERO_RGB_IMAGE" --shape-model "$NERO_SHAPE_WEIGHTS" \
+  --imgsz 640 --conf 0.25 --device cpu \
+  --out output/runs/perception/shape-file-01
+
+# shape와 label 결합: 두 모델을 모두 학습한 뒤 실행
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B src/robot1/robot1/learning.py predict \
+  --image "$NERO_RGB_IMAGE" --shape-model "$NERO_SHAPE_WEIGHTS" \
+  --label-model "$NERO_LABEL_WEIGHTS" \
+  --imgsz 640 --label-imgsz 640 --conf 0.25 --label-conf 0.5 --device cpu \
+  --out output/runs/perception/shape-label-file-01
+```
+
+각 결과 디렉터리에 `annotated.png`와 `predictions.yaml`이 생성된다. 예를 들어 `B | label: F`는 직육면체 물체에 F 스티커를 연결한 결과다. 라벨 모델 부재·미검출·낮은 신뢰도·복수 후보·다른 물체에 속한 후보는 코드의 판정에 따라 UNKNOWN과 원인을 남긴다. `predict`는 모델 task와 클래스 호환성을 검사하지만 학습 완료 기록은 강제하지 않는 진단 경로다. 이 문서의 비교에는 앞에서 확인한 완료 가중치를 사용한다. `evaluate`도 미완료 호환 모델을 진단할 수 있으므로 출력의 `completion`과 `diagnostic_only`를 함께 읽는다.
+
+현재 `predict`에는 label만 실행하는 `--target handling` 옵션이 없다. label 단독 성능은 앞의 `evaluate --target handling`으로 GT crop에서 확인하며, 전체 RGB의 시각적 판독은 두 모델을 결합한 `predict`로 확인한다.
+
+#### D435 미리보기: 기존 카메라 입력과 연결
+
+기존 `realsense_ws` 드라이버가 RGB를 발행하는 상태에서 실행한다. 이 명령은 장치를 직접 여는 드라이버를 추가로 시작하지 않는다. GUI 데스크톱이 필요하고 드라이버와 같은 `ROS_DOMAIN_ID`를 사용한다. 현재 단일 카메라 토픽은 `/camera/camera/color/image_raw`이며, 다른 launch를 사용한 경우 실제 토픽을 `--topic`에 지정한다.
+
+```bash
+source /opt/ros/humble/setup.bash
+source /home/polar/nero_system/realsense_ws/install/local_setup.bash
+ros2 topic list
+
+# 형상 후보 확인: 현재처럼 선택된 label 모델이 없으면 UNKNOWN으로 표시
+env -u PYTHONHOME -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B src/robot1/robot1/learning.py preview \
+  --topic /camera/camera/color/image_raw --shape-model "$NERO_SHAPE_WEIGHTS" \
+  --imgsz 640 --conf 0.25 --device cpu
+
+# 앞 창을 닫은 뒤, 두 완료 모델을 함께 확인
+env -u PYTHONHOME -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B src/robot1/robot1/learning.py preview \
+  --topic /camera/camera/color/image_raw --shape-model "$NERO_SHAPE_WEIGHTS" \
+  --label-model "$NERO_LABEL_WEIGHTS" \
+  --imgsz 640 --label-imgsz 640 --conf 0.25 --label-conf 0.5 --device cpu
+```
+
+`preview`는 명시한 후보에도 학습 완료 기록 검사를 적용한다. `--label-model`을 생략하면 선택된 handling 모델을 찾아 사용하므로, 향후 label 모델을 선택한 뒤에는 생략이 label 비활성화를 뜻하지 않는다. shape만 확실하게 분리하여 비교하려면 위 `predict` 명령을 사용한다. 미리보기에서 Q·Esc·창 닫기는 인식 창을 종료하고, S는 표시 영상을 저장한다. 기본 결과는 `output/runs/perception/d435-<시각>/session.yaml`과 화면 PNG다. 이 화면의 범위는 RGB 인식이며 깊이·3차원 중심·로봇 동작을 실행하지 않는다.
+
+#### 비교 결과의 해석과 기본 모델 선택
+
+실물 shape 평가는 물체 누락, B/C/H 혼동, 마스크 경계, 빈판 오탐을 나눠 확인한다. label 평가는 정답 crop의 판독 성능과 shape 예측 crop을 통한 전체 판독 성능을 나눠 확인한다. 현재 실물 정답이 없으므로 화면 관찰 결과를 mAP나 전체 성공률로 보고하지 않는다. 정량 평가에는 촬영 session을 분리한 실물 정답을 확보하고, 조정용 val과 최종 test를 구분한다.
+
+학습 후 생성된 `weights/best.pt`는 해당 run의 후보이고, task 루트의 `output/runs/mujoco/best.pt`와 `output/runs/handling/best.pt`는 선택된 기본 모델 링크다. 학습 완료만으로 두 링크가 바뀌지 않는다. 새 후보 확인에는 위처럼 `--shape-model`과 `--label-model`을 명시한다. 기본 모델로 승격할 때는 실물 독립 평가와 사전 합의한 문턱을 사용하는 기존 `evaluate` → `select-model` 절차를 따른다. 현재는 실물 평가 자료와 합격 기준이 없어 자동 선택 명령을 제시하지 않는다.
+
+근거 소스는 [학습 설정·CLI·완료 판정](../../src/robot1/robot1/learning.py), [GT crop과 스티커 정답 export](../../src/robot1/robot1/export.py), [crop 좌표 정의](../../src/robot1/robot1/handling.py), [두 모델의 파일 추론](../../src/robot1/robot1/recognition.py), [카메라 미리보기](../../src/robot1/robot1/camera_preview.py), [학습 실행 스크립트](../../src/robot1/scripts/train.sh)다. 이 절은 해당 로컬 소스와 명령 형식을 대조한 결과이며, 새 학습·실물 성능 측정의 실행 기록은 아니다.
+
 ### 이번 단계에서 확인한 결과
 
 | 작업 | 관측 결과 | 해석 범위 |
