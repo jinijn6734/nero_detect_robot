@@ -1,4 +1,4 @@
-status: in_progress
+status: completed
 started_at_utc: '2026-12-09T16:10:40.676253+00:00'
 target: handling
 class_schema: robot1-handling-v1
@@ -97,3 +97,6 @@ options:
   save: true
   val: true
   save_json: false
+completed_at_utc: '2026-12-09T20:13:47.720650+00:00'
+best: /home/polar/nero_system/nero_detect_robot/output/runs/handling/train/weights/best.pt
+best_sha256: 3e5d1b0e8b4b5b75f36b50f2e9e9a17e6633659e58766e6babca75e2151423f1
