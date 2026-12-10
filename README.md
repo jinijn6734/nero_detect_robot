@@ -335,7 +335,7 @@ bash src/robot1/scripts/train.sh --target shape
 
 **12/09 current는 누적 10,629장(train 8,625 / val 976 / test 1,028)**이다. 기존 10,429장에 빈 보드 200장을 추가했고 중복 제외 2장은 유지했다. 같은 수집 root의 작은 옛 snapshot으로 후퇴하지 않으며, 새 수집 root가 추가되면 누적한다. 같은 배치의 변형은 기존 split을 유지하고 독립 eval/QA 자료는 자동 편입하지 않는다. train/val이 부족한 새 배치도 기존 누적분에 기여할 수 있으며, 충분성은 합친 결과에서 판단한다. 누적 장수에는 val/test도 포함하며 이들을 train으로 옮기지 않는다.
 
-완료된 3클래스 모델이 없으면 `initial_model`로 출력층을 재구성한다. 정상 학습 완료 후 AUTO_UPDATE_BEST=True이면 해당 task의 best.pt 링크를 새 run의 weights/best.pt로 자동 갱신한다. 최신 완료 선택은 실물 성능 최고 판정을 뜻하지 않는다. 기존 형상 train-8은 완료됐고 N/H/F 완료 모델은 아직 없다. 초기 라벨용 464개 crop(train 374 / val 42 / test 48)은 당시 100장에서 추출한 기록이며, 새 workshop v2 export에는 14,894개 crop(양성 4,217 / 음성 10,677)이 있다. 현재 합친 수량은 handling_current/export.yaml을 확인한다. 이전 3,731장의 라벨 GT는 당시 투영 규칙을 검증하기 전까지 NOT_READY이며, 물체 학습에서는 전부 재사용한다.
+완료된 3클래스 모델이 없으면 `initial_model`로 출력층을 재구성한다. 정상 학습 완료 후 AUTO_UPDATE_BEST=True이면 해당 task의 best.pt 링크를 새 run의 weights/best.pt로 자동 갱신한다. 최신 완료 선택은 실물 성능 최고 판정을 뜻하지 않는다. 기존 형상 train-8과 N/H/F handling/train은 완료됐으며 최신 비교 결과는 문서 상단을 따른다. 초기 라벨용 464개 crop(train 374 / val 42 / test 48)은 당시 100장에서 추출한 기록이며, 새 workshop v2 export에는 14,894개 crop(양성 4,217 / 음성 10,677)이 있다. 현재 합친 수량은 handling_current/export.yaml을 확인한다. 이전 3,731장의 라벨 GT는 당시 투영 규칙을 검증하기 전까지 NOT_READY이며, 물체 학습에서는 전부 재사용한다.
 
 학습 시작 시 데이터·가중치의 실제 경로를 확정해 이후 수집의 링크 갱신이 진행 중 학습에 영향을 주지 않는다. 중복 학습은 잠금으로 거절하고 실패·중단된 학습은 `best.pt`를 교체하지 않는다. 수동으로 수정한 설정·override도 검사한다.
 
@@ -416,7 +416,7 @@ source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-ca
 
 고정본은 `output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt`다. 원본 best·완료 기록·학습 인자·결과를 독립 복사하고 해시를 확인했으며 보관 파일은 읽기 전용이다. 향후 학습이 task 기본 `best.pt` 링크를 갱신해도 이 실행기의 모델은 바뀌지 않는다. `--shape-only`로 handling 모델의 선택·로드·추론을 모두 생략하고 화면에는 B/C/H와 신뢰도만 표시한다.
 
-설정은 [run-shape-camera.sh 상단](src/robot1/scripts/run-shape-camera.sh)에 모았다. 새 카메라 기본값은 D435 필터 `d435(?!i)`, RGB 640×480@30, `/camera/camera/color/image_raw`, 모델 입력 640, confidence 0.25, device auto다. **D435i를 새로 시작하려면 `NERO_CAMERA_DEVICE_TYPE`을 `d435i`로 바꾼다.** 같은 종류의 카메라가 여러 대면 `NERO_CAMERA_SERIAL`을 지정한다. 기존 dual launch의 `/camera/d435/color/image_raw`를 쓰려면 `NERO_CAMERA_NAME`을 `d435`로 설정한다. CPU를 명시하려면 `NERO_SHAPE_DEVICE`를 `cpu`로 설정한다.
+설정은 [run-shape-camera.sh 상단](src/robot1/scripts/run-shape-camera.sh)에 모았다. 현재 사용자 설정의 새 카메라 기본값은 D435i 필터 `d435i(?!i)`, RGB 640×480@30, `/camera/camera/color/image_raw`, 모델 입력 640, confidence 0.25, device auto다. **장치가 D435이면 `NERO_CAMERA_DEVICE_TYPE`을 `d435(?!i)`로 바꾼다.** 같은 종류의 카메라가 여러 대면 `NERO_CAMERA_SERIAL`을 지정한다. 기존 dual launch의 `/camera/d435/color/image_raw`를 쓰려면 `NERO_CAMERA_NAME`을 `d435`로 설정한다. CPU를 명시하려면 `NERO_SHAPE_DEVICE`를 `cpu`로 설정한다.
 
 기존 RGB publisher가 있으면 해당 토픽을 재사용하며 그 장치의 serial·프로필·스트림 설정은 바꾸지 않는다. 없을 때만 RGB 전용 드라이버를 시작한다. 같은 ROS domain에서 새 RGB 프레임을 확인한 뒤 인식 창을 열며, 조회 실패·중복 publisher·프레임 timeout이면 종료한다. `Q`·`Esc`·창 닫기로 종료하면 실행기가 직접 시작한 드라이버만 정리하고 기존 드라이버는 유지한다. source 호출자의 환경과 작업 디렉터리도 유지한다.
 
@@ -436,6 +436,27 @@ env -u PYTHONHOME -u PYTHONNOUSERSITE /usr/bin/python3 src/robot1/robot1/learnin
 현재 기본 모델은 실물 사진을 학습하지 않았다. [실물 수집 → polygon 정답 → 적응 학습 → 보류 평가 절차](output/docs/dataset.md#실물-미검출-이후의-수집적응-절차)를 따른다. 원본 수집 기능만 켠다고 가중치가 바뀌지 않으며 학습은 사용자가 시작한다. 기존 합성 current와 진행 중 학습은 유지한다.
 
 YOLO의 실물 검출이 부족하면 [CV·depth 후보 화면](output/docs/camera.md#yolo가-부족할-때-cvdepth-후보-확인)을 사용할 수 있다. 기존 canonical RGB-D와 고정 보드 ROI에서 B키로 빈 보드 깊이를 잡고, 물체를 놓아 UNKNOWN 후보와 관측 표면의 카메라 좌표를 확인한다. 학습 모델 없이 실행되며 로봇 제어는 연결하지 않는다. 두 경로 모두 실제 D435의 누락·빈 보드 오탐을 확인한 후 다음 단계를 정한다.
+
+### 형상 검출 없이 라벨 단독 시험
+
+현재 카메라 창은 Q로 종료한 뒤 다음을 실행한다. 기존 실행기 상단 `NERO_CAMERA_MODE`, `NERO_LABEL_MODEL`, `NERO_LABEL_CONF`, `NERO_LABEL_IMGSZ`에서 설정할 수도 있다.
+
+```bash
+NERO_CAMERA_MODE=label source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
+```
+
+원본 RGB에서 **스티커가 붙은 물체 전체**를 마우스로 둘러싸고 Enter를 누른다. 공용 crop 규칙으로 8px 여백을 추가해 완료된 N/H/F 모델에 넣는다. 물체를 옮기면 R로 영역을 다시 선택한다. Q는 종료다. 이 모드는 형상 모델을 로드하지 않으며 session에는 `shape_model: null`, `recognition_mode: label_roi_diagnostic`, `latest_label_diagnostics`를 기록한다. 수동 영역이므로 물체 mask 소속은 `not_evaluated_manual_roi`이며 로봇용 물체 결과 `latest_objects`는 비어 있다. 기본 `NERO_CAMERA_MODE=shape`에서는 기존 보관 가중치를 사용한다.
+
+같은 합성 데이터와 완료 라벨 가중치에서 crop 위치·크기 변화만 비교할 준비 명령은 다음과 같다. 현재 수치는 실험값이며 최적값이나 실물 성능 개선으로 확인된 값은 아니다.
+
+```bash
+bash src/robot1/scripts/train.sh --target handling \
+  --data output/datasets/prepared/accumulated-handling-5428dd7c4217eb802f25/data.yaml \
+  model=output/runs/handling/train/weights/best.pt name=label-crop-jitter \
+  translate=0.05 scale=0.20 epochs=100 patience=15 --dry-run
+```
+
+실제 학습은 마지막 `--dry-run`을 제거해 시작한다. 비교용 고정 snapshot을 지정했으므로 새 수집분을 자동 포함하려면 `--data`를 생략한다. 기본 하이퍼파라미터는 계속 `learning.py` 상단에 있고 CLI가 이를 덮어쓴다. 정상 완료 후 라벨 best 링크를 갱신하며 이전 run과 형상 archive는 보존한다. 현재 Depth 후보 자동 crop은 연결되지 않았다. [깊이 프로필·후보 확인 절차](output/docs/camera.md#yolo가-부족할-때-cvdepth-후보-확인)가 선행된다.
 
 ## 저장·패키지 규칙
 

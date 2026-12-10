@@ -1,0 +1,47 @@
+schema: robot1-label-roi-check-v1
+model: /home/polar/nero_system/nero_detect_robot/output/runs/handling/train/weights/best.pt
+model_sha256: 3e5d1b0e8b4b5b75f36b50f2e9e9a17e6633659e58766e6babca75e2151423f1
+source: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-handling-5428dd7c4217eb802f25/images/val/e5781517b716-000000010-00001.png
+source_sha256: 86547526d4731e9cf4089d75f35589fa444690b3c262ef78b14238d5b5da6765
+ground_truth: '2 0.50000000 0.50000000 0.47222222 0.42168675
+
+  '
+diagnostic:
+  roi_source_xyxy:
+  - 0
+  - 0
+  - 72
+  - 83
+  crop_source_xyxy:
+  - 0
+  - 0
+  - 72
+  - 83
+  ownership_status: not_evaluated_manual_roi
+  shape_class: null
+  grasp_ready: false
+  handling_label: F
+  label_confidence: 0.9561115503311157
+  best_candidate_confidence: 0.9561115503311157
+  accepted_candidate_count: 1
+  label_status: recognized
+  label_reason: one_owned_label_detection
+  label_candidates:
+  - label: F
+    confidence: 0.9561115503311157
+    bbox_crop_xyxy:
+    - 18.87954330444336
+    - 24.42249870300293
+    - 53.068424224853516
+    - 58.60435104370117
+    bbox_source_xyxy:
+    - 18.87954330444336
+    - 24.42249870300293
+    - 53.068424224853516
+    - 58.60435104370117
+shape_model_loaded: false
+direct_prediction_match: true
+source_pixels_unchanged: true
+invalid_roi_rejected: true
+scope: CPU offline synthetic crop and CLI/source --check; desktop ROI/ROS camera execution
+  not performed

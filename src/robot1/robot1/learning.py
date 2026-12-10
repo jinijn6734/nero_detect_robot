@@ -1364,6 +1364,10 @@ def parse_args(argv=None):
     label_mode.add_argument("--label-model", type=Path, help="Explicit completed N/H/F checkpoint; otherwise use selected handling model")
     label_mode.add_argument("--shape-only", action="store_true",
                             help="Run only B/C/H segmentation; do not select, load or infer a handling model")
+    preview.add_argument("--label-only", action="store_true",
+                         help="Inspect N/H/F on one manual object ROI without loading the shape model; R selects ROI")
+    preview.add_argument("--label-roi", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"),
+                         help="With --label-only: fixed original-pixel object box; otherwise select with the mouse")
     preview.add_argument("--out", type=Path, help="New session directory; default: output/runs/perception/d435-<time>")
     preview.add_argument("--device", default="auto", help="auto selects CUDA when available; cpu or 0 also supported")
     preview.add_argument("--conf", type=float, help="Default: selected evaluation threshold, otherwise 0.25")

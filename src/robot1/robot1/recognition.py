@@ -367,6 +367,51 @@ def hsv_candidates(source_bgr, roi):
                 minimum_component_pixels=minimum, candidates=records)
 
 
+def infer_label_roi(source_bgr, label_model, roi, *, device="cpu", confidence=.5, imgsz=640):
+    """Inspect N/H/F on an operator-selected object crop, without shape ownership.
+
+    The ROI encloses one complete object; it is not a segmentation mask or a
+    verified object association. Keep these diagnostics outside object records.
+    """
+    import cv2
+
+    if (not isinstance(source_bgr, np.ndarray) or source_bgr.dtype != np.uint8
+            or source_bgr.ndim != 3 or source_bgr.shape[2] != 3):
+        raise ValueError("Expected a uint8 BGR image")
+    bounds = _box(roi, source_bgr.shape)
+    if any(value != int(value) for value in bounds):
+        raise ValueError("Label ROI must use integer original-image coordinates")
+    if label_model is None or type(imgsz) is not int or imgsz < 1:
+        raise ValueError("Label diagnostics require an N/H/F model and positive imgsz")
+    threshold = _probability(confidence, "label_conf")
+    crop = object_crop_box(bounds, source_bgr.shape, padding=8)
+    x0, y0, x1, y1 = crop
+    timing = {}
+    prediction = _prediction(label_model, source_bgr[y0:y1, x0:x1].copy(),
+                             device=device, confidence=min(LABEL_CANDIDATE_CONF, threshold),
+                             imgsz=imgsz, timings=timing)
+    candidates = []
+    annotated = source_bgr.copy()
+    for detection in _detections(prediction, HANDLING_CLASSES):
+        box = detection["bbox_xyxy"]
+        source_box = [box[0]+x0, box[1]+y0, box[2]+x0, box[3]+y0]
+        candidates.append(dict(label=detection["class_name"], confidence=detection["confidence"],
+                               bbox_crop_xyxy=box, bbox_source_xyxy=source_box))
+        if detection["confidence"] >= threshold:
+            a, b, c, d = map(int, source_box)
+            cv2.rectangle(annotated, (a, b), (c, d), (50, 210, 50), 2)
+    decision = resolve_handling(candidates, threshold)
+    record = dict(roi_source_xyxy=list(map(int, bounds)), crop_source_xyxy=list(crop),
+                  ownership_status="not_evaluated_manual_roi", shape_class=None,
+                  grasp_ready=False, **decision, label_candidates=candidates)
+    cv2.rectangle(annotated, (x0, y0), (x1-1, y1-1), (0, 170, 255), 1)
+    cv2.putText(annotated, "ROI label: " + decision["handling_label"],
+                (x0, max(18, y0-6)), cv2.FONT_HERSHEY_SIMPLEX, .5, (0, 170, 255), 1)
+    return dict(objects=[], label_diagnostics=[record], annotated_bgr=annotated,
+                timings=dict(handling=[timing]), fallback=dict(enabled=False, candidates=[]),
+                recognition_mode="label_roi_diagnostic")
+
+
 def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf=0.25,
                 label_conf=0.5, imgsz=640, label_imgsz=640, roi=None, candidate_roi=None,
                 shape_only=False):

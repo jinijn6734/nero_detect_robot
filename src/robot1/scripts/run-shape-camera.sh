@@ -8,13 +8,17 @@ set +m
 nero_project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd -P)"
 
 # ==================== 사용자 카메라·형상 실행 설정 ====================
+NERO_CAMERA_MODE="${NERO_CAMERA_MODE:-shape}" # shape: 보관 형상 / label: 마우스로 물체 전체 ROI 지정
+NERO_LABEL_MODEL="${NERO_LABEL_MODEL:-$nero_project_dir/output/runs/handling/best.pt}"
+NERO_LABEL_CONF="${NERO_LABEL_CONF:-0.5}"
+NERO_LABEL_IMGSZ="${NERO_LABEL_IMGSZ:-640}"
 NERO_SHAPE_ARCHIVE="${NERO_SHAPE_ARCHIVE:-$nero_project_dir/output/runs/perception/archive/shape-train5-2dab8e2e5b36}"
 NERO_SHAPE_DEVICE="${NERO_SHAPE_DEVICE:-auto}" # auto: CUDA 가능 시 GPU, 아니면 CPU
 NERO_SHAPE_CONF="${NERO_SHAPE_CONF:-0.25}"
 NERO_SHAPE_IMGSZ="${NERO_SHAPE_IMGSZ:-640}"
 NERO_CAMERA_NAMESPACE="${NERO_CAMERA_NAMESPACE:-camera}"
 NERO_CAMERA_NAME="${NERO_CAMERA_NAME:-camera}" # 기존 dual launch는 d435로 지정
-NERO_CAMERA_DEVICE_TYPE="${NERO_CAMERA_DEVICE_TYPE:-d435(?!i)}" # D435i는 d435i로 변경
+NERO_CAMERA_DEVICE_TYPE="${NERO_CAMERA_DEVICE_TYPE:-d435i(?!i)}" # D435i는 d435i로 변경
 NERO_CAMERA_SERIAL="${NERO_CAMERA_SERIAL:-}" # 빈 값: 기본 장치, 여러 대면 serial 지정
 NERO_CAMERA_WIDTH="${NERO_CAMERA_WIDTH:-640}"
 NERO_CAMERA_HEIGHT="${NERO_CAMERA_HEIGHT:-480}"
@@ -27,6 +31,14 @@ NERO_REALSENSE_WS="${NERO_REALSENSE_WS:-$(dirname -- "$nero_project_dir")/realse
 if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--check" ) ]]; then
     echo "사용법: source ${BASH_SOURCE[0]} [--check]" >&2
     exit 2
+fi
+if [[ "$NERO_CAMERA_MODE" != shape && "$NERO_CAMERA_MODE" != label ]]; then
+    echo "NERO_CAMERA_MODE은 shape 또는 label이어야 합니다." >&2
+    exit 2
+fi
+if [[ "$NERO_CAMERA_MODE" == label && ! -f "$NERO_LABEL_MODEL" ]]; then
+    echo "완료 라벨 가중치가 없습니다: $NERO_LABEL_MODEL" >&2
+    exit 1
 fi
 nero_topic="/${NERO_CAMERA_NAMESPACE#/}/${NERO_CAMERA_NAME#/}/color/image_raw"
 nero_preview="$nero_project_dir/src/robot1/robot1/camera_preview.py"
@@ -140,9 +152,12 @@ if ! timeout 65s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
     exit 1
 fi
 
+nero_model_args=(--shape-model "$nero_model" --shape-only --conf "$NERO_SHAPE_CONF" --imgsz "$NERO_SHAPE_IMGSZ")
+if [[ "$NERO_CAMERA_MODE" == label ]]; then
+    nero_model_args=(--label-only --label-model "$NERO_LABEL_MODEL" --label-conf "$NERO_LABEL_CONF" --label-imgsz "$NERO_LABEL_IMGSZ")
+fi
 env -u PYTHONNOUSERSITE /usr/bin/python3 -B "$nero_learning" preview \
     --project-root "$nero_project_dir" --topic "$nero_topic" \
-    --shape-model "$nero_model" --shape-only --device "$NERO_SHAPE_DEVICE" \
-    --conf "$NERO_SHAPE_CONF" --imgsz "$NERO_SHAPE_IMGSZ" --out "$nero_session/preview" \
+    "${nero_model_args[@]}" --device "$NERO_SHAPE_DEVICE" --out "$nero_session/preview" \
     2>&1 | tee "$nero_session/preview.log"
 )

@@ -202,7 +202,7 @@ def run(args):
     import numpy as np
     from .learning import (configure_runtime_paths, selected_checkpoint, completed_checkpoint,
                            load_yolo, class_names, sha256, write_yaml)
-    from .recognition import infer_frame
+    from .recognition import infer_frame, infer_label_roi
     from .taxonomy import CLASS_SCHEMA, SHAPE_CLASSES
     from .handling import HANDLING_CLASSES
 
@@ -220,11 +220,15 @@ def run(args):
         raise ValueError("Raw capture requires both --capture-dir and --capture-split")
     if args.capture_first and args.capture_dir is None:
         raise ValueError("--capture-first requires --capture-dir and --capture-split")
+    if args.label_only and (args.shape_only or args.shape_model or args.roi or args.candidate_roi):
+        raise ValueError("--label-only cannot be combined with shape-model/shape-only/roi/candidate-roi")
+    if args.label_roi is not None and not args.label_only:
+        raise ValueError("--label-roi requires --label-only")
     models, records = [], []
     for target, explicit, task, names in (
             ("shape", args.shape_model, "segment", SHAPE_CLASSES),
             ("handling", args.label_model, "detect", HANDLING_CLASSES)):
-        if target == "handling" and args.shape_only:
+        if (target == "handling" and args.shape_only) or (target == "shape" and args.label_only):
             models.append(None)
             records.append(None)
             continue
@@ -234,8 +238,8 @@ def run(args):
         else:
             path, selection = selected_checkpoint(args.project_root, target=target)
         if path is None:
-            if target == "shape":
-                raise ValueError("No selected B/C/H model; select-model after evaluation or specify a completed --shape-model candidate")
+            if target == "shape" or args.label_only:
+                raise ValueError(f"No completed {target} model; specify a completed checkpoint for this task")
             models.append(None)
             records.append(None)
             continue
@@ -273,7 +277,8 @@ def run(args):
                    started_at_utc=datetime.now(timezone.utc).isoformat(),
                    topic=args.topic, ros_domain_id=os.environ.get("ROS_DOMAIN_ID", "0"),
                    shape_model=records[0], label_model=records[1], device=device,
-                   recognition_mode="shape_only" if args.shape_only else "shape_and_handling",
+                   recognition_mode=("label_roi_diagnostic" if args.label_only else
+                                     "shape_only" if args.shape_only else "shape_and_handling"),
                    label_model_status=("disabled" if args.shape_only else
                                        "ready" if models[1] else "model_not_ready"),
                    conf=args.conf, label_conf=args.label_conf, imgsz=args.imgsz,
@@ -281,6 +286,9 @@ def run(args):
                    shape_roi_source_xyxy=args.roi, candidate_roi_source_xyxy=args.candidate_roi,
                    label_imgsz=args.label_imgsz, frames_processed=0, rgb_status="waiting",
                    scope="Live RGB preview; pixel coordinates only; no depth or robot commands")
+    if args.label_only:
+        summary.update(label_roi_source_xyxy=args.label_roi,
+                       ownership_status="not_evaluated_manual_roi")
     capture_directory, capture_manifest = None, None
     scene_id = 0
     if args.capture_dir is not None:
@@ -298,7 +306,7 @@ def run(args):
         summary["capture"] = dict(directory=str(capture_directory), split=args.capture_split,
                                   scene_id=scene_id, images_saved=0, duplicate_captures=0)
     write_yaml(output / "session.yaml", summary)
-    print(f"Preview: {output}\nShape: {records[0]['path']}\n"
+    print(f"Preview: {output}\nShape: {records[0]['path'] if records[0] else 'disabled'}\n"
           f"Labels: {summary['label_model_status']} | Device: {device}\n"
           "Q / Escape / close: exit preview only. S: save current annotated frame.", flush=True)
     if capture_directory is not None:
@@ -354,6 +362,7 @@ def run(args):
     last_sequence, rate_count, fps = 0, 0, 0.0
     first_saved = first_captured = False
     processed_frame = None
+    label_roi = args.label_roi
     capture_after_sequence = 0
     shown = np.zeros((480, 850, 3), np.uint8)
     cv2.putText(shown, "Waiting for RGB: " + args.topic, (15, 50),
@@ -373,12 +382,26 @@ def run(args):
             if summary["rgb_status"] != "ready":
                 summary["latest_objects"] = []
                 summary["latest_fallback_candidates"] = []
+                summary["latest_label_diagnostics"] = []
             if frame is not None and frame[0] != last_sequence and now - frame[2] <= 2:
                 last_sequence, bgr, arrival, sec, nsec, frame_id = frame
-                result = infer_frame(bgr, *models, device=device, conf=args.conf,
-                                     label_conf=args.label_conf, imgsz=args.imgsz,
-                                     label_imgsz=args.label_imgsz, roi=args.roi,
-                                     candidate_roi=args.candidate_roi, shape_only=args.shape_only)
+                if args.label_only:
+                    if label_roi is None:
+                        print("Select one whole object, then Enter/Space; C cancels. R selects again.", flush=True)
+                        x, y, w, h = cv2.selectROI(title, bgr, showCrosshair=True)
+                        if not w or not h:
+                            break
+                        label_roi = [x, y, x+w, y+h]
+                        summary["label_roi_source_xyxy"] = label_roi
+                        # Mouse selection may take seconds; infer a subsequent fresh frame.
+                        continue
+                    result = infer_label_roi(bgr, models[1], label_roi, device=device,
+                                             confidence=args.label_conf, imgsz=args.label_imgsz)
+                else:
+                    result = infer_frame(bgr, *models, device=device, conf=args.conf,
+                                         label_conf=args.label_conf, imgsz=args.imgsz,
+                                         label_imgsz=args.label_imgsz, roi=args.roi,
+                                         candidate_roi=args.candidate_roi, shape_only=args.shape_only)
                 shown = cv2.copyMakeBorder(result["annotated_bgr"], 54, 0, 0, 0,
                                            cv2.BORDER_CONSTANT, value=(25, 25, 25))
                 rate_count += 1
@@ -392,6 +415,10 @@ def run(args):
                 mode_caption = "Shape only" if args.shape_only else f"Labels: {summary['label_model_status']}"
                 lines = [f"B/C/H | {device} | {fps:.1f} FPS | YOLO {len(result['objects'])} | HSV {len(result['fallback']['candidates'])} | Q: exit",
                          f"RGB receive-to-display {delay_ms:.0f} ms | {mode_caption}"]
+                if args.label_only:
+                    label = result["label_diagnostics"][0]["handling_label"]
+                    lines = [f"N/H/F manual ROI | {label} | {fps:.1f} FPS | R: select | Q: exit",
+                             "Whole-object crop; ownership not evaluated"]
                 for i, line in enumerate(lines):
                     cv2.putText(shown, line, (10, 21 + i * 24), cv2.FONT_HERSHEY_SIMPLEX,
                                 .5, (240, 240, 240), 1, cv2.LINE_AA)
@@ -399,6 +426,7 @@ def run(args):
                                image_width=bgr.shape[1], image_height=bgr.shape[0],
                                frame_id=frame_id, ros_stamp=dict(sec=sec, nanosec=nsec),
                                latest_objects=result["objects"] if fresh else [], display_fps=fps,
+                               latest_label_diagnostics=result.get("label_diagnostics", []) if fresh else [],
                                latest_fallback_candidates=result["fallback"]["candidates"] if fresh else [],
                                rgb_status="ready" if fresh else "stale", rgb_age_ms=delay_ms,
                                receive_to_display_ms=delay_ms)
@@ -424,6 +452,9 @@ def run(args):
             key = cv2.waitKey(10) & 0xFF
             if key in (27, ord("q")) or cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
                 break
+            if key == ord("r") and args.label_only:
+                label_roi = None
+                processed_frame = None
             processed_fresh = (processed_frame is not None
                                and time.monotonic() - processed_frame[2] <= 2)
             if key == ord("s") and processed_fresh:

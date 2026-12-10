@@ -1,0 +1,26 @@
+schema: robot1-real-frame-diagnostic-v1
+source: /home/polar/nero_system/nero_detect_robot/output/runs/perception/shape-camera-20261210-225946-1pfn0e/preview/first-frame.png
+source_sha256: 79483278eedf14009a62cceeddaa089135c456299ae7fcb125aa09b86bf47785
+input_note: Remove 54-pixel display header from the first frame with zero overlays;
+  remaining 640x480 pixels retained. No GT labels; proposal counts are not accuracy.
+cases:
+- roi: null
+  confidence_threshold: 0.25
+  detections: []
+- roi: null
+  confidence_threshold: 0.05
+  detections: []
+- roi:
+  - 175
+  - 135
+  - 550
+  - 420
+  confidence_threshold: 0.25
+  detections: []
+- roi:
+  - 175
+  - 135
+  - 550
+  - 420
+  confidence_threshold: 0.05
+  detections: []
