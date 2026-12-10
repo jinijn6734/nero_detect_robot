@@ -1,0 +1,24 @@
+schema: robot1-automatic-real-capture-check-v1
+source: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/d435-20261205-221111-122391/images/d435-20261205-221111-122391-frame-000001.png
+source_sha256: 586b9ebe49d5f73872e1e0723fcdb22a83457ca08a5441015ac409b42285a597
+checks:
+  raw_png_pixel_match: true
+  input_unchanged: true
+  exact_duplicate_skipped: true
+  difference_criterion_checked: true
+  stale_and_invalid_stamp_rejected: true
+  manifest_failure_before_commit_rolls_back_png: true
+  manifest_failure_after_commit_keeps_png: true
+  session_split_preserved: true
+  no_label_files_created: true
+  capture_check_without_torch_or_ultralytics: true
+  source_capture_check_without_model_files: true
+scope: Inline checks on a stored real RGB image in a removed temporary directory;
+  live capture success not implied
+live_attempt:
+  status: blocked_by_tool_environment
+  saved_images: 0
+  reason: 'ROS UDP PermissionError: Operation not permitted'
+  runtime: output/runs/perception/capture-20261210-234338-091699
+  log: output/runs/migration/automatic-real-capture-attempt.log
+  camera_started_or_stopped: false

@@ -1267,7 +1267,7 @@ def parse_args(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     if not arguments or arguments[0].startswith("-") or "=" in arguments[0]:
         arguments.insert(0, "configured-train")
-    if arguments[0] in ("configured-train", "predict", "preview", "evaluate", "select-model", "export") and not any(
+    if arguments[0] in ("configured-train", "predict", "preview", "capture", "evaluate", "select-model", "export") and not any(
             arg == "--project-root" or arg.startswith("--project-root=") for arg in arguments):
         workspace = Path(__file__).resolve().parents[3]
         if (workspace / "src/robot1/package.xml").is_file():
@@ -1355,7 +1355,20 @@ def parse_args(argv=None):
     p.add_argument("--capture-context", type=Path, help="Observed capture identity/time/calibration YAML")
     p.add_argument("--observation-ledger", type=Path, help="Fixed YAML path for same-object face observations")
     p.set_defaults(run=recognize)
-    from .camera_preview import run as preview_camera
+    from .camera_preview import run as preview_camera, run_capture, CAPTURE_PARAMS
+    capture = sub.add_parser("capture", help="Automatically save unlabelled original RGB from an already running camera; no YOLO")
+    capture.add_argument("--project-root", type=Path, required=True)
+    capture.add_argument("--topic", default="/camera/camera/color/image_raw")
+    capture.add_argument("--capture-dir", type=Path, help="Dataset root; default: output/datasets/real/d435")
+    capture.add_argument("--split", choices=("train", "val", "test"), default=CAPTURE_PARAMS["split"])
+    capture.add_argument("--interval", type=float, default=CAPTURE_PARAMS["interval"], help="Seconds between automatic save attempts")
+    capture.add_argument("--max-images", type=int, default=CAPTURE_PARAMS["max_images"], help="Stop after this many saved PNGs; 0 means unlimited")
+    capture.add_argument("--min-change", type=float, default=CAPTURE_PARAMS["min_change"], help="Minimum grayscale MAE against last saved frame [0..255]; 0 disables near-duplicate filtering")
+    capture.add_argument("--seconds", type=float, default=CAPTURE_PARAMS["seconds"], help="Duration limit; 0 means unlimited")
+    capture.add_argument("--wait-seconds", type=float, default=CAPTURE_PARAMS["wait_seconds"], help="Fail after this long without fresh RGB")
+    capture.add_argument("--headless", action="store_true", help="Collect without GUI; Ctrl+C stops")
+    capture.add_argument("--check", action="store_true", help="Check configuration only; no ROS connection or file creation")
+    capture.set_defaults(run=run_capture)
     preview = sub.add_parser("preview", help="Display recognition on RGB from the existing ROS camera workspace")
     preview.add_argument("--project-root", type=Path, required=True)
     preview.add_argument("--topic", default="/camera/camera/color/image_raw")

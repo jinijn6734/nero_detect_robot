@@ -64,33 +64,31 @@ M0=`train-5`, M1=실제 환경 재현, M2=환경+안정 자세/외관, M3=M2+기
 
 ### 1. 환경 참조·독립 평가용 원본 RGB 수집
 
-기존 `/home/polar/realsense_ws` 카메라 드라이버를 사용한다. **영상 발행자가 없을 때만** 첫 터미널에서 기존 드라이버를 시작한다. 이미 카메라가 실행 중이면 중복 실행하지 않는다. 다음은 이번 원본 수집에 사용할 RGB 전용 실행이며 카메라 설정 파일을 바꾸지 않는다.
+현재 경로는 `/home/polar/nero_system/nero_detect_robot`와 형제 `realsense_ws`다. D435i 카메라 또는 기존 shape preview를 켜 둔 상태에서 **별도 터미널**로 자동 원본 수집을 실행한다. 수집기는 기존 RGB publisher를 구독하고 카메라 시작·종료·설정 변경을 하지 않는다. YOLO 검출이0개여도 사진을 저장하며 모델·GPU가 필요 없다.
 
 ```bash
-source /opt/ros/humble/setup.bash
-source /home/polar/realsense_ws/install/local_setup.bash
-PYTHONNOUSERSITE=1 /usr/bin/python3 /opt/ros/humble/bin/ros2 launch realsense2_camera rs_launch.py \
-  enable_depth:=false enable_color:=true rgb_camera.color_profile:=640,480,30
+NERO_CAMERA_MODE=capture source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
 ```
 
-두 번째 터미널에서는 아래 명령으로 원본 수집 기능을 켠다. 다른 학습이 GPU를 사용 중이면 `--device cpu`를 유지한다.
+기본 설정은 `src/robot1/robot1/camera_preview.py` 상단 CAPTURE_PARAMS다. 간격2초, 최대저장300장, 유사도 MAE기준2.0, 총시간제한0(없음), fresh RGB대기30초, session split=train이다. CLI가 상단값보다 우선하고 source의 `NERO_CAPTURE_*`는 해당 CLI 옵션으로 전달된다. 직접 Python 실행은 ROS 환경 source 후 다음과 같다.
 
 ```bash
-cd /home/polar/nero_detect_robot
+cd /home/polar/nero_system/nero_detect_robot
 source /opt/ros/humble/setup.bash
-source /home/polar/realsense_ws/install/local_setup.bash
-env -u PYTHONHOME -u PYTHONNOUSERSITE /usr/bin/python3 src/robot1/robot1/learning.py preview \
-  --topic /camera/camera/color/image_raw --device cpu \
-  --capture-dir output/datasets/real/d435 --capture-split train
+source /home/polar/nero_system/realsense_ws/install/local_setup.bash
+env -u PYTHONHOME -u PYTHONNOUSERSITE /usr/bin/python3 -B src/robot1/robot1/learning.py capture \
+  --topic /camera/camera/color/image_raw --interval 2 --max-images 300 --split train
 ```
 
-`C`는 현재 처리한 원본 BGR 픽셀을 PNG로 저장하고, `N`은 물체를 실제로 재배치한 뒤 새 scene을 시작한다. 같은 배치를 여러 번 찍을 때는 `N`을 누르지 않는다. `S`는 기존 주석 화면 저장이며 학습 입력으로 쓰지 않는다. `--capture-first --seconds 5`를 추가하면 첫 신선한 원본 한 장을 저장하고 5초 후 종료한다. 자동 연속 촬영은 하지 않는다.
+화면의 P는 일시정지/재개, C는 수동 촬영, N은 실제 재배치 후 새 scene, Q/Esc는 종료다. 물체를 옮길 때 P로 멈추고, 손을 뺀 뒤 N과 P를 눌러 계속한다. 자동 필터는 손이나 가림을 판별하지 않으므로 촬영 후 내용을 확인한다. N은 프레임마다 누르지 않으며 새 scene의 첫 저장은 키를 누른 뒤 도착한 프레임을 사용한다. `--headless`에서는 화면 없이 수집하고 Ctrl+C로 종료한다. `--seconds 600`은 실행시간 상한, `--max-images 0`은 장수 상한 해제다. 이미지 상한은 저장에 성공한 PNG만 센다.
 
-각 실행은 `output/datasets/real/d435/d435-<시각>/images/`와 `capture_manifest.yaml`을 만든다. 원본 해상도, PNG SHA, ROS stamp/frame_id, topic, session/scene, 예정 split을 보존한다. 원본에는 bbox·문구·상태 영역이 없다. 동일 픽셀의 반복 저장은 같은 수집 session 안에서 중복으로 처리한다. 라벨 파일은 아직 없으며 **미라벨 이미지를 빈 정답/배경으로 간주하지 않는다.** 정확히 같은 픽셀의 중복 제거만 수행하므로 거의 같은 연속 프레임의 독립성까지 보장하지 않는다.
+간격이 됐을 때 직전 **저장에 성공한** 영상과 현재 영상을 grayscale160×120으로 줄여 평균 절대차를 계산한다. 차이가2.0 미만이면 유사 사진으로 건너뛴다. 비교용 축소 영상은 저장하지 않으며 PNG는 원본 해상도·픽셀을 보존한다. `--min-change 0`은 이 유사도 필터만 끈다. 정확히 같은 decoded RGB는 계속 중복으로 처리한다. 작은 물체의 미세한 변화가 건너뛰어지면 기준을 낮추거나 C로 촬영한다. 움직임·밝기 변화가 새로운 독립 배치라는 뜻은 아니므로 이 기준을 정답이나 scene 자동 분류로 사용하지 않는다. 정적 장면에서는300장에 도달하지 않을 수 있다.
 
-합성 개선 후 실물 fine-tuning을 선택한 경우에만 **서로 다른 배치 300장 안팎**을 첫 실험 규모로 사용할 수 있다. 200장은 train, 50장은 val, 50장은 test 정도로 계획하되 session 전체를 한 split으로 유지한다. validation/test 수집은 창을 종료하고 각각 `--capture-split val`, `--capture-split test`로 시작한다. split을 바꾸기 전에 물체 배치를 실제로 바꾸고, 가능하면 다른 촬영 시간의 session을 보류 평가에 사용한다. 같은 배치를 프로그램만 다시 켜서 서로 다른 split에 넣으면 누출이며, 현재 프로그램이 물리 배치의 동일성까지 판별하지는 않는다.
+각 실행은 `output/datasets/real/d435/capture-<시각>/images/`와 `capture_manifest.yaml`을 만든다. 원본 해상도, PNG SHA, decoded RGB SHA, ROS stamp/frame_id, topic, session/scene, 예정split, 저장/유사skip 수와 종료상태를 보존한다. 실행 로그는 `output/runs/perception/capture-<시각>/`에 있다. stale·동일·역행 ROS timestamp는 reader에서 건너뛰고 원본에는 bbox·문구·상태 영역이 없다. 라벨 파일은 없으며 **미라벨 이미지를 빈 정답/배경으로 간주하지 않는다.** 학습용 current에도 자동 등록하지 않는다. PNG·manifest 저장 중 일반 오류나 Ctrl+C에는 기존 저장 정리를 적용한다. 전원 차단·SIGKILL까지 두 파일의 동시 기록을 보장하지 않으며 재시작은 새 session으로 진행한다.
 
-수집 구성은 검정/흰색 B/C/H 각각, 물체 1개·2–3개·여러 개, 동일 클래스 복수, 부분 가림, 스티커 유무, 작업 영역의 중앙/가장자리, 평소 조명과 그림자를 포함한다. 5–10%는 물체가 실제로 없는 배경을 계획하고 사람이 빈 장면임을 확인한 뒤 빈 TXT를 만든다. 300장은 성능 보장 수량이 아닌 첫 실험 규모다. 화면 밖으로 잘린 물체만 모으지 말고 완전한 물체도 충분히 확보한다.
+이미지별 무작위 분할을 하지 않고 수집 session 전체를 한 예정 split으로 고정한다. validation/test는 별도 실행에서 `--split val`, `--split test`로 수집하며 source에서는 `NERO_CAPTURE_SPLIT=val/test`를 쓴다. split을 바꾸기 전에 물체 배치를 실제로 바꾸고 가능하면 다른 촬영 시간의 세션을 평가에 사용한다. 같은 배치를 프로그램만 다시 켜서 다른 split에 넣는 누출은 자동 검출하지 못한다.
+
+수집 구성은 검정/흰색 B/C/H 각각, 물체1개·2–3개·여러개, 동일클래스복수, 부분가림, 스티커유무, 중앙/가장자리, 평소조명과그림자를포함한다. 빈 공급판도 별도 촬영하고 사람이 물체가 없음을 확인한 뒤 빈 TXT를 만든다. 기본300장은 저장 상한이며 성능 보장 수량이 아니다. 기존 preview의 `--capture-dir/--capture-split`과 C수동촬영도 그대로 사용할 수 있지만 자동 수집에는 위 capture명령을 사용한다.
 
 ### 2. B/C/H polygon 정답과 고정 snapshot
 

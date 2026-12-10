@@ -1,4 +1,17 @@
-"""Display trained recognition on RGB from the existing camera workspace."""
+"""Preview recognition or collect unlabelled RGB from the existing ROS camera."""
+
+# ==================== 사용자 자동 실물 수집 설정 ====================
+# learning.py capture / source의 capture 모드 기본값. CLI와 NERO_CAPTURE_*가 우선.
+CAPTURE_PARAMS = {
+    "interval": 2.0,       # 저장 검사 간격 [초]; 첫 fresh 프레임은 즉시 검사
+    "max_images": 300,     # 실제 저장 장수 상한; 0=장수 제한 없음
+    "min_change": 2.0,     # 마지막 저장 영상과 축소 grayscale 평균 절대차 [0..255]; 0=유사도 필터 끔
+    "seconds": 0.0,        # 총 실행시간 [초]; 0=시간 제한 없음
+    "wait_seconds": 30.0,  # 새 RGB가 없을 때 종료까지 기다리는 시간 [초]
+    "split": "train",     # 세션 전체 예정 split; 정답 작성 후 별도 학습 자료로 구성
+}
+# 비교 영상만 160×120으로 축소한다. 저장 PNG는 원본 해상도·픽셀이다.
+# ================================================================
 
 import os
 from pathlib import Path
@@ -76,12 +89,20 @@ def _ros_reader(fd, topic):
     node = rclpy.create_node(f"nero_rgb_preview_{os.getpid()}")
     qos = QoSProfile(depth=1, history=HistoryPolicy.KEEP_LAST,
                      reliability=ReliabilityPolicy.BEST_EFFORT)
+    last_stamp = 0
 
     def receive(msg):
+        nonlocal last_stamp
         arrived = time.monotonic()
+        stamp = msg.header.stamp.sec * 1_000_000_000 + msg.header.stamp.nanosec
+        age = (node.get_clock().now().nanoseconds - stamp) / 1e9
+        if (stamp <= last_stamp or not 0 <= msg.header.stamp.nanosec < 1_000_000_000
+                or not 0 <= age <= 2):
+            return
         if msg.encoding not in ("rgb8", "bgr8"):
             raise ValueError(f"Expected rgb8/bgr8, received {msg.encoding}")
-        if msg.step < msg.width * 3 or len(msg.data) != msg.height * msg.step:
+        if (msg.width <= 0 or msg.height <= 0 or not msg.header.frame_id
+                or msg.step < msg.width * 3 or len(msg.data) != msg.height * msg.step):
             raise ValueError("Invalid RGB row stride or payload")
         rows = np.frombuffer(msg.data, dtype=np.uint8).reshape(msg.height, msg.step)
         bgr = rows[:, :msg.width * 3].reshape(msg.height, msg.width, 3)
@@ -93,6 +114,7 @@ def _ros_reader(fd, topic):
                                      arrived, msg.header.stamp.sec, msg.header.stamp.nanosec))
         channel.sendall(frame_id)
         channel.sendall(payload)
+        last_stamp = stamp
 
     node.create_subscription(Image, topic, receive, qos)
     print(f"ROS reader: {topic}; user_site={__import__('site').ENABLE_USER_SITE}; numpy={np.__file__}",
@@ -123,8 +145,79 @@ def _read_exact(channel, count):
     return result
 
 
+class RosRgbStream:
+    """Share the existing system-Python ROS reader between preview and capture."""
+
+    def __init__(self, topic, log_directory, stderr=None):
+        self.frame, self.error = None, None
+        self.lock = threading.Lock()
+        self.parent, child = socket.socketpair()
+        environment = dict(os.environ, PYTHONNOUSERSITE="1", PYTHONUNBUFFERED="1",
+                           ROS_LOG_DIR=str(log_directory))
+        environment.pop("PYTHONHOME", None)
+        try:
+            self.process = subprocess.Popen(
+                ["/usr/bin/python3", "-s", str(Path(__file__).resolve()), "--ros-reader",
+                 str(child.fileno()), topic], env=environment, pass_fds=(child.fileno(),),
+                start_new_session=True, stderr=stderr)
+        except BaseException:
+            self.parent.close()
+            raise
+        finally:
+            child.close()
+        self.reader = threading.Thread(target=self._receive_latest, daemon=True)
+        self.reader.start()
+
+    def _receive_latest(self):
+        import numpy as np
+        try:
+            sequence = 0
+            while True:
+                height, width, size, frame_len, arrival, sec, nsec = _HEADER.unpack(
+                    _read_exact(self.parent, _HEADER.size))
+                if not (0 < size <= 32 * 1024 * 1024 and size == height * width * 3
+                        and 0 < frame_len <= 1024):
+                    raise ValueError("Invalid local RGB frame")
+                frame_id = _read_exact(self.parent, frame_len).decode("utf-8")
+                frame = np.frombuffer(_read_exact(self.parent, size), np.uint8).reshape(height, width, 3)
+                sequence += 1
+                with self.lock:
+                    self.frame = (sequence, frame, arrival, sec, nsec, frame_id)
+        except Exception as exc:
+            with self.lock:
+                self.error = f"{type(exc).__name__}: {exc}"
+
+    def latest(self):
+        with self.lock:
+            return self.frame, self.error
+
+    def close(self):
+        if self.process.poll() is None:
+            self.process.terminate()
+            try:
+                self.process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait(timeout=3)
+        self.parent.close()
+        self.reader.join(timeout=1)
+
+
+def capture_thumbnail(bgr):
+    """Similarity input only; never used as the saved image."""
+    import cv2
+    return cv2.resize(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY), (160, 120), interpolation=cv2.INTER_AREA)
+
+
+def capture_difference(current, previous):
+    import numpy as np
+    if previous is None:
+        return None
+    return float(np.abs(current.astype(np.float32) - previous.astype(np.float32)).mean())
+
+
 def save_capture_frame(directory, manifest, frame, scene_id):
-    """Save one fresh, unmodified processed RGB frame for human annotation.
+    """Save one fresh, unmodified RGB frame for human annotation.
 
     ``frame`` is the reader tuple (sequence, BGR, arrival, sec, nsec, frame_id).
     The PNG is committed before its manifest record; no annotation is inferred.
@@ -140,7 +233,9 @@ def save_capture_frame(directory, manifest, frame, scene_id):
     sequence, bgr, arrival, sec, nsec, frame_id = frame
     age = time.monotonic() - arrival
     if not 0 <= age <= 2:
-        raise ValueError("Raw capture requires a processed frame received within two seconds")
+        raise ValueError("Raw capture requires a frame received within two seconds")
+    if sec < 0 or not 0 <= nsec < 1_000_000_000 or sec * 1_000_000_000 + nsec <= 0 or not frame_id:
+        raise ValueError("Raw capture requires a valid positive ROS stamp and frame_id")
     if (bgr.dtype != np.uint8 or bgr.ndim != 3 or bgr.shape[2] != 3
             or not all(bgr.shape[:2])):
         raise ValueError("Raw capture requires a nonempty uint8 BGR frame")
@@ -197,6 +292,160 @@ def save_capture_frame(directory, manifest, frame, scene_id):
     manifest.update(updated)
     return dict(status="saved", image=record["image"], scene_id=scene_id,
                 images_saved=manifest["images_saved"])
+
+
+def run_capture(args):
+    """Collect original RGB independently of YOLO and of camera ownership."""
+    from datetime import datetime, timezone
+    import math
+    import cv2
+    import numpy as np
+    import yaml
+    from .learning import write_yaml
+    from .taxonomy import CLASS_SCHEMA, SHAPE_CLASSES
+
+    if (not all(math.isfinite(x) for x in (args.interval, args.min_change, args.seconds, args.wait_seconds))
+            or args.interval <= 0 or not 0 <= args.min_change <= 255
+            or args.max_images < 0 or args.seconds < 0 or args.wait_seconds <= 0):
+        raise ValueError("Invalid interval, image count, difference, duration or waiting limit")
+    if not args.topic.startswith("/"):
+        raise ValueError("Use an absolute ROS RGB topic")
+    root = args.project_root.expanduser().resolve()
+    destination = args.capture_dir or root / "output/datasets/real/d435"
+    destination = destination.expanduser()
+    if not destination.is_absolute():
+        destination = root / destination
+    settings = dict(interval_seconds=args.interval, max_images=args.max_images,
+                    min_change_mae=args.min_change, comparison_grid=[160, 120],
+                    comparison_reference="last_successfully_saved_frame", seconds=args.seconds,
+                    wait_seconds=args.wait_seconds, headless=args.headless)
+    if args.check:
+        print(yaml.safe_dump(dict(status="configuration_checked", topic=args.topic,
+              directory=str(destination.resolve()), split=args.split, settings=settings,
+              model_required=False, camera_started=False), sort_keys=False), end="")
+        return
+    if not args.headless and not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        raise RuntimeError("No desktop display; use --headless for automatic capture without a window")
+    session = "capture-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    directory = destination.resolve() / session
+    runtime = root / "output/runs/perception" / session
+    runtime.mkdir(parents=True, exist_ok=False)
+    (directory / "images").mkdir(parents=True, exist_ok=False)
+    manifest = dict(schema="robot1-real-rgb-capture-v1", session_id=session,
+        preview_session_id=session, preview_directory=str(runtime),
+        started_at_utc=datetime.now(timezone.utc).isoformat(), topic=args.topic,
+        split=args.split, split_policy="one split for the complete capture session",
+        class_schema=CLASS_SCHEMA, classes=list(SHAPE_CLASSES), annotation_status="unlabelled",
+        capture_mode="automatic_original_rgb", status="waiting", settings=settings,
+        current_scene_id=0, images_saved=0, duplicate_captures=0, similar_frames_skipped=0,
+        frames_considered=0, records=[])
+    manifest_path = directory / "capture_manifest.yaml"
+    write_yaml(manifest_path, manifest)
+    controls = ("Ctrl+C: stop" if args.headless else
+                "P: pause/resume | C: capture fresh frame | N: new scene after rearrangement | Q: stop")
+    print(f"Original RGB dataset: {directory}\nSettings: {settings}\n{controls}\n"
+          "Saved PNGs are unlabelled. Camera and YOLO processes are left running.", flush=True)
+    stream = None
+    title = "NERO | automatic real RGB dataset"
+    started = last_report = last_fresh = time.monotonic()
+    next_capture, last_sequence, scene_id = started, 0, 0
+    reference, grid, paused, force = None, None, False, False
+    scene_started = started
+    stop_reason = "operator"
+    try:
+        environment = dict(os.environ, PYTHONNOUSERSITE="1", ROS_LOG_DIR=str(runtime / "ros_log"))
+        environment.pop("PYTHONHOME", None)
+        probe = subprocess.run(["/usr/bin/python3", "-s", str(Path(__file__).resolve()),
+                                "--probe-rgb", args.topic, "2", "publishers"],
+                               env=environment, capture_output=True, text=True, timeout=8)
+        (runtime / "discovery.log").write_text(probe.stdout + probe.stderr)
+        if probe.returncode:
+            raise RuntimeError(f"ROS publisher query failed; see {runtime / 'discovery.log'}")
+        if probe.stdout.strip() != "1":
+            raise RuntimeError(f"Need one running RGB publisher on {args.topic}; see {runtime / 'discovery.log'}")
+        with (runtime / "reader.log").open("x") as log:
+            stream = RosRgbStream(args.topic, runtime / "ros_log", stderr=log)
+            if not args.headless:
+                cv2.namedWindow(title, cv2.WINDOW_NORMAL)
+            while True:
+                now = time.monotonic()
+                frame, error = stream.latest()
+                if error:
+                    raise RuntimeError(f"RGB reader failed: {error}; see {runtime / 'reader.log'}")
+                fresh = frame is not None and 0 <= now-frame[2] <= 2
+                if fresh:
+                    last_fresh = frame[2]
+                if now-last_fresh >= args.wait_seconds:
+                    raise TimeoutError(f"No fresh RGB for {args.wait_seconds:g} seconds; keep the camera running")
+                if args.seconds and now-started >= args.seconds:
+                    stop_reason = "duration_limit"
+                    break
+                if fresh and frame[0] != last_sequence:
+                    last_sequence, bgr, *_ = frame
+                    if grid is not None and grid != bgr.shape:
+                        raise ValueError("RGB grid changed during capture; start a new capture session")
+                    grid = bgr.shape
+                    manifest["status"] = "paused" if paused else "running"
+                    if frame[2] >= scene_started and (force or (not paused and now >= next_capture)):
+                        thumbnail = capture_thumbnail(bgr)
+                        difference = capture_difference(thumbnail, reference)
+                        manifest["frames_considered"] += 1
+                        if not force and difference is not None and difference < args.min_change:
+                            manifest["similar_frames_skipped"] += 1
+                        else:
+                            saved = save_capture_frame(directory, manifest, frame, scene_id)
+                            if saved["status"] == "saved":
+                                reference = thumbnail
+                                print(f"Saved {manifest['images_saved']}: {saved['image']} | scene={scene_id}", flush=True)
+                        next_capture, force = now+args.interval, False
+                    if not args.headless:
+                        shown = bgr.copy()
+                        cv2.putText(shown, f"{'PAUSED' if paused else 'AUTO'} | saved {manifest['images_saved']} | similar skips {manifest['similar_frames_skipped']}",
+                                    (8, 22), cv2.FONT_HERSHEY_SIMPLEX, .55, (0, 230, 255), 2)
+                        cv2.putText(shown, "P pause | C save | N next scene | Q stop", (8, 44),
+                                    cv2.FONT_HERSHEY_SIMPLEX, .5, (0, 230, 255), 1)
+                        cv2.imshow(title, shown)
+                    if args.max_images and manifest["images_saved"] >= args.max_images:
+                        stop_reason = "image_limit"
+                        break
+                if not fresh and not args.headless:
+                    waiting = np.zeros(grid if grid is not None else (480, 640, 3), np.uint8)
+                    cv2.putText(waiting, "WAITING / STALE RGB - not saving", (8, 30),
+                                cv2.FONT_HERSHEY_SIMPLEX, .6, (0, 230, 255), 1)
+                    cv2.imshow(title, waiting)
+                if now-last_report >= 5:
+                    write_yaml(manifest_path, manifest)
+                    print(f"saved={manifest['images_saved']} similar_skips={manifest['similar_frames_skipped']} RGB={'fresh' if fresh else 'waiting'}", flush=True)
+                    last_report = now
+                if args.headless:
+                    time.sleep(.02)
+                    continue
+                key = cv2.waitKey(20) & 0xff
+                if key in (27, ord("q"), ord("Q")) or cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
+                    break
+                if key in (ord("p"), ord("P")):
+                    paused = not paused
+                if key in (ord("c"), ord("C")):
+                    force = True
+                if key in (ord("n"), ord("N")):
+                    scene_id += 1
+                    scene_started = time.monotonic()
+                    manifest["current_scene_id"] = scene_id
+                    write_yaml(manifest_path, manifest)
+            manifest.update(status="stopped", stop_reason=stop_reason)
+    except KeyboardInterrupt:
+        manifest.update(status="stopped", stop_reason="keyboard_interrupt")
+    except Exception as exc:
+        manifest.update(status="failed", error=f"{type(exc).__name__}: {exc}")
+        raise
+    finally:
+        if stream is not None:
+            stream.close()
+        if not args.headless:
+            cv2.destroyAllWindows()
+        manifest["ended_at_utc"] = datetime.now(timezone.utc).isoformat()
+        write_yaml(manifest_path, manifest)
+        print(f"Capture {manifest['status']}: {manifest['images_saved']} PNGs | {directory}", flush=True)
 
 
 def run(args):
@@ -329,37 +578,7 @@ def run(args):
               f"| scene={saved['scene_id']} | duplicates={capture_manifest['duplicate_captures']}", flush=True)
         write_yaml(output / "session.yaml", summary)
 
-    parent, child = socket.socketpair()
-    environment = dict(os.environ, PYTHONNOUSERSITE="1", PYTHONUNBUFFERED="1")
-    environment.pop("PYTHONHOME", None)
-    environment["ROS_LOG_DIR"] = str(output / "ros_log")
-    process = subprocess.Popen(
-        ["/usr/bin/python3", "-s", str(Path(__file__).resolve()), "--ros-reader",
-         str(child.fileno()), args.topic], env=environment, pass_fds=(child.fileno(),),
-        start_new_session=True)
-    child.close()
-    state, lock = {"frame": None, "error": None}, threading.Lock()
-
-    def receive_latest():
-        try:
-            sequence = 0
-            while True:
-                height, width, size, frame_len, arrival, sec, nsec = _HEADER.unpack(
-                    _read_exact(parent, _HEADER.size))
-                if not (0 < size <= 32 * 1024 * 1024 and size == height * width * 3
-                        and frame_len <= 1024):
-                    raise ValueError("Invalid local RGB frame")
-                frame_id = _read_exact(parent, frame_len).decode("utf-8")
-                frame = np.frombuffer(_read_exact(parent, size), np.uint8).reshape(height, width, 3)
-                sequence += 1
-                with lock:
-                    state["frame"] = (sequence, frame, arrival, sec, nsec, frame_id)
-        except Exception as exc:
-            with lock:
-                state["error"] = str(exc)
-
-    reader = threading.Thread(target=receive_latest, daemon=True)
-    reader.start()
+    stream = RosRgbStream(args.topic, output / "ros_log")
     title = "NERO | D435 | B/C/H recognition"
     started = last_report = rate_start = time.monotonic()
     last_sequence, rate_count, fps = 0, 0, 0.0
@@ -375,8 +594,7 @@ def run(args):
         cv2.imshow(title, shown)
         while True:
             now = time.monotonic()
-            with lock:
-                frame, error = state["frame"], state["error"]
+            frame, error = stream.latest()
             if error:
                 raise RuntimeError(error)
             summary["rgb_status"] = ("waiting" if frame is None else
@@ -487,15 +705,7 @@ def run(args):
         summary.update(status="failed", error=f"{type(exc).__name__}: {exc}")
         raise
     finally:
-        if process.poll() is None:
-            process.terminate()
-            try:
-                process.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait(timeout=3)
-        parent.close()
-        reader.join(timeout=1)
+        stream.close()
         cv2.destroyAllWindows()
         summary["ended_at_utc"] = datetime.now(timezone.utc).isoformat()
         write_yaml(output / "session.yaml", summary)

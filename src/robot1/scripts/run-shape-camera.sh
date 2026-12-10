@@ -8,7 +8,15 @@ set +m
 nero_project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd -P)"
 
 # ==================== 사용자 카메라·형상 실행 설정 ====================
-NERO_CAMERA_MODE="${NERO_CAMERA_MODE:-shape}" # shape: 보관 형상 / label: 마우스로 물체 전체 ROI 지정
+NERO_CAMERA_MODE="${NERO_CAMERA_MODE:-shape}" # shape / label / capture(켜진 카메라 자동 원본 수집)
+# 빈 수집 설정은 camera_preview.py 상단 CAPTURE_PARAMS 기본값을 사용한다.
+NERO_CAPTURE_DIR="${NERO_CAPTURE_DIR:-}"
+NERO_CAPTURE_SPLIT="${NERO_CAPTURE_SPLIT:-}"
+NERO_CAPTURE_INTERVAL="${NERO_CAPTURE_INTERVAL:-}"
+NERO_CAPTURE_MAX_IMAGES="${NERO_CAPTURE_MAX_IMAGES:-}"
+NERO_CAPTURE_MIN_CHANGE="${NERO_CAPTURE_MIN_CHANGE:-}"
+NERO_CAPTURE_SECONDS="${NERO_CAPTURE_SECONDS:-}"
+NERO_CAPTURE_HEADLESS="${NERO_CAPTURE_HEADLESS:-0}" # 1: 화면 없이 수집, Ctrl+C 종료
 NERO_LABEL_MODEL="${NERO_LABEL_MODEL:-$nero_project_dir/output/runs/handling/best.pt}"
 NERO_LABEL_CONF="${NERO_LABEL_CONF:-0.5}"
 NERO_LABEL_IMGSZ="${NERO_LABEL_IMGSZ:-640}"
@@ -33,8 +41,8 @@ if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--check" ) ]]; then
     echo "사용법: source ${BASH_SOURCE[0]} [--check]" >&2
     exit 2
 fi
-if [[ "$NERO_CAMERA_MODE" != shape && "$NERO_CAMERA_MODE" != label ]]; then
-    echo "NERO_CAMERA_MODE은 shape 또는 label이어야 합니다." >&2
+if [[ "$NERO_CAMERA_MODE" != shape && "$NERO_CAMERA_MODE" != label && "$NERO_CAMERA_MODE" != capture ]]; then
+    echo "NERO_CAMERA_MODE은 shape, label 또는 capture이어야 합니다." >&2
     exit 2
 fi
 if [[ "$NERO_CAMERA_MODE" == label && ! -f "$NERO_LABEL_MODEL" ]]; then
@@ -54,6 +62,26 @@ source "$NERO_REALSENSE_WS/install/local_setup.bash"
 set -u
 export ROS_DOMAIN_ID="$NERO_CAMERA_DOMAIN_ID"
 export PYTHONDONTWRITEBYTECODE=1
+
+if [[ "$NERO_CAMERA_MODE" == capture ]]; then
+    # Subscribe beside an existing preview. No model checks, driver ownership or shape lock.
+    nero_capture_args=(capture --project-root "$nero_project_dir" --topic "$nero_topic")
+    [[ -z "$NERO_CAPTURE_DIR" ]] || nero_capture_args+=(--capture-dir "$NERO_CAPTURE_DIR")
+    [[ -z "$NERO_CAPTURE_SPLIT" ]] || nero_capture_args+=(--split "$NERO_CAPTURE_SPLIT")
+    [[ -z "$NERO_CAPTURE_INTERVAL" ]] || nero_capture_args+=(--interval "$NERO_CAPTURE_INTERVAL")
+    [[ -z "$NERO_CAPTURE_MAX_IMAGES" ]] || nero_capture_args+=(--max-images "$NERO_CAPTURE_MAX_IMAGES")
+    [[ -z "$NERO_CAPTURE_MIN_CHANGE" ]] || nero_capture_args+=(--min-change "$NERO_CAPTURE_MIN_CHANGE")
+    [[ -z "$NERO_CAPTURE_SECONDS" ]] || nero_capture_args+=(--seconds "$NERO_CAPTURE_SECONDS")
+    if [[ "$NERO_CAPTURE_HEADLESS" == 1 ]]; then
+        nero_capture_args+=(--headless)
+    elif [[ "$NERO_CAPTURE_HEADLESS" != 0 ]]; then
+        echo "NERO_CAPTURE_HEADLESS는 0 또는 1이어야 합니다." >&2
+        exit 2
+    fi
+    [[ "${1:-}" != --check ]] || nero_capture_args+=(--check)
+    env -u PYTHONNOUSERSITE /usr/bin/python3 -B "$nero_learning" "${nero_capture_args[@]}"
+    exit $?
+fi
 
 # Check only the selected source; preview also validates the loaded model contract.
 env PYTHONNOUSERSITE=1 /usr/bin/python3 -s - "$NERO_SHAPE_ARCHIVE" "$nero_model" <<'PY'

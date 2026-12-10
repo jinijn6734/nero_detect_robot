@@ -437,6 +437,29 @@ env -u PYTHONHOME -u PYTHONNOUSERSITE /usr/bin/python3 src/robot1/robot1/learnin
 
 YOLO의 실물 검출이 부족하면 [CV·depth 후보 화면](output/docs/camera.md#yolo가-부족할-때-cvdepth-후보-확인)을 사용할 수 있다. 기존 canonical RGB-D와 고정 보드 ROI에서 B키로 빈 보드 깊이를 잡고, 물체를 놓아 UNKNOWN 후보와 관측 표면의 카메라 좌표를 확인한다. 학습 모델 없이 실행되며 로봇 제어는 연결하지 않는다. 두 경로 모두 실제 D435의 누락·빈 보드 오탐을 확인한 후 다음 단계를 정한다.
 
+### D435i 자동 실물 이미지 수집
+
+**현재 카메라·인식 창을 그대로 켜 두고 새 터미널에서 실행한다.** 수집기는 같은 RGB topic을 구독하며 YOLO 모델과 GPU를 사용하지 않는다. 종료해도 기존 카메라와 인식 창은 유지한다.
+
+```bash
+NERO_CAMERA_MODE=capture source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
+```
+
+기본값은 **2초 간격·최대300장·마지막 저장 사진과 유사하면 건너뛰기**다. 첫 신선한 프레임부터 저장한다. 화면에서 P는 일시정지/재개, C는 수동 저장, N은 물체 재배치 후 새 scene, Q/Esc는 종료다. 물체를 옮기는 동안 P로 멈추고 손을 뺀 뒤 N과 P를 눌러 계속한다. C도 오래된 프레임·정확히 같은 이미지의 중복 저장은 허용하지 않는다.
+
+저장 위치는 `/home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-<시각>/images/`다. 같은 세션의 `capture_manifest.yaml`에 수량·촬영시각·원본해상도·SHA·session/scene·예정split을 기록한다. PNG에는 화면의 글자·상자·마스크를 넣지 않는다. `annotation_status: unlabelled`이며 학습에 쓰려면 이후 B/C/H polygon 정답을 작성해야 한다. 자동으로 빈 라벨이나 학습용 current 링크를 만들지 않는다.
+
+기본 수집 설정은 [camera_preview.py 상단 CAPTURE_PARAMS](src/robot1/robot1/camera_preview.py)에 모았다. source 실행에서는 아래처럼 명시 설정을 덮어쓸 수 있다. 같은 scene을 여러 split에 나누지 말고 train/val/test는 별도 촬영 세션과 물체 배치로 확보한다.
+
+```bash
+# 예: 1초 간격, 최대200장, GUI 없이 수집. Ctrl+C로 종료.
+NERO_CAMERA_MODE=capture NERO_CAPTURE_INTERVAL=1 NERO_CAPTURE_MAX_IMAGES=200 \
+NERO_CAPTURE_HEADLESS=1 NERO_CAPTURE_SPLIT=train \
+source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
+```
+
+`NERO_CAPTURE_MIN_CHANGE`는 유사도 기준(기본2.0), `NERO_CAPTURE_SECONDS`는 총 실행시간(기본0=시간 제한 없음), `NERO_CAPTURE_DIR`은 저장 root다. 설정만 검사하려면 source 명령 끝에 `--check`를 붙인다. 카메라가 꺼져 있거나 RGB publisher가 없으면 수집기가 새 드라이버를 시작하지 않고 종료한다. 상세 원리와 라벨링 절차는 [실물 데이터 수집 문서](output/docs/dataset.md#1-환경-참조독립-평가용-원본-rgb-수집)를 따른다.
+
 ### 다른 형상 모델의 실물 비교
 
 기존 창을 Q로 종료한 뒤, 완료된 train-8을 선택해 같은 카메라에서 비교한다. 경로는 절대 경로 또는 저장소 기준 상대 경로다. 별도 모델을 지정하지 않으면 보관한 train-5를 사용하며 기본 best 링크는 바꾸지 않는다.
