@@ -64,13 +64,13 @@ M0=`train-5`, M1=실제 환경 재현, M2=환경+안정 자세/외관, M3=M2+기
 
 ### 1. 환경 참조·독립 평가용 원본 RGB 수집
 
-현재 경로는 `/home/polar/nero_system/nero_detect_robot`와 형제 `realsense_ws`다. D435i 카메라 또는 기존 shape preview를 켜 둔 상태에서 **별도 터미널**로 자동 원본 수집을 실행한다. 수집기는 기존 RGB publisher를 구독하고 카메라 시작·종료·설정 변경을 하지 않는다. YOLO 검출이0개여도 사진을 저장하며 모델·GPU가 필요 없다.
+현재 경로는 `/home/polar/nero_system/nero_detect_robot`와 형제 `realsense_ws`다. D435i를 연결하고 source 명령으로 자동 원본 수집을 실행한다. 같은 RGB topic에 기존 카메라가 있으면 그 publisher를 재사용하고, 없으면 RGB 전용 드라이버를 시작해 신선한 프레임을 확인한 뒤 수집한다. 수집 종료 시 직접 시작한 드라이버만 정리한다. 기존 shape preview와 함께 쓸 때는 별도 터미널에서 실행하고 원래 카메라 창을 유지한다. YOLO 검출이 0개여도 사진을 저장하며 모델·GPU가 필요 없다.
 
 ```bash
 NERO_CAMERA_MODE=capture source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
 ```
 
-기본 설정은 `src/robot1/robot1/camera_preview.py` 상단 CAPTURE_PARAMS다. 간격2초, 최대저장300장, 유사도 MAE기준2.0, 총시간제한0(없음), fresh RGB대기30초, session split=train이다. CLI가 상단값보다 우선하고 source의 `NERO_CAPTURE_*`는 해당 CLI 옵션으로 전달된다. 직접 Python 실행은 ROS 환경 source 후 다음과 같다.
+기본 설정은 `src/robot1/robot1/camera_preview.py` 상단 CAPTURE_PARAMS다. 간격2초, 최대저장300장, 유사도 MAE기준2.0, 총시간제한0(없음), fresh RGB대기30초, session split=train이다. CLI가 상단값보다 우선하고 source의 `NERO_CAPTURE_*`는 해당 CLI 옵션으로 전달된다. 직접 Python 실행은 기존 RGB publisher가 있을 때 사용한다. 이 경로는 카메라를 시작하지 않으며, publisher가 없으면 source 실행 명령을 안내한다. ROS 환경 source 후 다음과 같다.
 
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
@@ -84,7 +84,7 @@ env -u PYTHONHOME -u PYTHONNOUSERSITE /usr/bin/python3 -B src/robot1/robot1/lear
 
 간격이 됐을 때 직전 **저장에 성공한** 영상과 현재 영상을 grayscale160×120으로 줄여 평균 절대차를 계산한다. 차이가2.0 미만이면 유사 사진으로 건너뛴다. 비교용 축소 영상은 저장하지 않으며 PNG는 원본 해상도·픽셀을 보존한다. `--min-change 0`은 이 유사도 필터만 끈다. 정확히 같은 decoded RGB는 계속 중복으로 처리한다. 작은 물체의 미세한 변화가 건너뛰어지면 기준을 낮추거나 C로 촬영한다. 움직임·밝기 변화가 새로운 독립 배치라는 뜻은 아니므로 이 기준을 정답이나 scene 자동 분류로 사용하지 않는다. 정적 장면에서는300장에 도달하지 않을 수 있다.
 
-각 실행은 `output/datasets/real/d435/capture-<시각>/images/`와 `capture_manifest.yaml`을 만든다. 원본 해상도, PNG SHA, decoded RGB SHA, ROS stamp/frame_id, topic, session/scene, 예정split, 저장/유사skip 수와 종료상태를 보존한다. 실행 로그는 `output/runs/perception/capture-<시각>/`에 있다. stale·동일·역행 ROS timestamp는 reader에서 건너뛰고 원본에는 bbox·문구·상태 영역이 없다. 라벨 파일은 없으며 **미라벨 이미지를 빈 정답/배경으로 간주하지 않는다.** 학습용 current에도 자동 등록하지 않는다. PNG·manifest 저장 중 일반 오류나 Ctrl+C에는 기존 저장 정리를 적용한다. 전원 차단·SIGKILL까지 두 파일의 동시 기록을 보장하지 않으며 재시작은 새 session으로 진행한다.
+각 실행은 `output/datasets/real/d435/capture-<시각>/images/`와 `capture_manifest.yaml`을 만든다. 원본 해상도, PNG SHA, decoded RGB SHA, ROS stamp/frame_id, topic, session/scene, 예정split, 저장/유사skip 수와 종료상태를 보존한다. 수집 로그는 `output/runs/perception/capture-<시각>/`에 있다. source 실행기의 카메라·프레임 확인·수집 콘솔 로그는 `output/runs/perception/capture-camera-<시각>-<식별자>/`에 있다. stale·동일·역행 ROS timestamp는 reader에서 건너뛰고 원본에는 bbox·문구·상태 영역이 없다. 라벨 파일은 없으며 **미라벨 이미지를 빈 정답/배경으로 간주하지 않는다.** 학습용 current에도 자동 등록하지 않는다. PNG·manifest 저장 중 일반 오류나 Ctrl+C에는 기존 저장 정리를 적용한다. 전원 차단·SIGKILL까지 두 파일의 동시 기록을 보장하지 않으며 재시작은 새 session으로 진행한다.
 
 이미지별 무작위 분할을 하지 않고 수집 session 전체를 한 예정 split으로 고정한다. validation/test는 별도 실행에서 `--split val`, `--split test`로 수집하며 source에서는 `NERO_CAPTURE_SPLIT=val/test`를 쓴다. split을 바꾸기 전에 물체 배치를 실제로 바꾸고 가능하면 다른 촬영 시간의 세션을 평가에 사용한다. 같은 배치를 프로그램만 다시 켜서 다른 split에 넣는 누출은 자동 검출하지 못한다.
 

@@ -344,7 +344,7 @@ def run_capture(args):
     controls = ("Ctrl+C: stop" if args.headless else
                 "P: pause/resume | C: capture fresh frame | N: new scene after rearrangement | Q: stop")
     print(f"Original RGB dataset: {directory}\nSettings: {settings}\n{controls}\n"
-          "Saved PNGs are unlabelled. Camera and YOLO processes are left running.", flush=True)
+          "Saving unlabelled original PNGs from the ROS camera; YOLO is not required.", flush=True)
     stream = None
     title = "NERO | automatic real RGB dataset"
     started = last_report = last_fresh = time.monotonic()
@@ -362,7 +362,11 @@ def run_capture(args):
         if probe.returncode:
             raise RuntimeError(f"ROS publisher query failed; see {runtime / 'discovery.log'}")
         if probe.stdout.strip() != "1":
-            raise RuntimeError(f"Need one running RGB publisher on {args.topic}; see {runtime / 'discovery.log'}")
+            raise RuntimeError(
+                f"No running RGB publisher on {args.topic} in ROS_DOMAIN_ID={os.environ.get('ROS_DOMAIN_ID', '0')}. "
+                "Direct capture subscribes to an existing ROS camera. To start the camera and capture together, run: "
+                f"NERO_CAMERA_MODE=capture source {root / 'src/robot1/scripts/run-shape-camera.sh'}; "
+                f"details: {runtime / 'discovery.log'}")
         with (runtime / "reader.log").open("x") as log:
             stream = RosRgbStream(args.topic, runtime / "ros_log", stderr=log)
             if not args.headless:

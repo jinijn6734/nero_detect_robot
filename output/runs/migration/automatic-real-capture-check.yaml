@@ -22,3 +22,26 @@ live_attempt:
   runtime: output/runs/perception/capture-20261210-234338-091699
   log: output/runs/migration/automatic-real-capture-attempt.log
   camera_started_or_stopped: false
+missing_publisher_fix:
+  observed_user_capture: output/runs/perception/capture-20261210-235419-254590
+  discovery_stdout: '0'
+  previous_preview_ended_at_utc: '2026-12-10T14:53:56.031694+00:00'
+  previous_driver_log: output/runs/perception/shape-camera-20261210-233251-TcTaeV/camera.log
+  driver_stop_utc_second: '2026-12-10T14:53:57+00:00'
+  new_source_behavior: Reuse one existing publisher; if absent, lock/recheck/start
+    owned RGB driver; cleanup only owned driver
+  checks:
+    capture_configuration_without_model_files: true
+    invalid_settings_rejected_before_driver_setup: true
+    headless_syntax: true
+    shape_override_configuration: true
+    caller_directory_options_traps_preserved: true
+    bash_and_python_syntax: true
+    read_only_two_manager_reviews: passed_no_required_findings_after_lock_release_fix
+  tool_execution:
+    exit_code: 1
+    reason: ROS query failed with UDP PermissionError before driver startup
+    log: output/runs/migration/automatic-real-capture-launcher-attempt.log
+    camera_started: false
+    saved_images: 0
+  live_capture_verified: false

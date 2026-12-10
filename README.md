@@ -439,7 +439,7 @@ YOLO의 실물 검출이 부족하면 [CV·depth 후보 화면](output/docs/came
 
 ### D435i 자동 실물 이미지 수집
 
-**현재 카메라·인식 창을 그대로 켜 두고 새 터미널에서 실행한다.** 수집기는 같은 RGB topic을 구독하며 YOLO 모델과 GPU를 사용하지 않는다. 종료해도 기존 카메라와 인식 창은 유지한다.
+**D435i를 연결하고 아래 명령을 실행한다.** 같은 RGB topic에 카메라가 이미 실행 중이면 재사용하고, 없으면 RGB 드라이버를 시작한 뒤 수집한다. YOLO 모델과 GPU는 필요 없다. 기존 인식 창과 함께 사용할 때는 새 터미널에서 실행하고, 수집 중에는 원래 카메라 창을 유지한다.
 
 ```bash
 NERO_CAMERA_MODE=capture source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
@@ -458,7 +458,7 @@ NERO_CAPTURE_HEADLESS=1 NERO_CAPTURE_SPLIT=train \
 source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
 ```
 
-`NERO_CAPTURE_MIN_CHANGE`는 유사도 기준(기본2.0), `NERO_CAPTURE_SECONDS`는 총 실행시간(기본0=시간 제한 없음), `NERO_CAPTURE_DIR`은 저장 root다. 설정만 검사하려면 source 명령 끝에 `--check`를 붙인다. 카메라가 꺼져 있거나 RGB publisher가 없으면 수집기가 새 드라이버를 시작하지 않고 종료한다. 상세 원리와 라벨링 절차는 [실물 데이터 수집 문서](output/docs/dataset.md#1-환경-참조독립-평가용-원본-rgb-수집)를 따른다.
+`NERO_CAPTURE_MIN_CHANGE`는 유사도 기준(기본2.0), `NERO_CAPTURE_SECONDS`는 총 실행시간(기본0=시간 제한 없음), `NERO_CAPTURE_DIR`은 저장 root다. 설정만 검사하려면 source 명령 끝에 `--check`를 붙인다. 수집기가 직접 시작한 RGB 드라이버는 수집 종료 시 함께 정리하고, 기존 드라이버는 유지한다. ROS 조회 실패나 중복 publisher는 오류로 종료한다. 카메라 실행 로그는 `output/runs/perception/capture-camera-<시각>-<식별자>/camera.log`, 수집 로그는 같은 경로의 `capture.log`에 있다. 상세 원리와 라벨링 절차는 [실물 데이터 수집 문서](output/docs/dataset.md#1-환경-참조독립-평가용-원본-rgb-수집)를 따른다.
 
 ### 다른 형상 모델의 실물 비교
 

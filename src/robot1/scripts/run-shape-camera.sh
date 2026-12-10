@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # source src/robot1/scripts/run-shape-camera.sh
-# --check validates the archive/environment without starting ROS or a camera.
+# --check validates files/configuration without connecting to ROS or starting a camera.
 # Keep the caller's directory, environment, shell options and traps unchanged.
 (
 set -euo pipefail
@@ -8,7 +8,7 @@ set +m
 nero_project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd -P)"
 
 # ==================== 사용자 카메라·형상 실행 설정 ====================
-NERO_CAMERA_MODE="${NERO_CAMERA_MODE:-shape}" # shape / label / capture(켜진 카메라 자동 원본 수집)
+NERO_CAMERA_MODE="${NERO_CAMERA_MODE:-shape}" # shape / label / capture(카메라 연결 후 자동 원본 수집)
 # 빈 수집 설정은 camera_preview.py 상단 CAPTURE_PARAMS 기본값을 사용한다.
 NERO_CAPTURE_DIR="${NERO_CAPTURE_DIR:-}"
 NERO_CAPTURE_SPLIT="${NERO_CAPTURE_SPLIT:-}"
@@ -64,7 +64,7 @@ export ROS_DOMAIN_ID="$NERO_CAMERA_DOMAIN_ID"
 export PYTHONDONTWRITEBYTECODE=1
 
 if [[ "$NERO_CAMERA_MODE" == capture ]]; then
-    # Subscribe beside an existing preview. No model checks, driver ownership or shape lock.
+    # No model checks. Reuse a publisher, or start an owned RGB driver below.
     nero_capture_args=(capture --project-root "$nero_project_dir" --topic "$nero_topic")
     [[ -z "$NERO_CAPTURE_DIR" ]] || nero_capture_args+=(--capture-dir "$NERO_CAPTURE_DIR")
     [[ -z "$NERO_CAPTURE_SPLIT" ]] || nero_capture_args+=(--split "$NERO_CAPTURE_SPLIT")
@@ -78,10 +78,13 @@ if [[ "$NERO_CAMERA_MODE" == capture ]]; then
         echo "NERO_CAPTURE_HEADLESS는 0 또는 1이어야 합니다." >&2
         exit 2
     fi
-    [[ "${1:-}" != --check ]] || nero_capture_args+=(--check)
-    env -u PYTHONNOUSERSITE /usr/bin/python3 -B "$nero_learning" "${nero_capture_args[@]}"
-    exit $?
-fi
+    if [[ "${1:-}" == --check ]]; then
+        env -u PYTHONNOUSERSITE /usr/bin/python3 -B "$nero_learning" "${nero_capture_args[@]}" --check
+        exit $?
+    fi
+    # Reject invalid capture settings before starting a driver.
+    env -u PYTHONNOUSERSITE /usr/bin/python3 -B "$nero_learning" "${nero_capture_args[@]}" --check >/dev/null
+else
 
 # Check only the selected source; preview also validates the loaded model contract.
 env PYTHONNOUSERSITE=1 /usr/bin/python3 -s - "$NERO_SHAPE_ARCHIVE" "$nero_model" <<'PY'
@@ -111,23 +114,29 @@ else:
 print("선택 형상 모델:", weights)
 print("SHA-256:", hashlib.sha256(weights.read_bytes()).hexdigest())
 PY
+fi
 
 if [[ "${1:-}" == "--check" ]]; then
     echo "파일·ROS 환경 확인 완료. 카메라·모델 추론은 시작하지 않았습니다."
     exit 0
 fi
-if [[ -z "${DISPLAY:-}" && -z "${WAYLAND_DISPLAY:-}" ]]; then
-    echo "형상 화면을 표시할 데스크톱 터미널에서 실행하세요." >&2
+if [[ -z "${DISPLAY:-}" && -z "${WAYLAND_DISPLAY:-}" &&
+      !( "$NERO_CAMERA_MODE" == capture && "$NERO_CAPTURE_HEADLESS" == 1 ) ]]; then
+    echo "데스크톱 터미널에서 실행하세요. 화면 없이 수집하려면 NERO_CAPTURE_HEADLESS=1을 사용하세요." >&2
     exit 1
 fi
 
 mkdir -p "$nero_project_dir/output/runs/perception"
-exec 9>"$nero_project_dir/output/runs/perception/.shape-camera-launch.lock"
-if ! flock -n 9; then
-    echo "이 작업공간의 형상 카메라 실행기가 이미 실행 중입니다." >&2
-    exit 1
+if [[ "$NERO_CAMERA_MODE" != capture ]]; then
+    exec 9>"$nero_project_dir/output/runs/perception/.shape-camera-launch.lock"
+    if ! flock -n 9; then
+        echo "이 작업공간의 카메라 실행기가 이미 실행 중입니다." >&2
+        exit 1
+    fi
 fi
-nero_session="$(mktemp -d "$nero_project_dir/output/runs/perception/shape-camera-$(date +%Y%m%d-%H%M%S)-XXXXXX")"
+nero_session_prefix=shape-camera
+[[ "$NERO_CAMERA_MODE" != capture ]] || nero_session_prefix=capture-camera
+nero_session="$(mktemp -d "$nero_project_dir/output/runs/perception/$nero_session_prefix-$(date +%Y%m%d-%H%M%S)-XXXXXX")"
 export ROS_LOG_DIR="$nero_session/ros_log"
 nero_camera_pid=""
 nero_cleanup_camera() {
@@ -160,6 +169,25 @@ if ! nero_publishers="$(timeout 8s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$
     echo "ROS 조회 실패로 카메라 시작을 중단했습니다." >&2
     exit 1
 fi
+if [[ "$NERO_CAMERA_MODE" == capture && "$nero_publishers" == "0" ]]; then
+    # Existing-publisher capture stays independent of the preview lock. Starting
+    # a driver uses the same lock, then rechecks discovery to close the race.
+    exec 9>"$nero_project_dir/output/runs/perception/.shape-camera-launch.lock"
+    if ! flock -n 9; then
+        echo "다른 카메라 실행기가 시작 중이거나 종료 중입니다. 카메라가 준비된 뒤 다시 실행하세요." >&2
+        exit 1
+    fi
+    if ! nero_publishers="$(timeout 8s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
+            --probe-rgb "$nero_topic" 2 publishers 2>"$nero_session/discovery-recheck.log")"; then
+        cat "$nero_session/discovery-recheck.log" >&2
+        echo "ROS 재조회 실패로 카메라 시작을 중단했습니다." >&2
+        exit 1
+    fi
+    if [[ "$nero_publishers" == "1" ]]; then
+        flock -u 9
+        exec 9>&-
+    fi
+fi
 if [[ "$nero_publishers" == "0" ]]; then
     nero_camera_args=(camera_namespace:="$NERO_CAMERA_NAMESPACE" camera_name:="$NERO_CAMERA_NAME"
         device_type:="$NERO_CAMERA_DEVICE_TYPE"
@@ -188,6 +216,12 @@ if ! timeout 65s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
     [[ ! -f "$nero_session/camera.log" ]] || tail -n 30 "$nero_session/camera.log" >&2
     echo "새 RGB 프레임을 확인하지 못했습니다. 위 실행 기록을 확인하세요." >&2
     exit 1
+fi
+
+if [[ "$NERO_CAMERA_MODE" == capture ]]; then
+    env -u PYTHONNOUSERSITE /usr/bin/python3 -B "$nero_learning" "${nero_capture_args[@]}" \
+        2>&1 | tee "$nero_session/capture.log"
+    exit $?
 fi
 
 nero_model_args=(--shape-model "$nero_model" --shape-only --conf "$NERO_SHAPE_CONF" --imgsz "$NERO_SHAPE_IMGSZ")
