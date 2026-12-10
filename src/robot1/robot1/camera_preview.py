@@ -99,6 +99,8 @@ def _ros_reader(fd, topic):
           file=sys.stderr, flush=True)
     try:
         rclpy.spin(node)
+    except (BrokenPipeError, ConnectionResetError):
+        print("RGB preview connection closed; stopping ROS reader.", file=sys.stderr, flush=True)
     except (ExternalShutdownException, KeyboardInterrupt):
         pass
     except RCLError:
@@ -283,6 +285,7 @@ def run(args):
                                        "ready" if models[1] else "model_not_ready"),
                    conf=args.conf, label_conf=args.label_conf, imgsz=args.imgsz,
                    letterbox="square", nms_iou=0.45,
+                   shape_mask_overlay=bool(args.shape_only),
                    shape_roi_source_xyxy=args.roi, candidate_roi_source_xyxy=args.candidate_roi,
                    label_imgsz=args.label_imgsz, frames_processed=0, rgb_status="waiting",
                    scope="Live RGB preview; pixel coordinates only; no depth or robot commands")

@@ -468,6 +468,13 @@ def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf
 
     records, captions = [], []
     annotated = source_bgr.copy()
+    shape_colors = ((70, 200, 70), (230, 180, 20), (190, 60, 220))
+    if shape_only:
+        for shape, mask in zip(shapes, masks):
+            color = shape_colors[shape["class_id"]]
+            annotated[mask] = (annotated[mask].astype(float) * .65 + np.asarray(color) * .35).astype(np.uint8)
+            contours, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            cv2.drawContours(annotated, contours, -1, color, 1)
     for index, shape in enumerate(shapes):
         crop_started = perf_counter()
         crop_box = object_crop_box(shape["bbox_xyxy"], source_rgb.shape, padding=8)
@@ -515,7 +522,8 @@ def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf
             **handling, "label_candidates": candidates,
         })
         bx0, by0, bx1, by1 = map(int, shape["bbox_xyxy"])
-        color = (50, 210, 50) if shape_only or handling["handling_label"] != "UNKNOWN" else (0, 170, 255)
+        color = (shape_colors[shape["class_id"]] if shape_only else
+                 (50, 210, 50) if handling["handling_label"] != "UNKNOWN" else (0, 170, 255))
         cv2.rectangle(annotated, (bx0, by0), (bx1, by1), color, 2)
         text = (f"{shape['class_name']} {shape['confidence']:.2f}" if shape_only else
                 f"{shape['class_name']} | label: {handling['handling_label']}")

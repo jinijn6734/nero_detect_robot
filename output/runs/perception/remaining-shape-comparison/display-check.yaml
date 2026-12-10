@@ -1,0 +1,7 @@
+scope: CPU stored synthetic validation image; GUI/live camera not executed
+source: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-7544e8b5cec460a4283d/segment/images/val/1cb15128bc1c-000000050.png
+model: output/runs/mujoco/train-8/weights/best.pt
+detections: 8
+shape_predictions_unchanged: true
+source_pixels_unchanged: true
+shape_only_mask_overlay: true

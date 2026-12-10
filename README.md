@@ -414,7 +414,7 @@ YOLO26은 `-seg`, `-cls`, `-pose` 등 **작업별 모델**을 제공한다. 기�
 source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
 ```
 
-고정본은 `output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt`다. 원본 best·완료 기록·학습 인자·결과를 독립 복사하고 해시를 확인했으며 보관 파일은 읽기 전용이다. 향후 학습이 task 기본 `best.pt` 링크를 갱신해도 이 실행기의 모델은 바뀌지 않는다. `--shape-only`로 handling 모델의 선택·로드·추론을 모두 생략하고 화면에는 B/C/H와 신뢰도만 표시한다.
+고정본은 `output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt`다. 원본 best·완료 기록·학습 인자·결과를 독립 복사하고 해시를 확인했으며 보관 파일은 읽기 전용이다. 향후 학습이 task 기본 `best.pt` 링크를 갱신해도 이 실행기의 모델은 바뀌지 않는다. `--shape-only`로 handling 모델의 선택·로드·추론을 모두 생략하고 화면에는 B/C/H·신뢰도와 원본 RGB 격자의 예측 마스크·윤곽을 표시한다.
 
 설정은 [run-shape-camera.sh 상단](src/robot1/scripts/run-shape-camera.sh)에 모았다. 현재 사용자 설정의 새 카메라 기본값은 D435i 필터 `d435i(?!i)`, RGB 640×480@30, `/camera/camera/color/image_raw`, 모델 입력 640, confidence 0.25, device auto다. **장치가 D435이면 `NERO_CAMERA_DEVICE_TYPE`을 `d435(?!i)`로 바꾼다.** 같은 종류의 카메라가 여러 대면 `NERO_CAMERA_SERIAL`을 지정한다. 기존 dual launch의 `/camera/d435/color/image_raw`를 쓰려면 `NERO_CAMERA_NAME`을 `d435`로 설정한다. CPU를 명시하려면 `NERO_SHAPE_DEVICE`를 `cpu`로 설정한다.
 
@@ -436,6 +436,20 @@ env -u PYTHONHOME -u PYTHONNOUSERSITE /usr/bin/python3 src/robot1/robot1/learnin
 현재 기본 모델은 실물 사진을 학습하지 않았다. [실물 수집 → polygon 정답 → 적응 학습 → 보류 평가 절차](output/docs/dataset.md#실물-미검출-이후의-수집적응-절차)를 따른다. 원본 수집 기능만 켠다고 가중치가 바뀌지 않으며 학습은 사용자가 시작한다. 기존 합성 current와 진행 중 학습은 유지한다.
 
 YOLO의 실물 검출이 부족하면 [CV·depth 후보 화면](output/docs/camera.md#yolo가-부족할-때-cvdepth-후보-확인)을 사용할 수 있다. 기존 canonical RGB-D와 고정 보드 ROI에서 B키로 빈 보드 깊이를 잡고, 물체를 놓아 UNKNOWN 후보와 관측 표면의 카메라 좌표를 확인한다. 학습 모델 없이 실행되며 로봇 제어는 연결하지 않는다. 두 경로 모두 실제 D435의 누락·빈 보드 오탐을 확인한 후 다음 단계를 정한다.
+
+### 다른 형상 모델의 실물 비교
+
+기존 창을 Q로 종료한 뒤, 완료된 train-8을 선택해 같은 카메라에서 비교한다. 경로는 절대 경로 또는 저장소 기준 상대 경로다. 별도 모델을 지정하지 않으면 보관한 train-5를 사용하며 기본 best 링크는 바꾸지 않는다.
+
+```bash
+NERO_CAMERA_MODE=shape \
+NERO_SHAPE_MODEL=output/runs/mujoco/train-8/weights/best.pt \
+source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
+```
+
+상단 `NERO_SHAPE_MODEL`로도 설정할 수 있다. 완료 기록·B/C/H 클래스·SHA를 확인하며 실제 preview는 segment task와 최종화된 checkpoint까지 확인한다. `--check`는 파일·환경 검사다. train-3/4/7은 중단·완료 미확인·실패 상태여서 실시간 완료모델로 선택하지 않는다. 마스크 표시는 기존 예측을 시각화하며 검출이 없을 때 마스크를 만들어내지 않는다.
+
+저장된 실물 두 장에서 10종의 best를 비교한 [수치와 전체 후보](output/runs/perception/remaining-shape-comparison/comparison.yaml)를 남겼다. 최신 두 물체 영상에서 train-5/8은 conf0.25와0.05 모두0개였다. train-3/4의 conf0.25 예측1개/4개는 작업대 주변 장치를 가리켰다. [train-4의 오탐 화면](output/runs/perception/remaining-shape-comparison/mujoco-train-4-current.png)과 [이전 실물 영상의 train-8 화면](output/runs/perception/remaining-shape-comparison/mujoco-train-8-previous.png)을 함께 확인한다. 정답 마스크가 없어 mAP·Recall로 보고하지 않았다.
 
 ### 형상 검출 없이 라벨 단독 시험
 

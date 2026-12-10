@@ -1,0 +1,648 @@
+schema: robot1-remaining-shape-comparison-v1
+created_at_utc: '2026-12-10T14:28:21.166411+00:00'
+scope: Two stored real images; raw predicted classes, no GT accuracy; legacy and incomplete
+  weights are diagnostic only. No training, no live camera, no model promotion.
+settings:
+  imgsz: 640
+  rect: false
+  nms_iou: 0.45
+  confidence_floor: 0.05
+  device: cpu
+  threads: 4
+frames:
+- id: current
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/perception/shape-camera-20261210-225946-1pfn0e/preview/first-frame.png
+  sha256: 79483278eedf14009a62cceeddaa089135c456299ae7fcb125aa09b86bf47785
+  removed_display_header_rows: 54
+- id: previous
+  path: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/d435-20261205-221111-122391/images/d435-20261205-221111-122391-frame-000001.png
+  sha256: 586b9ebe49d5f73872e1e0723fcdb22a83457ca08a5441015ac409b42285a597
+  removed_display_header_rows: 0
+models:
+- name: d435i_nominal/train_24e640
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/d435i_nominal/train_24e640/weights/best.pt
+  sha256: ef9a795921aedf5cb4c290893dd5c95d17137314252b13a05970ce817d9f186b
+  classes:
+  - B1
+  - B2
+  - B3
+  - B4
+  - B5
+  - B6
+  - C1
+  - C2
+  - C3
+  - C4
+  - H1
+  - H2
+  - H3
+  current_bch_completion_verified: false
+  completion_rejection: 'Expected a completed shape checkpoint with [''B'', ''C'',
+    ''H'']: /home/polar/nero_system/nero_detect_robot/output/runs/d435i_nominal/train_24e640/weights/best.pt'
+  frames:
+  - frame: current
+    count_conf_005: 10
+    count_conf_025: 0
+    detections:
+    - class: B6
+      confidence: 0.10700143873691559
+      bbox:
+      - 584.9963989257812
+      - 109.62777709960938
+      - 617.5944213867188
+      - 142.942626953125
+      mask_pixels: 1031
+    - class: B2
+      confidence: 0.09438073635101318
+      bbox:
+      - 230.68203735351562
+      - 459.33331298828125
+      - 266.8056640625
+      - 480.0
+      mask_pixels: 720
+    - class: B1
+      confidence: 0.08958014100790024
+      bbox:
+      - 177.27587890625
+      - 458.974853515625
+      - 212.524658203125
+      - 480.0
+      mask_pixels: 601
+    - class: H3
+      confidence: 0.0854266881942749
+      bbox:
+      - 586.9367065429688
+      - 104.63931274414062
+      - 630.2689819335938
+      - 143.73715209960938
+      mask_pixels: 1175
+    - class: B1
+      confidence: 0.07464234530925751
+      bbox:
+      - 288.333740234375
+      - 458.380126953125
+      - 323.1170654296875
+      - 480.0
+      mask_pixels: 724
+    - class: C1
+      confidence: 0.07253976166248322
+      bbox:
+      - 91.18536376953125
+      - 454.1319580078125
+      - 136.158935546875
+      - 480.0
+      mask_pixels: 920
+    - class: B1
+      confidence: 0.06743364036083221
+      bbox:
+      - 61.98348617553711
+      - 459.06982421875
+      - 97.4310302734375
+      - 480.0
+      mask_pixels: 620
+    - class: C3
+      confidence: 0.0649908185005188
+      bbox:
+      - 512.0521850585938
+      - 445.3792724609375
+      - 554.7550659179688
+      - 480.0
+      mask_pixels: 1428
+    - class: B3
+      confidence: 0.060259345918893814
+      bbox:
+      - 205.95777893066406
+      - 458.064453125
+      - 243.35459899902344
+      - 480.0
+      mask_pixels: 798
+    - class: B3
+      confidence: 0.053104378283023834
+      bbox:
+      - 250.77725219726562
+      - 457.45770263671875
+      - 286.7671813964844
+      - 480.0
+      mask_pixels: 739
+  - frame: previous
+    count_conf_005: 11
+    count_conf_025: 0
+    detections:
+    - class: B6
+      confidence: 0.15279632806777954
+      bbox:
+      - 575.2620239257812
+      - 2.7361602783203125
+      - 608.3706665039062
+      - 36.26994323730469
+      mask_pixels: 951
+    - class: B5
+      confidence: 0.14292693138122559
+      bbox:
+      - 501.45306396484375
+      - 358.266357421875
+      - 541.4821166992188
+      - 400.90447998046875
+      mask_pixels: 1397
+    - class: B6
+      confidence: 0.13981764018535614
+      bbox:
+      - 489.107421875
+      - 0.0
+      - 523.271240234375
+      - 27.509811401367188
+      mask_pixels: 952
+    - class: B3
+      confidence: 0.13494393229484558
+      bbox:
+      - 568.2353515625
+      - 10.000152587890625
+      - 601.54736328125
+      - 43.56437683105469
+      mask_pixels: 873
+    - class: B1
+      confidence: 0.09426680207252502
+      bbox:
+      - 106.95159912109375
+      - 41.23126983642578
+      - 140.979736328125
+      - 73.2884521484375
+      mask_pixels: 867
+    - class: B2
+      confidence: 0.07575588673353195
+      bbox:
+      - 174.62339782714844
+      - 10.141265869140625
+      - 207.9716339111328
+      - 46.604644775390625
+      mask_pixels: 1049
+    - class: H2
+      confidence: 0.06553763896226883
+      bbox:
+      - 506.43170166015625
+      - 296.311767578125
+      - 543.9714965820312
+      - 334.9193115234375
+      mask_pixels: 1116
+    - class: C3
+      confidence: 0.062253519892692566
+      bbox:
+      - 580.8794555664062
+      - 0.0
+      - 614.1676635742188
+      - 30.367889404296875
+      mask_pixels: 903
+    - class: B4
+      confidence: 0.056202974170446396
+      bbox:
+      - 102.83076477050781
+      - 39.394187927246094
+      - 136.35549926757812
+      - 73.68887329101562
+      mask_pixels: 924
+    - class: B3
+      confidence: 0.05349290370941162
+      bbox:
+      - 99.95025634765625
+      - 38.20306396484375
+      - 134.73104858398438
+      - 71.24447631835938
+      mask_pixels: 951
+    - class: B6
+      confidence: 0.05283759534358978
+      bbox:
+      - 2.080322265625
+      - 339.05145263671875
+      - 42.76586151123047
+      - 379.71612548828125
+      mask_pixels: 1600
+- name: mujoco/train-3
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-3/weights/best.pt
+  sha256: 1cc5342ebe9904a7d836da32db941b1af8efd8a7216fce90b80d14c738706901
+  classes:
+  - B
+  - C
+  - H
+  current_bch_completion_verified: false
+  completion_rejection: 'No successful completion receipt: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-3'
+  frames:
+  - frame: current
+    count_conf_005: 6
+    count_conf_025: 1
+    detections:
+    - class: B
+      confidence: 0.5108590126037598
+      bbox:
+      - 0.0
+      - 55.795623779296875
+      - 43.87123107910156
+      - 92.18917846679688
+      mask_pixels: 1477
+    - class: B
+      confidence: 0.1672835648059845
+      bbox:
+      - 52.15330123901367
+      - 161.65802001953125
+      - 92.96290588378906
+      - 206.5748291015625
+      mask_pixels: 1155
+    - class: B
+      confidence: 0.14628715813159943
+      bbox:
+      - 551.9229736328125
+      - 44.56089782714844
+      - 604.4302978515625
+      - 103.55085754394531
+      mask_pixels: 1490
+    - class: C
+      confidence: 0.09623903036117554
+      bbox:
+      - 117.42029571533203
+      - 52.09382629394531
+      - 164.01220703125
+      - 76.73115539550781
+      mask_pixels: 1099
+    - class: C
+      confidence: 0.08058307319879532
+      bbox:
+      - 428.40911865234375
+      - 45.211151123046875
+      - 465.312744140625
+      - 69.27621459960938
+      mask_pixels: 851
+    - class: B
+      confidence: 0.07897883653640747
+      bbox:
+      - 543.4779052734375
+      - 42.35966491699219
+      - 572.406494140625
+      - 73.86500549316406
+      mask_pixels: 676
+  - frame: previous
+    count_conf_005: 6
+    count_conf_025: 1
+    detections:
+    - class: B
+      confidence: 0.25086942315101624
+      bbox:
+      - 133.0675048828125
+      - 55.045135498046875
+      - 177.6905517578125
+      - 91.98452758789062
+      mask_pixels: 682
+    - class: B
+      confidence: 0.1378324031829834
+      bbox:
+      - 8.123905181884766
+      - 337.47076416015625
+      - 51.24905776977539
+      - 372.91400146484375
+      mask_pixels: 1127
+    - class: B
+      confidence: 0.12751732766628265
+      bbox:
+      - 0.0
+      - 201.88671875
+      - 33.58524703979492
+      - 251.4566650390625
+      mask_pixels: 862
+    - class: B
+      confidence: 0.05927714332938194
+      bbox:
+      - 179.84475708007812
+      - 0.0
+      - 227.00576782226562
+      - 25.180099487304688
+      mask_pixels: 882
+    - class: C
+      confidence: 0.05549846589565277
+      bbox:
+      - 0.0
+      - 287.4605712890625
+      - 25.978355407714844
+      - 339.4925537109375
+      mask_pixels: 1038
+    - class: B
+      confidence: 0.051404282450675964
+      bbox:
+      - 570.9273681640625
+      - 0.0
+      - 619.3021240234375
+      - 21.71343994140625
+      mask_pixels: 735
+- name: mujoco/train-4
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-4/weights/best.pt
+  sha256: b6b14ee3ff84eae2516ff3d8ddd07029ee5489c4d0dea8d28bd19ed9bbf5a309
+  classes:
+  - B
+  - C
+  - H
+  current_bch_completion_verified: false
+  completion_rejection: 'No successful completion receipt: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-4'
+  frames:
+  - frame: current
+    count_conf_005: 7
+    count_conf_025: 4
+    detections:
+    - class: B
+      confidence: 0.8981792330741882
+      bbox:
+      - 55.42049026489258
+      - 163.30686950683594
+      - 98.51197814941406
+      - 203.0142822265625
+      mask_pixels: 1311
+    - class: C
+      confidence: 0.6055690050125122
+      bbox:
+      - 541.5660400390625
+      - 39.99787902832031
+      - 578.9952392578125
+      - 74.99815368652344
+      mask_pixels: 902
+    - class: C
+      confidence: 0.4957354962825775
+      bbox:
+      - 19.58795166015625
+      - 270.567626953125
+      - 58.447410583496094
+      - 306.67578125
+      mask_pixels: 1039
+    - class: C
+      confidence: 0.4078303277492523
+      bbox:
+      - 507.07159423828125
+      - 453.60015869140625
+      - 542.7781372070312
+      - 480.0
+      mask_pixels: 793
+    - class: B
+      confidence: 0.08871777355670929
+      bbox:
+      - 515.3237915039062
+      - 170.80838012695312
+      - 549.5368041992188
+      - 212.83950805664062
+      mask_pixels: 1028
+    - class: B
+      confidence: 0.07224520295858383
+      bbox:
+      - 6.391685485839844
+      - 424.75433349609375
+      - 42.885353088378906
+      - 460.90045166015625
+      mask_pixels: 797
+    - class: C
+      confidence: 0.0506921224296093
+      bbox:
+      - 59.284507751464844
+      - 224.16357421875
+      - 97.06433868408203
+      - 258.8682861328125
+      mask_pixels: 997
+  - frame: previous
+    count_conf_005: 2
+    count_conf_025: 1
+    detections:
+    - class: B
+      confidence: 0.3151553273200989
+      bbox:
+      - 498.9149169921875
+      - 0.0
+      - 545.35302734375
+      - 29.688453674316406
+      mask_pixels: 1185
+    - class: B
+      confidence: 0.12486746162176132
+      bbox:
+      - 548.6571044921875
+      - 391.6646728515625
+      - 587.1944580078125
+      - 428.9273681640625
+      mask_pixels: 1051
+- name: mujoco/train-5
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-5/weights/best.pt
+  sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+  classes:
+  - B
+  - C
+  - H
+  current_bch_completion_verified: true
+  completion_rejection: null
+  frames:
+  - frame: current
+    count_conf_005: 0
+    count_conf_025: 0
+    detections: []
+  - frame: previous
+    count_conf_005: 1
+    count_conf_025: 1
+    detections:
+    - class: B
+      confidence: 0.46539267897605896
+      bbox:
+      - 0.0
+      - 290.8612060546875
+      - 27.529293060302734
+      - 335.0848388671875
+      mask_pixels: 812
+- name: mujoco/train-7
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-7/weights/best.pt
+  sha256: 23656c4192b0465b7735a065bf1d087aeafdda35220704774e2e3e28757bb6a2
+  classes:
+  - B
+  - C
+  - H
+  current_bch_completion_verified: false
+  completion_rejection: 'No successful completion receipt: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-7'
+  frames:
+  - frame: current
+    count_conf_005: 1
+    count_conf_025: 0
+    detections:
+    - class: B
+      confidence: 0.07799932360649109
+      bbox:
+      - 53.36300277709961
+      - 164.8929443359375
+      - 89.75042724609375
+      - 210.14483642578125
+      mask_pixels: 1349
+  - frame: previous
+    count_conf_005: 1
+    count_conf_025: 1
+    detections:
+    - class: B
+      confidence: 0.28570300340652466
+      bbox:
+      - 0.0
+      - 297.55615234375
+      - 25.75162124633789
+      - 334.1185302734375
+      mask_pixels: 762
+- name: mujoco/train-8
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-8/weights/best.pt
+  sha256: 46c326d7577249650c4f4739212fec73e0ea2440f8f219fdc1ff2a44ed587b2d
+  classes:
+  - B
+  - C
+  - H
+  current_bch_completion_verified: true
+  completion_rejection: null
+  frames:
+  - frame: current
+    count_conf_005: 0
+    count_conf_025: 0
+    detections: []
+  - frame: previous
+    count_conf_005: 1
+    count_conf_025: 1
+    detections:
+    - class: B
+      confidence: 0.5422326922416687
+      bbox:
+      - 0.0
+      - 295.5191650390625
+      - 26.92713737487793
+      - 334.29443359375
+      mask_pixels: 812
+- name: mujoco/train_16e640
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train_16e640/weights/best.pt
+  sha256: fd1ac0312331895a31b5b2cca824d66348addc2cf449ab718c6c9cead0a81bb4
+  classes:
+  - B1
+  - B2
+  - B3
+  - B4
+  - B5
+  - B6
+  - C1
+  - C2
+  - C3
+  - C4
+  - H1
+  - H2
+  - H3
+  current_bch_completion_verified: false
+  completion_rejection: 'Expected a completed shape checkpoint with [''B'', ''C'',
+    ''H'']: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train_16e640/weights/best.pt'
+  frames:
+  - frame: current
+    count_conf_005: 0
+    count_conf_025: 0
+    detections: []
+  - frame: previous
+    count_conf_005: 1
+    count_conf_025: 0
+    detections:
+    - class: B3
+      confidence: 0.07507988810539246
+      bbox:
+      - 508.3709716796875
+      - 307.08514404296875
+      - 546.527587890625
+      - 346.03070068359375
+      mask_pixels: 986
+- name: mujoco/train_smoke_4e640
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train_smoke_4e640/weights/best.pt
+  sha256: d4b1d8fb0c4c73cd0499543027761b18f4d54f44a3da18f7cdae4120c3858997
+  classes:
+  - B1
+  - B2
+  - B3
+  - B4
+  - B5
+  - B6
+  - C1
+  - C2
+  - C3
+  - C4
+  - H1
+  - H2
+  - H3
+  current_bch_completion_verified: false
+  completion_rejection: 'Expected a completed shape checkpoint with [''B'', ''C'',
+    ''H'']: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train_smoke_4e640/weights/best.pt'
+  frames:
+  - frame: current
+    count_conf_005: 0
+    count_conf_025: 0
+    detections: []
+  - frame: previous
+    count_conf_005: 0
+    count_conf_025: 0
+    detections: []
+- name: train_pilot
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/train_pilot/weights/best.pt
+  sha256: d57b4c8a233d6d52f6c0b72dba52ef434788b415ae197302543f4275fb66298a
+  classes:
+  - B1
+  - B2
+  - B3
+  - B4
+  - B5
+  - B6
+  - C1
+  - C2
+  - C3
+  - C4
+  - H1
+  - H2
+  - H3
+  current_bch_completion_verified: false
+  completion_rejection: 'Expected a completed shape checkpoint with [''B'', ''C'',
+    ''H'']: /home/polar/nero_system/nero_detect_robot/output/runs/train_pilot/weights/best.pt'
+  frames:
+  - frame: current
+    count_conf_005: 1
+    count_conf_025: 0
+    detections:
+    - class: B3
+      confidence: 0.06457801163196564
+      bbox:
+      - 0.0
+      - 411.62152099609375
+      - 20.809946060180664
+      - 439.09918212890625
+      mask_pixels: 417
+  - frame: previous
+    count_conf_005: 1
+    count_conf_025: 0
+    detections:
+    - class: B4
+      confidence: 0.1369575709104538
+      bbox:
+      - 510.48223876953125
+      - 144.0662841796875
+      - 549.8703002929688
+      - 185.03131103515625
+      mask_pixels: 857
+- name: train_smoke
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/train_smoke/weights/best.pt
+  sha256: 3a600e3e34fcb342761af405416535211b0839192064c196a0faff23cf9496bc
+  classes:
+  - B1
+  - B2
+  - B3
+  - B4
+  - B5
+  - B6
+  - C1
+  - C2
+  - C3
+  - C4
+  - H1
+  - H2
+  - H3
+  current_bch_completion_verified: false
+  completion_rejection: 'Expected a completed shape checkpoint with [''B'', ''C'',
+    ''H'']: /home/polar/nero_system/nero_detect_robot/output/runs/train_smoke/weights/best.pt'
+  frames:
+  - frame: current
+    count_conf_005: 0
+    count_conf_025: 0
+    detections: []
+  - frame: previous
+    count_conf_005: 0
+    count_conf_025: 0
+    detections: []

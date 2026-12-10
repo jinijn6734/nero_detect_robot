@@ -13,6 +13,7 @@ NERO_LABEL_MODEL="${NERO_LABEL_MODEL:-$nero_project_dir/output/runs/handling/bes
 NERO_LABEL_CONF="${NERO_LABEL_CONF:-0.5}"
 NERO_LABEL_IMGSZ="${NERO_LABEL_IMGSZ:-640}"
 NERO_SHAPE_ARCHIVE="${NERO_SHAPE_ARCHIVE:-$nero_project_dir/output/runs/perception/archive/shape-train5-2dab8e2e5b36}"
+NERO_SHAPE_MODEL="${NERO_SHAPE_MODEL:-}" # 빈 값: archive / 예: output/runs/mujoco/train-8/weights/best.pt
 NERO_SHAPE_DEVICE="${NERO_SHAPE_DEVICE:-auto}" # auto: CUDA 가능 시 GPU, 아니면 CPU
 NERO_SHAPE_CONF="${NERO_SHAPE_CONF:-0.25}"
 NERO_SHAPE_IMGSZ="${NERO_SHAPE_IMGSZ:-640}"
@@ -43,7 +44,8 @@ fi
 nero_topic="/${NERO_CAMERA_NAMESPACE#/}/${NERO_CAMERA_NAME#/}/color/image_raw"
 nero_preview="$nero_project_dir/src/robot1/robot1/camera_preview.py"
 nero_learning="$nero_project_dir/src/robot1/robot1/learning.py"
-nero_model="$NERO_SHAPE_ARCHIVE/weights/best.pt"
+nero_model="${NERO_SHAPE_MODEL:-$NERO_SHAPE_ARCHIVE/weights/best.pt}"
+[[ "$nero_model" == /* ]] || nero_model="$nero_project_dir/$nero_model"
 
 unset PYTHONHOME PYTHONPATH PYTHONNOUSERSITE
 set +u # ROS setup files may read optional unset environment variables.
@@ -53,8 +55,8 @@ set -u
 export ROS_DOMAIN_ID="$NERO_CAMERA_DOMAIN_ID"
 export PYTHONDONTWRITEBYTECODE=1
 
-# The archive is a fixed copy, independent of automatically updated task links.
-env PYTHONNOUSERSITE=1 /usr/bin/python3 -s - "$NERO_SHAPE_ARCHIVE" <<'PY'
+# Check only the selected source; preview also validates the loaded model contract.
+env PYTHONNOUSERSITE=1 /usr/bin/python3 -s - "$NERO_SHAPE_ARCHIVE" "$nero_model" <<'PY'
 from pathlib import Path
 import hashlib
 import sys
@@ -62,16 +64,24 @@ import yaml
 import rclpy
 from ament_index_python.packages import get_package_share_directory
 
-archive = Path(sys.argv[1]).resolve(strict=True)
-record = yaml.safe_load((archive / "archive.yaml").read_text())
-if record.get("target") != "shape" or record.get("classes") != ["B", "C", "H"]:
-    raise ValueError("Expected an archived B/C/H shape model")
-for item in record["files"]:
-    if hashlib.sha256((archive / item["path"]).read_bytes()).hexdigest() != item["sha256"]:
-        raise ValueError("Archive checksum mismatch: " + item["path"])
+archive = Path(sys.argv[1]).resolve()
 get_package_share_directory("realsense2_camera")
-print("고정 형상 모델:", archive / "weights/best.pt")
-print("SHA-256:", record["weights_sha256"])
+weights = Path(sys.argv[2]).resolve(strict=True)
+if weights == (archive / "weights/best.pt").resolve():
+    record = yaml.safe_load((archive / "archive.yaml").read_text())
+    if record.get("target") != "shape" or record.get("classes") != ["B", "C", "H"]:
+        raise ValueError("Expected an archived B/C/H shape model")
+    for item in record["files"]:
+        if hashlib.sha256((archive / item["path"]).read_bytes()).hexdigest() != item["sha256"]:
+            raise ValueError("Archive checksum mismatch: " + item["path"])
+else:
+    completion = yaml.safe_load((weights.parent.parent / "training.yaml").read_text())
+    if (completion.get("status") != "completed" or completion.get("class_schema") != "robot1-shape-v1"
+            or completion.get("classes") != ["B", "C", "H"]
+            or completion.get("best_sha256") != hashlib.sha256(weights.read_bytes()).hexdigest()):
+        raise ValueError("Expected a completed, unchanged B/C/H shape checkpoint")
+print("선택 형상 모델:", weights)
+print("SHA-256:", hashlib.sha256(weights.read_bytes()).hexdigest())
 PY
 
 if [[ "${1:-}" == "--check" ]]; then
