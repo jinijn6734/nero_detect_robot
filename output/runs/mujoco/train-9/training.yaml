@@ -1,4 +1,4 @@
-status: in_progress
+status: interrupted
 started_at_utc: '2026-12-10T16:12:16.718184+00:00'
 target: shape
 class_schema: robot1-shape-v1
@@ -101,3 +101,4 @@ options:
   save: true
   val: true
   save_json: false
+error: 'KeyboardInterrupt: '
