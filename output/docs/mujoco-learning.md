@@ -73,7 +73,9 @@ source 실행기에 NERO_SHAPE_MODEL을 추가해 완료 train-8을 직접 선�
 
 후속 사용자 실행도 데이터 검사 후 같은 초기화 파일 부재로 중단됐다. COCO 사전학습 모델의 가중치로 시작하는 전이학습을 선택했으므로, 구조 YAML만 준비한 상태로는 이 학습 설정을 실행할 수 없다. `learning.py fetch-model`을 추가해 [공식 배포 가중치](https://github.com/ultralytics/assets/releases/tag/v8.4.0)를 명시적으로 준비한다. 다운로드 임시 PT를 실제로 열어 nano/Segment26/reg_max1/80클래스를 확인하고 기존 파일을 덮어쓰지 않는 방식으로 게시한다. 이는 모델 구조·파일 준비 검사이며 B/C/H 성능 검증이 아니다. 기존 PT가 있으면 같은 검사만 수행하고 학습이나 best 갱신은 하지 않는다. 최초 import의 settings.json 쓰기 경고는 프로젝트 JSON 차단 정책에서 발생하며 이후 설정은 YAML로 저장한다. 가중치 파일 누락과 구분해 해석한다.
 
-이번 오류의 accumulated-shape-4eef2c8c8c98911f9257은 train8,625/val976/test1,028장이고 출처는 MuJoCo 합성 수집본이다. AI 주석을 작성한 실물86장은 아직 이 snapshot에 포함되지 않았다. 사전학습 파일을 준비하면 이 합성 학습의 dry-run을 재개할 수 있으며, 실물 fine-tuning은 아래의 독립 세션 준비와 별도 --data 선택으로 이어간다. 도구 환경의 공식 URL 재접속도 DNS 실패여서 다운로드 성공·새 모델 학습·실물 개선을 확인했다고 기록하지 않는다.
+12/11 01:08 KST 이후 사용자 실행에서는 `downloaded_verified`가 출력됐다. 저장된 PT는6,719,965바이트이며 직접 계산한 SHA-256도 사용자 출력의 `361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f`와 일치했다. 따라서 초기 파일 부재는 해소됐다. `classes: 80`은 COCO 초기화 모델의 클래스 수이고, 실제 학습 목표는 계속 B/C/H 3클래스다. `actual_training_started: false`는 fetch가 학습을 실행하지 않았다는 표시다. 사용자 후속 로그는 완료 가중치 선택 단계까지이며 아직 `status: dry_run`이나 준비 완료가 나오지 않았다. 같은 시점의 실행 잠금이 사용 중이어서 중복 검사·학습은 시작하지 않았다. 반복된 JSON 경고와 별개로 settings.yaml 저장은 확인했다.
+
+이번 오류의 accumulated-shape-4eef2c8c8c98911f9257은 train8,625/val976/test1,028장이고 출처는 MuJoCo 합성 수집본이다. AI 주석을 작성한 실물86장은 아직 이 snapshot에 포함되지 않았다. 사전학습 파일을 준비하면 이 합성 학습의 dry-run을 재개할 수 있으며, 실물 fine-tuning은 아래의 독립 세션 준비와 별도 --data 선택으로 이어간다. 앞선 도구 환경의 공식 URL 재접속은 DNS 실패였고, 이후 사용자 실행에서 초기 파일 준비가 확인됐다. 새 모델 학습·실물 개선은 아직 확인되지 않았다.
 
 현재 승인 자료는 같은 촬영 session의 train split이다. 독립 val/test 세션을 만들지 않고 프레임이나 증강본을 무작위 분할해 평가 수치를 내지 않는다. 별도 촬영과 주석이 준비되면 YOLO26n-seg 사전학습 파일을 확인하고, 실물 학습 snapshot의 --data를 명시한 dry-run을 거쳐 학습한다. 원본·주석·가중치·진행 중 run은 보존했고, 추가한 준비 도구는 기존 learning.py 명령으로 연결했다. 산출물과 재현 명령은 README 및 dataset 문서에 있다.
 
