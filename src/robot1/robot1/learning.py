@@ -173,6 +173,7 @@ import fcntl
 import hashlib
 import os
 from pathlib import Path
+import shlex
 import sys
 from time import perf_counter
 import uuid
@@ -515,6 +516,61 @@ def matches_model_family(model, family):
             and model.model.model[-1].__class__.__name__ == "Segment26")
 
 
+def fetch_model(args):
+    """Explicitly prepare the official initializer; training stays local-only."""
+    from urllib.request import Request, urlopen
+    import yaml
+
+    project_root = args.project_root.resolve(strict=True)
+    destination = args.out or Path(SHAPE_TRAIN_PARAMS["initial_model"])
+    destination = (project_root / destination).absolute() if not destination.is_absolute() else destination
+    if destination.suffix != ".pt":
+        raise ValueError(f"Initializer destination must end in .pt: {destination}")
+    url = "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt"
+    configure_runtime_paths(project_root)
+
+    def verify(path):
+        if not path.is_file() or not path.stat().st_size:
+            raise ValueError(f"Expected a nonempty local initializer; existing paths are not replaced: {path}")
+        model = load_yolo(path)
+        if not matches_model_family(model, "yolo26n-seg") or len(class_names(model.names)) != 80:
+            raise ValueError(f"Expected a YOLO26n-seg COCO initializer with 80 classes: {path}")
+
+    with exclusive_lock(project_root / training_contract("shape")["runs"] / ".training.lock"):
+        if destination.exists() or destination.is_symlink():
+            verify(destination)  # Never replace an existing file, including an invalid one.
+            status = "existing_verified"
+        else:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            temporary = destination.with_name(f".{destination.stem}.{uuid.uuid4().hex}.pt")
+            try:
+                print(f"[모델 준비] 공식 YOLO26n-seg 다운로드: {url}", file=sys.stderr, flush=True)
+                with urlopen(Request(url, headers={"User-Agent": "nero-model-setup"}), timeout=30) as response:
+                    expected = response.headers.get("Content-Length")
+                    with temporary.open("xb") as stream:
+                        while chunk := response.read(1024 * 1024):
+                            stream.write(chunk)
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                if not temporary.stat().st_size or (expected is not None and temporary.stat().st_size != int(expected)):
+                    raise ValueError("Incomplete YOLO26n-seg download; no initializer was published")
+                print("[모델 준비] YOLO26n-seg 구조와 COCO 클래스 확인", file=sys.stderr, flush=True)
+                verify(temporary)
+                os.link(temporary, destination)  # Atomic publication without overwriting another file.
+                status = "downloaded_verified"
+            except Exception as exc:
+                raise RuntimeError(
+                    f"YOLO26n-seg preparation failed: {exc}\n"
+                    f"URL: {url}\nRequired local file: {destination}\n"
+                    "다운로드는 인터넷이 연결된 사용자 터미널에서 다시 실행하세요. 기존 가중치는 유지됩니다."
+                ) from exc
+            finally:
+                temporary.unlink(missing_ok=True)
+        print(yaml.safe_dump(dict(status=status, model=str(destination), model_family="yolo26n-seg",
+                                  classes=80, sha256=sha256(destination), official_download_url=url,
+                                  actual_training_started=False), sort_keys=False), end="", flush=True)
+
+
 def latest_checkpoint(project_root, *, target="shape", model_family=None):
     """Choose warm-start weights by completion time without changing deployment."""
     runs = project_root / training_contract(target)["runs"]
@@ -701,7 +757,13 @@ def configured_train(args):
             else:
                 options["model"] = str(completed)
         if not Path(options["model"]).is_file() or Path(options["model"]).suffix != ".pt":
-            raise ValueError(f"model/initial_model must be an existing local .pt checkpoint: {options['model']}")
+            message = f"model/initial_model must be an existing local .pt checkpoint: {options['model']}"
+            if initialization_only and model_family == "yolo26n-seg":
+                command = shlex.join(["env", "-u", "PYTHONHOME", "-u", "PYTHONPATH", "-u", "PYTHONNOUSERSITE",
+                                      "/usr/bin/python3", "-B", str(Path(__file__).resolve()),
+                                      "fetch-model", "--project-root", str(project_root), "--out", options["model"]])
+                message += f"\n공식 사전학습 가중치를 먼저 준비하세요(학습은 실행하지 않음):\n{command}"
+            raise ValueError(message)
         initialization = "completed_checkpoint"
         if not initialization_only:
             completed_checkpoint(Path(options["model"]), target=target)
@@ -1475,13 +1537,17 @@ def parse_args(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     if not arguments or arguments[0].startswith("-") or "=" in arguments[0]:
         arguments.insert(0, "configured-train")
-    if arguments[0] in ("configured-train", "predict", "preview", "capture", "annotate-real", "review-real", "augment-preview", "evaluate", "select-model", "export") and not any(
+    if arguments[0] in ("configured-train", "fetch-model", "predict", "preview", "capture", "annotate-real", "review-real", "augment-preview", "evaluate", "select-model", "export") and not any(
             arg == "--project-root" or arg.startswith("--project-root=") for arg in arguments):
         workspace = Path(__file__).resolve().parents[3]
         if (workspace / "src/robot1/package.xml").is_file():
             arguments[1:1] = ["--project-root", str(workspace)]
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
+    fetch = sub.add_parser("fetch-model", help="Download and verify the official YOLO26n-seg initializer without training")
+    fetch.add_argument("--project-root", type=Path, required=True)
+    fetch.add_argument("--out", type=Path, help="Local .pt destination; defaults to SHAPE_TRAIN_PARAMS.initial_model")
+    fetch.set_defaults(run=fetch_model)
     from .real_annotation import run as annotate_real, finalize as finalize_real
     annotation = sub.add_parser("annotate-real", help="Generate inspectable HSV/contour annotation drafts for a stopped fixed-board capture")
     annotation.add_argument("--project-root", type=Path, required=True)

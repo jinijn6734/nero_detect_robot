@@ -38,15 +38,19 @@ D435i 수집 원본181장을 검사하고 마스크 초안을 생성했다. GPT 
   --out output/runs/perception/augmentation-next
 ```
 
-공식 사전학습 PT는 아직 없다. 다음 다운로드를 인터넷이 되는 사용자 터미널에서 수행한 뒤, 별도 실물 val/test 라벨과 함께 학습 입력을 준비한다. 이번 도구 환경의 다운로드는 DNS 오류로 실패했다. YOLO11 완료 모델은 YOLO26 학습 후보에서 제외하며, 구조만 만든 랜덤 가중치로 대신 시작하지 않는다.
+공식 사전학습 PT는 아직 없다. 인터넷이 되는 사용자 터미널에서 아래 준비 명령을 실행한다. [공식 배포](https://github.com/ultralytics/assets/releases/tag/v8.4.0)의 YOLO26n-seg를 받아 실제 nano/Segment26 구조와 COCO 80클래스를 검사한 뒤 `SHAPE_TRAIN_PARAMS.initial_model` 경로에 저장한다. 이 COCO 모델은 B/C/H 학습의 초기화에 사용하며 아직 형상 학습 완료 모델은 아니다. 기존 파일이 있으면 검사만 하고 덮어쓰지 않는다. 실패·중단 때는 임시 다운로드를 정리한다. 이번 도구 환경의 다운로드는 DNS 오류로 실패했다.
 
 ```bash
-wget -O output/runs/mujoco/yolo26n-seg.pt \
-  https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B src/robot1/robot1/learning.py fetch-model && \
 bash src/robot1/scripts/train.sh --target shape --dry-run
 ```
 
-위 dry-run은 기본 합성 current를 점검한다. 이번 실물 라벨로 실제 학습을 시작하는 명령이 아니다. [실물 주석·학습 연결 절차](output/docs/dataset.md#이번-수집본의-ai-주석과-증강)와 [랩미팅 기록](output/docs/mujoco-learning.md#실물-주석과-yolo26n-seg-전환)을 따른다.
+다운로드가 안 되는 환경에서는 인터넷이 되는 다른 환경에서 [공식 PT](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt)를 받아 `output/runs/mujoco/yolo26n-seg.pt`로 복사하고 같은 명령을 실행하면 기존 파일을 검사한다. 초기 모델 경로를 바꿨으면 `fetch-model --out 경로.pt`를 사용한다. 학습과 dry-run은 자동 다운로드를 수행하지 않으며 YOLO11이나 랜덤 초기화로 대신 시작하지 않는다.
+
+`settings.json: JSON writes are disabled` 경고는 상류 라이브러리 최초 import의 설정 저장을 프로젝트 JSON 금지 정책이 차단한 것이다. 이후 설정은 `learning_settings/Ultralytics/settings.yaml`에 저장한다. 이 경고 뒤의 `model/initial_model must be an existing local .pt checkpoint`가 이번 학습 중단 원인이며, 오류에 위 준비 명령도 표시한다.
+
+위 dry-run은 **합성 current(train8,625/val976/test1,028장)**를 점검한다. 이번 실물 라벨86장은 아직 포함되지 않았다. 합성 학습만 시작하려면 준비 검사 통과 후 `bash src/robot1/scripts/train.sh --target shape`를 실행한다. 실물 추가 학습은 [실물 주석·학습 연결 절차](output/docs/dataset.md#이번-수집본의-ai-주석과-증강)와 [랩미팅 기록](output/docs/mujoco-learning.md#실물-주석과-yolo26n-seg-전환)을 따른다.
 
 ## 2026-12-06 인식 시스템 재구축
 
