@@ -10,6 +10,38 @@
 
 검증 수치는 2026-12-09 23:35 KST의 로컬 작업트리에서 확보한 기록을 기준으로 한다. 당시 Git 기준 commit은 `0e40c078d9807277322006037ccfb8dccf160694`이며, 아래에 설명한 수정 코드와 데이터는 그 이후의 로컬 변경을 포함한다. 이번 문서 반영 범위는 연구보고와 보고 지침이다. 원격 저장소의 코드 배포 상태 및 데이터·가중치 전달 범위는 별도로 확인한다.
 
+### 완료 가중치 비교와 수치 해석
+
+2026-12-10 후속 비교에서는 저장된 가중치 중 실물 카메라 시험에 사용할 후보를 확인하였다. 정상 완료 기록과 실제 checkpoint의 task·클래스가 일치하는 후보는 형상 `train-5`, `train-8`과 라벨 `handling/train`이다. 중단·실패·완료 미확인 run 및 과거 13개 자산 분류 모델은 현행 B/C/H·N/H/F 후보에서 제외하였다. 이번에는 가중치를 갱신하는 학습을 실행하지 않고 저장된 모델을 평가하였다.
+
+라벨 모델의 `best.pt`는 정상 저장돼 있다. `handling/train`은 73 epoch에서 종료됐으며, 최고 validation 성적에 대응하는 가중치는 43 epoch의 모델이다. `weights/best.pt`와 마지막 epoch의 `weights/last.pt`가 각각 존재한다. 완료 기록의 SHA-256과 실제 best 파일이 일치하며, 파일 크기는 5,460,954바이트다. 사용자가 학습 화면에서 본 0.9 이상의 수치와 비교할 기록은 다음 라벨 모델의 행이다.
+
+| 모델·평가 자료 | Precision | Recall | bbox mAP50 | bbox mAP50–95 |
+| --- | ---: | ---: | ---: | ---: |
+| N/H/F best, 학습 당시 validation 1,494 crop·439개 스티커 | 0.97709 | 0.94934 | 0.99010 | 0.93293 |
+| 같은 best, 이번 test 1,343 crop·344개 스티커 | 0.98144 | 0.97825 | 0.99408 | 0.97153 |
+
+Precision은 검출 중 올바른 검출의 비율, Recall은 정답 중 검출한 비율이다. 위 표의 P/R은 Ultralytics의 평균 F1 최대 지점이며 실제 운용 confidence 0.5의 판독률과 구분한다. IoU는 예측 영역과 정답 영역의 교집합 면적을 합집합 면적으로 나눈 값이다. mAP50은 IoU 0.5에서 클래스별 precision–recall 곡선의 면적을 평균한다. mAP50–95는 IoU 0.50부터 0.95까지 0.05 간격의 열 기준에서 다시 평균한다. N/H/F 세 클래스에서는 총 30개 AP의 평균이다. 따라서 0.93293을 곧바로 ‘전체 이미지의 93.293%를 맞혔다’고 해석하지 않는다.
+
+실제 운용에 가까운 별도 판정에서는 confidence 0.5와 NMS IoU 0.45를 고정하고 기존 `resolve_handling`을 적용했다. 스티커가 있는 344개 정답 crop 중 **336개 정답, 5개 오분류, 3개 UNKNOWN**이어서 클래스 정답률은 336/344=97.67%다. 스티커가 없는 999개 crop에서 N/H/F로 잘못 수용한 사례는 0개였다. 이 결과는 GT 물체 bbox로 잘라 준 입력에 대한 결과이며, 앞단 형상 미검출·예측 crop 오차·물체 소속 거절을 포함한 전체 파이프라인 성능은 아니다.
+
+형상 모델 비교는 별도의 B/C/H 마스크 과제다. 과거 각자의 validation 성적을 직접 비교하지 않고, 현재 누적 자료의 동일 validation **976프레임·92개 seed/scene 그룹·4,111개 물체**를 두 모델에 입력했다. 입력 640, AP 후보 confidence 0.001, NMS IoU 0.7, `rect=False`, batch 4, CPU 4 threads를 공통으로 사용했다.
+
+| 형상 가중치 | 공통 validation bbox mAP50–95 | 공통 validation mask mAP50–95 |
+| --- | ---: | ---: |
+| `mujoco/train-5/weights/best.pt` | 0.29327 | **0.27429** |
+| `mujoco/train-8/weights/best.pt` | 0.27590 | 0.25815 |
+
+마스크 mAP50–95를 기준으로 `train-5`를 우선 시험 후보로 선정했다. 차이는 0.01614, 즉 1.61 percentage points이며 반복 학습 간 변동이나 통계적 유의성을 측정한 값은 아니다. 두 형상 모델은 workshop 6,500장이 추가되기 전 자료로 학습됐다. 현재 validation에는 과거 380장과 새 장면 596장이 함께 들어 있어, 과거 own-validation의 mask mAP50–95 0.65514/0.63429와 평가 분포가 다르다. **라벨 모델의 0.93과 형상 모델의 0.27은 모델·정답·데이터가 모두 다른 수치**다. 현재 형상 결과는 새 합성 장면까지 포함했을 때의 일반화가 부족함을 보여준다.
+
+후보 선정에는 validation만 사용했다. 선정된 `train-5`의 현재 test **1,028프레임·98개 seed/scene 그룹·4,100개 물체**에서 mask mAP50–95는 **0.28910**이었다. confidence 0.25, NMS IoU 0.45에서 클래스가 맞고 mask IoU≥0.5인 예측을 정답과 일대일 대응시키면 1,760/4,100=**42.93%**를 검출했다. 빈판 26프레임의 오탐 프레임은 0개였다. 라벨 판독률이 높아도 앞단에서 누락된 물체에는 라벨 crop을 만들지 못하므로, 현재 전체 인식의 우선 개선 대상은 형상 검출·분할이다. 실물 시험에는 train-5와 완료 라벨 모델을 명시적으로 지정하되, 이 조합의 전체 성공률은 별도로 측정해야 한다.
+
+기록된 train-5/8 학습 snapshot의 train과 현재 val/test 사이에는 원본 sample 및 seed/scene 그룹 교집합이 없었다. 과거 val은 현재 val에, 과거 test는 현재 test에 유지돼 있다. 초기화 계보 `train_smoke → train_pilot → mujoco/train_smoke_4e640 → train_16e640 → train-5 → train-8`의 조상 train/val과 현재 test도 scene 기준으로 분리돼 있다. 라벨 모델은 train_16e640에서 초기화됐다. 원본 메타데이터와 export split을 대조했으며 두 직접 학습 snapshot의 RGB에 대해서는 기존 evaluate가 동일 픽셀 중복 0건을 확인했다. 단, 현재 shape test의 58프레임·5scene과 handling test의 48crop·5scene은 과거 평가에서 사용한 조상 test scene을 보존한 것이다. 따라서 이번 결과를 프로젝트에서 한 번도 사용하지 않은 완전 신규 test 성능이라고 표현하지 않는다.
+
+기본 경로 `output/runs/handling/best.pt`가 없었던 것은 자동 갱신 코드 적용 전에 시작한 run이어서 연결 단계가 실행되지 않았기 때문이다. 완료 가중치를 기존 게시 함수로 검증한 후 `train/weights/best.pt`를 가리키는 상대 링크를 생성했다. 원본 가중치는 그대로이며 `selection.yaml`의 `real_evaluation_verified`는 false다. 형상 기본 링크는 기존 train-8을 유지하고, 비교에서 선정한 train-5는 명시적 가중치 경로로 시험한다.
+
+재현 근거는 `output/runs/migration/train-5-current-sim-val.yaml`, `train-8-current-sim-val.yaml`, `train-5-current-sim-test.yaml`, `handling-train-current-sim-test.yaml`, `sim-model-comparison.yaml` 및 각 run의 `training.yaml`, `results.csv`다. test 실행은 `learning.py evaluate --target shape|handling --weights <완료 best.pt> --data <해당 current/data.yaml> --out <새 YAML> --device cpu --threads 4`를 사용했으며 shape의 data 경로에는 `current/segment/data.yaml`을 지정했다. 실물 정답 성능과 카메라 실시간 처리는 이번 비교에 포함하지 않았다.
+
 ### 연구 질문과 검증 가설
 
 기존 train-8 모델은 신규 workshop 자료 6,500장이 추가되기 전 데이터로 학습되었다. 기존 실물 영상 한 장의 기록에서는 보드 위 물체 세 개를 검출하지 못하고 배경에서 한 개의 오탐이 발생하였다. 이는 추가 검토가 필요한 실패 사례이며, 전체 실물 성능의 추정치로 사용하지 않는다.

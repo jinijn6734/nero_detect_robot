@@ -1,0 +1,16 @@
+schema: robot1-model-selection-v1
+status: training_completed_auto_selected
+selected_at_utc: '2026-12-10T13:14:30.121496+00:00'
+target: handling
+task: detect
+class_schema: robot1-handling-v1
+classes:
+- N
+- H
+- F
+weights: /home/polar/nero_system/nero_detect_robot/output/runs/handling/train/weights/best.pt
+weights_sha256: 3e5d1b0e8b4b5b75f36b50f2e9e9a17e6633659e58766e6babca75e2151423f1
+previous_weights: null
+real_evaluation_verified: false
+settings: {}
+reason: Latest normally completed training; real held-out performance is not verified

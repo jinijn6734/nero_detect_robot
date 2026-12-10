@@ -1,0 +1,173 @@
+schema: robot1-model-evaluation-v1
+target: handling
+task: detect
+class_schema: robot1-handling-v1
+classes:
+- N
+- H
+- F
+evaluation_inputs:
+  schema: robot1-evaluation-inputs-v1
+  split: test
+  sample_range:
+  - 0
+  - 1343
+  test_sha256: 9c3407d0cdd69e58898fa427e7c33aa1d458cbc53a096fb3434d66365a926d4a
+  data_yaml_sha256: 88a70b0443880f93941e81f7fa6e4fe408df50fa4347e598cd9cae56f18317a3
+  images: 1343
+  first_image: ce55be1f4b61-000000007-00001.png
+  last_image: ed9e63261481-000006460-00005.png
+  domain: unspecified
+  annotation_status: unspecified
+  split_unit: unspecified
+  declaration_source: data.yaml evaluation mapping; supplied by dataset author
+  independence:
+    confirmed: true
+    training_data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-handling-5428dd7c4217eb802f25/data.yaml
+    scope: exact decoded RGB excluded from recorded model train/val; scene/session
+      separation is declared by dataset author
+    overlapping_rgb: 0
+    training_inputs_sha256: 199df5719613550724a60915ecd18e01062e84eb9d2d228432dd50b30928d822
+data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-handling-5428dd7c4217eb802f25/data.yaml
+input_counts:
+  test:
+    images: 1343
+    instances: 344
+    instances_by_class:
+      N: 121
+      H: 102
+      F: 121
+scene_coverage:
+  status: available
+  identity: master seed + scene_id; conservative across renderer revisions
+  independent_physical_scenes_verified: false
+  total_groups: 49
+  groups_by_class:
+    N: 31
+    H: 30
+    F: 31
+  by_split:
+    test:
+      groups: 49
+      groups_by_class:
+        N: 31
+        H: 30
+        F: 31
+  collection_sources:
+  - /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/collection
+  - /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/realsim_collection
+  - /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/workshop_panel_collection
+ultralytics_version: 8.4.216
+split: test
+input_size: 640
+device: cpu
+threads: 4
+ap_confidence_floor: 0.001
+nms_iou: 0.7
+weights: /home/polar/nero_system/nero_detect_robot/output/runs/handling/train/weights/best.pt
+weights_sha256: 3e5d1b0e8b4b5b75f36b50f2e9e9a17e6633659e58766e6babca75e2151423f1
+checkpoint_finalized: true
+completion:
+  confirmed: true
+  reason: Completed checkpoint contract verified
+diagnostic_only: false
+metric_scope: N/H/F on exported ground-truth object crops; excludes upstream shape
+  misses and crop/ownership rejection
+precision_recall_basis: Ultralytics maximum mean-F1 confidence curve point; not a
+  fixed deployment threshold
+speed_ms_per_image:
+  preprocess: 0.5009434043282496
+  inference: 32.35645250485043
+  loss: 0.00202135890391579
+  postprocess: 0.3046980871249853
+latency_scope: Ultralytics validation stage means; excludes loading, warmup, image
+  reading and the two-stage RGB pipeline
+instances: 344
+handling_decisions:
+  scope: exported GT object-crop class decisions; excludes shape misses, source-mask
+    ownership and box localization
+  confidence_threshold: 0.5
+  nms_iou: 0.45
+  candidate_confidence_floor: 0.001
+  decision_policy: same resolve_handling as file inference; multiple accepted candidates
+    become UNKNOWN
+  decision_matrix:
+    N:
+      N: 120
+      H: 0
+      F: 1
+      UNKNOWN: 0
+    H:
+      N: 1
+      H: 98
+      F: 1
+      UNKNOWN: 2
+    F:
+      N: 0
+      H: 2
+      F: 118
+      UNKNOWN: 1
+    NO_LABEL:
+      N: 0
+      H: 0
+      F: 0
+      UNKNOWN: 999
+  unknown_reasons:
+    not_detected: 999
+    low_confidence: 2
+    ambiguous: 1
+  counts:
+    positive_crops: 344
+    correct: 336
+    misclassified: 5
+    unknown: 3
+    negative_crops: 999
+    negative_false_accepts: 0
+  rates:
+    unread_among_positive: 0.00872093023255814
+    misclassified_among_positive: 0.014534883720930232
+    misclassified_among_accepted_positive: 0.01466275659824047
+    correct_among_positive: 0.9767441860465116
+    false_accept_among_negative: 0.0
+  crop_decision_latency_ms:
+    samples: 1343
+    mean: 21.844997031267955
+    p50: 21.03717499994673
+    p95: 27.92771389977133
+  latency_scope: predict plus class decision per crop; includes first predictor setup,
+    excludes disk read, model loading and full RGB pipeline
+shape_decisions: null
+metrics:
+  metrics/precision(B): 0.9814428300699488
+  metrics/recall(B): 0.9782462992385285
+  metrics/mAP50(B): 0.9940842951900016
+  metrics/mAP50-95(B): 0.9715310926255825
+  fitness: 0.9715310926255825
+per_class:
+- Class: N
+  Images: 121
+  Instances: 121
+  Box-P: 0.9747
+  Box-R: 0.99174
+  Box-F1: 0.98314
+  mAP50: 0.99492
+  mAP75: 0.99492
+  mAP50-95: 0.97166
+- Class: H
+  Images: 102
+  Instances: 102
+  Box-P: 0.98634
+  Box-R: 0.97059
+  Box-F1: 0.9784
+  mAP50: 0.99346
+  mAP75: 0.99286
+  mAP50-95: 0.96344
+- Class: F
+  Images: 121
+  Instances: 121
+  Box-P: 0.98329
+  Box-R: 0.97242
+  Box-F1: 0.97782
+  mAP50: 0.99388
+  mAP75: 0.99388
+  mAP50-95: 0.97949

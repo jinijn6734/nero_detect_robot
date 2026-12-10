@@ -1,0 +1,153 @@
+schema: robot1-sim-model-selection-review-v1
+created_at_utc: '2026-12-10T13:17:51.835435+00:00'
+code_commit: 602048250c39c56b2ec0603dea0af3c999102876
+method: Choose completed current-class models on common synthetic val; evaluate the
+  selected shape and sole completed handling model on test; no retraining or camera
+  execution
+shape:
+  selected_candidate: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-5/weights/best.pt
+  selection_metric: metrics/mAP50-95(M)
+  common_val:
+    images: 976
+    seed_scene_groups: 92
+    instances: 4111
+    train5_mask_map50_95: 0.27428952114048527
+    train8_mask_map50_95: 0.2581516352652364
+    input_size: 640
+    ap_confidence_floor: 0.001
+    nms_iou: 0.7
+    rect: false
+    batch: 4
+    threads: 4
+    device: cpu
+  selected_test:
+    images: 1028
+    seed_scene_groups: 98
+    instances: 4100
+    mask_map50_95: 0.28910340816557256
+    decisions:
+      scope: class-correct one-to-one mask IoU>=0.5 on all test instances; empty frames
+        have no GT polygons
+      confidence_threshold: 0.25
+      nms_iou: 0.45
+      counts:
+        instances: 4100
+        matched_instances: 1760
+        predictions: 2588
+        empty_frames: 26
+        empty_frames_with_false_positive: 0
+      rates:
+        detection_coverage: 0.4292682926829268
+        empty_frame_false_positive_rate: 0.0
+  default_link_unchanged: output/runs/mujoco/train-8/weights/best.pt
+handling:
+  selected_candidate: /home/polar/nero_system/nero_detect_robot/output/runs/handling/train/weights/best.pt
+  epochs_executed: 73
+  best_epoch_matched_to_checkpoint_metrics: 43
+  training_validation_box_map50_95: 0.93293
+  test_box_map50_95: 0.9715310926255825
+  decisions:
+    scope: exported GT object-crop class decisions; excludes shape misses, source-mask
+      ownership and box localization
+    confidence_threshold: 0.5
+    nms_iou: 0.45
+    candidate_confidence_floor: 0.001
+    decision_policy: same resolve_handling as file inference; multiple accepted candidates
+      become UNKNOWN
+    decision_matrix:
+      N:
+        N: 120
+        H: 0
+        F: 1
+        UNKNOWN: 0
+      H:
+        N: 1
+        H: 98
+        F: 1
+        UNKNOWN: 2
+      F:
+        N: 0
+        H: 2
+        F: 118
+        UNKNOWN: 1
+      NO_LABEL:
+        N: 0
+        H: 0
+        F: 0
+        UNKNOWN: 999
+    unknown_reasons:
+      not_detected: 999
+      low_confidence: 2
+      ambiguous: 1
+    counts:
+      positive_crops: 344
+      correct: 336
+      misclassified: 5
+      unknown: 3
+      negative_crops: 999
+      negative_false_accepts: 0
+    rates:
+      unread_among_positive: 0.00872093023255814
+      misclassified_among_positive: 0.014534883720930232
+      misclassified_among_accepted_positive: 0.01466275659824047
+      correct_among_positive: 0.9767441860465116
+      false_accept_among_negative: 0.0
+    crop_decision_latency_ms:
+      samples: 1343
+      mean: 21.844997031267955
+      p50: 21.03717499994673
+      p95: 27.92771389977133
+    latency_scope: predict plus class decision per crop; includes first predictor
+      setup, excludes disk read, model loading and full RGB pipeline
+  default_link: output/runs/handling/best.pt
+  default_link_target: train/weights/best.pt
+  backfilled_after_old_code_run: true
+  weights_sha256: 3e5d1b0e8b4b5b75f36b50f2e9e9a17e6633659e58766e6babca75e2151423f1
+  real_evaluation_verified: false
+split_audit:
+  evidence: Sol 6.1 max read-only audit of snapshot hashes, actual export inventories,
+    source sample metadata and ancestor training args; existing evaluate independently
+    checks decoded RGB overlap for the evaluated model recorded train/val
+  current_shape_groups:
+    train: 784
+    val: 92
+    test: 98
+  recorded_shape_train_to_current_val_and_test_group_overlap: 0
+  ancestor_train_val_to_current_shape_and_handling_test_group_overlap: 0
+  legacy_source_metadata_checked: 3731
+  ancestor_source_metadata_checked: 200
+  metadata_split_mismatches: 0
+  ancestor_lineage:
+  - train_smoke
+  - train_pilot
+  - mujoco/train_smoke_4e640
+  - mujoco/train_16e640
+  - mujoco/train-5
+  - mujoco/train-8
+  handling_initializer: mujoco/train_16e640
+  previously_evaluated_ancestor_test_scenes_reused:
+    shape_frames: 58
+    handling_crops: 48
+    scene_groups: 5
+  all_ancestor_rgb_hashes_recomputed: false
+limitations:
+- Synthetic performance only; no real camera inference or ground-truth evaluation
+  in this review
+- Handling metrics use ground-truth object crops and exclude shape misses, predicted
+  crop errors and mask ownership rejection
+- Frames include appearance variants of shared physical layouts; scene counts accompany
+  frame counts
+- Some preserved test scenes were evaluated earlier; not an entirely unseen project-development
+  test set
+- CPU timing under concurrent evaluations is not a deployment benchmark
+- Best run weights, latest completed default links and best-on-comparison models have
+  different meanings
+evidence_files:
+- path: output/runs/migration/train-5-current-sim-val.yaml
+  sha256: 90794ce9d898907e4005104f77df5766e442dd37f5a98d40cbb91f5b5e6430b5
+- path: output/runs/migration/train-8-current-sim-val.yaml
+  sha256: 3dfecaed1d3242f925bb8853bbf02a4f74f264a3cbdb8cd5135a0aab0c331d4e
+- path: output/runs/migration/train-5-current-sim-test.yaml
+  sha256: f8f1e1824074077132821d36ba832ee575576bfca4bc671751c15ba2b0c3f18a
+- path: output/runs/migration/handling-train-current-sim-test.yaml
+  sha256: 721b8b30578bb0a6f778cd8b1ce6c06a0802c470828728db3bd5114df36f6218

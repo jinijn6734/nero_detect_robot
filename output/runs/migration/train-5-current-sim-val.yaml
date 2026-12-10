@@ -1,0 +1,88 @@
+schema: robot1-synthetic-model-comparison-v1
+created_at_utc: '2026-12-10T13:10:23.521038+00:00'
+target: shape
+split: val
+data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-4eef2c8c8c98911f9257/segment/data.yaml
+data_yaml_sha256: 9118377abf42d1bcea28a978bf1380d38a19c45fb0e32c16195a2099eef8293e
+input_counts:
+  val:
+    images: 976
+    instances: 4111
+    instances_by_class:
+      B: 1997
+      C: 1247
+      H: 867
+weights: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-5/weights/best.pt
+weights_sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+completion_confirmed: true
+input_size: 640
+device: cpu
+threads: 4
+batch: 4
+ap_confidence_floor: 0.001
+nms_iou: 0.7
+rect: false
+metrics:
+  metrics/precision(B): 0.5843175739433143
+  metrics/recall(B): 0.38829819584770203
+  metrics/mAP50(B): 0.3361189930028199
+  metrics/mAP50-95(B): 0.29326904660287556
+  metrics/precision(M): 0.5859170941701638
+  metrics/recall(M): 0.39089890795827076
+  metrics/mAP50(M): 0.34154503331898134
+  metrics/mAP50-95(M): 0.27428952114048527
+  fitness: 0.5675585677433608
+per_class:
+- Class: B
+  Images: 876
+  Instances: 1997
+  Box-P: 0.79022
+  Box-R: 0.43215
+  Box-F1: 0.55874
+  mAP50: 0.43192
+  mAP75: 0.43173
+  mAP50-95: 0.3774
+  Mask-P: 0.79427
+  Mask-R: 0.43615
+  Mask-F1: 0.5631
+  Mask-mAP50: 0.4387
+  Mask-mAP75: 0.43142
+  Mask-mAP50-95: 0.36623
+- Class: C
+  Images: 706
+  Instances: 1247
+  Box-P: 0.54333
+  Box-R: 0.39134
+  Box-F1: 0.45498
+  mAP50: 0.33825
+  mAP75: 0.33236
+  mAP50-95: 0.29783
+  Mask-P: 0.54256
+  Mask-R: 0.39283
+  Mask-F1: 0.45571
+  Mask-mAP50: 0.34284
+  Mask-mAP75: 0.33241
+  Mask-mAP50-95: 0.26662
+- Class: H
+  Images: 590
+  Instances: 867
+  Box-P: 0.4194
+  Box-R: 0.34141
+  Box-F1: 0.37641
+  mAP50: 0.2382
+  mAP75: 0.22933
+  mAP50-95: 0.20458
+  Mask-P: 0.42092
+  Mask-R: 0.34371
+  Mask-F1: 0.37842
+  Mask-mAP50: 0.24309
+  Mask-mAP75: 0.23262
+  Mask-mAP50-95: 0.19002
+instances: 4111
+speed_ms_per_image:
+  preprocess: 0.5751608237648694
+  inference: 28.050793828905157
+  loss: 0.0006018750023254962
+  postprocess: 0.6450731536915555
+scope: Common current synthetic validation split; for model selection, not independent
+  final test or real performance

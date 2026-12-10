@@ -4,7 +4,9 @@
 
 [Shape part·Label part 학습 및 실행 방법](output/docs/mujoco-learning.md#shape-part와-label-part의-학습실행-절차): 두 가중치의 역할과 분리 근거, 각 학습·평가 명령, 파일 추론 및 D435 결합 미리보기, 결과 해석을 정리했다.
 
-현재 사용자 실행 순서는 **label(N/H/F) 먼저**다. 준비된 GT 물체 crop을 사용하므로 신규 shape 학습을 기다릴 필요가 없다. [learning.py 상단](src/robot1/robot1/learning.py)의 `TRAIN_TARGET`으로 기본 대상을, `TRAIN_PARAMS`로 두 모델의 공통 하이퍼파라미터를 설정한다. label에서만 다른 값은 `HANDLING_TRAIN_PARAMS`에 같은 key를 추가한다. 아래 명령은 수집 종료 후 준비된 최신 누적 라벨 데이터를 선택한다. 학습 입력·초기화 검사는 통과했으며, 도구 실행 환경에서는 NVIDIA 드라이버 통신을 확인하지 못했다. 실제 학습 터미널에서 `nvidia-smi`가 성공하면 학습을 시작한다.
+[완료 가중치 비교와 수치 해석](output/docs/mujoco-learning.md#완료-가중치-비교와-수치-해석): 라벨 `handling/train`의 best는 정상 저장됐고, bbox mAP50–95는 학습 validation 0.93293, 합성 test 0.97153이다. 형상 두 후보의 공통 validation mask mAP50–95는 train-5 0.27429, train-8 0.25815로, 실물 시험의 우선 형상 후보는 train-5다. 서로 다른 task의 수치를 같은 정확도로 비교하지 않는다.
+
+사용자가 선택한 **label(N/H/F) 선행 학습은 완료**됐다. 준비된 GT 물체 crop으로 학습하므로 신규 shape 학습과 독립적이다. 추가 학습 시 [learning.py 상단](src/robot1/robot1/learning.py)의 `TRAIN_TARGET`으로 기본 대상을, `TRAIN_PARAMS`로 두 모델의 공통 하이퍼파라미터를 설정한다. label에서만 다른 값은 `HANDLING_TRAIN_PARAMS`에 같은 key를 추가한다. 아래는 수집 종료 후 준비된 최신 누적 라벨 데이터로 **새 학습을 시작하는 명령**이다. 실제 학습 터미널에서 `nvidia-smi`가 성공하는지 먼저 확인한다.
 
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
@@ -13,9 +15,9 @@ nvidia-smi && bash src/robot1/scripts/train.sh --target handling
 
 출력은 `output/runs/handling/`의 새 run에 저장된다. `bash src/robot1/scripts/train.sh --target handling --dry-run`으로 학습 없이 현재 입력을 확인한다. `TRAIN_TARGET="handling"`인 현재 설정에서는 F5 또는 인자 없는 `train.sh`도 label을 선택한다. 명시 `--target shape`는 항상 형상을 선택한다. 상세 설정·[현재 시뮬레이션 수집과 자동 연결](output/docs/mujoco-learning.md#시뮬레이션-데이터-수집과-자동-연결)·평가·가중치 지정 방법은 위 실행 문서를 따른다. 이전에 안내한 `--data ...accumulated-handling-5428...` 명령은 재현용 고정 snapshot이므로 새 수집분을 자동 반영하지 않는다.
 
-`AUTO_UPDATE_BEST=True`이면 정상 학습 완료 후 task의 기본 best.pt 링크가 새 run을 가리킨다. 이전 run·가중치는 보존하고, 실패·중단이면 갱신하지 않는다. 최신 완료 모델 선택과 실물 성능 검증은 별도 상태로 기록한다. 변경 전에 시작된 현재 run에는 새 종료 동작이 소급 적용되지 않는다. [정답·crop 생성 검사와 소속 판정 수정](output/docs/mujoco-learning.md#정답crop-생성-정확성-검토)도 함께 기록했다.
+`AUTO_UPDATE_BEST=True`이면 정상 학습 완료 후 task의 기본 best.pt 링크가 새 run을 가리킨다. 이전 run·가중치는 보존하고, 실패·중단이면 갱신하지 않는다. 최신 완료 모델 선택과 실물 성능 검증은 별도 상태로 기록한다. 코드 변경 전에 시작한 첫 라벨 run은 완료 후 검증해 `output/runs/handling/best.pt → train/weights/best.pt` 연결을 보완했다. [정답·crop 생성 검사와 소속 판정 수정](output/docs/mujoco-learning.md#정답crop-생성-정확성-검토)도 함께 기록했다.
 
-공급 영역의 물체를 B/C/H 3가지 형태로 인스턴스 분할한다. B1–B6/C1–C4/H1–H3은 크기가 다른 13개 STL 자산이다. 2026-12-06 발표 피드백을 반영한 새 합성 프로필은 명목 390×230 mm 공급 영역과 안정 자세를 사용한다. 보이는 매트와 작업대는 실제 D435 사진에 맞췄다. 종전 500×350 mm 장면·데이터·가중치는 비교 기준으로 보존한다. 별도 N/H/F 라벨 모델의 학습은 사용자 실행 단계다.
+공급 영역의 물체를 B/C/H 3가지 형태로 인스턴스 분할한다. B1–B6/C1–C4/H1–H3은 크기가 다른 13개 STL 자산이다. 2026-12-06 발표 피드백을 반영한 새 합성 프로필은 명목 390×230 mm 공급 영역과 안정 자세를 사용한다. 보이는 매트와 작업대는 실제 D435 사진에 맞췄다. 종전 500×350 mm 장면·데이터·가중치는 비교 기준으로 보존한다. 별도 N/H/F 라벨 모델은 합성 test까지 확인했으며 실물 판독 성능은 아직 측정하지 않았다.
 
 ## 2026-12-06 인식 시스템 재구축
 
