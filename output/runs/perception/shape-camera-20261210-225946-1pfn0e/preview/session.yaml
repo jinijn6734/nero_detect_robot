@@ -1,0 +1,112 @@
+schema: robot1-camera-preview-v1
+status: stopped
+started_at_utc: '2026-12-10T13:59:54.071189+00:00'
+topic: /camera/camera/color/image_raw
+ros_domain_id: '0'
+shape_model:
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+  sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+  training_completion_verified: true
+  deployment_selection:
+    status: explicit_candidate
+    reason: Model supplied by operator; independent evaluation not implied
+  operating_point_matches_evaluation: false
+label_model: null
+device: '0'
+recognition_mode: shape_only
+label_model_status: disabled
+conf: 0.25
+label_conf: 0.5
+imgsz: 640
+letterbox: square
+nms_iou: 0.45
+shape_roi_source_xyxy: null
+candidate_roi_source_xyxy: null
+label_imgsz: 640
+frames_processed: 39679
+rgb_status: ready
+scope: Live RGB preview; pixel coordinates only; no depth or robot commands
+rgb_age_ms: 20.531122001557378
+image_width: 640
+image_height: 480
+frame_id: camera_color_optical_frame
+ros_stamp:
+  sec: 1796912695
+  nanosec: 729414307
+latest_objects:
+- detection_index: 0
+  shape_class_id: 0
+  shape_class: B
+  shape_confidence: 0.6959865689277649
+  bbox_source_xyxy:
+  - 577.006103515625
+  - 305.9813537597656
+  - 622.680419921875
+  - 358.1695861816406
+  crop_source_xyxy:
+  - 569
+  - 297
+  - 631
+  - 367
+  mask_pixel_count: 1301
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 1
+  shape_class_id: 0
+  shape_class: B
+  shape_confidence: 0.5984430909156799
+  bbox_source_xyxy:
+  - 527.150390625
+  - 236.14935302734375
+  - 569.7568359375
+  - 275.0068359375
+  crop_source_xyxy:
+  - 519
+  - 228
+  - 578
+  - 284
+  mask_pixel_count: 688
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 2
+  shape_class_id: 0
+  shape_class: B
+  shape_confidence: 0.4470854103565216
+  bbox_source_xyxy:
+  - 559.8377685546875
+  - 274.40045166015625
+  - 624.674072265625
+  - 350.5677490234375
+  crop_source_xyxy:
+  - 551
+  - 266
+  - 633
+  - 359
+  mask_pixel_count: 2156
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+display_fps: 24.280621727783107
+latest_fallback_candidates: []
+receive_to_display_ms: 20.531122001557378
+ended_at_utc: '2026-12-10T14:24:55.967046+00:00'

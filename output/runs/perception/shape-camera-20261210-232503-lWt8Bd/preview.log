@@ -1,0 +1,35 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Preview: /home/polar/nero_system/nero_detect_robot/output/runs/perception/shape-camera-20261210-232503-lWt8Bd/preview
+Shape: disabled
+Labels: ready | Device: 0
+Q / Escape / close: exit preview only. S: save current annotated frame.
+Labels selection: explicit_candidate
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+ROS reader: /camera/camera/color/image_raw; user_site=False; numpy=/usr/lib/python3/dist-packages/numpy/__init__.py
+Select one whole object, then Enter/Space; C cancels. R selects again.
+Traceback (most recent call last):
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/camera_preview.py", line 503, in <module>
+    _ros_reader(int(sys.argv[2]), sys.argv[3])
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/camera_preview.py", line 101, in _ros_reader
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 809, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/task.py", line 309, in _execute_coroutine_step
+    result = coro.send(None)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 488, in handler
+    await call_coroutine(entity, arg)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 407, in _execute_subscription
+    await await_or_execute(sub.callback, msg)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 110, in await_or_execute
+    return callback(*args)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/camera_preview.py", line 92, in receive
+    channel.sendall(_HEADER.pack(msg.height, msg.width, len(payload), len(frame_id),
+BrokenPipeError: [Errno 32] Broken pipe

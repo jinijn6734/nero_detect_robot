@@ -1,0 +1,9 @@
+[INFO] [1796910722.184524600] [camera.camera]: RealSense ROS v4.59.2
+[INFO] [1796910722.184606062] [camera.camera]: Built with LibRealSense v2.59.2
+[INFO] [1796910722.184615379] [camera.camera]: Running with LibRealSense v2.59.2
+[WARN] [1796910722.317584813] [camera.camera]: No RealSense devices were found!
+[WARN] [1796910728.437027677] [camera.camera]: No RealSense devices were found!
+[WARN] [1796910734.556409041] [camera.camera]: No RealSense devices were found!
+[WARN] [1796910740.676761855] [camera.camera]: No RealSense devices were found!
+[WARN] [1796910746.796274485] [camera.camera]: No RealSense devices were found!
+[INFO] [1796910752.165783129] [rclcpp]: signal_handler(SIGINT/SIGTERM)

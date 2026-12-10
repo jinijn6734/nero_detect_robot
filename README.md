@@ -433,7 +433,7 @@ mask_ratio=1/2/4는 같은 데이터·seed·입력640으로 비교하고, 입력
   --out output/runs/mujoco/my_prediction --device cpu
 ```
 
-라벨 모델을 생략하면 모든 물체의 취급 라벨은 UNKNOWN/model_not_ready다. 두 학습 완료 후에는 각각 새 run의 `weights/best.pt`를 `--shape-model`, `--label-model`로 지정한다. task 루트의 `best.pt`는 정상 완료 시 자동 갱신하며, 실물 평가에 근거한 선택은 별도 `select-model`로 기록한다. [실제 UNKNOWN 표시](output/runs/mujoco/recognition-3/annotated.png)는 물체 추론 6개·라벨 모델 부재 결과다. 양성 N/H/F 전체 추론은 학습 후 검증한다. ROS 실시간 상태 topic/ONNX 연결은 이번 파일 추론 구현에 포함하지 않았으며 기존 ROS 메시지의 B/C/H 필드는 유지했다.
+라벨 모델을 생략하면 모든 물체의 취급 라벨은 UNKNOWN/model_not_ready다. 두 학습 완료 후에는 각각 새 run의 `weights/best.pt`를 `--shape-model`, `--label-model`로 지정한다. task 루트의 `best.pt`는 정상 완료 시 자동 갱신하며, 실물 평가에 근거한 선택은 별도 `select-model`로 기록한다. [실제 UNKNOWN 표시](output/runs/mujoco/recognition-3/annotated.png)는 물체 추론 66개·라벨 모델 부재 결과다. 양성 N/H/F 전체 추론은 학습 후 검증한다. ROS 실시간 상태 topic/ONNX 연결은 이번 파일 추론 구현에 포함하지 않았으며 기존 ROS 메시지의 B/C/H 필드는 유지했다.
 
 YOLO26은 `-seg`, `-cls`, `-pose` 등 **작업별 모델**을 제공한다. 기본 segmentation 모델이 임의의 중심 keypoint와 별도 취급 속성을 동시에 출력하지는 않는다. 현 시뮬레이션의 RGB-D·instance mask·중심 GT는 계속 사용할 수 있고, 취급 판독 학습은 별도 목표로 구성한다. 현재 가중치를 자동으로 YOLO26으로 교체하지 않았다. [공식 지원 작업](https://docs.ultralytics.com/models/yolo26) · [segmentation 출력](https://docs.ultralytics.com/tasks/segment)
 

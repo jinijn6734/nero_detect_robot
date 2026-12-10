@@ -1,0 +1,44 @@
+[INFO] [launch]: All log files can be found below /home/polar/nero_system/nero_detect_robot/output/runs/perception/shape-camera-20261210-233251-TcTaeV/ros_log/2026-12-10-23-32-54-312196-polar-ubuntu-41149
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: 🚀 Launching as Normal ROS Node
+[INFO] [realsense2_camera_node-1]: process started with pid [41163]
+[realsense2_camera_node-1] [0m[INFO] [1796913174.442427429] [camera.camera]: RealSense ROS v4.59.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.442561470] [camera.camera]: Built with LibRealSense v2.59.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.442577417] [camera.camera]: Running with LibRealSense v2.59.2[0m
+[realsense2_camera_node-1]  10/12 23:32:54,786 WARNING [139317246678592] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  10/12 23:32:54,787 WARNING [139317246678592] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1]  10/12 23:32:54,787 WARNING [139317246678592] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  10/12 23:32:54,788 WARNING [139317246678592] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1]  10/12 23:32:54,802 WARNING [139317246678592] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  10/12 23:32:54,802 WARNING [139317246678592] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1] [0m[INFO] [1796913174.803529356] [camera.camera]: Device with serial number 243722072302 was found.
+[realsense2_camera_node-1] [0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.803592885] [camera.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.3/0000:38:00.4/usb8/8-1/8-1:1.0/video4linux/video4 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.803601700] [camera.camera]: Device with name RealSense D435I was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.803704327] [camera.camera]: Device with port number 8-1 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.803714535] [camera.camera]: Device USB type: 3.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.803721547] [camera.camera]: Starting device RealSense D435I (Product ID: 0x0B3A)[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.803761085] [camera.camera]: getParameters...[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.804217451] [camera.camera]: JSON file is not provided[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.804254905] [camera.camera]: Device Name: RealSense D435I[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.804276242] [camera.camera]: Device Serial No: 243722072302[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.804295826] [camera.camera]: Device physical port: /sys/devices/pci0000:00/0000:00:08.3/0000:38:00.4/usb8/8-1/8-1:1.0/video4linux/video4[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.804307335] [camera.camera]: Device FW version: 5.17.3.10[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.804315389] [camera.camera]: Device Product ID: 0x0B3A[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.804321940] [camera.camera]: Sync Mode: Off[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.888671833] [camera.camera]: Set ROS param depth_module.depth_profile to default: 848x480x30[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.888866338] [camera.camera]: Set ROS param depth_module.infra_profile to default: 848x480x30[0m
+[realsense2_camera_node-1] [33m[WARN] [1796913174.892682247] [camera.camera]: re-enable the stream for the change to take effect.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.892898109] [camera.camera]: Set ROS param gyro_fps to default: 200[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.892918414] [camera.camera]: Set ROS param accel_fps to default: 100[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.894924798] [camera.camera]: Stopping Sensor: RGB Camera[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.905789183] [camera.camera]: Starting Sensor: RGB Camera[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.908695988] [camera.camera]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30[0m
+[realsense2_camera_node-1] [0m[INFO] [1796913174.912296457] [camera.camera]: RealSense Node Is Up![0m
+[realsense2_camera_node-1] [0m[INFO] [1796914437.213146447] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[realsense2_camera_node-1] [0m[INFO] [1796914437.213487042] [camera.camera]: Stopping RealSense device...[0m
+[realsense2_camera_node-1] [0m[INFO] [1796914437.213676615] [camera.camera]: Stop Sensor: RGB Camera[0m
+[realsense2_camera_node-1] [0m[INFO] [1796914437.213714967] [camera.camera]: Close Sensor. [0m
+[realsense2_camera_node-1] [0m[INFO] [1796914437.625768559] [camera.camera]: Close Sensor - Done. [0m
+[realsense2_camera_node-1] [0m[INFO] [1796914437.628396879] [camera.camera]: Closing RealSense device...[0m
+[INFO] [realsense2_camera_node-1]: process has finished cleanly [pid 41163]

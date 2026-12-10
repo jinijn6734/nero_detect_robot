@@ -1,0 +1,30 @@
+schema: robot1-camera-preview-v1
+status: starting
+started_at_utc: '2026-12-10T14:25:08.290988+00:00'
+topic: /camera/camera/color/image_raw
+ros_domain_id: '0'
+shape_model: null
+label_model:
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/handling/train/weights/best.pt
+  sha256: 3e5d1b0e8b4b5b75f36b50f2e9e9a17e6633659e58766e6babca75e2151423f1
+  training_completion_verified: true
+  deployment_selection:
+    status: explicit_candidate
+    reason: Model supplied by operator; independent evaluation not implied
+  operating_point_matches_evaluation: false
+device: '0'
+recognition_mode: label_roi_diagnostic
+label_model_status: ready
+conf: 0.25
+label_conf: 0.5
+imgsz: 640
+letterbox: square
+nms_iou: 0.45
+shape_roi_source_xyxy: null
+candidate_roi_source_xyxy: null
+label_imgsz: 640
+frames_processed: 0
+rgb_status: waiting
+scope: Live RGB preview; pixel coordinates only; no depth or robot commands
+label_roi_source_xyxy: null
+ownership_status: not_evaluated_manual_roi

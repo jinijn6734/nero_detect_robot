@@ -26,7 +26,7 @@ TRAIN_PARAMS = {
     "epochs": 500,                   # 시간 모드가 아닐 때의 최대 epoch
     "time": None,                 # None=epochs 상한. 시간(h)을 지정하면 epochs보다 우선
     "patience": 30,               # 검증 fitness가 30 epoch 개선되지 않으면 종료; 0=비활성
-    "batch": 12,                    # 양의 정수; -1=자동, 0~1 실수=GPU 메모리 비율
+    "batch": -1,                    # 양의 정수; -1=자동, 0~1 실수=GPU 메모리 비율
     "imgsz": 640,                   # 학습은 정수 정사각 입력; ONNX 배포 경로는 640
     "device": 'cuda',                 # 자동 / 0 / "cpu" / "mps"; 현재 진입점은 단일 장치
     "workers": 0,                   # 데이터 로더 작업자 수

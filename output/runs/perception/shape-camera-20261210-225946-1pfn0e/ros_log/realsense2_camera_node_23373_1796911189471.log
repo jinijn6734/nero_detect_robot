@@ -1,0 +1,28 @@
+[INFO] [1796911189.532548290] [camera.camera]: RealSense ROS v4.59.2
+[INFO] [1796911189.532616926] [camera.camera]: Built with LibRealSense v2.59.2
+[INFO] [1796911189.532625373] [camera.camera]: Running with LibRealSense v2.59.2
+[INFO] [1796911189.888933246] [camera.camera]: Device with serial number 243722072302 was found.
+
+[INFO] [1796911189.888994889] [camera.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.3/0000:38:00.4/usb8/8-1/8-1:1.0/video4linux/video4 was found.
+[INFO] [1796911189.889003145] [camera.camera]: Device with name RealSense D435I was found.
+[INFO] [1796911189.889173915] [camera.camera]: Device with port number 8-1 was found.
+[INFO] [1796911189.889188854] [camera.camera]: Device USB type: 3.2
+[INFO] [1796911189.889196670] [camera.camera]: Starting device RealSense D435I (Product ID: 0x0B3A)
+[INFO] [1796911189.890763255] [camera.camera]: getParameters...
+[INFO] [1796911189.891314241] [camera.camera]: JSON file is not provided
+[INFO] [1796911189.891479169] [camera.camera]: Device Name: RealSense D435I
+[INFO] [1796911189.891494479] [camera.camera]: Device Serial No: 243722072302
+[INFO] [1796911189.891507335] [camera.camera]: Device physical port: /sys/devices/pci0000:00/0000:00:08.3/0000:38:00.4/usb8/8-1/8-1:1.0/video4linux/video4
+[INFO] [1796911189.891520912] [camera.camera]: Device FW version: 5.17.3.10
+[INFO] [1796911189.891533286] [camera.camera]: Device Product ID: 0x0B3A
+[INFO] [1796911189.891561472] [camera.camera]: Sync Mode: Off
+[INFO] [1796911189.974963807] [camera.camera]: Set ROS param depth_module.depth_profile to default: 848x480x30
+[INFO] [1796911189.975153053] [camera.camera]: Set ROS param depth_module.infra_profile to default: 848x480x30
+[WARN] [1796911189.978579216] [camera.camera]: re-enable the stream for the change to take effect.
+[INFO] [1796911189.978793041] [camera.camera]: Set ROS param gyro_fps to default: 200
+[INFO] [1796911189.978820776] [camera.camera]: Set ROS param accel_fps to default: 100
+[INFO] [1796911189.981161340] [camera.camera]: Stopping Sensor: RGB Camera
+[INFO] [1796911190.002094124] [camera.camera]: Starting Sensor: RGB Camera
+[INFO] [1796911190.004316442] [camera.camera]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30
+[INFO] [1796911190.009966445] [camera.camera]: RealSense Node Is Up!
+[INFO] [1796912697.062189527] [rclcpp]: signal_handler(SIGINT/SIGTERM)

@@ -1,0 +1,23 @@
+[학습 준비] shape: 설정과 입력 경로 확인
+[학습 준비] train/val/test 라벨과 클래스 확인
+[학습 준비] 수집 출처와 장면별 분할 집계
+[학습 준비] 완료 가중치 선택과 모델 설정 확인
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py", line 1706, in <module>
+    main()
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py", line 1703, in main
+    args.run(args)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py", line 765, in configured_train
+    raise ValueError(message)
+ValueError: model/initial_model must be an existing local .pt checkpoint: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/yolo26n-seg.pt
+공식 사전학습 가중치를 먼저 준비하세요(학습은 실행하지 않음):
+/usr/bin/python3 -B /home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py fetch-model --project-root /home/polar/nero_system/nero_detect_robot --out /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/yolo26n-seg.pt

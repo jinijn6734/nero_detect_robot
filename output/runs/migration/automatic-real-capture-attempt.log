@@ -1,0 +1,13 @@
+Original RGB dataset: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-234338-091699
+Settings: {'interval_seconds': 2.0, 'max_images': 1, 'min_change_mae': 2.0, 'comparison_grid': [160, 120], 'comparison_reference': 'last_successfully_saved_frame', 'seconds': 5.0, 'wait_seconds': 30.0, 'headless': True}
+P: pause/resume | C: capture fresh frame | N: new scene after rearrangement | Q: stop
+Saved PNGs are unlabelled. Camera and YOLO processes are left running.
+Capture failed: 0 PNGs | /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-234338-091699
+Traceback (most recent call last):
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py", line 1411, in <module>
+    main()
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py", line 1408, in main
+    args.run(args)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/camera_preview.py", line 362, in run_capture
+    raise RuntimeError(f"Need one running RGB publisher on {args.topic}; see {runtime / 'discovery.log'}")
+RuntimeError: Need one running RGB publisher on /camera/camera/color/image_raw; see /home/polar/nero_system/nero_detect_robot/output/runs/perception/capture-20261210-234338-091699/discovery.log

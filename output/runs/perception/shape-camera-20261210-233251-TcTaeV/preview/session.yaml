@@ -1,0 +1,66 @@
+schema: robot1-camera-preview-v1
+status: stopped
+started_at_utc: '2026-12-10T14:32:58.670104+00:00'
+topic: /camera/camera/color/image_raw
+ros_domain_id: '0'
+shape_model:
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-8/weights/best.pt
+  sha256: 46c326d7577249650c4f4739212fec73e0ea2440f8f219fdc1ff2a44ed587b2d
+  training_completion_verified: true
+  deployment_selection:
+    status: explicit_candidate
+    reason: Model supplied by operator; independent evaluation not implied
+  operating_point_matches_evaluation: false
+label_model: null
+device: '0'
+recognition_mode: shape_only
+label_model_status: disabled
+conf: 0.25
+label_conf: 0.5
+imgsz: 640
+letterbox: square
+nms_iou: 0.45
+shape_mask_overlay: true
+shape_roi_source_xyxy: null
+candidate_roi_source_xyxy: null
+label_imgsz: 640
+frames_processed: 32026
+rgb_status: ready
+scope: Live RGB preview; pixel coordinates only; no depth or robot commands
+rgb_age_ms: 61.60606900084531
+latest_objects:
+- detection_index: 0
+  shape_class_id: 0
+  shape_class: B
+  shape_confidence: 0.4690589904785156
+  bbox_source_xyxy:
+  - 556.1370239257812
+  - 68.00497436523438
+  - 600.7881469726562
+  - 111.41525268554688
+  crop_source_xyxy:
+  - 548
+  - 60
+  - 609
+  - 120
+  mask_pixel_count: 1496
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+latest_fallback_candidates: []
+latest_label_diagnostics: []
+image_width: 640
+image_height: 480
+frame_id: camera_color_optical_frame
+ros_stamp:
+  sec: 1796914435
+  nanosec: 752145020
+display_fps: 17.83500503980062
+receive_to_display_ms: 23.819804000595468
+ended_at_utc: '2026-12-10T14:53:56.031694+00:00'

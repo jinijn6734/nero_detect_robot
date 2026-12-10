@@ -1,0 +1,6 @@
+고정 형상 모델: /home/polar/nero_system/nero_detect_robot/output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+SHA-256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+RGB 토픽: /camera/camera/color/image_raw | 실행 기록: /home/polar/nero_system/nero_detect_robot/output/runs/perception/shape-camera-20261210-223035-EQOEQh
+해석할 수 없는 ROS 조회 결과: [37;1m2026-12-10 22:30:35.976 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-10 22:30:35.976 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+0
