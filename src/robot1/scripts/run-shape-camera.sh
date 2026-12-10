@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+# source src/robot1/scripts/run-shape-camera.sh
+# --check validates the archive/environment without starting ROS or a camera.
+# Keep the caller's directory, environment, shell options and traps unchanged.
+(
+set -euo pipefail
+set +m
+nero_project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd -P)"
+
+# ==================== 사용자 카메라·형상 실행 설정 ====================
+NERO_SHAPE_ARCHIVE="${NERO_SHAPE_ARCHIVE:-$nero_project_dir/output/runs/perception/archive/shape-train5-2dab8e2e5b36}"
+NERO_SHAPE_DEVICE="${NERO_SHAPE_DEVICE:-auto}" # auto: CUDA 가능 시 GPU, 아니면 CPU
+NERO_SHAPE_CONF="${NERO_SHAPE_CONF:-0.25}"
+NERO_SHAPE_IMGSZ="${NERO_SHAPE_IMGSZ:-640}"
+NERO_CAMERA_NAMESPACE="${NERO_CAMERA_NAMESPACE:-camera}"
+NERO_CAMERA_NAME="${NERO_CAMERA_NAME:-camera}" # 기존 dual launch는 d435로 지정
+NERO_CAMERA_DEVICE_TYPE="${NERO_CAMERA_DEVICE_TYPE:-d435(?!i)}" # D435i는 d435i로 변경
+NERO_CAMERA_SERIAL="${NERO_CAMERA_SERIAL:-}" # 빈 값: 기본 장치, 여러 대면 serial 지정
+NERO_CAMERA_WIDTH="${NERO_CAMERA_WIDTH:-640}"
+NERO_CAMERA_HEIGHT="${NERO_CAMERA_HEIGHT:-480}"
+NERO_CAMERA_FPS="${NERO_CAMERA_FPS:-30}"
+NERO_CAMERA_WAIT_SECONDS="${NERO_CAMERA_WAIT_SECONDS:-30}"
+NERO_CAMERA_DOMAIN_ID="${NERO_CAMERA_DOMAIN_ID:-${ROS_DOMAIN_ID:-0}}"
+NERO_REALSENSE_WS="${NERO_REALSENSE_WS:-$(dirname -- "$nero_project_dir")/realsense_ws}"
+# ================================================================
+
+if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--check" ) ]]; then
+    echo "사용법: source ${BASH_SOURCE[0]} [--check]" >&2
+    exit 2
+fi
+nero_topic="/${NERO_CAMERA_NAMESPACE#/}/${NERO_CAMERA_NAME#/}/color/image_raw"
+nero_preview="$nero_project_dir/src/robot1/robot1/camera_preview.py"
+nero_learning="$nero_project_dir/src/robot1/robot1/learning.py"
+nero_model="$NERO_SHAPE_ARCHIVE/weights/best.pt"
+
+unset PYTHONHOME PYTHONPATH PYTHONNOUSERSITE
+set +u # ROS setup files may read optional unset environment variables.
+source /opt/ros/humble/setup.bash
+source "$NERO_REALSENSE_WS/install/local_setup.bash"
+set -u
+export ROS_DOMAIN_ID="$NERO_CAMERA_DOMAIN_ID"
+export PYTHONDONTWRITEBYTECODE=1
+
+# The archive is a fixed copy, independent of automatically updated task links.
+env PYTHONNOUSERSITE=1 /usr/bin/python3 -s - "$NERO_SHAPE_ARCHIVE" <<'PY'
+from pathlib import Path
+import hashlib
+import sys
+import yaml
+import rclpy
+from ament_index_python.packages import get_package_share_directory
+
+archive = Path(sys.argv[1]).resolve(strict=True)
+record = yaml.safe_load((archive / "archive.yaml").read_text())
+if record.get("target") != "shape" or record.get("classes") != ["B", "C", "H"]:
+    raise ValueError("Expected an archived B/C/H shape model")
+for item in record["files"]:
+    if hashlib.sha256((archive / item["path"]).read_bytes()).hexdigest() != item["sha256"]:
+        raise ValueError("Archive checksum mismatch: " + item["path"])
+get_package_share_directory("realsense2_camera")
+print("고정 형상 모델:", archive / "weights/best.pt")
+print("SHA-256:", record["weights_sha256"])
+PY
+
+if [[ "${1:-}" == "--check" ]]; then
+    echo "파일·ROS 환경 확인 완료. 카메라·모델 추론은 시작하지 않았습니다."
+    exit 0
+fi
+if [[ -z "${DISPLAY:-}" && -z "${WAYLAND_DISPLAY:-}" ]]; then
+    echo "형상 화면을 표시할 데스크톱 터미널에서 실행하세요." >&2
+    exit 1
+fi
+
+mkdir -p "$nero_project_dir/output/runs/perception"
+exec 9>"$nero_project_dir/output/runs/perception/.shape-camera-launch.lock"
+if ! flock -n 9; then
+    echo "이 작업공간의 형상 카메라 실행기가 이미 실행 중입니다." >&2
+    exit 1
+fi
+nero_session="$(mktemp -d "$nero_project_dir/output/runs/perception/shape-camera-$(date +%Y%m%d-%H%M%S)-XXXXXX")"
+export ROS_LOG_DIR="$nero_session/ros_log"
+nero_camera_pid=""
+nero_cleanup_camera() {
+    local nero_status=$?
+    if [[ -n "$nero_camera_pid" ]]; then
+        kill -INT -- "-$nero_camera_pid" 2>/dev/null || true
+        for ((nero_i=0; nero_i<30; nero_i++)); do
+            kill -0 -- "-$nero_camera_pid" 2>/dev/null || break
+            sleep .1
+        done
+        kill -TERM -- "-$nero_camera_pid" 2>/dev/null || true
+        for ((nero_i=0; nero_i<20; nero_i++)); do
+            kill -0 -- "-$nero_camera_pid" 2>/dev/null || break
+            sleep .1
+        done
+        kill -KILL -- "-$nero_camera_pid" 2>/dev/null || true
+        wait "$nero_camera_pid" 2>/dev/null || true
+    fi
+    return "$nero_status"
+}
+trap nero_cleanup_camera EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+echo "RGB 토픽: $nero_topic | 실행 기록: $nero_session"
+
+# Query failure is not treated as an absent camera; never start a second driver then.
+if ! nero_publishers="$(timeout 8s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
+        --probe-rgb "$nero_topic" 2 publishers 2>"$nero_session/discovery.log")"; then
+    cat "$nero_session/discovery.log" >&2
+    echo "ROS 조회 실패로 카메라 시작을 중단했습니다." >&2
+    exit 1
+fi
+if [[ "$nero_publishers" == "0" ]]; then
+    nero_camera_args=(camera_namespace:="$NERO_CAMERA_NAMESPACE" camera_name:="$NERO_CAMERA_NAME"
+        device_type:="$NERO_CAMERA_DEVICE_TYPE"
+        enable_color:=true enable_depth:=false align_depth.enable:=false
+        enable_infra1:=false enable_infra2:=false enable_gyro:=false enable_accel:=false
+        rgb_camera.color_profile:="$NERO_CAMERA_WIDTH,$NERO_CAMERA_HEIGHT,$NERO_CAMERA_FPS")
+    if [[ -n "$NERO_CAMERA_SERIAL" ]]; then
+        nero_camera_args+=(serial_no:="_${NERO_CAMERA_SERIAL#_}")
+    fi
+    setsid env PYTHONNOUSERSITE=1 /usr/bin/python3 /opt/ros/humble/bin/ros2 \
+        launch realsense2_camera rs_launch.py "${nero_camera_args[@]}" \
+        >"$nero_session/camera.log" 2>&1 &
+    nero_camera_pid=$!
+    echo "RGB 카메라 드라이버 시작: PID $nero_camera_pid"
+elif [[ "$nero_publishers" == "1" ]]; then
+    echo "기존 카메라 드라이버를 사용합니다. 종료 시 기존 드라이버는 유지합니다."
+else
+    echo "해석할 수 없는 ROS 조회 결과: $nero_publishers" >&2
+    exit 1
+fi
+
+if ! timeout 65s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
+        --probe-rgb "$nero_topic" "$NERO_CAMERA_WAIT_SECONDS" frame \
+        >"$nero_session/rgb-ready.log" 2>&1; then
+    cat "$nero_session/rgb-ready.log" >&2
+    [[ ! -f "$nero_session/camera.log" ]] || tail -n 30 "$nero_session/camera.log" >&2
+    echo "새 RGB 프레임을 확인하지 못했습니다. 위 실행 기록을 확인하세요." >&2
+    exit 1
+fi
+
+env -u PYTHONNOUSERSITE /usr/bin/python3 -B "$nero_learning" preview \
+    --project-root "$nero_project_dir" --topic "$nero_topic" \
+    --shape-model "$nero_model" --shape-only --device "$NERO_SHAPE_DEVICE" \
+    --conf "$NERO_SHAPE_CONF" --imgsz "$NERO_SHAPE_IMGSZ" --out "$nero_session/preview" \
+    2>&1 | tee "$nero_session/preview.log"
+)

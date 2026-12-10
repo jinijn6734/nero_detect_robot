@@ -1360,7 +1360,10 @@ def parse_args(argv=None):
     preview.add_argument("--project-root", type=Path, required=True)
     preview.add_argument("--topic", default="/camera/camera/color/image_raw")
     preview.add_argument("--shape-model", type=Path, help="Explicit completed B/C/H candidate; default: fixed best.pt selection")
-    preview.add_argument("--label-model", type=Path, help="Completed N/H/F checkpoint; missing model displays UNKNOWN")
+    label_mode = preview.add_mutually_exclusive_group()
+    label_mode.add_argument("--label-model", type=Path, help="Explicit completed N/H/F checkpoint; otherwise use selected handling model")
+    label_mode.add_argument("--shape-only", action="store_true",
+                            help="Run only B/C/H segmentation; do not select, load or infer a handling model")
     preview.add_argument("--out", type=Path, help="New session directory; default: output/runs/perception/d435-<time>")
     preview.add_argument("--device", default="auto", help="auto selects CUDA when available; cpu or 0 also supported")
     preview.add_argument("--conf", type=float, help="Default: selected evaluation threshold, otherwise 0.25")

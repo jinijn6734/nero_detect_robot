@@ -1,0 +1,299 @@
+schema: robot1-shape-only-inference-v1
+source: stored_synthetic_validation_frame
+image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-7544e8b5cec460a4283d/segment/images/val/1cb15128bc1c-000000050.png
+image_sha256: e3f99541ad5febf4397d9f70243f687c8e335a03ab87bce71b839685b4999e3c
+weights: /home/polar/nero_system/nero_detect_robot/output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+weights_sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+mode: shape_only
+shape_detections: 10
+objects:
+- detection_index: 0
+  shape_class_id: 0
+  shape_class: B
+  shape_confidence: 0.9281891584396362
+  bbox_source_xyxy:
+  - 552.7327880859375
+  - 239.4876708984375
+  - 632.5814208984375
+  - 318.6021728515625
+  crop_source_xyxy:
+  - 544
+  - 231
+  - 641
+  - 327
+  mask_pixel_count: 3857
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 1
+  shape_class_id: 0
+  shape_class: B
+  shape_confidence: 0.9121443033218384
+  bbox_source_xyxy:
+  - 426.69635009765625
+  - 242.881103515625
+  - 492.96954345703125
+  - 317.8896484375
+  crop_source_xyxy:
+  - 418
+  - 234
+  - 501
+  - 326
+  mask_pixel_count: 4145
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 2
+  shape_class_id: 0
+  shape_class: B
+  shape_confidence: 0.8914605379104614
+  bbox_source_xyxy:
+  - 595.9102172851562
+  - 346.0650634765625
+  - 653.4646606445312
+  - 417.2755126953125
+  crop_source_xyxy:
+  - 587
+  - 338
+  - 662
+  - 426
+  mask_pixel_count: 3666
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 3
+  shape_class_id: 1
+  shape_class: C
+  shape_confidence: 0.8774035573005676
+  bbox_source_xyxy:
+  - 689.509521484375
+  - 244.7584228515625
+  - 750.78271484375
+  - 307.4178466796875
+  crop_source_xyxy:
+  - 681
+  - 236
+  - 759
+  - 316
+  mask_pixel_count: 3020
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 4
+  shape_class_id: 1
+  shape_class: C
+  shape_confidence: 0.7368293404579163
+  bbox_source_xyxy:
+  - 711.7865600585938
+  - 313.8267822265625
+  - 791.2716674804688
+  - 385.8299560546875
+  crop_source_xyxy:
+  - 703
+  - 305
+  - 800
+  - 394
+  mask_pixel_count: 4651
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 5
+  shape_class_id: 2
+  shape_class: H
+  shape_confidence: 0.6961957812309265
+  bbox_source_xyxy:
+  - 637.306640625
+  - 255.1934814453125
+  - 687.726318359375
+  - 306.2266845703125
+  crop_source_xyxy:
+  - 629
+  - 247
+  - 696
+  - 315
+  mask_pixel_count: 2050
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 6
+  shape_class_id: 1
+  shape_class: C
+  shape_confidence: 0.6949653625488281
+  bbox_source_xyxy:
+  - 635.740478515625
+  - 256.63623046875
+  - 688.326416015625
+  - 306.7806396484375
+  crop_source_xyxy:
+  - 627
+  - 248
+  - 697
+  - 315
+  mask_pixel_count: 2097
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 7
+  shape_class_id: 2
+  shape_class: H
+  shape_confidence: 0.559291660785675
+  bbox_source_xyxy:
+  - 688.578369140625
+  - 246.7591552734375
+  - 751.3912353515625
+  - 308.5594482421875
+  crop_source_xyxy:
+  - 680
+  - 238
+  - 760
+  - 317
+  mask_pixel_count: 3032
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 8
+  shape_class_id: 2
+  shape_class: H
+  shape_confidence: 0.42106398940086365
+  bbox_source_xyxy:
+  - 711.525390625
+  - 314.04150390625
+  - 791.018310546875
+  - 385.248046875
+  crop_source_xyxy:
+  - 703
+  - 306
+  - 800
+  - 394
+  mask_pixel_count: 4625
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+- detection_index: 9
+  shape_class_id: 2
+  shape_class: H
+  shape_confidence: 0.2645208537578583
+  bbox_source_xyxy:
+  - 556.4957275390625
+  - 241.71240234375
+  - 629.3221435546875
+  - 313.66015625
+  crop_source_xyxy:
+  - 548
+  - 233
+  - 638
+  - 322
+  mask_pixel_count: 3696
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+timings:
+  unit: milliseconds
+  shape:
+    call_wall_ms: 936.9389160001447
+    preprocess_ms: 4.113586999665131
+    inference_ms: 63.254706999941845
+    postprocess_ms: 2.3791149997123284
+  handling:
+  - detection_index: 0
+    crop_preparation_ms: 0.06462199962697923
+    model_status: disabled
+  - detection_index: 1
+    crop_preparation_ms: 0.011731999620678835
+    model_status: disabled
+  - detection_index: 2
+    crop_preparation_ms: 0.011021000318578444
+    model_status: disabled
+  - detection_index: 3
+    crop_preparation_ms: 0.008345999958692119
+    model_status: disabled
+  - detection_index: 4
+    crop_preparation_ms: 0.009688000318419654
+    model_status: disabled
+  - detection_index: 5
+    crop_preparation_ms: 0.009688000318419654
+    model_status: disabled
+  - detection_index: 6
+    crop_preparation_ms: 0.00817500040284358
+    model_status: disabled
+  - detection_index: 7
+    crop_preparation_ms: 0.009026999578054529
+    model_status: disabled
+  - detection_index: 8
+    crop_preparation_ms: 0.02400599987595342
+    model_status: disabled
+  - detection_index: 9
+    crop_preparation_ms: 0.01021899970510276
+    model_status: disabled
+  scope: one in-memory frame; cold first calls include predictor setup; excludes acquisition,
+    display and model loading
+  ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+    excluded Python crop/ownership/caption and model loading
+  shape_source_grid_postprocess_ms: 23.243755999828863
+  frame_pipeline_wall_ms: 961.6930620004496
+checks:
+  shape_predictions_match_default_without_label_model: true
+  input_pixels_unchanged: true
+  handling_inference_disabled: true
+real_camera_frames_received: 0
+annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/migration/shape-only-archived-frame.png

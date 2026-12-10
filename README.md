@@ -6,6 +6,8 @@
 
 [완료 가중치 비교와 수치 해석](output/docs/mujoco-learning.md#완료-가중치-비교와-수치-해석): 라벨 `handling/train`의 best는 정상 저장됐고, bbox mAP50–95는 학습 validation 0.93293, 합성 test 0.97153이다. 형상 두 후보의 공통 validation mask mAP50–95는 train-5 0.27429, train-8 0.25815로, 실물 시험의 우선 형상 후보는 train-5다. 서로 다른 task의 수치를 같은 정확도로 비교하지 않는다.
 
+현재 실물 시험은 **보관한 train-5 형상 모델만** 사용한다. [카메라와 형상 모델을 source 한 번으로 실행](#기존-camera-workspace와-실시간-인식-화면)하며, N/H/F 모델은 불러오지 않는다.
+
 사용자가 선택한 **label(N/H/F) 선행 학습은 완료**됐다. 준비된 GT 물체 crop으로 학습하므로 신규 shape 학습과 독립적이다. 추가 학습 시 [learning.py 상단](src/robot1/robot1/learning.py)의 `TRAIN_TARGET`으로 기본 대상을, `TRAIN_PARAMS`로 두 모델의 공통 하이퍼파라미터를 설정한다. label에서만 다른 값은 `HANDLING_TRAIN_PARAMS`에 같은 key를 추가한다. 아래는 수집 종료 후 준비된 최신 누적 라벨 데이터로 **새 학습을 시작하는 명령**이다. 실제 학습 터미널에서 `nvidia-smi`가 성공하는지 먼저 확인한다.
 
 ```bash
@@ -406,27 +408,28 @@ YOLO26은 `-seg`, `-cls`, `-pose` 등 **작업별 모델**을 제공한다. 기�
 
 ## 기존 camera workspace와 실시간 인식 화면
 
-`/home/polar/nero_system/realsense_ws`의 카메라 드라이버가 발행하는 RGB를 구독한다. 현재 D435 토픽은 `/camera/camera/color/image_raw`다. 카메라 드라이버는 기존 워크스페이스에서 실행한 채 유지한다. 아래 명령은 고정된 배포 `best.pt`로 인식 창을 연다. 새 후보를 비교하려면 `--shape-model`로 해당 run의 완료 가중치를 지정한다. 실행 중에는 모델을 프레임마다 재로딩하지 않고 재사용한다.
+데스크톱 터미널에서 아래 한 줄을 실행한다. 실행기가 ROS Humble과 형제 `realsense_ws` 환경을 준비하고, RGB 카메라와 보관한 B/C/H 형상 모델을 연결한다. D435는 영상을 제공하고 모델 추론은 현재 PC에서 수행한다.
 
 ```bash
-cd /home/polar/nero_system/nero_detect_robot
-source /opt/ros/humble/setup.bash
-source /home/polar/nero_system/realsense_ws/install/local_setup.bash
-env -u PYTHONHOME -u PYTHONNOUSERSITE /usr/bin/python3 src/robot1/robot1/learning.py preview \
-  --topic /camera/camera/color/image_raw
+source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
 ```
 
-같은 `ROS_DOMAIN_ID`를 사용한다(현재 0). camera workspace의 두 카메라 launch로 전환하면 실제 발행 토픽에 맞춰 `--topic /camera/d435/color/image_raw`를 지정한다. RGB 구독은 별도 시스템 Python 프로세스에서 사용자 site를 차단하고, 모델·화면 프로세스는 기존 학습 환경을 사용한다. 카메라 장치를 새로 열거나 기존 driver·viewer를 종료하지 않는다.
+고정본은 `output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt`다. 원본 best·완료 기록·학습 인자·결과를 독립 복사하고 해시를 확인했으며 보관 파일은 읽기 전용이다. 향후 학습이 task 기본 `best.pt` 링크를 갱신해도 이 실행기의 모델은 바뀌지 않는다. `--shape-only`로 handling 모델의 선택·로드·추론을 모두 생략하고 화면에는 B/C/H와 신뢰도만 표시한다.
 
-현재 배포 링크는 `train-8/weights/best.pt`이며 실물 평가로 선택한 모델은 아니므로 `legacy_selection_unverified`로 기록한다. `train-7`은 GPU 메모리 부족으로 실패했으므로 완료 후보에서 제외한다. 완료된 N/H/F 모델이 없으면 취급 라벨을 `UNKNOWN/model_not_ready`로 표시한다. `--device cpu`로 CPU를 명시할 수 있고, 기본은 사용 가능한 CUDA를 선택한다. `--shape-model`과 `--label-model`은 완료된 모델을 직접 지정할 때 사용한다.
+설정은 [run-shape-camera.sh 상단](src/robot1/scripts/run-shape-camera.sh)에 모았다. 새 카메라 기본값은 D435 필터 `d435(?!i)`, RGB 640×480@30, `/camera/camera/color/image_raw`, 모델 입력 640, confidence 0.25, device auto다. **D435i를 새로 시작하려면 `NERO_CAMERA_DEVICE_TYPE`을 `d435i`로 바꾼다.** 같은 종류의 카메라가 여러 대면 `NERO_CAMERA_SERIAL`을 지정한다. 기존 dual launch의 `/camera/d435/color/image_raw`를 쓰려면 `NERO_CAMERA_NAME`을 `d435`로 설정한다. CPU를 명시하려면 `NERO_SHAPE_DEVICE`를 `cpu`로 설정한다.
 
-`Q`·`Esc`·창 닫기는 이 인식 창만 종료하며 카메라는 계속 실행된다. `S`는 현재 표시한 프레임을 저장한다. `output/runs/perception/d435-<시각>/`에 첫 인식 화면 PNG와 모델 SHA·프레임 수·원본 RGB 픽셀 좌표·최근 판독을 담은 `session.yaml`이 남는다. 저장 PNG에는 상단 54픽셀 상태 영역이 추가된다. FPS는 화면 처리율, 지연은 ROS 수신부터 표시 직전까지의 시간이다. 2초 이상 새 영상이 없으면 `WAITING / STALE` 화면으로 바뀐다. 이 명령의 범위는 RGB 인식 화면이며 깊이·3D 중심·로봇 동작과 인식 결과 ROS 발행은 포함하지 않는다.
+기존 RGB publisher가 있으면 해당 토픽을 재사용하며 그 장치의 serial·프로필·스트림 설정은 바꾸지 않는다. 없을 때만 RGB 전용 드라이버를 시작한다. 같은 ROS domain에서 새 RGB 프레임을 확인한 뒤 인식 창을 열며, 조회 실패·중복 publisher·프레임 timeout이면 종료한다. `Q`·`Esc`·창 닫기로 종료하면 실행기가 직접 시작한 드라이버만 정리하고 기존 드라이버는 유지한다. source 호출자의 환경과 작업 디렉터리도 유지한다.
+
+`S`는 현재 표시한 프레임을 저장한다. `output/runs/perception/shape-camera-<시각>-<식별자>/`에 camera/probe/preview 로그, `preview/session.yaml`과 첫 화면 PNG가 남는다. 실제 연결은 session의 archive 경로·SHA, `label_model: null`, `label_model_status: disabled`, `frames_processed > 0`, `rgb_status: ready`로 확인한다. 저장 PNG 상단에는 54픽셀 상태 영역이 추가된다. FPS는 화면 처리율이고 지연은 ROS 수신부터 표시 직전까지의 시간이다. RGB가 끊기면 `WAITING / STALE`로 표시한다. 이 단계는 RGB 인식이며 깊이·3D 중심·로봇 동작·인식 결과 ROS 발행을 포함하지 않는다.
+
+`source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh --check`는 archive 해시와 ROS 환경만 검사한다. 현재 도구 환경에서는 이 검사와 보관 모델의 파일 추론을 확인했지만 USB 미노출·ROS UDP 권한 거절로 실시간 카메라 프레임은 확인하지 못했다. 실제 연결은 사용자의 데스크톱 터미널에서 위 기본 명령으로 수행한다.
 
 실물 학습용 원본 수집은 아래처럼 켠다. `C`로 원본 PNG, `N`으로 재배치 후 새 scene을 기록한다. `S`의 주석 화면은 학습에 사용하지 않는다. 수집 session 전체의 예정 split을 하나로 고정하며 실제 정답은 이후 사람이 polygon으로 작성한다.
 
 ```bash
 env -u PYTHONHOME -u PYTHONNOUSERSITE /usr/bin/python3 src/robot1/robot1/learning.py preview \
   --topic /camera/camera/color/image_raw --device cpu \
+  --shape-model output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt --shape-only \
   --capture-dir output/datasets/real/d435 --capture-split train
 ```
 

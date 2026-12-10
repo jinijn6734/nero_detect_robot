@@ -1,0 +1,32 @@
+schema: robot1-shape-camera-readiness-v1
+checked_at_utc: '2026-12-10T13:35:26.284398+00:00'
+archive: /home/polar/nero_system/nero_detect_robot/output/runs/perception/archive/shape-train5-2dab8e2e5b36
+weights_sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+source_command: source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
+shape_only: true
+default_new_camera_type: d435(?!i)
+default_new_camera_rgb_profile: 640,480,30
+default_topic: /camera/camera/color/image_raw
+checks:
+  archive_file_hashes_and_read_only_copies: passed
+  completed_BCH_model: passed
+  source_check_command: passed
+  caller_environment_directory_options_traps_preserved: passed
+  shape_only_cli_and_label_mutual_exclusion: passed
+  stored_frame_real_model_inference: passed
+  shape_predictions_unchanged: passed
+  handling_inference_and_caption_disabled: passed
+  documentation_bash_blocks_checked: 50
+  cooperative_review: completed
+  critical_review: completed; camera type selection finding fixed
+camera_execution:
+  status: not_verified_environment_access_denied
+  usb: /dev/bus/usb and /dev/video0 unavailable; lsusb unable to initialize libusb
+  ros_error: 'PermissionError: [Errno 1] Operation not permitted creating UDP socket'
+  source_exit_code: 1
+  driver_started: false
+  camera_frames_received: 0
+  log: output/runs/migration/shape-camera-source-final.log
+offline_inference: output/runs/migration/shape-only-archived-inference.yaml
+model_links_changed: false
+robot_commands_sent: false

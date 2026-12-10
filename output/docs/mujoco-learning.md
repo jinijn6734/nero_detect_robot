@@ -343,6 +343,16 @@ env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
 
 #### D435 미리보기: 기존 카메라 입력과 연결
 
+현재 실물 시험은 train-5의 보관본으로 형상만 실행한다. 가중치를 고정하는 이유는 추가 학습으로 기본 best 링크가 바뀌어도 같은 모델·해상도·문턱으로 카메라 장면을 비교하기 위해서다. 보관 경로는 `output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt`이며 SHA-256은 `2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665`다. 완료 기록·args·results도 함께 독립 복사해 출처를 유지한다.
+
+사용자 요청에 따라 카메라와 모델의 실행을 한 명령으로 연결했다. 기본 D435를 새로 시작하는 경우 RGB 640×480@30을 사용하고, 기존 publisher가 있으면 그 입력과 장치 설정을 그대로 재사용한다. D435i·serial·토픽·device·confidence는 실행기 상단에서 설정한다.
+
+```bash
+source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
+```
+
+이 실행기는 보관 파일 해시·ROS 환경 확인 → publisher 조회 → 필요할 때 RGB 드라이버 시작 → 새 RGB 프레임 확인 → 보관본 `preview --shape-only` 순으로 동작한다. `--shape-only`에서는 N/H/F 모델을 선택하거나 불러오지 않으며 라벨 추론도 수행하지 않는다. 화면 캡션은 형상과 신뢰도이고 기록의 라벨 상태는 `disabled`다. 종료 시 자신이 시작한 드라이버만 정리한다. 직접 관리 중인 카메라의 RGB를 사용하려면 아래 수동 preview 경로도 가능하다.
+
 기존 `realsense_ws` 드라이버가 RGB를 발행하는 상태에서 실행한다. 이 명령은 장치를 직접 여는 드라이버를 추가로 시작하지 않는다. GUI 데스크톱이 필요하고 드라이버와 같은 `ROS_DOMAIN_ID`를 사용한다. 현재 단일 카메라 토픽은 `/camera/camera/color/image_raw`이며, 다른 launch를 사용한 경우 실제 토픽을 `--topic`에 지정한다.
 
 ```bash
@@ -350,11 +360,11 @@ source /opt/ros/humble/setup.bash
 source /home/polar/nero_system/realsense_ws/install/local_setup.bash
 ros2 topic list
 
-# 형상 후보 확인: 현재처럼 선택된 label 모델이 없으면 UNKNOWN으로 표시
+# 형상 후보만 확인: 선택된 label 모델이 있어도 사용하지 않음
 env -u PYTHONHOME -u PYTHONNOUSERSITE \
   /usr/bin/python3 -B src/robot1/robot1/learning.py preview \
   --topic /camera/camera/color/image_raw --shape-model "$NERO_SHAPE_WEIGHTS" \
-  --imgsz 640 --conf 0.25 --device cpu
+  --shape-only --imgsz 640 --conf 0.25 --device cpu
 
 # 앞 창을 닫은 뒤, 두 완료 모델을 함께 확인
 env -u PYTHONHOME -u PYTHONNOUSERSITE \
@@ -364,7 +374,9 @@ env -u PYTHONHOME -u PYTHONNOUSERSITE \
   --imgsz 640 --label-imgsz 640 --conf 0.25 --label-conf 0.5 --device cpu
 ```
 
-`preview`는 명시한 후보에도 학습 완료 기록 검사를 적용한다. `--label-model`을 생략하면 선택된 handling 모델을 찾아 사용하므로, 향후 label 모델을 선택한 뒤에는 생략이 label 비활성화를 뜻하지 않는다. shape만 확실하게 분리하여 비교하려면 위 `predict` 명령을 사용한다. 미리보기에서 Q·Esc·창 닫기는 인식 창을 종료하고, S는 표시 영상을 저장한다. 기본 결과는 `output/runs/perception/d435-<시각>/session.yaml`과 화면 PNG다. 이 화면의 범위는 RGB 인식이며 깊이·3차원 중심·로봇 동작을 실행하지 않는다.
+`preview`는 명시한 후보에도 학습 완료 기록 검사를 적용한다. `--label-model`만 생략하면 선택된 handling 모델을 찾아 사용하므로, 형상 단독 실행에는 `--shape-only`를 명시한다. 두 옵션은 함께 사용할 수 없다. 수동 preview에서 Q·Esc·창 닫기는 인식 창을 종료하고, S는 표시 영상을 저장한다. 수동 실행의 기본 결과는 `output/runs/perception/d435-<시각>/session.yaml`과 화면 PNG다. 이 화면의 범위는 RGB 인식이며 깊이·3차원 중심·로봇 동작을 실행하지 않는다.
+
+이번 확인에서는 archive 파일·완료 상태·B/C/H 클래스와 source 호출자의 환경 보존을 확인했다. 보관한 실가중치로 기존 합성 validation 영상 한 장을 처리해 형상 예측은 기존 경로와 같고, 라벨 상태·timing은 disabled임을 확인했다. source 기본 실행은 현재 도구 환경의 UDP socket 권한 오류에서 종료했으며 드라이버를 시작하지 않았다. 이는 카메라 미연결을 실측한 결과가 아니라 실행 환경의 접근 제한이다. 실제 성공 판정에는 `preview/session.yaml`의 archive 경로·SHA, `label_model: null`, `frames_processed > 0`, `rgb_status: ready`가 필요하다.
 
 #### 비교 결과의 해석과 기본 모델 선택
 

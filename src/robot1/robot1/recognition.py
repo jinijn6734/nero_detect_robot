@@ -368,12 +368,14 @@ def hsv_candidates(source_bgr, roi):
 
 
 def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf=0.25,
-                label_conf=0.5, imgsz=640, label_imgsz=640, roi=None, candidate_roi=None):
+                label_conf=0.5, imgsz=640, label_imgsz=640, roi=None, candidate_roi=None,
+                shape_only=False):
     """Infer and annotate one uint8 BGR frame without file or ledger writes.
 
     Callers own already loaded, class-validated B/C/H and optional N/H/F models.
     Returns objects, annotated_bgr, timings and original-pixel ROI metadata.
     Input pixels stay unchanged; detection indices refer only to this frame.
+    shape_only skips handling inference and shows shape class/confidence alone.
     """
     import cv2
 
@@ -425,16 +427,21 @@ def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf
         crop_started = perf_counter()
         crop_box = object_crop_box(shape["bbox_xyxy"], source_rgb.shape, padding=8)
         x0, y0, x1, y1 = crop_box
-        crop_rgb = source_rgb[y0:y1, x0:x1].copy()
         mask = masks[index]
         candidates = []
         label_timing = {"detection_index": index,
                         "crop_preparation_ms": (perf_counter() - crop_started) * 1000}
-        if label_model is None:
+        if shape_only:
+            handling = {"handling_label": "UNKNOWN", "label_status": "disabled",
+                        "label_reason": "shape_only_requested", "label_confidence": None,
+                        "best_candidate_confidence": None, "accepted_candidate_count": 0}
+        elif label_model is None:
             handling = {"handling_label": "UNKNOWN", "label_status": "model_not_ready",
                         "label_reason": "label_model_not_configured", "label_confidence": None,
                         "best_candidate_confidence": None, "accepted_candidate_count": 0}
         else:
+            crop_rgb = source_rgb[y0:y1, x0:x1].copy()
+            label_timing["crop_preparation_ms"] = (perf_counter() - crop_started) * 1000
             label_result = _prediction(label_model, cv2.cvtColor(crop_rgb, cv2.COLOR_RGB2BGR),
                                        device=device, confidence=candidate_floor, imgsz=label_size,
                                        timings=label_timing)
@@ -450,7 +457,8 @@ def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf
                     crop_box, MIN_MASK_OVERLAP))
             handling = resolve_handling(candidates, label_confidence)
             label_timing["ownership_resolution_ms"] = (perf_counter() - post_started) * 1000
-        label_timing["model_status"] = "supplied" if label_model is not None else "model_not_ready"
+        label_timing["model_status"] = ("disabled" if shape_only else
+                                        "supplied" if label_model is not None else "model_not_ready")
         timings["handling"].append(label_timing)
         records.append({
             "detection_index": shape["detection_index"],
@@ -462,10 +470,11 @@ def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf
             **handling, "label_candidates": candidates,
         })
         bx0, by0, bx1, by1 = map(int, shape["bbox_xyxy"])
-        color = (50, 210, 50) if handling["handling_label"] != "UNKNOWN" else (0, 170, 255)
+        color = (50, 210, 50) if shape_only or handling["handling_label"] != "UNKNOWN" else (0, 170, 255)
         cv2.rectangle(annotated, (bx0, by0), (bx1, by1), color, 2)
-        text = f"{shape['class_name']} | label: {handling['handling_label']}"
-        if handling["label_confidence"] is not None:
+        text = (f"{shape['class_name']} {shape['confidence']:.2f}" if shape_only else
+                f"{shape['class_name']} | label: {handling['handling_label']}")
+        if not shape_only and handling["label_confidence"] is not None:
             text += f" ({handling['label_confidence']:.2f})"
         captions.append(((bx0, by0, bx1, by1), text, color))
 
@@ -497,6 +506,7 @@ def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf
 
     timings["frame_pipeline_wall_ms"] = (perf_counter() - pipeline_started) * 1000
     return {"objects": records, "annotated_bgr": annotated, "timings": timings, "fallback": fallback,
+            "recognition_mode": "shape_only" if shape_only else "shape_and_handling",
             "shape_roi_source_xyxy": roi, "roi_used": requested_roi is not None}
 
 

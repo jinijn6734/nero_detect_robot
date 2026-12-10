@@ -13,6 +13,55 @@ import time
 _HEADER = struct.Struct("<IIIIdqI")
 
 
+def _probe_rgb(topic, seconds, mode):
+    """Launcher probe: distinguish absent publishers from ROS errors or stale RGB."""
+    import rclpy
+    from rclpy.qos import qos_profile_sensor_data
+    from sensor_msgs.msg import Image
+
+    if mode not in ("publishers", "frame") or not 0 < seconds <= 60:
+        raise ValueError("RGB probe needs publishers/frame mode and a timeout in (0, 60]")
+    # Fast DDS can print a transport error yet expose an empty graph. Check the
+    # required local UDP access first so a denied query never means "no camera".
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as transport:
+        transport.bind(("0.0.0.0", 0))
+    rclpy.init()
+    node = rclpy.create_node(f"nero_rgb_probe_{os.getpid()}")
+    received = False
+
+    def receive(msg):
+        nonlocal received
+        if (msg.encoding not in ("rgb8", "bgr8") or msg.height <= 0 or msg.width <= 0
+                or msg.step < msg.width * 3 or len(msg.data) != msg.height * msg.step):
+            raise ValueError("Camera topic must publish valid rgb8/bgr8 image frames")
+        stamp = msg.header.stamp.sec * 1_000_000_000 + msg.header.stamp.nanosec
+        age = (node.get_clock().now().nanoseconds - stamp) / 1e9
+        received = stamp > 0 and 0 <= age <= 2
+
+    try:
+        if mode == "frame":
+            node.create_subscription(Image, topic, receive, qos_profile_sensor_data)
+        deadline = time.monotonic() + seconds
+        publishers = []
+        while time.monotonic() < deadline:
+            rclpy.spin_once(node, timeout_sec=.1)
+            publishers = node.get_publishers_info_by_topic(topic)
+            if len(publishers) > 1:
+                raise RuntimeError(f"Multiple RGB publishers on {topic}; choose one camera topic")
+            if any(info.topic_type != "sensor_msgs/msg/Image" for info in publishers):
+                raise ValueError(f"Unexpected message type on {topic}")
+            if mode == "frame" and received and publishers:
+                print(1, flush=True)
+                return
+        if mode == "publishers":
+            print(len(publishers), flush=True)
+        else:
+            raise TimeoutError(f"No fresh RGB frame on {topic} within {seconds:g} seconds")
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
 def _ros_reader(fd, topic):
     """System Python ROS subscriber; no user-site ML imports or camera ownership."""
     import numpy as np
@@ -175,6 +224,10 @@ def run(args):
     for target, explicit, task, names in (
             ("shape", args.shape_model, "segment", SHAPE_CLASSES),
             ("handling", args.label_model, "detect", HANDLING_CLASSES)):
+        if target == "handling" and args.shape_only:
+            models.append(None)
+            records.append(None)
+            continue
         if explicit:
             path = explicit.expanduser().resolve(strict=True)
             selection = dict(status="explicit_candidate", reason="Model supplied by operator; independent evaluation not implied")
@@ -220,7 +273,9 @@ def run(args):
                    started_at_utc=datetime.now(timezone.utc).isoformat(),
                    topic=args.topic, ros_domain_id=os.environ.get("ROS_DOMAIN_ID", "0"),
                    shape_model=records[0], label_model=records[1], device=device,
-                   label_model_status="ready" if models[1] else "model_not_ready",
+                   recognition_mode="shape_only" if args.shape_only else "shape_and_handling",
+                   label_model_status=("disabled" if args.shape_only else
+                                       "ready" if models[1] else "model_not_ready"),
                    conf=args.conf, label_conf=args.label_conf, imgsz=args.imgsz,
                    letterbox="square", nms_iou=0.45,
                    shape_roi_source_xyxy=args.roi, candidate_roi_source_xyxy=args.candidate_roi,
@@ -323,7 +378,7 @@ def run(args):
                 result = infer_frame(bgr, *models, device=device, conf=args.conf,
                                      label_conf=args.label_conf, imgsz=args.imgsz,
                                      label_imgsz=args.label_imgsz, roi=args.roi,
-                                     candidate_roi=args.candidate_roi)
+                                     candidate_roi=args.candidate_roi, shape_only=args.shape_only)
                 shown = cv2.copyMakeBorder(result["annotated_bgr"], 54, 0, 0, 0,
                                            cv2.BORDER_CONSTANT, value=(25, 25, 25))
                 rate_count += 1
@@ -334,8 +389,9 @@ def run(args):
                 delay_ms = (finished - arrival) * 1000
                 fresh = delay_ms <= 2000
                 processed_frame = frame if fresh else None
+                mode_caption = "Shape only" if args.shape_only else f"Labels: {summary['label_model_status']}"
                 lines = [f"B/C/H | {device} | {fps:.1f} FPS | YOLO {len(result['objects'])} | HSV {len(result['fallback']['candidates'])} | Q: exit",
-                         f"RGB receive-to-display {delay_ms:.0f} ms | labels: {summary['label_model_status']}"]
+                         f"RGB receive-to-display {delay_ms:.0f} ms | {mode_caption}"]
                 for i, line in enumerate(lines):
                     cv2.putText(shown, line, (10, 21 + i * 24), cv2.FONT_HERSHEY_SIMPLEX,
                                 .5, (240, 240, 240), 1, cv2.LINE_AA)
@@ -412,6 +468,9 @@ def run(args):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4 or sys.argv[1] != "--ros-reader":
-        raise SystemExit("Use learning.py preview for the live recognition window")
-    _ros_reader(int(sys.argv[2]), sys.argv[3])
+    if len(sys.argv) == 4 and sys.argv[1] == "--ros-reader":
+        _ros_reader(int(sys.argv[2]), sys.argv[3])
+    elif len(sys.argv) == 5 and sys.argv[1] == "--probe-rgb":
+        _probe_rgb(sys.argv[2], float(sys.argv[3]), sys.argv[4])
+    else:
+        raise SystemExit("Use learning.py preview or the run-shape-camera.sh launcher")

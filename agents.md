@@ -156,6 +156,7 @@
 - 공용값은 `config/` 한 원본에서 관리한다. 패키지 고유값은 해당 패키지가 소유한다. 외부 설정은 명시적 launch 인자로 전달하고, 설치 자원은 ament package share로 찾는다. 시작 CWD·임의 `sys.path` 삽입에 의존하지 않는다.
 - ROS 빌드·노드는 전역 `/usr/bin/python3`(현재 Ubuntu22.04/Humble의3.10)를 기준으로 한다. ROS용 venv를 새로 만들거나 학습/MuJoCo venv를 활성화해 실행하지 않는다. 기존 avsim-assignment의 ROS/YOLO 설치물을 재사용하며 두 프로젝트의 클래스·모델·동시실행 topic/domain은 분리한다. 의존성은 실제 import·ABI·선택된 설치 경로와 package.xml/CMake를 대조하고 전역 pip 일괄 업그레이드는 하지 않는다.
 - ROS 환경 source와 colcon build를 .sh로 감싸지 않는다. 사용자가 터미널에서 underlay source → colcon build → 실제 overlay source를 직접 실행할 수 있도록 README에 명령과 의미를 적는다. 데이터 수집·학습 스크립트는 ROS 빌드를 수행하지 않는다.
+- 사용자의 2026-12-10 명시 요청으로 `source src/robot1/scripts/run-shape-camera.sh`의 카메라·형상 미리보기 실행은 허용한다. 이 실행기는 빌드·설치 없이 기존 ROS 환경과 카메라를 연결하고, 보관한 train-5 가중치를 `--shape-only`로 사용한다. 기존 publisher는 재사용하고 직접 시작한 카메라만 종료한다. 사용자 요청의 모델 archive는 유지하며 테스트 소스 archive 금지와 구분한다.
 - 기존 colcon defaults, `output/COLCON_IGNORE`, 실제 install/source 경로를 확인하여 유지한다. 모양을 맞추려고 build/install/log를 루트로 되돌리지 않는다.
 - 상류 RealSense·YOLO·AgileX 드라이버와 모델을 중복 clone·복제하지 않는다. 설치된 버전·commit·펌웨어 호환성을 확인한다. ROS Humble Python 3.10과 MuJoCo Python 3.12 환경의 ABI·환경변수 혼입을 막고 기존 실행환경을 보존한다.
 

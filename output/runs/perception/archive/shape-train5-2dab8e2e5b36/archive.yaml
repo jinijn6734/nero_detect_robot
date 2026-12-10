@@ -1,0 +1,42 @@
+schema: robot1-model-archive-v1
+archived_at_utc: '2026-12-10T13:24:08.501228+00:00'
+target: shape
+task: segment
+classes:
+- B
+- C
+- H
+class_schema: robot1-shape-v1
+source_weights: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-5/weights/best.pt
+source_run: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-5
+weights: weights/best.pt
+weights_sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+files:
+- path: weights/best.pt
+  sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+  bytes: 5984996
+- path: training.yaml
+  sha256: b3d37008636dbe073f6594fd26c7185659adad618955a6c316b83bd1c5cf7873
+  bytes: 2328
+- path: args.yaml
+  sha256: 03a08d6f42ef35e591c7ffa572f6500c8544e94df8f876ba3468295483365937
+  bytes: 1923
+- path: results.csv
+  sha256: 9aa97c2c6aadd2ce91487e4beaa07efb85cf0ef280667275858266d39e2aa667
+  bytes: 11779
+reason: User selected the common-synthetic-validation winner for shape-only D435 RGB
+  trials
+real_evaluation_verified: false
+inference:
+  input: D435 RGB on host PC
+  shape_only: true
+  imgsz: 640
+  conf: 0.25
+  nms_iou: 0.45
+  topic: /camera/camera/color/image_raw
+  device: auto
+evidence:
+  common_val: output/runs/migration/train-5-current-sim-val.yaml
+  selected_test: output/runs/migration/train-5-current-sim-test.yaml
+preservation: Independent file copies; copied files are read-only; future training
+  best.pt links do not change this archive
