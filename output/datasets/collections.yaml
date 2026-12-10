@@ -276,4 +276,43 @@ collections:
       samples: 6500
       source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/workshop_panel_collection
       unique_scenes: 500
+  /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271:
+    shape:
+      annotation_source: AI-reviewed CV-derived annotations
+      captured_at_utc: '2026-12-10T15:04:01.271120+00:00'
+      counts:
+        test:
+          images: 0
+          instances: 0
+          instances_by_class:
+            B: 0
+            C: 0
+            H: 0
+        train:
+          images: 86
+          instances: 756
+          instances_by_class:
+            B: 392
+            C: 162
+            H: 202
+        val:
+          images: 0
+          instances: 0
+          instances_by_class:
+            B: 0
+            C: 0
+            H: 0
+      export: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/real-shape-9f8002a088c7f49eb8f5
+      fingerprint:
+        content_sha256: e16990c4178a6347e5c88aa8b2155e410a572e24da4b64e65eb471b2e825d5b6
+        export_sha256: 71d8ca314874a8252c06a8254da6eef5886288134e7eb2e56b6e54d292c68d07
+        provenance_sha256: null
+        source_snapshot_sha256: c71668940aab5e3ee19fbb34d437bffcb92d4e4fad0b2d19d6a48b84a1993c81
+      human_verified: false
+      independent_ground_truth_available: false
+      manifest_sha256: 57353d29314eb5ad14ab8d512703ca7c50d0007645b1fef94d3f17700cbc786b
+      samples: 86
+      source_kind: real_ai_reviewed
+      source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271
+      unique_scenes: 1
 format: robot1-collection-exports-v1
