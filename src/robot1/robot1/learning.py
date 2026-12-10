@@ -133,6 +133,20 @@ SHAPE_TRAIN_PARAMS = {
     "hsv_h": 0.005,       # 작은 색상 변화: 흑백 물체와 공급판의 원래 색 관계 유지
     "hsv_s": 0.20,        # 채도 변화
     "hsv_v": 0.25,        # 밝기 변화
+    # 추가 광학 증강: 원본 파일/정답 좌표는 보존하며 train에만 적용한다.
+    # off=HSV만 / gamma·contrast·shadow·noise=단독 비교 / oneof=한 종류만 선택.
+    # p는 추가 증강 확률이다. 나머지 영상에도 기존 HSV는 별도로 적용된다.
+    "photometric": {
+        "mode": "oneof",
+        "p": 0.70,
+        "gamma": [0.70, 1.40],           # I'=I^gamma, <1은 밝게 / >1은 어둡게
+        "contrast": [0.80, 1.20],        # 채널별 평균을 기준으로 대비 배율
+        "shadow_transmission": [0.55, 0.85], # 국소 암부 중심의 투과율
+        "shadow_sigma": [0.20, 0.50],    # Gaussian 폭 / 영상의 짧은 변
+        "noise_std": [1.0, 5.0],        # 8-bit RGB 근사 노이즈; 센서 실측값 아님
+        "weights": {"gamma": 1.0, "contrast": 1.0, "shadow": 1.0, "noise": 0.0},
+    },  # 초기 실험값이며 D435i 실물 성능으로 검증한 최적값은 아니다.
+    "augmentations": [], # 선택 패키지 설치 여부에 따른 기본 CLAHE/Blur 혼입 방지
     "degrees": 10.0,      # 영상 평면 회전 ±10도; 새로운 3D 시점을 만드는 것은 아님
     "translate": 0.05,    # 가로·세로 위치 변화 ±5%
     "scale": 0.20,        # 배율 약0.8–1.2
@@ -406,6 +420,20 @@ def validate_training_data(data, *, splits=("train", "val"), target="shape", req
             raise ValueError(f"{split} needs images and at least one labelled instance: {base}")
         counts[split] = dict(images=len(files), instances=instances, instances_by_class=per_class)
     return counts
+
+
+def preview_photometric(args):
+    configure_runtime_paths(args.project_root.resolve(strict=True))
+    from .photometric import preview
+    preview(args)
+
+
+def prepare_real(args):
+    """Publish reviewed real train frames without loading a model or starting training."""
+    configure_runtime_paths(args.project_root.resolve(strict=True))
+    from .training_data import import_reviewed_real
+    import yaml
+    print(yaml.safe_dump(import_reviewed_real(args.project_root, args.annotations), sort_keys=False), end="")
 
 
 def prepare_training(project_root, collection_root=None, *, target="shape"):
@@ -694,6 +722,12 @@ def configured_train(args):
         initial_model = options.pop("initial_model", None)
         initial_architecture = options.pop("initial_architecture", None)
         model_family = options.pop("model_family", None)
+        photometric = options.pop("photometric", None)
+        if photometric is not None:
+            if target != "shape":
+                raise ValueError("photometric is supported only for shape segmentation")
+            from .photometric import validate_config
+            photometric = validate_config(photometric)
         if target == "handling":
             for key in ("overlap_mask", "mask_ratio"):
                 options.pop(key, None)  # Detection has box targets, not mask targets.
@@ -862,7 +896,7 @@ def configured_train(args):
                                    instances_by_class={name: sum(c["instances_by_class"][name] for c in counts.values())
                                                        for name in contract["classes"]}),
                        ultralytics_version=__import__("ultralytics").__version__,
-                       model_family=model_family, options=options)
+                       model_family=model_family, photometric=photometric, options=options)
         import yaml
         print(f"[학습 준비] 준비 완료 ({perf_counter() - preparation_started:.1f}초)",
               file=sys.stderr, flush=True)
@@ -874,6 +908,9 @@ def configured_train(args):
                       auto_update_best=auto_update_best,
                       initialization_only=initialization_only, initialization=initialization,
                       model_family=model_family,
+                      photometric=photometric,
+                      photometric_implementation_sha256=(sha256(Path(__file__).with_name("photometric.py"))
+                                                         if photometric is not None else None),
                       initial_architecture=initial_architecture if initialization_only else None,
                       data=options["data"], initial_weights=options["model"],
                       initial_weights_sha256=sha256(options["model"]), options=options)
@@ -889,7 +926,11 @@ def configured_train(args):
         model.add_callback("on_pretrain_routine_start", started)
         model.add_callback("on_train_end", ended)
         try:
-            model.train(**options)
+            trainer_options = {}
+            if photometric is not None and photometric["mode"] != "off":
+                from .photometric import segmentation_trainer
+                trainer_options["trainer"] = segmentation_trainer(photometric)
+            model.train(**trainer_options, **options)
             best = Path(model.trainer.best).resolve(strict=True)
             if not end_received:
                 raise RuntimeError("Training returned without its completion callback")
@@ -1537,7 +1578,7 @@ def parse_args(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     if not arguments or arguments[0].startswith("-") or "=" in arguments[0]:
         arguments.insert(0, "configured-train")
-    if arguments[0] in ("configured-train", "fetch-model", "predict", "preview", "capture", "annotate-real", "review-real", "augment-preview", "evaluate", "select-model", "export") and not any(
+    if arguments[0] in ("configured-train", "fetch-model", "predict", "preview", "capture", "annotate-real", "review-real", "prepare-real", "photometric-preview", "augment-preview", "evaluate", "select-model", "export") and not any(
             arg == "--project-root" or arg.startswith("--project-root=") for arg in arguments):
         workspace = Path(__file__).resolve().parents[3]
         if (workspace / "src/robot1/package.xml").is_file():
@@ -1560,6 +1601,17 @@ def parse_args(argv=None):
     review.add_argument("--review", type=Path, required=True)
     review.add_argument("--out", type=Path, required=True)
     review.set_defaults(run=finalize_real)
+    real = sub.add_parser("prepare-real", help="Verify reviewed real train frames and register them in accumulated shape data; never train")
+    real.add_argument("--project-root", type=Path, required=True)
+    real.add_argument("--annotations", type=Path, required=True, help="Reviewed train annotations.yaml; held frames remain excluded")
+    real.set_defaults(run=prepare_real)
+    photo = sub.add_parser("photometric-preview", help="Inspect image-only illumination changes and digital brightness; never train")
+    photo.add_argument("--project-root", type=Path, required=True)
+    photo.add_argument("--annotations", type=Path, required=True)
+    photo.add_argument("--out", type=Path, required=True, help="New preview directory; existing previews are preserved")
+    photo.add_argument("--samples", type=int, default=8)
+    photo.add_argument("--seed", type=int, default=20261211)
+    photo.set_defaults(run=preview_photometric)
     augmentation = sub.add_parser("augment-preview", help="Check captured originals, preview shape augmentation and optionally package PNGs for annotation")
     augmentation.add_argument("--project-root", type=Path, required=True)
     augmentation.add_argument("--capture", type=Path, required=True, help="Stopped capture session containing capture_manifest.yaml")

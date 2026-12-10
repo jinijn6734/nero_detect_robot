@@ -25,3 +25,80 @@ human_verified: false
 val_export_split_check: true
 mixed_split_rejected_before_output: true
 actual_training_started: false
+training_inclusion:
+  actual_training_started: false
+  counts:
+    test:
+      images: 1028
+      instances: 4100
+      instances_by_class:
+        B: 1969
+        C: 1192
+        H: 939
+    train:
+      images: 8711
+      instances: 35097
+      instances_by_class:
+        B: 16275
+        C: 10928
+        H: 7894
+    val:
+      images: 976
+      instances: 4111
+      instances_by_class:
+        B: 1997
+        C: 1247
+        H: 867
+  data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-6474dd9976d909ecf3d6/segment/data.yaml
+  dataset_content_sha256: 3b52f25029b7fdb555ac1741fdc1c5e4c9ab84526ef4f95f3e56e4949c7dc0d6
+  handling_and_best_links_preserved: true
+  original_review_report_preserved: true
+  prepare_log: /home/polar/nero_system/nero_detect_robot/output/runs/migration/real-reviewed-prepare.log
+  previous_snapshot_preserved: true
+  real_images: 86
+  real_instances: 756
+  review_sheets_rechecked: 10
+  scene_coverage:
+    by_split:
+      test:
+        groups: 98
+        groups_by_class:
+          B: 81
+          C: 64
+          H: 55
+      train:
+        groups: 785
+        groups_by_class:
+          B: 625
+          C: 555
+          H: 465
+      val:
+        groups: 92
+        groups_by_class:
+          B: 75
+          C: 61
+          H: 51
+    collection_sources:
+    - /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/collection
+    - /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/live_bw
+    - /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/realsim_collection
+    - /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/workshop_empty_collection
+    - /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/workshop_panel_collection
+    - /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271
+    groups_by_class:
+      B: 781
+      C: 680
+      H: 571
+    identity: synthetic master seed + scene_id; real capture session_id + scene_id
+    independent_physical_scenes_verified: false
+    real_training_sources:
+    - annotation_source: AI-reviewed CV-derived annotations
+      human_verified: false
+      independent_ground_truth_available: false
+      samples: 86
+      source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271
+    status: available
+    total_groups: 975
+  synthetic_baseline: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-4eef2c8c8c98911f9257
+  synthetic_val_test_image_label_hashes_preserved: true
+  verified_at_utc: '2026-12-10T18:23:54.879421+00:00'

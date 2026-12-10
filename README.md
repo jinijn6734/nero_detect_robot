@@ -8,6 +8,8 @@
 
 현재 실물 시험은 **보관한 train-5 형상 모델만** 사용한다. [카메라와 형상 모델을 source 한 번으로 실행](#기존-camera-workspace와-실시간-인식-화면)하며, N/H/F 모델은 불러오지 않는다.
 
+12/11 후속 설정에서는 **실물 AI 주석 86장·756개를 train에 등록**했다. 기본 형상 데이터는 train 8,711 / val 976 / test 1,028장이고, 평가 두 split은 기존 합성 이미지·라벨 그대로다. 다음 기본 형상 학습은 이 혼합본과 추가 광학 증강을 사용한다. 기존 train-10의 고정 입력과 현재 카메라 모델은 보존했다. [실물 등록·조명 증강 실행 방법](output/docs/dataset.md#실물-ai-주석을-학습에-등록하고-조명-증강-사용) · [방법·측정 근거](output/docs/mujoco-learning.md#실물-ai-주석-편입과-조명-증강-구현)
+
 사용자가 선택한 **label(N/H/F) 선행 학습은 완료**됐다. 준비된 GT 물체 crop으로 학습하므로 신규 shape 학습과 독립적이다. 추가 학습 시 [learning.py 상단](src/robot1/robot1/learning.py)의 `TRAIN_TARGET`으로 기본 대상을, `TRAIN_PARAMS`로 두 모델의 공통 하이퍼파라미터를 설정한다. label에서만 다른 값은 `HANDLING_TRAIN_PARAMS`에 같은 key를 추가한다. 아래는 수집 종료 후 준비된 최신 누적 라벨 데이터로 **새 학습을 시작하는 명령**이다. 실제 학습 터미널에서 `nvidia-smi`가 성공하는지 먼저 확인한다.
 
 ```bash

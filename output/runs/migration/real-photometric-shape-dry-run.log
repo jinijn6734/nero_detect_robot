@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py", line 343, in exclusive_lock
+    fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py", line 1759, in <module>
+    main()
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py", line 1756, in main
+    args.run(args)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py", line 688, in configured_train
+    with exclusive_lock(project_root / contract["runs"] / ".training.lock"):
+  File "/usr/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py", line 345, in exclusive_lock
+    raise RuntimeError(f"Another process owns {path}; retry after it finishes") from exc
+RuntimeError: Another process owns /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/.training.lock; retry after it finishes

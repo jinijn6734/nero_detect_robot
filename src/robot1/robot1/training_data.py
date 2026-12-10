@@ -33,6 +33,7 @@ from .taxonomy import CLASS_SCHEMA, SHAPE_CLASSES
 UNION_POLICY = "robot1-accumulated-v1-preserve-split-rgb-label-dedup"
 REGISTRY_FORMAT = "robot1-collection-exports-v1"
 SPLITS = ("train", "val", "test")
+REAL_SOURCE_KIND = "real_ai_reviewed"
 
 
 def _read(path):
@@ -185,6 +186,246 @@ def _verify_counts(report, inspected, directory):
         raise ValueError(f"Export total annotation count changed: {directory}")
 
 
+def _real_file(directory, relative):
+    relative = Path(relative)
+    if relative.is_absolute() or ".." in relative.parts:
+        raise ValueError(f"Expected a relative capture/export file: {relative}")
+    path = (directory / relative).resolve(strict=True)
+    if not path.is_relative_to(directory.resolve()) or not path.is_file():
+        raise ValueError(f"File outside its capture/export: {path}")
+    return path
+
+
+def _real_scene(record):
+    session, scene = record.get("session_id"), record.get("scene_id")
+    if not isinstance(session, str) or not session or type(scene) is not int or scene < 0:
+        raise ValueError("Real provenance needs a capture session and nonnegative scene_id")
+    return f"real:{session}:{scene}"
+
+
+def _real_source(directory, target, report, snapshot, *, previous_directory=None):
+    """Read a train-only reviewed source without inventing simulator seeds."""
+    if target != "shape" or snapshot.get("source_kind") != REAL_SOURCE_KIND:
+        raise ValueError("Reviewed real sources contribute only to shape training")
+    raw = Path(snapshot["source_root"])
+    if not raw.is_absolute():
+        raise ValueError("Real source_root must be absolute")
+    for name, key in (("capture_manifest.yaml", "manifest_sha256"),
+                      ("annotations.yaml", "annotations_sha256")):
+        if file_hash(directory / name) != snapshot.get(key):
+            raise ValueError(f"Changed real source metadata: {directory / name}")
+    capture, annotation = _read(directory / "capture_manifest.yaml"), _read(directory / "annotations.yaml")
+    quality = snapshot["annotation_quality"]
+    if (capture.get("schema") != "robot1-real-rgb-capture-v1" or capture.get("status") != "stopped"
+            or capture.get("split") != "train" or annotation.get("annotation_ready") is not True
+            or annotation.get("split") != "train" or annotation.get("schema") != "robot1-real-reviewed-annotations-v1"
+            or quality != {k: annotation[k] for k in
+                           ("annotation_source", "human_verified", "independent_ground_truth_available")}
+            or report.get("manifest_sha256") != snapshot["manifest_sha256"]):
+        raise ValueError(f"Invalid reviewed train-only provenance: {directory}")
+    inspected = _inspect_data(directory, target, previous_directory=previous_directory)
+    _verify_counts(report, inspected, directory)
+    if (snapshot.get("samples") != inspected["counts"]["train"]["images"]
+            or snapshot.get("sample_range") != [0, snapshot["samples"]]
+            or any(inspected["counts"][s]["images"] for s in ("val", "test"))
+            or report.get("dataset_content_sha256") != inspected["content_sha256"]):
+        raise ValueError(f"Changed reviewed train inventory: {directory}")
+    origins = {r["image"]: r for r in snapshot["real_records"]}
+    approved = {r["image"]: r for r in annotation["records"]}
+    images = {r["image"].name for r in inspected["records"]}
+    if len(origins) != len(snapshot["real_records"]) or set(origins) != images or set(approved) != images:
+        raise ValueError(f"Real provenance does not match approved images: {directory}")
+    scenes = set()
+    for record in inspected["records"]:
+        origin, approved_record = origins[record["image"].name], approved[record["image"].name]
+        mask = _real_file(directory / "segment", "instance_masks/train/" + record["image"].name)
+        if (record["image_sha256"] != origin["image_sha256"]
+                or record["label_sha256"] != origin["label_sha256"]
+                or file_hash(mask) != origin["mask_sha256"]
+                or origin["session_id"] != capture["session_id"]
+                or origin["scene_id"] != approved_record["source_scene_id"]
+                or approved_record["source_split"] != "train"
+                or origin["image_sha256"] != approved_record["source_png_sha256"]):
+            raise ValueError(f"Changed approved RGB/polygon/mask provenance: {record['image']}")
+        scene = _real_scene(origin)
+        record.update(scene=scene, sample_id=origin["frame"])
+        scenes.add(scene)
+    return dict(**inspected, export=str(directory), source_root=str(raw.resolve()),
+                samples=snapshot["samples"], manifest_sha256=snapshot["manifest_sha256"],
+                fingerprint=dict(export_sha256=file_hash(directory / "export.yaml"),
+                                 source_snapshot_sha256=file_hash(directory / "source_snapshot.yaml"),
+                                 content_sha256=inspected["content_sha256"], provenance_sha256=None),
+                captured_at_utc=snapshot["captured_at_utc"],
+                export_mtime_ns=(directory / "export.yaml").stat().st_mtime_ns,
+                unique_scenes=len(scenes), source_kind=REAL_SOURCE_KIND, **quality)
+
+
+def import_reviewed_real(project_root, annotations):
+    """Validate and register an explicit AI-reviewed train contribution."""
+    project_root = Path(project_root).resolve(strict=True)
+    annotations = Path(annotations)
+    annotations = (annotations if annotations.is_absolute() else project_root / annotations).resolve(strict=True)
+    datasets = project_root / "output/datasets"
+    prepared = datasets / "prepared"
+    prepared.mkdir(parents=True, exist_ok=True)
+    with _lock(datasets):
+        annotation = _read(annotations)
+        if (annotation.get("schema") != "robot1-real-reviewed-annotations-v1"
+                or annotation.get("annotation_ready") is not True or annotation.get("split") != "train"
+                or annotation.get("classes") != list(SHAPE_CLASSES) or not annotation.get("records")
+                or annotation.get("annotation_source") != "AI-reviewed CV-derived annotations"
+                or any(type(annotation.get(k)) is not bool for k in
+                       ("human_verified", "independent_ground_truth_available"))):
+            raise ValueError("Import requires approved B/C/H train annotations, not drafts or held-out sessions")
+        capture = Path(annotation["source_capture"]).resolve(strict=True)
+        reviewed_relative = annotations.parent.relative_to(capture)
+        manifest_path = capture / "capture_manifest.yaml"
+        manifest = _read(manifest_path)
+        if (manifest.get("schema") != "robot1-real-rgb-capture-v1" or manifest.get("status") != "stopped"
+                or manifest.get("split") != "train" or manifest.get("classes") != list(SHAPE_CLASSES)
+                or manifest.get("images_saved") != len(manifest.get("records", []))):
+            raise ValueError("Real import requires a stopped train capture with preserved classes")
+        accepted = annotation["records"]
+        frames, held = {r["frame"] for r in accepted}, {r["frame"] for r in annotation["held"]}
+        if (len(frames) != len(accepted) or len(held) != len(annotation["held"]) or frames & held
+                or frames | held != set(range(1, len(manifest["records"]) + 1))
+                or annotation.get("images") != len(accepted) or annotation.get("held_images") != len(held)):
+            raise ValueError("Approved and held complete frames must partition the original capture")
+        raw_files = {manifest_path: file_hash(manifest_path), annotations: file_hash(annotations)}
+        inputs, records, by_class = [], [], Counter()
+        for item in accepted:
+            name = item["image"]
+            if Path(name).name != name or Path(name).suffix != ".png":
+                raise ValueError(f"Expected an original PNG basename: {name}")
+            original = manifest["records"][item["frame"] - 1]
+            image = _real_file(annotations.parent, "images/train/" + name)
+            label = _real_file(annotations.parent, "labels/train/" + Path(name).stem + ".txt")
+            mask = _real_file(annotations.parent, "instance_masks/train/" + name)
+            source = _real_file(capture, original["image"])
+            png_sha = file_hash(source)
+            if (Path(original["image"]).name != name or original["split"] != "train"
+                    or item["source_split"] != "train" or original["session_id"] != manifest["session_id"]
+                    or original["scene_id"] != item["source_scene_id"]
+                    or png_sha != original["png_sha256"] or png_sha != item["source_png_sha256"]
+                    or file_hash(image) != png_sha):
+                raise ValueError(f"Reviewed frame differs from original capture: {name}")
+            bgr, ids = cv2.imread(str(image), cv2.IMREAD_UNCHANGED), cv2.imread(str(mask), cv2.IMREAD_UNCHANGED)
+            if (bgr is None or bgr.dtype != np.uint8 or bgr.ndim != 3 or bgr.shape[2] != 3
+                    or bgr.shape[:2] != (original["image_height"], original["image_width"])
+                    or ids is None or ids.dtype != np.uint16 or ids.shape != bgr.shape[:2]):
+                raise ValueError(f"Expected original 8-bit color and uint16 instance mask: {name}")
+            rgb_sha = sha256(str(bgr.shape).encode() + cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB).tobytes()).hexdigest()
+            if rgb_sha != original["decoded_rgb_sha256"]:
+                raise ValueError(f"Decoded original RGB changed: {name}")
+            _, counts = _canonical_label(label, "shape", SHAPE_CLASSES)
+            rows = [list(map(float, line.split())) for line in label.read_text().splitlines() if line.strip()]
+            if len(rows) != len(item["objects"]) or not rows:
+                raise ValueError(f"Reviewed objects and polygon rows differ: {name}")
+            restored = np.zeros(ids.shape, np.uint16)
+            height, width = ids.shape
+            for index, (row, obj) in enumerate(zip(rows, item["objects"]), 1):
+                xy = np.rint(np.array(row[1:]).reshape(-1, 2) * [width, height]).astype(np.int32)
+                expected_xy = np.asarray(obj["polygon_px"], dtype=np.int32)
+                if (SHAPE_CLASSES[int(row[0])] != obj["shape"] or obj.get("review_required") is not False
+                        or obj.get("class_source") != "assistant_visual_review"
+                        or not np.array_equal(xy, expected_xy)
+                        or np.any(xy < 0) or np.any(xy >= [width, height]) or cv2.contourArea(xy) <= 0):
+                    raise ValueError(f"Reviewed class or original-grid polygon differs: {name}")
+                binary = np.zeros(ids.shape, np.uint8)
+                cv2.fillPoly(binary, [xy], 1)
+                if np.any((restored > 0) & (binary > 0)):
+                    raise ValueError(f"Overlapping approved instance polygons: {name}")
+                restored[binary > 0] = index
+            if not np.array_equal(restored, ids):
+                raise ValueError(f"Polygon/uint16 mask mismatch: {name}")
+            record = dict(image=name, frame=item["frame"], session_id=original["session_id"],
+                          scene_id=original["scene_id"], image_sha256=png_sha,
+                          label_sha256=file_hash(label), mask_sha256=file_hash(mask))
+            _real_scene(record)
+            records.append(record)
+            inputs.append((image, label, mask, record))
+            by_class.update(counts)
+            for path in (source, image, label, mask):
+                raw_files[path] = file_hash(path)
+        if (annotation.get("instances") != sum(by_class.values())
+                or any(annotation.get("instances_by_class", {}).get(n, 0) != by_class[n] for n in SHAPE_CLASSES)):
+            raise ValueError("Reviewed instance counts changed")
+        for folder, expected in (("images/train", {r["image"] for r in records}),
+                                 ("labels/train", {Path(r["image"]).stem + ".txt" for r in records}),
+                                 ("instance_masks/train", {r["image"] for r in records})):
+            if {p.name for p in (annotations.parent / folder).iterdir()} != expected:
+                raise ValueError(f"Unexpected or missing reviewed files: {folder}")
+        quality = {k: annotation[k] for k in
+                   ("annotation_source", "human_verified", "independent_ground_truth_available")}
+        raw_inventory = [dict(path=p.relative_to(capture).as_posix(), sha256=h)
+                         for p, h in sorted(raw_files.items())]
+        identity = sha256(yaml_bytes(dict(kind=REAL_SOURCE_KIND, source_root=str(capture),
+                                          raw_files=raw_inventory, records=records))).hexdigest()
+        destination = prepared / ("real-shape-" + identity[:20])
+        if not destination.exists():
+            staging = Path(tempfile.mkdtemp(prefix=".real-shape-", dir=prepared))
+            try:
+                base = staging / "segment"
+                for split in SPLITS:
+                    (base / "images" / split).mkdir(parents=True)
+                    (base / "labels" / split).mkdir(parents=True)
+                (base / "instance_masks/train").mkdir(parents=True)
+                atomic_yaml(base / "data.yaml", dict(path=str(destination / "segment"), names=list(SHAPE_CLASSES),
+                                                     **{s: f"images/{s}" for s in SPLITS}))
+                for image, label, mask, record in inputs:
+                    for original, relative, digest in (
+                            (image, "images/train/" + image.name, record["image_sha256"]),
+                            (label, "labels/train/" + label.name, record["label_sha256"]),
+                            (mask, "instance_masks/train/" + mask.name, record["mask_sha256"])):
+                        output = base / relative
+                        # Independent copies preserve this revision if reviewed labels are edited later.
+                        shutil.copyfile(original, output)
+                        if file_hash(output) != digest:
+                            raise ValueError(f"Reviewed source changed during import: {original}")
+                shutil.copyfile(manifest_path, staging / "capture_manifest.yaml")
+                shutil.copyfile(annotations, staging / "annotations.yaml")
+                snapshot = dict(format="robot1-export-source-snapshot-v1", source_kind=REAL_SOURCE_KIND,
+                                source_root=str(capture), manifest_sha256=raw_files[manifest_path],
+                                manifest_file_sha256=raw_files[manifest_path], manifest_path="capture_manifest.yaml",
+                                manifest=dict(session_id=manifest["session_id"], split="train"),
+                                annotations_sha256=raw_files[annotations], annotation_quality=quality,
+                                samples=len(records), sample_range=[0, len(records)], real_records=records,
+                                raw_files=raw_inventory, reviewed_relative=reviewed_relative.as_posix(),
+                                captured_at_utc=manifest["ended_at_utc"], import_sha256=identity,
+                                training_contribution_ready=True, standalone_real_validation_available=False,
+                                held_images=len(held), split_policy="approved whole frames contribute to train only")
+                atomic_yaml(staging / "source_snapshot.yaml", snapshot)
+                digest = sha256((base / "data.yaml").read_bytes())
+                for split in SPLITS:
+                    for image in sorted((base / "images" / split).iterdir()):
+                        label = base / "labels" / split / (image.stem + ".txt")
+                        digest.update(yaml_bytes([image.relative_to(base).as_posix(), file_hash(image), file_hash(label)]))
+                atomic_yaml(staging / "export.yaml", dict(export_version="robot1-real-reviewed-train-v1",
+                            class_schema=CLASS_SCHEMA, class_names=list(SHAPE_CLASSES), task="segment",
+                            counts={s: len(records) if s == "train" else 0 for s in SPLITS},
+                            instances=sum(by_class.values()),
+                            instances_by_class_by_split={s: {n: by_class[n] if s == "train" else 0
+                                                            for n in SHAPE_CLASSES} for s in SPLITS},
+                            manifest_sha256=raw_files[manifest_path], source_snapshot_file="source_snapshot.yaml",
+                            source_snapshot_sha256=file_hash(staging / "source_snapshot.yaml"),
+                            dataset_content_sha256=digest.hexdigest(),
+                            training_contribution_ready=True, standalone_training_ready=False, **quality))
+                if any(file_hash(p) != h for p, h in raw_files.items()):
+                    raise ValueError("Capture or reviewed annotations changed during import")
+                os.rename(staging, destination)
+            finally:
+                if staging.exists():
+                    shutil.rmtree(staging)
+        source = _source(destination, "shape")
+        if _read(destination / "source_snapshot.yaml").get("import_sha256") != identity:
+            raise ValueError(f"Real immutable import identity changed: {destination}")
+    # The source publisher releases the dataset lock before union publication.
+    result = prepare_accumulated(project_root, destination, target="shape")
+    result["reviewed_real"] = _summary(source)
+    result["actual_training_started"] = False
+    return result
+
+
 def _source(directory, target, *, previous_directory=None):
     directory = Path(directory).resolve(strict=True)
     _progress(f"수집본 출처 읽기: {directory.name}")
@@ -199,6 +440,10 @@ def _source(directory, target, *, previous_directory=None):
     snapshot = _read(snapshot_path)
     if snapshot.get("format") != "robot1-export-source-snapshot-v1":
         raise ValueError(f"Expected a per-collection export, not a union: {directory}")
+    if snapshot.get("source_kind") == REAL_SOURCE_KIND:
+        return _real_source(directory, target, report, snapshot, previous_directory=previous_directory)
+    if snapshot.get("source_kind") not in (None, "synthetic"):
+        raise ValueError(f"Unknown collection source kind: {directory}")
     raw = Path(snapshot["source_root"])
     if not raw.is_absolute():
         raise ValueError(f"Source root must be absolute: {directory}")
@@ -264,8 +509,12 @@ def _source(directory, target, *, previous_directory=None):
 
 
 def _summary(source):
-    return {key: source[key] for key in ("source_root", "export", "samples", "manifest_sha256",
-                                         "fingerprint", "counts", "unique_scenes", "captured_at_utc")}
+    result = {key: source[key] for key in ("source_root", "export", "samples", "manifest_sha256",
+                                          "fingerprint", "counts", "unique_scenes", "captured_at_utc")}
+    if source.get("source_kind") == REAL_SOURCE_KIND:
+        result.update({key: source[key] for key in ("source_kind", "annotation_source",
+                                                   "human_verified", "independent_ground_truth_available")})
+    return result
 
 
 def scene_coverage(data, *, target="shape", splits=SPLITS):
@@ -298,13 +547,17 @@ def scene_coverage(data, *, target="shape", splits=SPLITS):
             sources.append((prefix, source_dir, _read(source_snapshot)))
     else:
         raise ValueError(f"Unknown source snapshot format: {snapshot_path}")
-    lookup = {}
+    lookup, real_records = {}, {}
     for prefix, source_dir, source in sources:
         if prefix in lookup or source.get("format") != "robot1-export-source-snapshot-v1":
             raise ValueError(f"Ambiguous source provenance: {source_dir}")
         manifest = source.get("manifest", {})
-        if (type(manifest.get("seed")) is not int or type(manifest.get("variants")) is not int
-                or manifest["variants"] <= 0 or type(source.get("samples")) is not int):
+        if source.get("source_kind") == REAL_SOURCE_KIND:
+            if target != "shape" or manifest.get("split") != "train" or not source.get("real_records"):
+                raise ValueError(f"Missing real training provenance: {source_dir}")
+            real_records[prefix] = {r["image"]: r for r in source["real_records"]}
+        elif (type(manifest.get("seed")) is not int or type(manifest.get("variants")) is not int
+              or manifest["variants"] <= 0 or type(source.get("samples")) is not int):
             raise ValueError(f"Missing source scene provenance: {source_dir}")
         lookup[prefix] = source
     prefixed = bool(sources[0][0])
@@ -319,16 +572,22 @@ def scene_coverage(data, *, target="shape", splits=SPLITS):
             if prefix not in lookup:
                 raise ValueError(f"Unknown source prefix: {image}")
             source = lookup[prefix]
-            match = re.fullmatch(r"([0-9]+)(?:-([0-9]+))?", image.stem[len(prefix):])
-            if not match or (target == "shape" and match.group(2) is not None):
-                raise ValueError(f"Cannot recover source sample ID: {image}")
-            sample_id = int(match.group(1))
-            if not 0 <= sample_id < source["samples"]:
-                raise ValueError(f"Sample ID outside source snapshot: {image}")
-            keys = sample_keys(source["manifest"], sample_id)
-            if keys["split"] != split:
-                raise ValueError(f"Source scene moved between splits: {image}")
-            scene = f"{source['manifest']['seed']}:{keys['scene_id']}"
+            if prefix in real_records:
+                origin = real_records[prefix].get(image.name[len(prefix):])
+                if origin is None or split != "train":
+                    raise ValueError(f"Real train frame moved or lost provenance: {image}")
+                scene = _real_scene(origin)
+            else:
+                match = re.fullmatch(r"([0-9]+)(?:-([0-9]+))?", image.stem[len(prefix):])
+                if not match or (target == "shape" and match.group(2) is not None):
+                    raise ValueError(f"Cannot recover source sample ID: {image}")
+                sample_id = int(match.group(1))
+                if not 0 <= sample_id < source["samples"]:
+                    raise ValueError(f"Sample ID outside source snapshot: {image}")
+                keys = sample_keys(source["manifest"], sample_id)
+                if keys["split"] != split:
+                    raise ValueError(f"Source scene moved between splits: {image}")
+                scene = f"{source['manifest']['seed']}:{keys['scene_id']}"
             if group_split.setdefault(scene, split) != split:
                 raise ValueError(f"Seed/scene group occurs across splits: {scene}")
             groups[split].add(scene)
@@ -336,14 +595,19 @@ def scene_coverage(data, *, target="shape", splits=SPLITS):
             for line in label.read_text().splitlines():
                 if line.strip():
                     per_class[split][names[int(float(line.split()[0]))]].add(scene)
-    return dict(status="available", identity="master seed + scene_id; conservative across renderer revisions",
+    return dict(status="available",
+                identity=("synthetic master seed + scene_id; real capture session_id + scene_id"
+                          if real_records else "master seed + scene_id; conservative across renderer revisions"),
                 independent_physical_scenes_verified=False,
                 total_groups=len(set().union(*groups.values())),
                 groups_by_class={name: len(set().union(*(per_class[s][name] for s in splits))) for name in names},
                 by_split={split: dict(groups=len(groups[split]),
                                       groups_by_class={name: len(per_class[split][name]) for name in names})
                           for split in splits},
-                collection_sources=[str(source["source_root"]) for _, _, source in sources])
+                collection_sources=[str(source["source_root"]) for _, _, source in sources],
+                real_training_sources=[dict(source_root=s["source_root"], samples=s["samples"],
+                                            **s["annotation_quality"])
+                                       for _, _, s in sources if s.get("source_kind") == REAL_SOURCE_KIND])
 
 
 def _rank(source):
@@ -419,7 +683,8 @@ def _select_sources(project_root, prepared, registry, current_export, target):
         previous = selected.get(raw)
         if previous and previous["manifest_sha256"] != candidate["manifest_sha256"]:
             raise ValueError(f"Collection manifest changed under the same source root: {raw}")
-        if previous is None or _rank(candidate) >= _rank(previous):
+        # Explicit reviewed revisions may intentionally approve fewer frames.
+        if previous is None or candidate.get("source_kind") == REAL_SOURCE_KIND or _rank(candidate) >= _rank(previous):
             selected[raw] = candidate
     missing_known = sorted(set(failed_known) - set(selected))
     if missing_known:
@@ -499,18 +764,25 @@ def relocate_registered(project_root, previous_root):
                 snapshot = _read(directory / "source_snapshot.yaml")
                 raw_identity = (str(new_raw), snapshot["manifest_file_sha256"], snapshot["samples"])
                 if raw_identity not in verified_raw:
-                    manifest = read_manifest(new_raw)
-                    if (dict(manifest) != snapshot["manifest"]
-                            or manifest_id(manifest) != snapshot["manifest_sha256"]
-                            or file_hash(new_raw / snapshot["manifest_path"]) != snapshot["manifest_file_sha256"]):
-                        raise ValueError(f"Moved raw manifest differs from source snapshot: {new_raw}")
-                    for record in snapshot["shards"]:
-                        archive = new_raw / record["archive"]
-                        if (archive.stat().st_size != record["bytes"] or file_hash(archive) != record["sha256"]
-                                or file_hash(new_raw / record["receipt_path"]) != record["receipt_file_sha256"]):
-                            raise ValueError(f"Moved raw shard or receipt differs from source snapshot: {archive}")
+                    if source.get("source_kind") == REAL_SOURCE_KIND:
+                        for record in snapshot["raw_files"]:
+                            original = _real_file(new_raw, record["path"])
+                            if file_hash(original) != record["sha256"]:
+                                raise ValueError(f"Moved real capture/annotation differs: {original}")
+                        _progress(f"{new_raw.name}: 실물 원본·주석·mask SHA256 {len(snapshot['raw_files'])}개 일치")
+                    else:
+                        manifest = read_manifest(new_raw)
+                        if (dict(manifest) != snapshot["manifest"]
+                                or manifest_id(manifest) != snapshot["manifest_sha256"]
+                                or file_hash(new_raw / snapshot["manifest_path"]) != snapshot["manifest_file_sha256"]):
+                            raise ValueError(f"Moved raw manifest differs from source snapshot: {new_raw}")
+                        for record in snapshot["shards"]:
+                            archive = new_raw / record["archive"]
+                            if (archive.stat().st_size != record["bytes"] or file_hash(archive) != record["sha256"]
+                                    or file_hash(new_raw / record["receipt_path"]) != record["receipt_file_sha256"]):
+                                raise ValueError(f"Moved raw shard or receipt differs from source snapshot: {archive}")
+                        _progress(f"{new_raw.name}: 원본 shard·receipt SHA256 {len(snapshot['shards'])}개 일치")
                     verified_raw.add(raw_identity)
-                    _progress(f"{new_raw.name}: 원본 shard·receipt SHA256 {len(snapshot['shards'])}개 일치")
                 identity = sha256(yaml_bytes(dict(original=entry, project_root=str(project_root)))).hexdigest()
                 destination = prepared / f"{target}-{new_raw.name}-relocated-{identity[:20]}"
                 if not destination.exists():
@@ -639,8 +911,14 @@ def prepare_accumulated(project_root, current_export=None, *, target="shape"):
                     (base / "images" / split).mkdir(parents=True)
                     (base / "labels" / split).mkdir(parents=True)
                 final_base = destination / task_dir if task_dir else destination
-                atomic_yaml(base / "data.yaml", dict(path=str(final_base), names=list(names),
-                                                     **{s: f"images/{s}" for s in SPLITS}))
+                definition = dict(path=str(final_base), names=list(names), **{s: f"images/{s}" for s in SPLITS})
+                if any(s.get("source_kind") == REAL_SOURCE_KIND for s in sources):
+                    definition["training"] = dict(domains=["synthetic", "real"],
+                        real_ai_reviewed_images=sum(s["counts"]["train"]["images"] for s in sources
+                                                    if s.get("source_kind") == REAL_SOURCE_KIND))
+                    definition["evaluation"] = dict(domain="synthetic", annotation_status="simulator_ground_truth",
+                                                    split_unit="master seed + scene_id")
+                atomic_yaml(base / "data.yaml", definition)
                 for prefix, record in selected:
                     image_name = f"{prefix}-{record['image'].name}"
                     label_name = f"{prefix}-{record['label'].name}"
@@ -651,7 +929,9 @@ def prepare_accumulated(project_root, current_export=None, *, target="shape"):
                                 split_policy="preserve every original split; reject shared RGB or seed/scene group crossing splits",
                                 duplicates=duplicates, duplicates_by_source=dict(duplicates_by_source),
                                 unique_scenes=len(scene_splits),
-                                scene_identity="master seed + scene_id; conservative across renderer revisions")
+                                scene_identity=("synthetic master seed + scene_id; real capture session_id + scene_id"
+                                                if any(s.get("source_kind") == REAL_SOURCE_KIND for s in sources)
+                                                else "master seed + scene_id; conservative across renderer revisions"))
                 atomic_yaml(staging / "source_snapshot.yaml", snapshot)
                 # data.yaml names the final path, so inspect content only after
                 # atomic publication.  Input hashes are rechecked before that.

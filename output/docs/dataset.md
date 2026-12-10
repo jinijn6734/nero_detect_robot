@@ -105,7 +105,7 @@ output/datasets/prepared/real-pilot-v1/
     labels/train/  labels/val/  labels/test/
 ```
 
-위 구조는 라벨 완료 후 생성할 예시다. 자동으로 생성된 실물 학습 snapshot은 아직 없다. 다음 내용은 해당 snapshot의 `segment/data.yaml`에만 둔다.
+위 구조는 독립 실물 평가까지 준비할 때의 예시다. 현재 AI 주석은 아래의 train-only 등록 절차로 합성 자료와 혼합한다. 다음 내용은 세 split을 준비한 독립 실물 snapshot의 `segment/data.yaml` 예시다.
 
 ```yaml
 path: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/real-pilot-v1/segment
@@ -148,7 +148,46 @@ output/datasets/real/d435/capture-20261210-235928-162271/reviewed/
 
 이번 검토 결정은 해당 촬영 배치에만 적용한다. 새로운 수집본에는 새 검토가 필요하며, 보드 위치·색·조명이 바뀌면 real_annotation.py 상단 임계값과 영역도 확인한다. 원본181장으로 만든 annotation-images.zip은 외부 라벨 도구로 추가 수정할 때 사용할 수 있다. 이ZIP에는 정답이 없으므로 검토된 labels/train과 혼동하지 않는다.
 
-증강은 learning.py 상단 SHAPE_TRAIN_PARAMS로 설정한다. 위치·회전·배율은 학습 시 RGB와 polygon을 같은 변환으로 이동하고, HSV는 RGB의 색만 바꾼다. 미리보기는 설치된 Ultralytics의 두 변환을 실행한 결과이며 전체 학습 배치 파이프라인 검증과 구분한다. 이미지 수를 복제해 독립 표본이 늘었다고 계산하지 않는다. 현재 실제 학습은 시작하지 않았으며, 모델 초기화는 YOLO26n-seg PT가 준비돼야 한다.
+증강은 learning.py 상단 SHAPE_TRAIN_PARAMS로 설정한다. 위치·회전·배율은 학습 시 RGB와 polygon을 같은 변환으로 이동하고, HSV는 RGB의 색만 바꾼다. 앞선 미리보기는 설치된 Ultralytics의 두 변환을 실행한 결과이며 당시의 전체 학습 배치 검증과 구분한다. 이미지 수를 복제해 독립 표본이 늘었다고 계산하지 않는다. 이후 YOLO26 초기 가중치 준비와 사용자 train-10 시작이 확인됐으며, 이번 실물 혼합·추가 광학 증강은 다음 새 학습에 적용된다.
+
+### 실물 AI 주석을 학습에 등록하고 조명 증강 사용
+
+다음 명령은 검토된 전체 프레임만 검사하고 불변 실물 export를 만든 뒤, 기존 형상 registry와 누적 데이터에 등록한다. 학습 모델은 불러오지 않는다. 현재 86장·756개(B392/C162/H202)가 train에 편입됐고 95장 보류는 그대로다. 원본 `annotations.yaml`의 human_verified=false·independent_ground_truth_available=false와 standalone training_ready=false를 보존한다. 새 export의 training_contribution_ready는 기존 합성 validation과 결합할 수 있다는 의미이며 독립 실물 평가가 준비됐다는 뜻은 아니다.
+
+```bash
+cd /home/polar/nero_system/nero_detect_robot
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B src/robot1/robot1/learning.py prepare-real \
+  --annotations output/datasets/real/d435/capture-20261210-235928-162271/reviewed/annotations.yaml
+```
+
+동일 입력의 재실행은 기존 검증 snapshot을 재사용한다. 재검토 결과 승인 장수가 줄어들면 같은 capture의 명시적 새 주석판으로 교체할 수 있다. 새로운 촬영본은 검토 후 별도로 등록한다. 단순 수집 폴더나 초안은 자동 등록하지 않는다. 앞으로 합성 데이터를 추가해 기본 누적 준비를 다시 실행해도 등록된 실물 train 기여분은 유지된다.
+
+현재 선택된 경로는 `output/datasets/prepared/accumulated-shape-6474dd9976d909ecf3d6/segment/data.yaml`이며 기본 `current`가 이 export를 가리킨다. train 8,711장·35,097개, val 976장·4,111개, test 1,028장·4,100개다. val/test는 기존 합성 snapshot과 파일명·이미지 SHA·라벨 SHA가 모두 같다. 이 구성의 실물 비중은 train 이미지의 약 0.99%이며 별도 복제·oversampling은 적용하지 않았다.
+
+추가 조명 증강의 설정 원본은 `learning.py` 상단 `SHAPE_TRAIN_PARAMS["photometric"]`다. 기본 `mode="oneof", p=0.70`은 Gamma·대비·국소 암부 중 한 종류만 선택한다. Gamma 지수 0.70–1.40, 대비 배율 0.80–1.20, 국소 암부 중심 투과율 0.55–0.85, Gaussian 폭은 짧은 변의 0.20–0.50이다. 노이즈는 표준편차 1–5의 8-bit RGB 근사를 지원하지만 기본 weight=0이다. 모든 값은 초기 비교값이며 D435i 실물 성능의 최적값이 아니다.
+
+`mode="off"`는 추가 광학 증강만 끄고 기존 HSV를 유지한다. `gamma`, `contrast`, `shadow`, `noise`는 각각 한 종류를 비교하는 모드다. P2 같은 단독 비교는 해당 mode와 p=0.3을 지정하고 모든 군의 출발 가중치를 고정한다. `oneof`에서 추가 변환을 건너뛰는 30%에도 기존 HSV는 적용되므로 원본 RGB를 30% 그대로 학습한다고 해석하지 않는다. 기본 `augmentations=[]`로 선택 라이브러리의 CLAHE/Blur 혼입을 막았다. handling·validation/test·실제 카메라 추론 입력은 변경하지 않았다.
+
+미리보기는 다음 명령으로 새 경로에 저장한다. 원본·Gamma·대비·국소 암부에 같은 정답 윤곽을 표시하고, 원본 전체 주석의 디지털 밝기·주변 배경 대비를 YAML로 기록한다. 이 화면은 추가 광학 변환의 단독 진단으로, 기하 변환과 이후 HSV는 표시하지 않는다.
+
+```bash
+photo_out="output/runs/perception/real-augmentation/photometric-$(date +%Y%m%d-%H%M%S)"
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B src/robot1/robot1/learning.py photometric-preview \
+  --annotations output/datasets/real/d435/capture-20261210-235928-162271/reviewed/annotations.yaml \
+  --out "$photo_out" --samples 8
+```
+
+이번 생성 결과는 `output/runs/perception/real-augmentation/photometric/`의 8개 화면과 photometric.yaml이다. 단위는 영상 코드값 0–255이며 조도 lux·물리 휘도 cd/m²로 환산하지 않는다. 진행 중인 기존 학습의 종료를 확인한 뒤 다음 순서로 새 학습을 시작한다. 예전 합성 snapshot을 `--data`로 고정하면 실물이 포함되지 않으므로 기본 명령에서 생략한다.
+
+```bash
+bash src/robot1/scripts/train.sh --target shape --dry-run
+# 위 준비 검사를 통과한 뒤 사용자가 새 학습 시작
+bash src/robot1/scripts/train.sh --target shape
+```
+
+이미 실행 중인 train-10에는 새 데이터나 증강이 소급 적용되지 않는다. 기존 완료 best 게시 규칙도 유지한다. 데이터는 Git과 별도로 이전하며, 이전 도구는 등록 snapshot의 실물 출처와 파일 SHA도 확인한다. 다만 raw annotations.yaml의 과거 source_capture 절대 경로는 보존되므로 이사 후 같은 raw 보고서를 다시 import하려면 새 주소를 반영한 검토본이 필요하다.
 
 ### 3. 필요할 때만 작은 실물 적응 학습
 
