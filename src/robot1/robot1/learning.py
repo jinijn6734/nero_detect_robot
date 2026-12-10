@@ -2,13 +2,13 @@
 
 # ==================== 사용자 학습 설정: 이 블록만 수정 ====================
 # F5 / 이 파일 직접 실행 / train.sh의 기본 학습 대상. --target 인자가 우선한다.
-TRAIN_TARGET = "handling"  # "handling": N/H/F 스티커, "shape": B/C/H 물체 마스크
+TRAIN_TARGET = "shape"  # 현재 우선: 실물 B/C/H 물체 마스크. N/H/F는 --target handling
 AUTO_UPDATE_BEST = True    # 정상 완료 뒤 해당 task의 best.pt 링크 갱신; 이전 run은 보존
 
 # TRAIN_PARAMS는 두 task의 공통 학습값과 shape 기본 경로다.
 # label도 epochs/batch/lr0/증강 등을 아래에서 수정한다.
-# label에서만 다른 값은 HANDLING_TRAIN_PARAMS에 같은 key로 추가한다.
-# 우선순위: TRAIN_PARAMS < HANDLING_TRAIN_PARAMS(label) < --config YAML < key=value.
+# task에서만 다른 값은 SHAPE_TRAIN_PARAMS / HANDLING_TRAIN_PARAMS에 추가한다.
+# 우선순위: TRAIN_PARAMS < task별 설정 < --config YAML < key=value.
 # 설치된 YOLO11 detect/segment 학습 옵션을 모았다. 고정 계약값은 마지막 구역에 있다.
 # 첫 학습은 initial_model로 출력층을 재구성한다. 이후 최신 완료 후보로 새 학습을 시작한다.
 # 자동 best 갱신은 최신 완료 모델 선택이다. 실물 성능 검증은 evaluate/select-model로 별도 기록한다.
@@ -70,9 +70,9 @@ TRAIN_PARAMS = {
     "box": 7.5,                      # bbox 회귀 loss 가중치
     "cls": 0.5,                      # 선택한 task의 클래스 loss 가중치
     "cls_pw": 0.0,                  # 클래스 불균형 가중치 지수; 0=미사용
-    "dfl": 1.5,                      # bbox 분포 회귀 loss 가중치
+    "dfl": 1.5,                      # YOLO11 분포 회귀 loss; YOLO26 shape는 아래에서0
 
-    # 색상·기하·복합 증강 (기존 baseline의 비활성 기하 증강 유지)
+    # 공통 증강. 현재 shape 설정은 아래 SHAPE_TRAIN_PARAMS가 우선한다.
     "hsv_h": 0.015,                  # 색상 변동 범위; 스티커 색에도 적용
     "hsv_s": 0.7,                    # 채도 변동 범위
     "hsv_v": 0.4,                    # 밝기 변동 범위
@@ -121,6 +121,30 @@ TRAIN_PARAMS = {
     "save": True,                    # 학습 checkpoint 저장
     "val": True,                     # 학습 중 검증·조기 종료 지표 계산
     "save_json": False,              # 프로젝트 JSON 저장 금지
+}
+# 현재 형상 sim-to-real 실험의 증강값. 초기 비교값이며 최적값으로 검증되지 않았다.
+# 학습 중 RGB와 polygon을 함께 변환한다. 원본 파일은 늘리지 않으며 val/test에는 적용하지 않는다.
+# 실물 원본만 수집한 상태에서는 정답 polygon을 먼저 작성해야 한다.
+SHAPE_TRAIN_PARAMS = {
+    "model_family": "yolo26n-seg", # 완료 후보도 실제26n-seg 구조를 확인해 선택
+    "initial_model": "output/runs/mujoco/yolo26n-seg.pt", # 공식 COCO 사전학습 가중치, 최초 초기화용
+    "initial_architecture": "yolo26n-seg.yaml",
+    "dfl": 0.0,          # YOLO26 reg_max=1: DFL을 사용하지 않음
+    "hsv_h": 0.005,       # 작은 색상 변화: 흑백 물체와 공급판의 원래 색 관계 유지
+    "hsv_s": 0.20,        # 채도 변화
+    "hsv_v": 0.25,        # 밝기 변화
+    "degrees": 10.0,      # 영상 평면 회전 ±10도; 새로운 3D 시점을 만드는 것은 아님
+    "translate": 0.05,    # 가로·세로 위치 변화 ±5%
+    "scale": 0.20,        # 배율 약0.8–1.2
+    "shear": 0.0,
+    "perspective": 0.0,
+    "flipud": 0.0,        # 문자와 작업대 외관의 비현실적인 반전을 피함
+    "fliplr": 0.0,
+    "bgr": 0.0,
+    "mosaic": 0.0,        # 초기 실험은 단일 실물 구도의 변환부터 비교
+    "mixup": 0.0,
+    "cutmix": 0.0,
+    "copy_paste": 0.0,
 }
 # --target handling: 공통 하이퍼파라미터는 위 TRAIN_PARAMS를 사용한다.
 # 아래는 라벨 task에 필요한 차이만 덮어쓴다. UNKNOWN은 학습 클래스가 아니다.
@@ -190,6 +214,13 @@ def training_contract(target):
         return dict(classes=list(HANDLING_CLASSES), schema=HANDLING_SCHEMA, task="detect",
                     runs="output/runs/handling", current="handling_current", data_suffix="data.yaml")
     raise ValueError(f"Unknown training target: {target}")
+
+
+def training_defaults(target):
+    training_contract(target)
+    options = deepcopy(TRAIN_PARAMS)
+    options.update(deepcopy(SHAPE_TRAIN_PARAMS if target == "shape" else HANDLING_TRAIN_PARAMS))
+    return options
 
 
 def read_yaml(path):
@@ -473,7 +504,18 @@ def completed_checkpoint(weights, *, target="shape"):
     return completed
 
 
-def latest_checkpoint(project_root, *, target="shape"):
+def matches_model_family(model, family):
+    if family is None:
+        return True
+    if family != "yolo26n-seg":
+        raise ValueError(f"Unsupported model_family: {family}")
+    architecture = model.model.yaml
+    return (model.task == "segment" and architecture.get("scale") == "n"
+            and architecture.get("reg_max") == 1
+            and model.model.model[-1].__class__.__name__ == "Segment26")
+
+
+def latest_checkpoint(project_root, *, target="shape", model_family=None):
     """Choose warm-start weights by completion time without changing deployment."""
     runs = project_root / training_contract(target)["runs"]
     valid, rejected = [], []
@@ -482,7 +524,10 @@ def latest_checkpoint(project_root, *, target="shape"):
         candidates.add(runs / "best.pt")
     for weights in candidates:
         try:
-            valid.append((completed_checkpoint(weights, target=target), str(weights.resolve()), weights.resolve()))
+            completed = completed_checkpoint(weights, target=target)
+            if model_family is not None and not matches_model_family(load_yolo(weights), model_family):
+                continue
+            valid.append((completed, str(weights.resolve()), weights.resolve()))
         except Exception as exc:
             rejected.append(str(exc))
     if not valid:
@@ -567,9 +612,7 @@ def configured_train(args):
                 return
             if not prepared["promoted"]:
                 raise ValueError(prepared["reason"])
-        options = deepcopy(TRAIN_PARAMS)
-        if target == "handling":
-            options.update(deepcopy(HANDLING_TRAIN_PARAMS))
+        options = training_defaults(target)
         data_explicit = model_explicit = False
         if args.config is not None:
             config = args.config if args.config.is_absolute() else project_root / args.config
@@ -594,6 +637,7 @@ def configured_train(args):
             data_explicit = True
         initial_model = options.pop("initial_model", None)
         initial_architecture = options.pop("initial_architecture", None)
+        model_family = options.pop("model_family", None)
         if target == "handling":
             for key in ("overlap_mask", "mask_ratio"):
                 options.pop(key, None)  # Detection has box targets, not mask targets.
@@ -647,7 +691,7 @@ def configured_train(args):
         print("[학습 준비] 완료 가중치 선택과 모델 설정 확인", file=sys.stderr, flush=True)
         initialization_only = False
         if automatic_model:
-            completed = latest_checkpoint(project_root, target=target)
+            completed = latest_checkpoint(project_root, target=target, model_family=model_family)
             if completed is None:
                 if not initial_model:
                     raise ValueError(f"No completed {target} checkpoint; configure a local initial_model")
@@ -657,11 +701,13 @@ def configured_train(args):
             else:
                 options["model"] = str(completed)
         if not Path(options["model"]).is_file() or Path(options["model"]).suffix != ".pt":
-            raise ValueError("model/initial_model must be an existing local .pt checkpoint")
+            raise ValueError(f"model/initial_model must be an existing local .pt checkpoint: {options['model']}")
         initialization = "completed_checkpoint"
         if not initialization_only:
             completed_checkpoint(Path(options["model"]), target=target)
         donor = load_yolo(options["model"])
+        if not matches_model_family(donor, model_family):
+            raise ValueError(f"Expected {model_family}; a different architecture will not be used automatically")
         if initialization_only and target == "handling":
             if donor.task not in ("segment", "detect"):
                 raise ValueError("handling initial_model must provide local detect/segment initialization weights")
@@ -677,6 +723,11 @@ def configured_train(args):
                 raise ValueError("Expected the local YOLO11n detection architecture")
             initialization = ("architecture_only" if options.get("pretrained") is False
                               else "compatible_weight_transfer_into_new_detect_model")
+        elif initialization_only and target == "shape" and model_family == "yolo26n-seg":
+            if initial_architecture != "yolo26n-seg.yaml" or len(class_names(donor.names)) not in (3, 80):
+                raise ValueError("YOLO26n-seg initialization requires the official COCO model or a B/C/H initializer")
+            model = donor
+            initialization = "yolo26n_seg_pretrained_initializer"
         else:
             model = donor
             expected_names = (contract["classes"], list(ASSET_IDS)) if initialization_only else (contract["classes"],)
@@ -748,7 +799,8 @@ def configured_train(args):
                                    instances=sum(c["instances"] for c in counts.values()),
                                    instances_by_class={name: sum(c["instances_by_class"][name] for c in counts.values())
                                                        for name in contract["classes"]}),
-                       ultralytics_version=__import__("ultralytics").__version__, options=options)
+                       ultralytics_version=__import__("ultralytics").__version__,
+                       model_family=model_family, options=options)
         import yaml
         print(f"[학습 준비] 준비 완료 ({perf_counter() - preparation_started:.1f}초)",
               file=sys.stderr, flush=True)
@@ -759,6 +811,7 @@ def configured_train(args):
                       target=target, class_schema=contract["schema"], classes=contract["classes"],
                       auto_update_best=auto_update_best,
                       initialization_only=initialization_only, initialization=initialization,
+                      model_family=model_family,
                       initial_architecture=initial_architecture if initialization_only else None,
                       data=options["data"], initial_weights=options["model"],
                       initial_weights_sha256=sha256(options["model"]), options=options)
@@ -1263,17 +1316,194 @@ def select_model(args):
         print(f"Selected {args.target}: {weights}\nEvidence: {receipt}")
 
 
+def preview_augmentation(args):
+    """Audit captured RGB, preview shape augmentation and package originals for annotation."""
+    import random
+    import zipfile
+    from collections import Counter
+    import cv2
+
+    root = args.project_root.resolve(strict=True)
+    capture = args.capture.expanduser().resolve(strict=True)
+    receipt = capture / "capture_manifest.yaml"
+    receipt_sha = sha256(receipt)
+    manifest = read_yaml(receipt)
+    records = manifest.get("records", [])
+    if (manifest.get("schema") != "robot1-real-rgb-capture-v1" or manifest.get("status") != "stopped"
+            or not records or len(records) != manifest.get("images_saved")):
+        raise ValueError("Select a stopped, nonempty RGB capture with a consistent manifest")
+    if not 1 <= args.samples <= 32 or not 1 <= args.variants <= 8:
+        raise ValueError("Use samples 1..32 and variants 1..8")
+    paths, scene_counts = [], Counter()
+    for record in records:
+        path = (capture / record["image"]).resolve(strict=True)
+        if not path.is_relative_to(capture / "images") or path.suffix.lower() != ".png":
+            raise ValueError(f"Expected a captured PNG below images/: {path}")
+        image = cv2.imread(str(path))
+        if image is None or sha256(path) != record["png_sha256"]:
+            raise ValueError(f"Unreadable or changed source image: {path}")
+        digest = hashlib.sha256(str(image.shape).encode() + image[:, :, ::-1].tobytes()).hexdigest()
+        if (digest != record["decoded_rgb_sha256"] or record["split"] != manifest["split"]
+                or image.shape[:2] != (record["image_height"], record["image_width"])):
+            raise ValueError(f"Capture pixels, grid or split differ from the manifest: {path}")
+        paths.append(path)
+        scene_counts[record["scene_id"]] += 1
+    if len(set(paths)) != len(paths) or set((capture / "images").glob("*.png")) != set(paths):
+        raise ValueError("Manifest images are duplicated or differ from the PNG inventory")
+    expected_hashes = {path: record["png_sha256"] for path, record in zip(paths, records)}
+    reviewed = None
+    if args.reviewed_annotations:
+        reviewed = read_yaml(args.reviewed_annotations)
+        if (reviewed.get("annotation_source") != "AI-reviewed CV-derived annotations"
+                or Path(reviewed["source_capture"]).resolve() != capture):
+            raise ValueError("Reviewed polygons must refer to this exact captured session")
+        reviewed = {item["image"]: item for item in reviewed["records"]}
+        paths = [path for path in paths if path.name in reviewed]
+        if not paths:
+            raise ValueError("No reviewed images available for augmentation preview")
+    options = training_defaults("shape")
+    unsupported = ("mosaic", "mixup", "cutmix", "copy_paste", "bgr", "flipud", "fliplr")
+    if any(options[key] != 0 for key in unsupported) or options.get("augmentations"):
+        raise ValueError("Image-only preview supports affine and HSV only; disable composite/flip/custom transforms")
+    keys = ("hsv_h", "hsv_s", "hsv_v", "degrees", "translate", "scale", "shear", "perspective")
+    settings = {key: options[key] for key in keys}
+    configure_runtime_paths(root)
+    import ultralytics
+    from ultralytics.data.augment import LetterBox, RandomHSV, RandomPerspective
+
+    output = args.out or root / "output/runs/perception" / datetime.now().strftime("augmentation-%Y%m%d-%H%M%S-%f")
+    output = output.expanduser().resolve()
+    archive = args.annotation_zip.expanduser().resolve() if args.annotation_zip else None
+    if archive is not None and (archive.exists() or archive.suffix.lower() != ".zip"):
+        raise ValueError("--annotation-zip must be a new .zip path; existing files are preserved")
+    output.mkdir(parents=True, exist_ok=False)
+    report = dict(schema="robot1-real-augmentation-preview-v1", status="preparing",
+        capture_directory=str(capture), capture_manifest_sha256=receipt_sha,
+        source_images=len(records), preview_eligible_images=len(paths), source_integrity_verified=True,
+        annotation_status="ai_reviewed_provisional" if reviewed else manifest["annotation_status"],
+        source_annotation_status=manifest["annotation_status"], class_schema=CLASS_SCHEMA, classes=CLASSES,
+        annotation_instructions=dict(class_ids={0: "B", 1: "C", 2: "H"},
+            shape="One polygon per visible object instance; exclude shadows, hands and background",
+            format="Ultralytics YOLO Segmentation", preserve_original_filenames=True),
+        split=manifest["split"], scene_counts=dict(scene_counts), train_ready=False,
+        blocking_requirements=(["Manually reviewed B/C/H polygons"] if not reviewed else [])
+            + ["Independent validation and test capture sessions", "Requested model initializer"],
+        scope=("Affine+HSV preview with AI-reviewed polygon inputs; not the complete training pipeline"
+               if reviewed else "Image-only augmentation preview; no GT masks, training dataset or model update"),
+        polygons_transformed=reviewed is not None,
+        ultralytics_version=ultralytics.__version__, settings=settings,
+        input_size=options["imgsz"], seed=args.seed, selected_images=[], sheets=[])
+    write_yaml(output / "augmentation.yaml", report)
+    rng, np_rng = random.getstate(), np.random.get_state()
+    try:
+        random.seed(args.seed)
+        np.random.seed(args.seed)
+        affine = RandomPerspective(size=(options["imgsz"], options["imgsz"]),
+            **{key: options[key] for key in ("degrees", "translate", "scale", "shear", "perspective")})
+        hsv = RandomHSV(options["hsv_h"], options["hsv_s"], options["hsv_v"])
+        rows = []
+        indices = np.linspace(0, len(paths)-1, min(args.samples, len(paths)), dtype=int)
+        for index in indices:
+            path = paths[index]
+            labels = {"img": cv2.imread(str(path))}
+            if reviewed:
+                from ultralytics.utils.instance import Instances
+                from ultralytics.utils.ops import resample_segments
+                objects = reviewed[path.name]["objects"]
+                labels.update(cls=np.array([CLASSES.index(o["shape"]) for o in objects], dtype=np.float32).reshape(-1, 1),
+                    instances=Instances(np.array([o["bbox_xyxy"] for o in objects], dtype=np.float32),
+                        segments=np.array(resample_segments([np.array(o["polygon_px"], dtype=np.float32) for o in objects])),
+                        bbox_format="xyxy", normalized=False))
+                original = LetterBox(new_shape=(options["imgsz"], options["imgsz"]))(labels)
+            else:
+                original = {"img": LetterBox(new_shape=(options["imgsz"], options["imgsz"]))(image=labels["img"])}
+            cells, variants = [], []
+            for variant in range(args.variants+1):
+                labels = deepcopy(original)
+                if variant:
+                    params = affine.get_params(labels)
+                    labels = affine.apply_image(labels, params)
+                    if reviewed:
+                        labels = affine.apply_instances(labels, params)
+                    labels = hsv.apply_image(labels)
+                    variants.append(dict(affine_matrix=params["M"].tolist(), scale=float(params["scale"])))
+                shown = labels["img"]
+                if reviewed:
+                    for segment, class_id in zip(labels["instances"].segments, labels["cls"].reshape(-1)):
+                        color = ((50, 220, 50), (240, 170, 20), (200, 50, 220))[int(class_id)]
+                        cv2.polylines(shown, [np.rint(segment).astype(np.int32)], True, color, 2)
+                cell = cv2.copyMakeBorder(cv2.resize(shown, (320, 320)), 26, 0, 0, 0,
+                                          cv2.BORDER_CONSTANT, value=(30, 30, 30))
+                label_note = "AI polygons" if reviewed else "no GT"
+                text = f"{index+1:03d} " + (f"original / {label_note}" if not variant else f"aug {variant} / {label_note}")
+                cv2.putText(cell, text, (8, 18), cv2.FONT_HERSHEY_SIMPLEX, .5, (255, 255, 255), 1)
+                cells.append(cell)
+            rows.append(np.hstack(cells))
+            report["selected_images"].append(dict(image=str(path), png_sha256=sha256(path), variants=variants))
+            if len(rows) == 4 or index == indices[-1]:
+                name = f"preview-{len(report['sheets'])+1:02d}.jpg"
+                if not cv2.imwrite(str(output / name), np.vstack(rows)):
+                    raise OSError(f"Could not save {output / name}")
+                report["sheets"].append(name)
+                rows = []
+        if archive is not None:
+            archive.parent.mkdir(parents=True, exist_ok=True)
+            with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_STORED) as bundle:
+                for path in paths:
+                    bundle.write(path, arcname=path.name)
+            with zipfile.ZipFile(archive) as bundle:
+                if bundle.testzip() is not None or len(bundle.namelist()) != len(paths):
+                    raise ValueError("Annotation ZIP integrity check failed")
+            report["annotation_archive"] = dict(path=str(archive), images=len(paths), sha256=sha256(archive),
+                                                 contents="Original PNGs only; no labels or augmented copies")
+        if sha256(receipt) != receipt_sha or any(sha256(path) != expected_hashes[path] for path in paths):
+            raise ValueError("Capture changed during preparation")
+        report["status"] = "ready_for_annotation"
+    except BaseException as error:
+        report.update(status="failed", error=f"{type(error).__name__}: {error}")
+        raise
+    finally:
+        random.setstate(rng)
+        np.random.set_state(np_rng)
+        write_yaml(output / "augmentation.yaml", report)
+    pending = "independent validation/test sessions and model weights" if reviewed else "B/C/H polygons and independent validation/test sessions"
+    print(f"Verified {len(records)} originals; {len(paths)} eligible images. Preview: {output}\n"
+          f"Annotation ZIP: {archive}\nTraining pending {pending}.")
+
+
 def parse_args(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     if not arguments or arguments[0].startswith("-") or "=" in arguments[0]:
         arguments.insert(0, "configured-train")
-    if arguments[0] in ("configured-train", "predict", "preview", "capture", "evaluate", "select-model", "export") and not any(
+    if arguments[0] in ("configured-train", "predict", "preview", "capture", "annotate-real", "review-real", "augment-preview", "evaluate", "select-model", "export") and not any(
             arg == "--project-root" or arg.startswith("--project-root=") for arg in arguments):
         workspace = Path(__file__).resolve().parents[3]
         if (workspace / "src/robot1/package.xml").is_file():
             arguments[1:1] = ["--project-root", str(workspace)]
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
+    from .real_annotation import run as annotate_real, finalize as finalize_real
+    annotation = sub.add_parser("annotate-real", help="Generate inspectable HSV/contour annotation drafts for a stopped fixed-board capture")
+    annotation.add_argument("--project-root", type=Path, required=True)
+    annotation.add_argument("--capture", type=Path, required=True)
+    annotation.add_argument("--out", type=Path, required=True)
+    annotation.set_defaults(run=annotate_real)
+    review = sub.add_parser("review-real", help="Apply explicit reviewed class/layout decisions and export complete real annotation frames")
+    review.add_argument("--project-root", type=Path, required=True)
+    review.add_argument("--annotations", type=Path, required=True)
+    review.add_argument("--review", type=Path, required=True)
+    review.add_argument("--out", type=Path, required=True)
+    review.set_defaults(run=finalize_real)
+    augmentation = sub.add_parser("augment-preview", help="Check captured originals, preview shape augmentation and optionally package PNGs for annotation")
+    augmentation.add_argument("--project-root", type=Path, required=True)
+    augmentation.add_argument("--capture", type=Path, required=True, help="Stopped capture session containing capture_manifest.yaml")
+    augmentation.add_argument("--out", type=Path, help="New preview directory below output/runs/perception by default")
+    augmentation.add_argument("--samples", type=int, default=8)
+    augmentation.add_argument("--variants", type=int, default=3)
+    augmentation.add_argument("--seed", type=int, default=20261211)
+    augmentation.add_argument("--annotation-zip", type=Path, help="New ZIP of original PNGs for a manual annotation task")
+    augmentation.add_argument("--reviewed-annotations", type=Path, help="Optional reviewed annotations.yaml to preview polygons with the same affine transform")
+    augmentation.set_defaults(run=preview_augmentation)
     configured = sub.add_parser("configured-train", help="Select prepared data and completed weights; train only when requested")
     configured.add_argument("--project-root", type=Path, required=True)
     configured.add_argument("--target", choices=("shape", "handling"), default=TRAIN_TARGET,

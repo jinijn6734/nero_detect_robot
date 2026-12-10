@@ -15,11 +15,38 @@ cd /home/polar/nero_system/nero_detect_robot
 nvidia-smi && bash src/robot1/scripts/train.sh --target handling
 ```
 
-출력은 `output/runs/handling/`의 새 run에 저장된다. `bash src/robot1/scripts/train.sh --target handling --dry-run`으로 학습 없이 현재 입력을 확인한다. `TRAIN_TARGET="handling"`인 현재 설정에서는 F5 또는 인자 없는 `train.sh`도 label을 선택한다. 명시 `--target shape`는 항상 형상을 선택한다. 상세 설정·[현재 시뮬레이션 수집과 자동 연결](output/docs/mujoco-learning.md#시뮬레이션-데이터-수집과-자동-연결)·평가·가중치 지정 방법은 위 실행 문서를 따른다. 이전에 안내한 `--data ...accumulated-handling-5428...` 명령은 재현용 고정 snapshot이므로 새 수집분을 자동 반영하지 않는다.
+출력은 `output/runs/handling/`의 새 run에 저장된다. `bash src/robot1/scripts/train.sh --target handling --dry-run`으로 학습 없이 현재 입력을 확인한다. 현재는 실물 형상 우선 요청에 따라 `TRAIN_TARGET="shape"`다. F5 또는 인자 없는 `train.sh`는 형상을 선택하며 라벨은 위의 명시 `--target handling`을 사용한다. 상세 설정·[현재 시뮬레이션 수집과 자동 연결](output/docs/mujoco-learning.md#시뮬레이션-데이터-수집과-자동-연결)·평가·가중치 지정 방법은 위 실행 문서를 따른다. 이전에 안내한 `--data ...accumulated-handling-5428...` 명령은 재현용 고정 snapshot이므로 새 수집분을 자동 반영하지 않는다.
 
 `AUTO_UPDATE_BEST=True`이면 정상 학습 완료 후 task의 기본 best.pt 링크가 새 run을 가리킨다. 이전 run·가중치는 보존하고, 실패·중단이면 갱신하지 않는다. 최신 완료 모델 선택과 실물 성능 검증은 별도 상태로 기록한다. 코드 변경 전에 시작한 첫 라벨 run은 완료 후 검증해 `output/runs/handling/best.pt → train/weights/best.pt` 연결을 보완했다. [정답·crop 생성 검사와 소속 판정 수정](output/docs/mujoco-learning.md#정답crop-생성-정확성-검토)도 함께 기록했다.
 
 공급 영역의 물체를 B/C/H 3가지 형태로 인스턴스 분할한다. B1–B6/C1–C4/H1–H3은 크기가 다른 13개 STL 자산이다. 2026-12-06 발표 피드백을 반영한 새 합성 프로필은 명목 390×230 mm 공급 영역과 안정 자세를 사용한다. 보이는 매트와 작업대는 실제 D435 사진에 맞췄다. 종전 500×350 mm 장면·데이터·가중치는 비교 기준으로 보존한다. 별도 N/H/F 라벨 모델은 합성 test까지 확인했으며 실물 판독 성능은 아직 측정하지 않았다.
+
+## 실물 마스크·증강·YOLO26n-seg 준비
+
+현재 형상 학습은 **YOLO26n-seg**를 선택한다. `learning.py` 상단 SHAPE_TRAIN_PARAMS에 모델 계열과 증강을 모았다. HSV는 마스크 후보 분리에 사용하고, YOLO 학습 입력은 원본 RGB다. 학습 중 회전±10도·위치±5%·배율약0.8–1.2·HSV(.005/.20/.25)를 적용하며, 검증·평가에는 이 무작위 증강을 적용하지 않는다. label(N/H/F)용 기존 설정은 유지했다.
+
+D435i 수집 원본181장을 검사하고 마스크 초안을 생성했다. GPT 시각 검토와 경계 정리 후 **86장·756인스턴스(B392/C162/H202)**를 AI 검토 학습 라벨로 내보냈다. 손 가림·동색 물체 합침·C/H 불확실·마스크 중첩·배경 혼입이 남은95장은 전체 프레임을 보류했다. 독립된 실물 정답과 비교한 정확도는 아직 없다. [검토된 표시 예](output/runs/perception/real-augmentation/annotations-example.png)·[검증 요약](output/runs/perception/real-augmentation/annotation-verification.yaml)을 확인한다.
+
+로컬 산출물은 `output/datasets/real/d435/capture-20261210-235928-162271/reviewed/`다. `images/train`은 원본 복사본, `labels/train`은 YOLO polygon TXT, `instance_masks/train`은 인스턴스 ID가1부터인16비트PNG다. 클래스·보류 사유·출처는 annotations.yaml에 있다. 원본 세션의 train split을 유지했고 아직 독립 실물 val/test가 없으므로 학습용 current와 data.yaml에는 자동 등록하지 않았다.
+
+[원본 증강 보기](output/runs/perception/real-augmentation/preview-01.jpg)와 [마스크를 함께 변환한 보기](output/runs/perception/real-augmentation/polygon-augmentation/preview-01.jpg)를 만들었다. 다시 생성하려면 새로운 --out 경로를 지정한다.
+
+```bash
+/usr/bin/python3 -B src/robot1/robot1/learning.py augment-preview \
+  --capture output/datasets/real/d435/capture-20261210-235928-162271 \
+  --reviewed-annotations output/datasets/real/d435/capture-20261210-235928-162271/reviewed/annotations.yaml \
+  --out output/runs/perception/augmentation-next
+```
+
+공식 사전학습 PT는 아직 없다. 다음 다운로드를 인터넷이 되는 사용자 터미널에서 수행한 뒤, 별도 실물 val/test 라벨과 함께 학습 입력을 준비한다. 이번 도구 환경의 다운로드는 DNS 오류로 실패했다. YOLO11 완료 모델은 YOLO26 학습 후보에서 제외하며, 구조만 만든 랜덤 가중치로 대신 시작하지 않는다.
+
+```bash
+wget -O output/runs/mujoco/yolo26n-seg.pt \
+  https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt
+bash src/robot1/scripts/train.sh --target shape --dry-run
+```
+
+위 dry-run은 기본 합성 current를 점검한다. 이번 실물 라벨로 실제 학습을 시작하는 명령이 아니다. [실물 주석·학습 연결 절차](output/docs/dataset.md#이번-수집본의-ai-주석과-증강)와 [랩미팅 기록](output/docs/mujoco-learning.md#실물-주석과-yolo26n-seg-전환)을 따른다.
 
 ## 2026-12-06 인식 시스템 재구축
 
@@ -281,7 +308,7 @@ bash src/robot1/scripts/prepare_mujoco.sh live \
 
 3클래스·독립 test 분할·완료 best 보존·JSON 금지에 필요한 계약값은 같은 블록에 고정 이유를 적었다. pose/classify/export 전용 옵션은 segmentation 학습 옵션에 섞지 않는다. 추가 증강·QAT는 해당 패키지가 설치되어 있어야 하며 자동 설치하지 않는다. 현재 학습 진입점은 단일 장치를 지원한다.
 
-아래 명시 shape 예시의 데이터는 **[output/datasets/current/segment/data.yaml](output/datasets/current/segment/data.yaml)**이며 아래 3개 클래스만 사용한다. 현재 기본 TRAIN_TARGET은 handling이며 label은 handling_current/data.yaml의 N/H/F를 사용한다. 예전 13클래스 export는 과거 자산으로 보존되며 현재 학습에서는 거절된다.
+아래 명시 shape 예시의 데이터는 **[output/datasets/current/segment/data.yaml](output/datasets/current/segment/data.yaml)**이며 아래 3개 클래스만 사용한다. 현재 기본 TRAIN_TARGET은 shape이며 label은 명시 --target handling과 handling_current/data.yaml의 N/H/F를 사용한다. 예전 13클래스 export는 과거 자산으로 보존되며 현재 학습에서는 거절된다.
 
 ```yaml
 train: images/train
@@ -311,7 +338,7 @@ bash src/robot1/scripts/train.sh --target shape
 
 파일 실행은 소스 위치로 프로젝트 루트를 찾고 같은 패키지의 상대 import를 연결한다. 임의 sys.path 삽입이나 ROS 설정에 의존하지 않는다. `python -m robot1.learning configured-train ...`과 설치 console 명령도 유지하며, 설치본은 명시 `--project-root`를 받는다. 새 VS Code JSON 설정 파일은 만들지 않았다.
 
-우선순위는 `TRAIN_PARAMS` → `--target handling`일 때만 `HANDLING_TRAIN_PARAMS`의 작업별 차이 → 명시 `--config 경로.yaml` → 명령줄 `key=value`다. 두 설정 블록은 같은 learning.py 상단에 있다. 별도 YAML은 선택 사항이며 프로젝트에 설정 사본을 만들지 않는다. 과거 `robot1.learning train` 진입점도 같은 설정·완료 처리로 연결했다.
+우선순위는 `TRAIN_PARAMS` → `SHAPE_TRAIN_PARAMS` 또는 `HANDLING_TRAIN_PARAMS`의 작업별 차이 → 명시 `--config 경로.yaml` → 명령줄 `key=value`다. 세 설정 블록은 같은 learning.py 상단에 있다. 별도 YAML은 선택 사항이며 프로젝트에 설정 사본을 만들지 않는다. 과거 `robot1.learning train` 진입점도 같은 설정·완료 처리로 연결했다.
 
 ## 수집 → 학습 경로 자동 연결
 

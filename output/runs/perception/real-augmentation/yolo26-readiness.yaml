@@ -1,0 +1,29 @@
+schema: robot1-yolo26-readiness-v1
+requested_family: yolo26n-seg
+ultralytics_version: 8.4.216
+architecture_scale: n
+head: Segment26
+reg_max: 1
+task: segment
+architecture_check_passed: true
+yolo11_warmstart_rejected: true
+completed_yolo26_checkpoint_found: false
+pretrained_weights: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/yolo26n-seg.pt
+pretrained_weights_present: false
+download_attempt:
+  url: https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt
+  status: failed
+  reason: Temporary failure in name resolution
+actual_training_started: false
+shape_initialization_file_required: true
+shape_default_dfl: 0.0
+shape_default_batch: 12
+mask_annotations:
+  reviewed_train_images: 86
+  instances: 756
+  held_images: 95
+  independent_validation_test_sessions_present: false
+dry_run_after_family_switch:
+  exit_code: 1
+  reason: Required local yolo26n-seg.pt does not exist
+  log: output/runs/migration/yolo26-shape-dry-run.log

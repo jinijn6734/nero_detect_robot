@@ -1,0 +1,27 @@
+schema: robot1-real-annotation-verification-v1
+source_capture: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271
+reviewed_directory: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/reviewed
+images: 86
+instances: 756
+instances_by_class:
+  H: 202
+  B: 392
+  C: 162
+held_images: 95
+hold_reasons:
+  hand_or_sleeve_occlusion_during_rearrangement: 15
+  transition_layout_requires_instance_boundary_review: 5
+  touching_same_color_instances_not_separated_reliably: 26
+  overlapping_instance_polygons: 9
+  background_tab_detected_in_instance_8_after_visual_review: 1
+  small_black_C_H_class_ambiguous_even_after_GPT_image_review: 39
+source_png_hashes_match: true
+txt_polygon_and_instance_mask_min_iou: 1.0
+iou_scope: Encoding round-trip only; no independent true-mask accuracy measured
+source_split_preserved: train
+annotation_source: AI-reviewed CV-derived annotations
+independent_ground_truth_available: false
+human_verified: false
+val_export_split_check: true
+mixed_split_rejected_before_output: true
+actual_training_started: false

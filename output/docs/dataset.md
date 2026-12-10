@@ -108,7 +108,7 @@ output/datasets/prepared/real-pilot-v1/
 위 구조는 라벨 완료 후 생성할 예시다. 자동으로 생성된 실물 학습 snapshot은 아직 없다. 다음 내용은 해당 snapshot의 `segment/data.yaml`에만 둔다.
 
 ```yaml
-path: /home/polar/nero_detect_robot/output/datasets/prepared/real-pilot-v1/segment
+path: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/real-pilot-v1/segment
 train: images/train
 val: images/val
 test: images/test
@@ -117,6 +117,39 @@ names: [B, C, H]
 
 CVAT export가 `train.txt` 같은 이미지 목록을 지정하면 이 프로젝트 진입점에 맞춰 `images/train` 디렉터리 경로로 바꾼다. 세 split의 images/labels 디렉터리가 모두 필요하고, train·val에는 양성 물체 정답이 있어야 한다. 라벨 누락은 오류다. dataset test는 평가 자료이며 테스트 코드 디렉터리 금지와 무관하다. session/scene 묶음은 manifest로 대조한다. 외부 데이터의 그룹 누출 검사는 현재 `--dry-run`의 자동 보장 범위 밖이다. [그룹 단위 분할 근거](https://academy.ultralytics.com/courses/dataset-readiness-for-yolo/split-the-dataset-correctly)
 
+### 이번 수집본의 AI 주석과 증강
+
+12/11에는 사용자가 정답 마스크 작성까지 요청해, 수집한181장에 대해 HSV 기반 흑백 후보와 local GrabCut으로 마스크 초안을 만들었다. HSV는 고정 청록 보드에서 물체와 배경의 색 차이를 분리하는 데 사용한다. 보드 polygon은 검출 중심 영역으로만 쓰고 검정 물체의 보드 밖 돌출 부분도 처리한다. GrabCut은 주변 RGB의 전경·배경 색 분포와 경계 연결을 이용해 초안을 정리하지만, 붙은 물체나 어두운 육각형을 자동으로 확정하지는 못한다.
+
+모든 초안 화면을 GPT로 검토하고, 안정된 배치의 잘못된 B/C/H를 수정했다. 최종 결과는86장·756개(B392/C162/H202)다. 나머지95장의 보류 이유는 손·소매 가림15장, 전환 배치의 경계 검토 필요5장, 동색 물체 접촉26장, 어두운 소형 C/H 불확실39장, 인스턴스 마스크 중첩9장, 최종 검토의 배경 돌출1장이다. 일부 물체만 지운 채 그 프레임을 배경 정답으로 쓰지 않도록 프레임 전체를 보류했다. 주석 출처는 AI-reviewed CV-derived annotations이며 human_verified=false, independent_ground_truth_available=false다.
+
+```text
+output/datasets/real/d435/capture-20261210-235928-162271/reviewed/
+  images/train/          # 원본 PNG 복사본86장
+  labels/train/          # 0=B / 1=C / 2=H 정규화 polygon
+  instance_masks/train/  # uint16 인스턴스 ID, 0=배경
+  overlays/             # RGB 위에 겹친 검토 영상
+  annotations.yaml      # 클래스·원본 SHA·보류 사유·주석 출처
+```
+
+기존 원본과 PNG SHA가 모두 일치하고 TXT polygon을 다시 그린 mask와 uint16 mask를 비교했다. 이 IoU는 인코딩 정합성 검사이며 실제 정답 정확도 측정이 아니다. 원본 수집 기록은 모든 사진이 같은 train 세션·scene0이므로 증강본을 val/test로 나누지 않았다. current_scene_id=8을 독립 장면9개로 해석하지 않는다. 별도 배치·세션의 val/test를 촬영하고 같은 주석 검토를 거쳐야 한다.
+
+주석 생성과 검토 반영 명령은 다음과 같다. 첫 명령은 초안만 만들며 승인된 정답으로 취급하지 않는다. 두 번째는 정확한 draft SHA에 연결된 검토 결정 파일을 요구한다. --out은 기존 경로를 덮어쓰지 않는다.
+
+```bash
+/usr/bin/python3 -B src/robot1/robot1/learning.py annotate-real \
+  --capture output/datasets/real/d435/capture-20261210-235928-162271 \
+  --out output/runs/perception/annotation-next
+/usr/bin/python3 -B src/robot1/robot1/learning.py review-real \
+  --annotations output/runs/perception/real-annotations/refined/annotations.yaml \
+  --review output/runs/perception/real-annotations/ai-review.yaml \
+  --out output/datasets/real/d435/capture-20261210-235928-162271/reviewed-next
+```
+
+이번 검토 결정은 해당 촬영 배치에만 적용한다. 새로운 수집본에는 새 검토가 필요하며, 보드 위치·색·조명이 바뀌면 real_annotation.py 상단 임계값과 영역도 확인한다. 원본181장으로 만든 annotation-images.zip은 외부 라벨 도구로 추가 수정할 때 사용할 수 있다. 이ZIP에는 정답이 없으므로 검토된 labels/train과 혼동하지 않는다.
+
+증강은 learning.py 상단 SHAPE_TRAIN_PARAMS로 설정한다. 위치·회전·배율은 학습 시 RGB와 polygon을 같은 변환으로 이동하고, HSV는 RGB의 색만 바꾼다. 미리보기는 설치된 Ultralytics의 두 변환을 실행한 결과이며 전체 학습 배치 파이프라인 검증과 구분한다. 이미지 수를 복제해 독립 표본이 늘었다고 계산하지 않는다. 현재 실제 학습은 시작하지 않았으며, 모델 초기화는 YOLO26n-seg PT가 준비돼야 한다.
+
 ### 3. 필요할 때만 작은 실물 적응 학습
 
 라벨 준비와 현재 shape 학습 종료 후 다음 dry-run을 먼저 실행한다. 학습 잠금이 걸린 동안 두 번째 학습을 시작하지 않는다. 다음 값은 첫 실물 실험을 위한 명시 override이며 `TRAIN_PARAMS` 기본값을 바꾸지 않는다.
@@ -124,12 +157,11 @@ CVAT export가 `train.txt` 같은 이미지 목록을 지정하면 이 프로젝
 ```bash
 bash src/robot1/scripts/train.sh --target shape \
   --data output/datasets/prepared/real-pilot-v1/segment/data.yaml \
-  model=output/runs/mujoco/train-5/weights/best.pt \
   name=real-adapt batch=2 cache=False optimizer=AdamW lr0=0.0005 \
   epochs=100 patience=15 --dry-run
 ```
 
-데이터 수량·클래스·가중치·실효 옵션 확인 후 **사용자가 같은 명령에서 `--dry-run`을 제거**해 학습한다. 완료 모델의 가중치로 새 run을 초기화하며, optimizer 상태를 이어받는 resume는 아니다. GPU 6GB에서 기존 AutoBatch가 OOM을 낸 이력이 있어 작은 batch=2로 시작하며, 실제 메모리는 첫 epoch에서 확인한다. AMP/mask_ratio/이미지 크기는 원래 설정을 유지한다. 실행 시간은 실제 첫 epoch와 종료 조건을 보고 판단한다.
+데이터 수량·클래스·가중치·실효 옵션 확인 후 **사용자가 같은 명령에서 `--dry-run`을 제거**해 학습한다. 새 YOLO26n-seg 완료 후보가 있으면 그 가중치, 없으면 공식 COCO 초기화 가중치로 새 run을 시작하며 optimizer 상태를 이어받는 resume는 아니다. GPU 6GB에서 기존 AutoBatch가 OOM을 낸 이력이 있어 작은 batch=2로 시작하며, 실제 메모리는 첫 epoch에서 확인한다. AMP/mask_ratio/이미지 크기는 원래 설정을 유지한다. 실행 시간은 실제 첫 epoch와 종료 조건을 보고 판단한다.
 
 이 명시 실물 실험은 기존 합성 current·registry·3,829장 원본을 보존한다. 실물을 자동 누적 합성 export로 위장해 등록하지 않는다. 기존 합성 3,829장에 실물 100장을 단순 추가하면 이미지 기준 실물이 약 2.5%에 그치므로 우선 별도 실물 pilot로 적응 효과를 확인한다. 이후 필요하면 실물 train과 합성 train의 기여 비중을 정한 별도 혼합 snapshot을 비교하고, 양쪽 기존 val/test를 train으로 옮기지 않는다. 실물까지 기본 자동 누적하는 기능은 아직 구현하지 않았다.
 

@@ -1,0 +1,337 @@
+schema: robot1-real-augmentation-preview-v1
+status: ready_for_annotation
+capture_directory: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271
+capture_manifest_sha256: 57353d29314eb5ad14ab8d512703ca7c50d0007645b1fef94d3f17700cbc786b
+source_images: 181
+source_integrity_verified: true
+annotation_status: unlabelled
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+split: train
+scene_counts:
+  '0': 181
+train_ready: false
+blocking_requirements:
+- Manually reviewed B/C/H polygons
+- Independent validation and test capture sessions
+scope: Image-only augmentation preview; no GT masks, training dataset or model update
+ultralytics_version: 8.4.216
+settings:
+  hsv_h: 0.005
+  hsv_s: 0.2
+  hsv_v: 0.25
+  degrees: 10.0
+  translate: 0.05
+  scale: 0.2
+  shear: 0.0
+  perspective: 0.0
+input_size: 640
+seed: 20261211
+selected_images:
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000001.png
+  png_sha256: 99d29ae01576353bb5fbad4989f6cca86b933a3565d662fa157c6f296ac8c8ba
+  variants:
+  - affine_matrix:
+    - - 0.9580883383750916
+      - -0.06981785595417023
+      - 17.345123291015625
+    - - 0.06981785595417023
+      - 0.9580883383750916
+      - -2.351043701171875
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 0.9606288362320623
+  - affine_matrix:
+    - - 0.9318507313728333
+      - 0.07712826877832413
+      - -25.72442626953125
+    - - -0.07712826877832413
+      - 0.9318507313728333
+      - 56.288604736328125
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 0.9350371829640103
+  - affine_matrix:
+    - - 1.1111315488815308
+      - -0.09176980704069138
+      - -21.5396728515625
+    - - 0.09176980704069138
+      - 1.1111315488815308
+      - -45.00067138671875
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.114914749131926
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000026.png
+  png_sha256: fe473a8a6f7e98de0e82fc5e35de90a6193dff8b4d0831b7c8450470a881f33b
+  variants:
+  - affine_matrix:
+    - - 1.047401785850525
+      - -0.1316477358341217
+      - 25.338165283203125
+    - - 0.1316477358341217
+      - 1.047401785850525
+      - -41.715484619140625
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.055642705010443
+  - affine_matrix:
+    - - 0.9280861616134644
+      - -0.09419025480747223
+      - 72.59808349609375
+    - - 0.09419025480747223
+      - 0.9280861616134644
+      - 10.803009033203125
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 0.9328535253231329
+  - affine_matrix:
+    - - 1.1277374029159546
+      - -0.007213507778942585
+      - -70.05899047851562
+    - - 0.007213507778942585
+      - 1.1277374029159546
+      - -13.94903564453125
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.127760515422828
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000052.png
+  png_sha256: 1389977f7779a1a72679d33720811de47183c9d8814cdc36ad07b09dc3bb1e71
+  variants:
+  - affine_matrix:
+    - - 0.9345622658729553
+      - -0.033811233937740326
+      - 28.707672119140625
+    - - 0.033811233937740326
+      - 0.9345622658729553
+      - 26.776763916015625
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 0.9351736990558855
+  - affine_matrix:
+    - - 1.055853247642517
+      - 0.04328865930438042
+      - -44.60430908203125
+    - - -0.04328865930438042
+      - 1.055853247642517
+      - -6.20953369140625
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.0567402620597544
+  - affine_matrix:
+    - - 0.8911000490188599
+      - 0.13525234162807465
+      - 2.253875732421875
+    - - -0.13525234162807465
+      - 0.8911000490188599
+      - 106.86979675292969
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 0.9013059673197122
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000078.png
+  png_sha256: c7d51536b93fc5291bccc0c488b2a5092aab40e15ffcb7eafc5263ee3858773c
+  variants:
+  - affine_matrix:
+    - - 1.1812076568603516
+      - 0.00825714785605669
+      - -66.40069580078125
+    - - -0.00825714785605669
+      - 1.1812076568603516
+      - -61.892974853515625
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.1812365747296125
+  - affine_matrix:
+    - - 0.8882148265838623
+      - -0.053983431309461594
+      - 79.3680419921875
+    - - 0.053983431309461594
+      - 0.8882148265838623
+      - -9.4239501953125
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 0.8898538081654132
+  - affine_matrix:
+    - - 0.9393396973609924
+      - 0.08024528622627258
+      - 5.711151123046875
+    - - -0.08024528622627258
+      - 0.9393396973609924
+      - 18.281097412109375
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 0.942761049889525
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000103.png
+  png_sha256: 3ef82b8fa871bf2342f12927e0c1fc1c7f3e260a430b4358b64c248ccff997b7
+  variants:
+  - affine_matrix:
+    - - 0.9592283964157104
+      - 0.025545943528413773
+      - 26.922760009765625
+    - - -0.025545943528413773
+      - 0.9592283964157104
+      - -5.889312744140625
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 0.9595684972575398
+  - affine_matrix:
+    - - 1.0170530080795288
+      - 0.0503414086997509
+      - 3.641357421875
+    - - -0.0503414086997509
+      - 1.0170530080795288
+      - -18.4718017578125
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.0182981442580705
+  - affine_matrix:
+    - - 0.9981438517570496
+      - -0.1553899049758911
+      - 21.5833740234375
+    - - 0.1553899049758911
+      - 0.9981438517570496
+      - -26.43212890625
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.0101668767131566
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000129.png
+  png_sha256: f0a609ddd40d96218e7ccc3b15f1e3b92177c0d9fbc042626dada803c1d56223
+  variants:
+  - affine_matrix:
+    - - 1.0225707292556763
+      - 0.16378819942474365
+      - -39.449951171875
+    - - -0.16378819942474365
+      - 1.0225707292556763
+      - 61.05206298828125
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.0356049044851692
+  - affine_matrix:
+    - - 1.0977685451507568
+      - 0.12172990292310715
+      - -57.92315673828125
+    - - -0.12172990292310715
+      - 1.0977685451507568
+      - 7.583831787109375
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.1044971911206771
+  - affine_matrix:
+    - - 1.0153145790100098
+      - -0.16929687559604645
+      - 57.61956787109375
+    - - 0.16929687559604645
+      - 1.0153145790100098
+      - -59.5164794921875
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.029332331663042
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000155.png
+  png_sha256: 1a9da004ccb5d0edfb72d23abeb350a4be77676487d6b5afc4e22e50251ebee8
+  variants:
+  - affine_matrix:
+    - - 0.9375030398368835
+      - 0.09432948380708694
+      - -0.260711669921875
+    - - -0.09432948380708694
+      - 0.9375030398368835
+      - 50.794952392578125
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 0.9422366910695349
+  - affine_matrix:
+    - - 0.8386527299880981
+      - 0.0658218115568161
+      - 36.429534912109375
+    - - -0.0658218115568161
+      - 0.8386527299880981
+      - 49.28178405761719
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 0.8412317833133122
+  - affine_matrix:
+    - - 1.0357685089111328
+      - 0.05615164339542389
+      - -5.948760986328125
+    - - -0.05615164339542389
+      - 1.0357685089111328
+      - 14.985107421875
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.0372894004391822
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000181.png
+  png_sha256: 2181629cfe1b90e0943264dcd853806d946e7107cc9439ecc2422b32c36ef01c
+  variants:
+  - affine_matrix:
+    - - 1.115153193473816
+      - -0.045579493045806885
+      - -15.369354248046875
+    - - 0.045579493045806885
+      - 1.115153193473816
+      - -78.3480224609375
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.1160842962364228
+  - affine_matrix:
+    - - 1.1433312892913818
+      - 0.02196936495602131
+      - -28.1666259765625
+    - - -0.02196936495602131
+      - 1.1433312892913818
+      - -46.830535888671875
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 1.1435422848869914
+  - affine_matrix:
+    - - 0.8614970445632935
+      - 0.024222565814852715
+      - 55.142669677734375
+    - - -0.024222565814852715
+      - 0.8614970445632935
+      - 80.47430419921875
+    - - 0.0
+      - 0.0
+      - 1.0
+    scale: 0.8618375141142267
+sheets:
+- preview-01.jpg
+- preview-02.jpg
+annotation_archive:
+  path: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/annotation-images.zip
+  images: 181
+  sha256: 81c73f8b344fae088ed1384f40679fcdee1a0e2aa8040a5cee90e597fadd43a7
+  contents: Original PNGs only; no labels or augmented copies
+annotation_instructions:
+  class_ids:
+    0: B
+    1: C
+    2: H
+  shape: One polygon per visible object instance; exclude shadows, hands and background
+  format: Ultralytics YOLO Segmentation
+  preserve_original_filenames: true
