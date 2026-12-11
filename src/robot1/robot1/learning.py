@@ -1721,6 +1721,8 @@ def parse_args(argv=None):
     preview.add_argument("--project-root", type=Path, required=True)
     preview.add_argument("--topic", default="/camera/camera/color/image_raw")
     preview.add_argument("--shape-model", type=Path, help="Explicit completed B/C/H candidate; default: fixed best.pt selection")
+    preview.add_argument("--diagnostic-checkpoint", action="store_true",
+                         help="With explicit --shape-model and --shape-only: inspect an interrupted run without marking training complete")
     label_mode = preview.add_mutually_exclusive_group()
     label_mode.add_argument("--label-model", type=Path, help="Explicit completed N/H/F checkpoint; otherwise use selected handling model")
     label_mode.add_argument("--shape-only", action="store_true",

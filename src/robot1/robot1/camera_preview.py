@@ -456,8 +456,8 @@ def run(args):
     from datetime import datetime, timezone
     import numpy as np
     from .learning import (configure_runtime_paths, selected_checkpoint, completed_checkpoint,
-                           load_yolo, class_names, sha256, write_yaml)
-    from .recognition import infer_frame, infer_label_roi
+                           load_yolo, class_names, sha256, write_yaml, read_yaml)
+    from .recognition import infer_frame, infer_label_roi, _model_record
     from .taxonomy import CLASS_SCHEMA, SHAPE_CLASSES
     from .handling import HANDLING_CLASSES
 
@@ -479,6 +479,9 @@ def run(args):
         raise ValueError("--label-only cannot be combined with shape-model/shape-only/roi/candidate-roi")
     if args.label_roi is not None and not args.label_only:
         raise ValueError("--label-roi requires --label-only")
+    diagnostic = args.diagnostic_checkpoint
+    if diagnostic and (not args.shape_model or not args.shape_only or args.label_only):
+        raise ValueError("--diagnostic-checkpoint requires explicit --shape-model and --shape-only")
     models, records = [], []
     for target, explicit, task, names in (
             ("shape", args.shape_model, "segment", SHAPE_CLASSES),
@@ -498,14 +501,32 @@ def run(args):
             models.append(None)
             records.append(None)
             continue
-        completed_checkpoint(path, target=target)
         digest = sha256(path)
+        receipt_path = path.parent.parent / "training.yaml"
+        receipt_digest = None
+        if diagnostic:
+            receipt_digest = sha256(receipt_path)
+            receipt = read_yaml(receipt_path)
+            if (receipt.get("status") != "interrupted" or receipt.get("target") != "shape"
+                    or receipt.get("class_schema") != CLASS_SCHEMA or receipt.get("classes") != list(SHAPE_CLASSES)):
+                raise ValueError("Diagnostic checkpoint must belong to an explicitly interrupted B/C/H shape run")
+        else:
+            completed_checkpoint(path, target=target)
         model = load_yolo(path)
         if sha256(path) != digest or model.task != task or class_names(model.names) != list(names):
             raise ValueError(f"Changed or incompatible {target} checkpoint: {path}")
         models.append(model)
-        records.append(dict(path=str(path), sha256=digest, training_completion_verified=True,
-                            deployment_selection=selection))
+        if diagnostic:
+            epoch = model.ckpt.get("epoch")
+            if type(epoch) is not int or epoch < 0 or sha256(receipt_path) != receipt_digest:
+                raise ValueError("Diagnostic requires a stable interrupted receipt and an unfinalized training checkpoint")
+            provenance = _model_record(path, model, digest)
+            provenance.update(training_status="interrupted", training_receipt_sha256=receipt_digest,
+                              deployment_selection=selection)
+            records.append(provenance)
+        else:
+            records.append(dict(path=str(path), sha256=digest, training_completion_verified=True,
+                                deployment_selection=selection))
 
     # Default operating points follow the evaluation used to select each model.
     # Explicit model/options still support candidate inspection before promotion.
@@ -541,6 +562,7 @@ def run(args):
                    shape_mask_overlay=bool(args.shape_only),
                    shape_roi_source_xyxy=args.roi, candidate_roi_source_xyxy=args.candidate_roi,
                    label_imgsz=args.label_imgsz, frames_processed=0, rgb_status="waiting",
+                   diagnostic_only=diagnostic,
                    scope="Live RGB preview; pixel coordinates only; no depth or robot commands")
     if args.label_only:
         summary.update(label_roi_source_xyxy=args.label_roi,
@@ -584,6 +606,8 @@ def run(args):
 
     stream = RosRgbStream(args.topic, output / "ros_log")
     title = "NERO | D435 | B/C/H recognition"
+    if diagnostic:
+        title += " | INTERRUPTED CHECKPOINT DIAGNOSTIC"
     started = last_report = rate_start = time.monotonic()
     last_sequence, rate_count, fps = 0, 0, 0.0
     first_saved = first_captured = False
@@ -640,6 +664,8 @@ def run(args):
                 mode_caption = "Shape only" if args.shape_only else f"Labels: {summary['label_model_status']}"
                 lines = [f"B/C/H | {device} | {fps:.1f} FPS | YOLO {len(result['objects'])} | HSV {len(result['fallback']['candidates'])} | Q: exit",
                          f"RGB receive-to-display {delay_ms:.0f} ms | {mode_caption}"]
+                if diagnostic:
+                    lines[1] = f"DIAGNOSTIC | interrupted | epoch {records[0]['checkpoint_epoch'] + 1} | RGB {delay_ms:.0f} ms"
                 if args.label_only:
                     label = result["label_diagnostics"][0]["handling_label"]
                     lines = [f"N/H/F manual ROI | {label} | {fps:.1f} FPS | R: select | Q: exit",

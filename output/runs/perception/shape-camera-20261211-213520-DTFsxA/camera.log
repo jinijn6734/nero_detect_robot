@@ -1,0 +1,61 @@
+[INFO] [launch]: All log files can be found below /home/polar/nero_system/nero_detect_robot/output/runs/perception/shape-camera-20261211-213520-DTFsxA/ros_log/2026-12-11-21-35-22-633145-polar-ubuntu-12873
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: 🚀 Launching as Normal ROS Node
+[INFO] [realsense2_camera_node-1]: process started with pid [12886]
+[realsense2_camera_node-1] [0m[INFO] [1796992522.735765257] [camera_round2.camera]: RealSense ROS v4.59.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992522.735831450] [camera_round2.camera]: Built with LibRealSense v2.59.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992522.735840096] [camera_round2.camera]: Running with LibRealSense v2.59.2[0m
+[realsense2_camera_node-1]  11/12 21:35:22,940 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  11/12 21:35:22,940 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1]  11/12 21:35:22,941 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  11/12 21:35:22,941 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1]  11/12 21:35:22,955 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  11/12 21:35:22,955 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1] [0m[INFO] [1796992522.956212372] [camera_round2.camera]: Device with serial number 243722072302 was found.
+[realsense2_camera_node-1] [0m
+[realsense2_camera_node-1] [0m[INFO] [1796992522.956271001] [camera_round2.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992522.956279056] [camera_round2.camera]: Device with name RealSense D435I was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992522.956376418] [camera_round2.camera]: Device with port number 2-2 was found.[0m
+[realsense2_camera_node-1] [31m[ERROR] [1796992522.956386356] [camera_round2.camera]: The requested device with serial number 253243060049 and device name containing d435i is NOT found. Will Try again.[0m
+[realsense2_camera_node-1]  11/12 21:35:28,959 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  11/12 21:35:28,959 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1]  11/12 21:35:29,163 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  11/12 21:35:29,163 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1] [0m[INFO] [1796992529.164038725] [camera_round2.camera]: Device with serial number 243722072302 was found.
+[realsense2_camera_node-1] [0m
+[realsense2_camera_node-1] [0m[INFO] [1796992529.164112372] [camera_round2.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992529.164120127] [camera_round2.camera]: Device with name RealSense D435I was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992529.164211187] [camera_round2.camera]: Device with port number 2-2 was found.[0m
+[realsense2_camera_node-1] [31m[ERROR] [1796992529.164220604] [camera_round2.camera]: The requested device with serial number 253243060049 and device name containing d435i is NOT found. Will Try again.[0m
+[realsense2_camera_node-1]  11/12 21:35:35,166 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  11/12 21:35:35,166 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1]  11/12 21:35:35,370 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  11/12 21:35:35,370 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1] [0m[INFO] [1796992535.371629332] [camera_round2.camera]: Device with serial number 243722072302 was found.
+[realsense2_camera_node-1] [0m
+[realsense2_camera_node-1] [0m[INFO] [1796992535.371702818] [camera_round2.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992535.371711515] [camera_round2.camera]: Device with name RealSense D435I was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992535.371803837] [camera_round2.camera]: Device with port number 2-2 was found.[0m
+[realsense2_camera_node-1] [31m[ERROR] [1796992535.371813304] [camera_round2.camera]: The requested device with serial number 253243060049 and device name containing d435i is NOT found. Will Try again.[0m
+[realsense2_camera_node-1]  11/12 21:35:41,373 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  11/12 21:35:41,373 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1]  11/12 21:35:41,576 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  11/12 21:35:41,576 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1] [0m[INFO] [1796992541.577075936] [camera_round2.camera]: Device with serial number 243722072302 was found.
+[realsense2_camera_node-1] [0m
+[realsense2_camera_node-1] [0m[INFO] [1796992541.577137822] [camera_round2.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992541.577146217] [camera_round2.camera]: Device with name RealSense D435I was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992541.577235494] [camera_round2.camera]: Device with port number 2-2 was found.[0m
+[realsense2_camera_node-1] [31m[ERROR] [1796992541.577245522] [camera_round2.camera]: The requested device with serial number 253243060049 and device name containing d435i is NOT found. Will Try again.[0m
+[realsense2_camera_node-1]  11/12 21:35:47,579 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  11/12 21:35:47,579 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1]  11/12 21:35:47,781 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.4.auto
+[realsense2_camera_node-1]  11/12 21:35:47,781 WARNING [127122680067648] (backend-hid.cpp:1287) Failed to read busnum/devnum. Custom HID Device Path: /sys/bus/platform/drivers/hid_sensor_custom/HID-SENSOR-2000e1.3.auto
+[realsense2_camera_node-1] [0m[INFO] [1796992547.782583338] [camera_round2.camera]: Device with serial number 243722072302 was found.
+[realsense2_camera_node-1] [0m
+[realsense2_camera_node-1] [0m[INFO] [1796992547.782642799] [camera_round2.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992547.782650994] [camera_round2.camera]: Device with name RealSense D435I was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992547.782746522] [camera_round2.camera]: Device with port number 2-2 was found.[0m
+[realsense2_camera_node-1] [31m[ERROR] [1796992547.782757412] [camera_round2.camera]: The requested device with serial number 253243060049 and device name containing d435i is NOT found. Will Try again.[0m
+[realsense2_camera_node-1] [0m[INFO] [1796992552.848708844] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[INFO] [realsense2_camera_node-1]: process has finished cleanly [pid 12886]

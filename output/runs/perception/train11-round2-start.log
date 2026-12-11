@@ -1,0 +1,13 @@
+중간 학습 모델 진단: 학습 완료·배포 선택으로 기록하지 않습니다.
+선택 형상 모델: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-11/weights/best.pt
+SHA-256: 96a79a521a847c31a26a2026ca5ab4457fbe5eecf6ff134b67fdfb11213b9e01
+RGB 토픽: /camera_round2/camera/color/image_raw | 실행 기록: /home/polar/nero_system/nero_detect_robot/output/runs/perception/shape-camera-20261211-212633-g1RfGQ
+Traceback (most recent call last):
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/camera_preview.py", line 748, in <module>
+    _probe_rgb(sys.argv[2], float(sys.argv[3]), sys.argv[4])
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/camera_preview.py", line 39, in _probe_rgb
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as transport:
+  File "/usr/lib/python3.10/socket.py", line 232, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+ROS 조회 실패로 카메라 시작을 중단했습니다.

@@ -6,7 +6,7 @@
 
 [완료 가중치 비교와 수치 해석](output/docs/mujoco-learning.md#완료-가중치-비교와-수치-해석): 라벨 `handling/train`의 best는 정상 저장됐고, bbox mAP50–95는 학습 validation 0.93293, 합성 test 0.97153이다. 형상 두 후보의 공통 validation mask mAP50–95는 train-5 0.27429, train-8 0.25815로, 실물 시험의 우선 형상 후보는 train-5다. 서로 다른 task의 수치를 같은 정확도로 비교하지 않는다.
 
-현재 실물 시험은 **보관한 train-5 형상 모델만** 사용한다. [카메라와 형상 모델을 source 한 번으로 실행](#기존-camera-workspace와-실시간-인식-화면)하며, N/H/F 모델은 불러오지 않는다.
+기본 실물 시험은 **보관한 train-5 형상 모델**을 사용한다. 2차 시험에서는 명시적 진단 옵션으로 **train-11의 중간 학습 best.pt**를 선택한다. [카메라와 형상 모델을 source 한 번으로 실행](#기존-camera-workspace와-실시간-인식-화면)하며, N/H/F 모델은 불러오지 않는다.
 
 12/11 후속 설정에서는 **실물 AI 주석 86장·756개를 train에 등록**했다. 기본 형상 데이터는 train 8,711 / val 976 / test 1,028장이고, 평가 두 split은 기존 합성 이미지·라벨 그대로다. 다음 기본 형상 학습은 이 혼합본과 추가 광학 증강을 사용한다. 기존 train-10의 고정 입력과 현재 카메라 모델은 보존했다. [실물 등록·조명 증강 실행 방법](output/docs/dataset.md#실물-ai-주석을-학습에-등록하고-조명-증강-사용) · [방법·측정 근거](output/docs/mujoco-learning.md#실물-ai-주석-편입과-조명-증강-구현)
 
@@ -440,6 +440,24 @@ mask_ratio=1/2/4는 같은 데이터·seed·입력640으로 비교하고, 입력
 YOLO26은 `-seg`, `-cls`, `-pose` 등 **작업별 모델**을 제공한다. 기본 segmentation 모델이 임의의 중심 keypoint와 별도 취급 속성을 동시에 출력하지는 않는다. 현 시뮬레이션의 RGB-D·instance mask·중심 GT는 계속 사용할 수 있고, 취급 판독 학습은 별도 목표로 구성한다. 현재 가중치를 자동으로 YOLO26으로 교체하지 않았다. [공식 지원 작업](https://docs.ultralytics.com/models/yolo26) · [segmentation 출력](https://docs.ultralytics.com/tasks/segment)
 
 ## 기존 camera workspace와 실시간 인식 화면
+
+### 2차 실검증: train-11 중간 학습 모델
+
+가장 최근 연결한 D435i는 USB `8-1`, **RealSense SDK 시리얼 `243722072302`**다. 드라이버의 `Device with serial number ... was found`와 physical ID의 USB `8-1`을 대조했다. sysfs의 USB descriptor serial `253243060049`는 다른 값이므로 `NERO_CAMERA_SERIAL`에 사용하지 않는다. `train-11`은 32 epoch 후 수동 중단됐으며, 아래 명령은 그 run의 `best.pt`를 **진단용으로만** 사용한다. `best.pt`의 저장 epoch는 마지막 학습 epoch와 다를 수 있으며 실제 값은 화면과 `preview/session.yaml`에 기록한다. 학습 완료·기본 모델 선택은 변경하지 않는다.
+
+```bash
+NERO_CAMERA_MODE=shape \
+NERO_CAMERA_DEVICE_TYPE=d435i \
+NERO_CAMERA_SERIAL=243722072302 \
+NERO_CAMERA_NAMESPACE=camera_round2 \
+NERO_SHAPE_MODEL=output/runs/mujoco/train-11/weights/best.pt \
+NERO_SHAPE_DIAGNOSTIC=1 \
+source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
+```
+
+데스크톱 터미널에서 실행한다. 같은 명령 끝에 `--check`를 붙이면 파일·ROS 환경만 점검한다. 명시한 시리얼이 있을 때 기존 RGB publisher의 신원을 확인할 수 없으면 재사용을 거절한다. 실행기가 시작한 드라이버는 해당 시리얼로 고정된다. `Q` 또는 `Esc`로 종료하며, 기록은 `output/runs/perception/shape-camera-*/`에 저장된다. 화면에는 `DIAGNOSTIC | interrupted`, YAML에는 `training_completion_verified: false`, `diagnostic_only: true`와 0부터 세는 `checkpoint_epoch`가 남는다. 이미 학습에 편입한 촬영 세션을 재추론한 결과는 독립 실물 평가로 집계하지 않는다.
+
+### 기존 train-5 보관 모델
 
 데스크톱 터미널에서 아래 한 줄을 실행한다. 실행기가 ROS Humble과 형제 `realsense_ws` 환경을 준비하고, RGB 카메라와 보관한 B/C/H 형상 모델을 연결한다. D435는 영상을 제공하고 모델 추론은 현재 PC에서 수행한다.
 

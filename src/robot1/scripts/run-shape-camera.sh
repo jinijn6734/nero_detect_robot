@@ -22,13 +22,14 @@ NERO_LABEL_CONF="${NERO_LABEL_CONF:-0.5}"
 NERO_LABEL_IMGSZ="${NERO_LABEL_IMGSZ:-640}"
 NERO_SHAPE_ARCHIVE="${NERO_SHAPE_ARCHIVE:-$nero_project_dir/output/runs/perception/archive/shape-train5-2dab8e2e5b36}"
 NERO_SHAPE_MODEL="${NERO_SHAPE_MODEL:-}" # 빈 값: archive / 예: output/runs/mujoco/train-8/weights/best.pt
+NERO_SHAPE_DIAGNOSTIC="${NERO_SHAPE_DIAGNOSTIC:-0}" # 1: 명시한 중단 checkpoint를 진단용으로만 사용
 NERO_SHAPE_DEVICE="${NERO_SHAPE_DEVICE:-auto}" # auto: CUDA 가능 시 GPU, 아니면 CPU
 NERO_SHAPE_CONF="${NERO_SHAPE_CONF:-0.25}"
 NERO_SHAPE_IMGSZ="${NERO_SHAPE_IMGSZ:-640}"
 NERO_CAMERA_NAMESPACE="${NERO_CAMERA_NAMESPACE:-camera}"
 NERO_CAMERA_NAME="${NERO_CAMERA_NAME:-camera}" # 기존 dual launch는 d435로 지정
 NERO_CAMERA_DEVICE_TYPE="${NERO_CAMERA_DEVICE_TYPE:-d435i(?!i)}" # D435i는 d435i로 변경
-NERO_CAMERA_SERIAL="${NERO_CAMERA_SERIAL:-}" # 빈 값: 기본 장치, 여러 대면 serial 지정
+NERO_CAMERA_SERIAL="${NERO_CAMERA_SERIAL:-}" # RealSense SDK serial 사용. sysfs USB serial과 다를 수 있음
 NERO_CAMERA_WIDTH="${NERO_CAMERA_WIDTH:-640}"
 NERO_CAMERA_HEIGHT="${NERO_CAMERA_HEIGHT:-480}"
 NERO_CAMERA_FPS="${NERO_CAMERA_FPS:-30}"
@@ -43,6 +44,14 @@ if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--check" ) ]]; then
 fi
 if [[ "$NERO_CAMERA_MODE" != shape && "$NERO_CAMERA_MODE" != label && "$NERO_CAMERA_MODE" != capture ]]; then
     echo "NERO_CAMERA_MODE은 shape, label 또는 capture이어야 합니다." >&2
+    exit 2
+fi
+if [[ "$NERO_SHAPE_DIAGNOSTIC" != 0 && "$NERO_SHAPE_DIAGNOSTIC" != 1 ]]; then
+    echo "NERO_SHAPE_DIAGNOSTIC은 0 또는 1이어야 합니다." >&2
+    exit 2
+fi
+if [[ "$NERO_SHAPE_DIAGNOSTIC" == 1 && ( "$NERO_CAMERA_MODE" != shape || -z "$NERO_SHAPE_MODEL" ) ]]; then
+    echo "중단 모델 진단에는 shape 모드와 명시적인 NERO_SHAPE_MODEL이 필요합니다." >&2
     exit 2
 fi
 if [[ "$NERO_CAMERA_MODE" == label && ! -f "$NERO_LABEL_MODEL" ]]; then
@@ -87,7 +96,7 @@ if [[ "$NERO_CAMERA_MODE" == capture ]]; then
 else
 
 # Check only the selected source; preview also validates the loaded model contract.
-env PYTHONNOUSERSITE=1 /usr/bin/python3 -s - "$NERO_SHAPE_ARCHIVE" "$nero_model" <<'PY'
+env PYTHONNOUSERSITE=1 /usr/bin/python3 -s - "$NERO_SHAPE_ARCHIVE" "$nero_model" "$NERO_SHAPE_DIAGNOSTIC" <<'PY'
 from pathlib import Path
 import hashlib
 import sys
@@ -98,7 +107,14 @@ from ament_index_python.packages import get_package_share_directory
 archive = Path(sys.argv[1]).resolve()
 get_package_share_directory("realsense2_camera")
 weights = Path(sys.argv[2]).resolve(strict=True)
-if weights == (archive / "weights/best.pt").resolve():
+diagnostic = sys.argv[3] == "1"
+if diagnostic:
+    record = yaml.safe_load((weights.parent.parent / "training.yaml").read_text())
+    if (record.get("status") != "interrupted" or record.get("target") != "shape"
+            or record.get("class_schema") != "robot1-shape-v1" or record.get("classes") != ["B", "C", "H"]):
+        raise ValueError("Diagnostic requires an explicitly interrupted B/C/H shape run")
+    print("중간 학습 모델 진단: 학습 완료·배포 선택으로 기록하지 않습니다.")
+elif weights == (archive / "weights/best.pt").resolve():
     record = yaml.safe_load((archive / "archive.yaml").read_text())
     if record.get("target") != "shape" or record.get("classes") != ["B", "C", "H"]:
         raise ValueError("Expected an archived B/C/H shape model")
@@ -203,6 +219,10 @@ if [[ "$nero_publishers" == "0" ]]; then
     nero_camera_pid=$!
     echo "RGB 카메라 드라이버 시작: PID $nero_camera_pid"
 elif [[ "$nero_publishers" == "1" ]]; then
+    if [[ -n "$NERO_CAMERA_SERIAL" ]]; then
+        echo "기존 RGB publisher의 시리얼을 확인할 수 없어 재사용하지 않습니다. 해당 카메라를 종료하거나 사용하지 않는 NERO_CAMERA_NAMESPACE를 지정하세요." >&2
+        exit 1
+    fi
     echo "기존 카메라 드라이버를 사용합니다. 종료 시 기존 드라이버는 유지합니다."
 else
     echo "해석할 수 없는 ROS 조회 결과: $nero_publishers" >&2
@@ -225,6 +245,9 @@ if [[ "$NERO_CAMERA_MODE" == capture ]]; then
 fi
 
 nero_model_args=(--shape-model "$nero_model" --shape-only --conf "$NERO_SHAPE_CONF" --imgsz "$NERO_SHAPE_IMGSZ")
+if [[ "$NERO_SHAPE_DIAGNOSTIC" == 1 ]]; then
+    nero_model_args+=(--diagnostic-checkpoint)
+fi
 if [[ "$NERO_CAMERA_MODE" == label ]]; then
     nero_model_args=(--label-only --label-model "$NERO_LABEL_MODEL" --label-conf "$NERO_LABEL_CONF" --label-imgsz "$NERO_LABEL_IMGSZ")
 fi

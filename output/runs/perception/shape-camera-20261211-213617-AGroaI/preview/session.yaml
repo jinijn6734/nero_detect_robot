@@ -1,0 +1,73 @@
+schema: robot1-camera-preview-v1
+status: stopped
+started_at_utc: '2026-12-11T12:36:24.952808+00:00'
+topic: /camera_round2/camera/color/image_raw
+ros_domain_id: '0'
+shape_model:
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-11/weights/best.pt
+  sha256: 96a79a521a847c31a26a2026ca5ab4457fbe5eecf6ff134b67fdfb11213b9e01
+  task: segment
+  checkpoint_epoch: 28
+  checkpoint_finalized: false
+  training_completion_verified: false
+  diagnostic_only: true
+  training_status: interrupted
+  training_receipt_sha256: b449e4a412807697075a86274452ba637e9f5e972430e16ec2fb81cd8025f594
+  deployment_selection:
+    status: explicit_candidate
+    reason: Model supplied by operator; independent evaluation not implied
+  operating_point_matches_evaluation: false
+label_model: null
+device: '0'
+recognition_mode: shape_only
+label_model_status: disabled
+conf: 0.25
+label_conf: 0.5
+imgsz: 640
+letterbox: square
+nms_iou: 0.45
+shape_mask_overlay: true
+shape_roi_source_xyxy: null
+candidate_roi_source_xyxy: null
+label_imgsz: 640
+frames_processed: 4363
+rgb_status: ready
+diagnostic_only: true
+scope: Live RGB preview; pixel coordinates only; no depth or robot commands
+rgb_age_ms: 21.6387720001876
+image_width: 640
+image_height: 480
+frame_id: camera_color_optical_frame
+ros_stamp:
+  sec: 1796992734
+  nanosec: 121691895
+latest_objects:
+- detection_index: 0
+  shape_class_id: 2
+  shape_class: H
+  shape_confidence: 0.8703944087028503
+  bbox_source_xyxy:
+  - 181.733154296875
+  - 403.1917724609375
+  - 231.67645263671875
+  - 457.701416015625
+  crop_source_xyxy:
+  - 173
+  - 395
+  - 240
+  - 466
+  mask_pixel_count: 1562
+  mask_grid: source_rgb
+  handling_schema: robot1-handling-v1
+  handling_label: UNKNOWN
+  label_status: disabled
+  label_reason: shape_only_requested
+  label_confidence: null
+  best_candidate_confidence: null
+  accepted_candidate_count: 0
+  label_candidates: []
+display_fps: 30.298512033727125
+latest_label_diagnostics: []
+latest_fallback_candidates: []
+receive_to_display_ms: 21.6387720001876
+ended_at_utc: '2026-12-11T12:38:54.357443+00:00'

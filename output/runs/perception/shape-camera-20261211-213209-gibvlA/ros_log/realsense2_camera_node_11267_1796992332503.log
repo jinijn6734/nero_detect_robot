@@ -1,0 +1,34 @@
+[INFO] [1796992332.568166100] [camera_round2.camera]: RealSense ROS v4.59.2
+[INFO] [1796992332.568236390] [camera_round2.camera]: Built with LibRealSense v2.59.2
+[INFO] [1796992332.568245848] [camera_round2.camera]: Running with LibRealSense v2.59.2
+[INFO] [1796992332.930185674] [camera_round2.camera]: Device with serial number 243722072302 was found.
+
+[INFO] [1796992332.930295247] [camera_round2.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.3/0000:38:00.4/usb8/8-1/8-1:1.0/video4linux/video4 was found.
+[INFO] [1796992332.930304885] [camera_round2.camera]: Device with name RealSense D435I was found.
+[INFO] [1796992332.930418105] [camera_round2.camera]: Device with port number 8-1 was found.
+[ERROR] [1796992332.930429787] [camera_round2.camera]: The requested device with serial number 253243060049 and device name containing d435i is NOT found. Will Try again.
+[INFO] [1796992339.278787694] [camera_round2.camera]: Device with serial number 243722072302 was found.
+
+[INFO] [1796992339.278871630] [camera_round2.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.3/0000:38:00.4/usb8/8-1/8-1:1.0/video4linux/video4 was found.
+[INFO] [1796992339.278891437] [camera_round2.camera]: Device with name RealSense D435I was found.
+[INFO] [1796992339.279111294] [camera_round2.camera]: Device with port number 8-1 was found.
+[ERROR] [1796992339.279133626] [camera_round2.camera]: The requested device with serial number 253243060049 and device name containing d435i is NOT found. Will Try again.
+[INFO] [1796992345.631601460] [camera_round2.camera]: Device with serial number 243722072302 was found.
+
+[INFO] [1796992345.631705703] [camera_round2.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.3/0000:38:00.4/usb8/8-1/8-1:1.0/video4linux/video4 was found.
+[INFO] [1796992345.631715862] [camera_round2.camera]: Device with name RealSense D435I was found.
+[INFO] [1796992345.631829603] [camera_round2.camera]: Device with port number 8-1 was found.
+[ERROR] [1796992345.631842727] [camera_round2.camera]: The requested device with serial number 253243060049 and device name containing d435i is NOT found. Will Try again.
+[INFO] [1796992351.981781149] [camera_round2.camera]: Device with serial number 243722072302 was found.
+
+[INFO] [1796992351.981839858] [camera_round2.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.3/0000:38:00.4/usb8/8-1/8-1:1.0/video4linux/video4 was found.
+[INFO] [1796992351.981848103] [camera_round2.camera]: Device with name RealSense D435I was found.
+[INFO] [1796992351.981941857] [camera_round2.camera]: Device with port number 8-1 was found.
+[ERROR] [1796992351.981951966] [camera_round2.camera]: The requested device with serial number 253243060049 and device name containing d435i is NOT found. Will Try again.
+[INFO] [1796992358.334414052] [camera_round2.camera]: Device with serial number 243722072302 was found.
+
+[INFO] [1796992358.334472842] [camera_round2.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.3/0000:38:00.4/usb8/8-1/8-1:1.0/video4linux/video4 was found.
+[INFO] [1796992358.334480836] [camera_round2.camera]: Device with name RealSense D435I was found.
+[INFO] [1796992358.334572847] [camera_round2.camera]: Device with port number 8-1 was found.
+[ERROR] [1796992358.334582655] [camera_round2.camera]: The requested device with serial number 253243060049 and device name containing d435i is NOT found. Will Try again.
+[INFO] [1796992362.674357329] [rclcpp]: signal_handler(SIGINT/SIGTERM)
