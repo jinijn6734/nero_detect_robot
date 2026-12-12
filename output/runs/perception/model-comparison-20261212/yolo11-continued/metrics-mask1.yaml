@@ -1,0 +1,88 @@
+schema: nero-common-validation-v2
+model: YOLO11n-seg
+condition: 기존 추가 학습
+weights: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-8/weights/best.pt
+weights_sha256: 46c326d7577249650c4f4739212fec73e0ea2440f8f219fdc1ff2a44ed587b2d
+training_status: completed
+diagnostic_only: false
+split: val
+images: 976
+instances: 4111
+input_size: 640
+device: cpu
+batch: 4
+rect: false
+ap_confidence_floor: 0.001
+iou_argument: 0.7
+live_settings:
+  mask_ratio: 1
+  overlap_mask: true
+  threads: 4
+  end2end: false
+postprocessing_note: Use actual loaded model end2end flag; false means NMS with iou
+  .7. Model-family name alone does not establish end-to-end inference.
+metrics:
+  metrics/precision(B): 0.585723292511477
+  metrics/recall(B): 0.3756970941421185
+  metrics/mAP50(B): 0.3173191229890229
+  metrics/mAP50-95(B): 0.27590242553988165
+  metrics/precision(M): 0.5874992890288707
+  metrics/recall(M): 0.37985766078046845
+  metrics/mAP50(M): 0.3216586275326679
+  metrics/mAP50-95(M): 0.26150976125778685
+  fitness: 0.5374121867976684
+per_class:
+- Class: B
+  Images: 876
+  Instances: 1997
+  Box-P: 0.80275
+  Box-R: 0.43215
+  Box-F1: 0.56184
+  mAP50: 0.43124
+  mAP75: 0.41975
+  mAP50-95: 0.37504
+  Mask-P: 0.81174
+  Mask-R: 0.44066
+  Mask-F1: 0.57123
+  Mask-mAP50: 0.43966
+  Mask-mAP75: 0.43124
+  Mask-mAP50-95: 0.3629
+- Class: C
+  Images: 706
+  Instances: 1247
+  Box-P: 0.53864
+  Box-R: 0.36167
+  Box-F1: 0.43276
+  mAP50: 0.30564
+  mAP75: 0.29626
+  mAP50-95: 0.26662
+  Mask-P: 0.53471
+  Mask-R: 0.36327
+  Mask-F1: 0.43263
+  Mask-mAP50: 0.31026
+  Mask-mAP75: 0.29904
+  Mask-mAP50-95: 0.24812
+- Class: H
+  Images: 590
+  Instances: 867
+  Box-P: 0.41578
+  Box-R: 0.33328
+  Box-F1: 0.36999
+  mAP50: 0.21508
+  mAP75: 0.21083
+  mAP50-95: 0.18605
+  Mask-P: 0.41605
+  Mask-R: 0.33564
+  Mask-F1: 0.37155
+  Mask-mAP50: 0.21505
+  Mask-mAP75: 0.21087
+  Mask-mAP50-95: 0.1735
+speed_ms_per_image:
+  preprocess: 0.7963198647273396
+  inference: 31.779878266437752
+  loss: 0.00046097346832956663
+  postprocess: 0.7226830922174158
+wall_seconds: 44.43507793099707
+precision_recall_basis: Ultralytics maximum mean-F1 confidence curve point; not fixed
+  confidence .25
+scope: Common synthetic validation for model selection; not independent real accuracy

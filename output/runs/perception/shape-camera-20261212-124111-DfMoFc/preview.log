@@ -1,0 +1,115 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Preview: /home/polar/nero_system/nero_detect_robot/output/runs/perception/shape-camera-20261212-124111-DfMoFc/preview
+Shape: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-11/weights/best.pt
+Labels: disabled | Device: 0
+Q / Escape / close: exit preview only. S: save current annotated frame.
+Shape selection: explicit_candidate
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+ROS reader: /camera_round2/camera/color/image_raw; user_site=False; numpy=/usr/lib/python3/dist-packages/numpy/__init__.py
+frames=96 fps=29.9 topic=/camera_round2/camera/color/image_raw
+frames=244 fps=29.9 topic=/camera_round2/camera/color/image_raw
+frames=393 fps=28.9 topic=/camera_round2/camera/color/image_raw
+frames=542 fps=29.9 topic=/camera_round2/camera/color/image_raw
+frames=690 fps=30.0 topic=/camera_round2/camera/color/image_raw
+frames=839 fps=29.1 topic=/camera_round2/camera/color/image_raw
+frames=988 fps=30.2 topic=/camera_round2/camera/color/image_raw
+frames=1136 fps=29.9 topic=/camera_round2/camera/color/image_raw
+frames=1286 fps=30.3 topic=/camera_round2/camera/color/image_raw
+frames=1430 fps=28.6 topic=/camera_round2/camera/color/image_raw
+frames=1579 fps=30.0 topic=/camera_round2/camera/color/image_raw
+frames=1725 fps=30.2 topic=/camera_round2/camera/color/image_raw
+frames=1873 fps=28.9 topic=/camera_round2/camera/color/image_raw
+frames=2022 fps=30.0 topic=/camera_round2/camera/color/image_raw
+frames=2162 fps=28.7 topic=/camera_round2/camera/color/image_raw
+frames=2307 fps=29.9 topic=/camera_round2/camera/color/image_raw
+frames=2457 fps=30.0 topic=/camera_round2/camera/color/image_raw
+frames=2605 fps=30.1 topic=/camera_round2/camera/color/image_raw
+frames=2754 fps=30.3 topic=/camera_round2/camera/color/image_raw
+frames=2904 fps=28.9 topic=/camera_round2/camera/color/image_raw
+frames=3049 fps=29.3 topic=/camera_round2/camera/color/image_raw
+frames=3195 fps=28.8 topic=/camera_round2/camera/color/image_raw
+frames=3342 fps=29.8 topic=/camera_round2/camera/color/image_raw
+frames=3490 fps=30.1 topic=/camera_round2/camera/color/image_raw
+frames=3638 fps=29.0 topic=/camera_round2/camera/color/image_raw
+frames=3785 fps=30.1 topic=/camera_round2/camera/color/image_raw
+frames=3934 fps=30.1 topic=/camera_round2/camera/color/image_raw
+frames=4080 fps=29.0 topic=/camera_round2/camera/color/image_raw
+frames=4222 fps=28.8 topic=/camera_round2/camera/color/image_raw
+frames=4368 fps=30.2 topic=/camera_round2/camera/color/image_raw
+frames=4516 fps=30.0 topic=/camera_round2/camera/color/image_raw
+frames=4665 fps=29.8 topic=/camera_round2/camera/color/image_raw
+frames=4810 fps=27.1 topic=/camera_round2/camera/color/image_raw
+frames=4958 fps=29.9 topic=/camera_round2/camera/color/image_raw
+frames=5108 fps=29.8 topic=/camera_round2/camera/color/image_raw
+frames=5254 fps=30.2 topic=/camera_round2/camera/color/image_raw
+frames=5384 fps=26.2 topic=/camera_round2/camera/color/image_raw
+frames=5507 fps=26.0 topic=/camera_round2/camera/color/image_raw
+frames=5641 fps=28.9 topic=/camera_round2/camera/color/image_raw
+frames=5771 fps=24.9 topic=/camera_round2/camera/color/image_raw
+frames=5896 fps=25.0 topic=/camera_round2/camera/color/image_raw
+frames=6031 fps=27.0 topic=/camera_round2/camera/color/image_raw
+frames=6158 fps=23.4 topic=/camera_round2/camera/color/image_raw
+frames=6294 fps=27.9 topic=/camera_round2/camera/color/image_raw
+frames=6421 fps=22.5 topic=/camera_round2/camera/color/image_raw
+frames=6553 fps=26.2 topic=/camera_round2/camera/color/image_raw
+frames=6694 fps=27.9 topic=/camera_round2/camera/color/image_raw
+frames=6833 fps=25.9 topic=/camera_round2/camera/color/image_raw
+frames=6971 fps=30.0 topic=/camera_round2/camera/color/image_raw
+frames=7099 fps=23.2 topic=/camera_round2/camera/color/image_raw
+frames=7231 fps=25.2 topic=/camera_round2/camera/color/image_raw
+frames=7354 fps=23.3 topic=/camera_round2/camera/color/image_raw
+frames=7483 fps=24.8 topic=/camera_round2/camera/color/image_raw
+frames=7622 fps=28.3 topic=/camera_round2/camera/color/image_raw
+frames=7750 fps=27.9 topic=/camera_round2/camera/color/image_raw
+frames=7882 fps=21.3 topic=/camera_round2/camera/color/image_raw
+frames=8011 fps=23.9 topic=/camera_round2/camera/color/image_raw
+frames=8143 fps=28.0 topic=/camera_round2/camera/color/image_raw
+frames=8269 fps=24.2 topic=/camera_round2/camera/color/image_raw
+frames=8402 fps=23.8 topic=/camera_round2/camera/color/image_raw
+frames=8535 fps=27.9 topic=/camera_round2/camera/color/image_raw
+frames=8663 fps=27.4 topic=/camera_round2/camera/color/image_raw
+frames=8799 fps=26.8 topic=/camera_round2/camera/color/image_raw
+frames=8922 fps=22.7 topic=/camera_round2/camera/color/image_raw
+frames=9052 fps=28.1 topic=/camera_round2/camera/color/image_raw
+frames=9190 fps=29.3 topic=/camera_round2/camera/color/image_raw
+frames=9327 fps=25.3 topic=/camera_round2/camera/color/image_raw
+frames=9463 fps=27.0 topic=/camera_round2/camera/color/image_raw
+frames=9599 fps=25.9 topic=/camera_round2/camera/color/image_raw
+frames=9732 fps=27.0 topic=/camera_round2/camera/color/image_raw
+frames=9873 fps=28.1 topic=/camera_round2/camera/color/image_raw
+frames=10003 fps=24.4 topic=/camera_round2/camera/color/image_raw
+frames=10125 fps=22.5 topic=/camera_round2/camera/color/image_raw
+frames=10251 fps=25.0 topic=/camera_round2/camera/color/image_raw
+frames=10377 fps=23.4 topic=/camera_round2/camera/color/image_raw
+frames=10512 fps=29.0 topic=/camera_round2/camera/color/image_raw
+frames=10655 fps=28.8 topic=/camera_round2/camera/color/image_raw
+frames=10799 fps=30.1 topic=/camera_round2/camera/color/image_raw
+frames=10946 fps=30.0 topic=/camera_round2/camera/color/image_raw
+frames=11091 fps=30.0 topic=/camera_round2/camera/color/image_raw
+frames=11239 fps=27.9 topic=/camera_round2/camera/color/image_raw
+frames=11387 fps=30.1 topic=/camera_round2/camera/color/image_raw
+frames=11533 fps=29.9 topic=/camera_round2/camera/color/image_raw
+frames=11681 fps=29.9 topic=/camera_round2/camera/color/image_raw
+frames=11829 fps=29.0 topic=/camera_round2/camera/color/image_raw
+frames=11976 fps=28.9 topic=/camera_round2/camera/color/image_raw
+frames=12126 fps=29.8 topic=/camera_round2/camera/color/image_raw
+frames=12275 fps=29.9 topic=/camera_round2/camera/color/image_raw
+frames=12419 fps=27.9 topic=/camera_round2/camera/color/image_raw
+frames=12566 fps=29.2 topic=/camera_round2/camera/color/image_raw
+frames=12713 fps=30.1 topic=/camera_round2/camera/color/image_raw
+frames=12860 fps=30.0 topic=/camera_round2/camera/color/image_raw
+frames=13007 fps=29.9 topic=/camera_round2/camera/color/image_raw
+frames=13156 fps=30.0 topic=/camera_round2/camera/color/image_raw
+frames=13305 fps=30.1 topic=/camera_round2/camera/color/image_raw
+frames=13451 fps=28.9 topic=/camera_round2/camera/color/image_raw
+frames=13600 fps=29.8 topic=/camera_round2/camera/color/image_raw
+frames=13743 fps=28.3 topic=/camera_round2/camera/color/image_raw
+Saved: /home/polar/nero_system/nero_detect_robot/output/runs/perception/shape-camera-20261212-124111-DfMoFc/preview/frame-124930-706901.png
+frames=13893 fps=29.3 topic=/camera_round2/camera/color/image_raw
+frames=14040 fps=29.9 topic=/camera_round2/camera/color/image_raw
+frames=14187 fps=28.9 topic=/camera_round2/camera/color/image_raw
+frames=14334 fps=30.2 topic=/camera_round2/camera/color/image_raw

@@ -1,0 +1,1440 @@
+model: YOLO26n-seg
+condition: 합성 학습
+settings:
+  device: cpu
+  threads: 4
+  input_size: 640
+  rect: false
+  ap_confidence_floor: 0.001
+  ap_iou: 0.7
+  preview_confidence: 0.25
+  preview_iou: 0.45
+  retina_masks: true
+  batch: 4
+records:
+- input_key: real-previous-failure
+  image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/inputs/previous-failure-rgb.png
+  image_sha256: e5e971562332bc88d9b6f9d55bfc78e43d035ef880e160cbdd18cb1b3eab87f6
+  domain: real
+  annotation: none
+  prediction_count: 2
+  class_counts:
+    C: 1
+    B: 1
+  detections:
+  - detection_index: 0
+    class_id: 1
+    class_name: C
+    confidence: 0.8831770420074463
+    bbox_xyxy:
+    - 337.45013427734375
+    - 317.5942687988281
+    - 394.95501708984375
+    - 378.5457458496094
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.3864114582538605
+    bbox_xyxy:
+    - 348.34893798828125
+    - 0.0
+    - 406.36944580078125
+    - 52.190338134765625
+  mask_pixels:
+  - 2947
+  - 2733
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-previous-failure.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-previous-failure-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 105.1245279959403
+    preprocess_ms: 0.6129070025053807
+    inference_ms: 39.20878899953095
+    postprocess_ms: 1.497621000453364
+- input_key: real-training-reference
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000001.png
+  image_sha256: 99d29ae01576353bb5fbad4989f6cca86b933a3565d662fa157c6f296ac8c8ba
+  domain: real
+  annotation: AI-reviewed training annotation
+  prediction_count: 10
+  class_counts:
+    C: 3
+    H: 2
+    B: 5
+  detections:
+  - detection_index: 0
+    class_id: 1
+    class_name: C
+    confidence: 0.9088752865791321
+    bbox_xyxy:
+    - 173.36959838867188
+    - 234.0506591796875
+    - 246.19924926757812
+    - 294.5697021484375
+  - detection_index: 1
+    class_id: 1
+    class_name: C
+    confidence: 0.9077308177947998
+    bbox_xyxy:
+    - 402.62738037109375
+    - 221.6529541015625
+    - 466.08367919921875
+    - 282.36737060546875
+  - detection_index: 2
+    class_id: 2
+    class_name: H
+    confidence: 0.8901757001876831
+    bbox_xyxy:
+    - 413.60760498046875
+    - 305.614501953125
+    - 461.45428466796875
+    - 353.899658203125
+  - detection_index: 3
+    class_id: 2
+    class_name: H
+    confidence: 0.8520304560661316
+    bbox_xyxy:
+    - 217.4310302734375
+    - 323.1323547363281
+    - 272.1817932128906
+    - 376.1072692871094
+  - detection_index: 4
+    class_id: 0
+    class_name: B
+    confidence: 0.7086428999900818
+    bbox_xyxy:
+    - 341.8394470214844
+    - 69.57003784179688
+    - 407.2156677246094
+    - 109.44442749023438
+  - detection_index: 5
+    class_id: 1
+    class_name: C
+    confidence: 0.6558631658554077
+    bbox_xyxy:
+    - 324.30078125
+    - 308.6068115234375
+    - 384.561279296875
+    - 372.0804443359375
+  - detection_index: 6
+    class_id: 0
+    class_name: B
+    confidence: 0.45574429631233215
+    bbox_xyxy:
+    - 187.22283935546875
+    - 157.17767333984375
+    - 288.7696533203125
+    - 223.23052978515625
+  - detection_index: 7
+    class_id: 0
+    class_name: B
+    confidence: 0.36868956685066223
+    bbox_xyxy:
+    - 317.24554443359375
+    - 234.232666015625
+    - 378.44329833984375
+    - 299.978271484375
+  - detection_index: 8
+    class_id: 0
+    class_name: B
+    confidence: 0.35211804509162903
+    bbox_xyxy:
+    - 406.05230712890625
+    - 68.71408081054688
+    - 476.5025634765625
+    - 105.5860595703125
+  - detection_index: 9
+    class_id: 0
+    class_name: B
+    confidence: 0.3016749620437622
+    bbox_xyxy:
+    - 169.66436767578125
+    - 73.79373168945312
+    - 213.82550048828125
+    - 116.33676147460938
+  mask_pixels:
+  - 3558
+  - 3220
+  - 1842
+  - 2329
+  - 2511
+  - 2963
+  - 5950
+  - 3401
+  - 2563
+  - 1838
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-training-reference.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-training-reference-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 38.85287199955201
+    preprocess_ms: 1.5270660005626269
+    inference_ms: 33.70956100116018
+    postprocess_ms: 3.1542610013275407
+- input_key: real-followup-023152-first
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000001.png
+  image_sha256: 6441628eb5df0643cad0d9f0964974b0ba308cf84dfd8c3ad1325c38ae900403
+  domain: real
+  annotation: none
+  prediction_count: 3
+  class_counts:
+    B: 2
+    C: 1
+  detections:
+  - detection_index: 0
+    class_id: 0
+    class_name: B
+    confidence: 0.872856855392456
+    bbox_xyxy:
+    - 369.563232421875
+    - 224.145263671875
+    - 412.01739501953125
+    - 299.6798095703125
+  - detection_index: 1
+    class_id: 1
+    class_name: C
+    confidence: 0.8292204737663269
+    bbox_xyxy:
+    - 577.7451171875
+    - 98.12982177734375
+    - 611.958251953125
+    - 131.636962890625
+  - detection_index: 2
+    class_id: 0
+    class_name: B
+    confidence: 0.48515716195106506
+    bbox_xyxy:
+    - 327.87091064453125
+    - 311.32916259765625
+    - 424.17462158203125
+    - 396.78619384765625
+  mask_pixels:
+  - 2895
+  - 886
+  - 6107
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-023152-first.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-023152-first-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 44.45648500404786
+    preprocess_ms: 0.919881000299938
+    inference_ms: 41.143897993606515
+    postprocess_ms: 1.9925279993913136
+- input_key: real-followup-023152-middle
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000151.png
+  image_sha256: 37c575cdfe82bdb4e59ee6fe3512a95fa442646d43b98195f00712d40073f7a1
+  domain: real
+  annotation: none
+  prediction_count: 6
+  class_counts:
+    C: 2
+    B: 4
+  detections:
+  - detection_index: 0
+    class_id: 1
+    class_name: C
+    confidence: 0.7958592772483826
+    bbox_xyxy:
+    - 319.27557373046875
+    - 195.77642822265625
+    - 343.58154296875
+    - 221.58929443359375
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.5193480253219604
+    bbox_xyxy:
+    - 356.08782958984375
+    - 127.37960815429688
+    - 468.91058349609375
+    - 183.70120239257812
+  - detection_index: 2
+    class_id: 0
+    class_name: B
+    confidence: 0.36745932698249817
+    bbox_xyxy:
+    - 512.6431884765625
+    - 160.00257873535156
+    - 562.0325927734375
+    - 199.2191162109375
+  - detection_index: 3
+    class_id: 0
+    class_name: B
+    confidence: 0.3428196609020233
+    bbox_xyxy:
+    - 249.84849548339844
+    - 140.32373046875
+    - 294.8280029296875
+    - 178.71282958984375
+  - detection_index: 4
+    class_id: 0
+    class_name: B
+    confidence: 0.3372085392475128
+    bbox_xyxy:
+    - 362.55462646484375
+    - 0.1759796142578125
+    - 408.08660888671875
+    - 70.88330078125
+  - detection_index: 5
+    class_id: 1
+    class_name: C
+    confidence: 0.3243916928768158
+    bbox_xyxy:
+    - 199.701171875
+    - 161.995361328125
+    - 234.66168212890625
+    - 200.6302490234375
+  mask_pixels:
+  - 512
+  - 4231
+  - 1608
+  - 1256
+  - 2837
+  - 1018
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-023152-middle.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-023152-middle-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 42.80083799676504
+    preprocess_ms: 0.9689430007711053
+    inference_ms: 38.75774399784859
+    postprocess_ms: 2.6591139976517297
+- input_key: real-followup-023152-last
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000300.png
+  image_sha256: f5487391fd7ec67b91f6a8cf376b828635f5c352920066f3ff8722adb6285c2e
+  domain: real
+  annotation: none
+  prediction_count: 0
+  class_counts: {}
+  detections: []
+  mask_pixels: []
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-023152-last.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-023152-last-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 38.79484399658395
+    preprocess_ms: 1.070622995030135
+    inference_ms: 36.95385000173701
+    postprocess_ms: 0.29609299963340163
+- input_key: real-followup-024859-first
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-024859-421304/images/capture-20261212-024859-421304-frame-000001.png
+  image_sha256: 3e0daafa73446a656e65a0e625528fbf9a6ee8ff302b493cf68e0591dde5582f
+  domain: real
+  annotation: none
+  prediction_count: 6
+  class_counts:
+    B: 3
+    C: 3
+  detections:
+  - detection_index: 0
+    class_id: 0
+    class_name: B
+    confidence: 0.6454174518585205
+    bbox_xyxy:
+    - 31.429868698120117
+    - 104.2762451171875
+    - 75.04081726074219
+    - 145.1966552734375
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.6341776847839355
+    bbox_xyxy:
+    - 319.5396423339844
+    - 294.02178955078125
+    - 384.3354797363281
+    - 347.659423828125
+  - detection_index: 2
+    class_id: 1
+    class_name: C
+    confidence: 0.5825748443603516
+    bbox_xyxy:
+    - 216.47079467773438
+    - 443.80059814453125
+    - 256.9024658203125
+    - 479.45513916015625
+  - detection_index: 3
+    class_id: 1
+    class_name: C
+    confidence: 0.539147675037384
+    bbox_xyxy:
+    - 226.86343383789062
+    - 313.74688720703125
+    - 331.2140808105469
+    - 423.51434326171875
+  - detection_index: 4
+    class_id: 0
+    class_name: B
+    confidence: 0.5375667810440063
+    bbox_xyxy:
+    - 71.28282165527344
+    - 87.58139038085938
+    - 112.97256469726562
+    - 137.12368774414062
+  - detection_index: 5
+    class_id: 1
+    class_name: C
+    confidence: 0.5105724334716797
+    bbox_xyxy:
+    - 467.4858703613281
+    - 301.0628662109375
+    - 585.854248046875
+    - 416.3271484375
+  mask_pixels:
+  - 1277
+  - 2109
+  - 1017
+  - 9052
+  - 1846
+  - 10647
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-024859-first.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-024859-first-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 36.27716399932979
+    preprocess_ms: 0.593609998759348
+    inference_ms: 33.2788250016165
+    postprocess_ms: 1.9881300031556748
+- input_key: real-followup-024859-middle
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-024859-421304/images/capture-20261212-024859-421304-frame-000012.png
+  image_sha256: 1598e59a8ed33c1a12584622e43f4e5a3c145c32c6bf616001dec955d21ec994
+  domain: real
+  annotation: none
+  prediction_count: 5
+  class_counts:
+    B: 3
+    C: 2
+  detections:
+  - detection_index: 0
+    class_id: 0
+    class_name: B
+    confidence: 0.8159030079841614
+    bbox_xyxy:
+    - 319.61822509765625
+    - 293.16510009765625
+    - 385.03656005859375
+    - 346.70037841796875
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.7289369702339172
+    bbox_xyxy:
+    - 71.89915466308594
+    - 87.40475463867188
+    - 112.48136901855469
+    - 138.00079345703125
+  - detection_index: 2
+    class_id: 1
+    class_name: C
+    confidence: 0.7260734438896179
+    bbox_xyxy:
+    - 467.80426025390625
+    - 301.33270263671875
+    - 584.3984985351562
+    - 416.39825439453125
+  - detection_index: 3
+    class_id: 0
+    class_name: B
+    confidence: 0.7162947654724121
+    bbox_xyxy:
+    - 31.277496337890625
+    - 104.37605285644531
+    - 74.70284271240234
+    - 145.06077575683594
+  - detection_index: 4
+    class_id: 1
+    class_name: C
+    confidence: 0.32687222957611084
+    bbox_xyxy:
+    - 253.02850341796875
+    - 0.0
+    - 322.04119873046875
+    - 49.92303466796875
+  mask_pixels:
+  - 2058
+  - 1885
+  - 10760
+  - 1267
+  - 2504
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-024859-middle.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-024859-middle-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 35.122724999382626
+    preprocess_ms: 0.8986309985630214
+    inference_ms: 31.884186006209347
+    postprocess_ms: 1.9735919995582663
+- input_key: real-followup-024859-last
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-024859-421304/images/capture-20261212-024859-421304-frame-000023.png
+  image_sha256: 3ef5c68c92b49085a55ef87351c556bbce87fc2775965d25538077eec6bbe7f0
+  domain: real
+  annotation: none
+  prediction_count: 6
+  class_counts:
+    C: 2
+    B: 3
+    H: 1
+  detections:
+  - detection_index: 0
+    class_id: 1
+    class_name: C
+    confidence: 0.7910079956054688
+    bbox_xyxy:
+    - 228.13734436035156
+    - 328.77679443359375
+    - 311.9459228515625
+    - 418.48907470703125
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.654465913772583
+    bbox_xyxy:
+    - 30.03772735595703
+    - 104.85324096679688
+    - 74.29734802246094
+    - 145.25125122070312
+  - detection_index: 2
+    class_id: 1
+    class_name: C
+    confidence: 0.6032442450523376
+    bbox_xyxy:
+    - 216.4732666015625
+    - 443.8426513671875
+    - 256.71002197265625
+    - 479.5009765625
+  - detection_index: 3
+    class_id: 2
+    class_name: H
+    confidence: 0.35681766271591187
+    bbox_xyxy:
+    - 24.406509399414062
+    - 250.06622314453125
+    - 128.14817810058594
+    - 338.4892578125
+  - detection_index: 4
+    class_id: 0
+    class_name: B
+    confidence: 0.30397671461105347
+    bbox_xyxy:
+    - 69.89556884765625
+    - 86.96832275390625
+    - 113.41244506835938
+    - 137.06829833984375
+  - detection_index: 5
+    class_id: 0
+    class_name: B
+    confidence: 0.2734723389148712
+    bbox_xyxy:
+    - 410.2030334472656
+    - 289.033447265625
+    - 479.6297912597656
+    - 343.87646484375
+  mask_pixels:
+  - 5851
+  - 1272
+  - 1017
+  - 8215
+  - 2106
+  - 2100
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-024859-last.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-024859-last-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 35.04734399757581
+    preprocess_ms: 0.9239189967047423
+    inference_ms: 31.741008002427407
+    postprocess_ms: 2.021421998506412
+- input_key: real-followup-025213-first
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-025213-795692/images/capture-20261212-025213-795692-frame-000001.png
+  image_sha256: c5a3193fd545c1c6bf63d645d857b2fb6dfcfa6627e11dfb0b534533b06adc8c
+  domain: real
+  annotation: none
+  prediction_count: 5
+  class_counts:
+    C: 2
+    B: 2
+    H: 1
+  detections:
+  - detection_index: 0
+    class_id: 1
+    class_name: C
+    confidence: 0.6045753955841064
+    bbox_xyxy:
+    - 228.13528442382812
+    - 328.28326416015625
+    - 312.4233093261719
+    - 418.07098388671875
+  - detection_index: 1
+    class_id: 1
+    class_name: C
+    confidence: 0.5828217267990112
+    bbox_xyxy:
+    - 216.6881103515625
+    - 443.74993896484375
+    - 257.0225524902344
+    - 479.45599365234375
+  - detection_index: 2
+    class_id: 0
+    class_name: B
+    confidence: 0.39204642176628113
+    bbox_xyxy:
+    - 30.960845947265625
+    - 103.82574462890625
+    - 75.45106506347656
+    - 146.3843994140625
+  - detection_index: 3
+    class_id: 0
+    class_name: B
+    confidence: 0.3740074336528778
+    bbox_xyxy:
+    - 70.42915344238281
+    - 86.89277648925781
+    - 113.14915466308594
+    - 137.45286560058594
+  - detection_index: 4
+    class_id: 2
+    class_name: H
+    confidence: 0.2942851781845093
+    bbox_xyxy:
+    - 606.5693359375
+    - 62.436737060546875
+    - 640.0
+    - 107.24893188476562
+  mask_pixels:
+  - 5862
+  - 1024
+  - 1333
+  - 1990
+  - 1074
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-025213-first.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-025213-first-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 36.322608997579664
+    preprocess_ms: 0.8940719999372959
+    inference_ms: 33.074211998609826
+    postprocess_ms: 1.9927979956264608
+- input_key: real-followup-025213-middle
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-025213-795692/images/capture-20261212-025213-795692-frame-000151.png
+  image_sha256: 24666aee2c5e8a76a7a6b0dead0336afbf5ab0e49317eff0f7cb88ab192b751c
+  domain: real
+  annotation: none
+  prediction_count: 7
+  class_counts:
+    H: 3
+    B: 3
+    C: 1
+  detections:
+  - detection_index: 0
+    class_id: 2
+    class_name: H
+    confidence: 0.8828078508377075
+    bbox_xyxy:
+    - 226.03814697265625
+    - 346.28375244140625
+    - 302.99957275390625
+    - 420.87506103515625
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.682710587978363
+    bbox_xyxy:
+    - 319.19573974609375
+    - 292.40765380859375
+    - 386.89813232421875
+    - 346.30450439453125
+  - detection_index: 2
+    class_id: 0
+    class_name: B
+    confidence: 0.6070032119750977
+    bbox_xyxy:
+    - 71.39883422851562
+    - 86.9676513671875
+    - 112.37567138671875
+    - 136.49786376953125
+  - detection_index: 3
+    class_id: 1
+    class_name: C
+    confidence: 0.5856068134307861
+    bbox_xyxy:
+    - 217.25384521484375
+    - 443.54931640625
+    - 257.44287109375
+    - 479.540283203125
+  - detection_index: 4
+    class_id: 0
+    class_name: B
+    confidence: 0.5736450552940369
+    bbox_xyxy:
+    - 31.2607421875
+    - 104.0538330078125
+    - 74.86700439453125
+    - 145.07037353515625
+  - detection_index: 5
+    class_id: 2
+    class_name: H
+    confidence: 0.5164446830749512
+    bbox_xyxy:
+    - 142.27186584472656
+    - 199.1881103515625
+    - 192.3461456298828
+    - 244.5364990234375
+  - detection_index: 6
+    class_id: 2
+    class_name: H
+    confidence: 0.43311747908592224
+    bbox_xyxy:
+    - 606.63916015625
+    - 62.1961669921875
+    - 640.0
+    - 106.6273193359375
+  mask_pixels:
+  - 4560
+  - 2092
+  - 1834
+  - 968
+  - 1263
+  - 1739
+  - 1034
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-025213-middle.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-025213-middle-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 41.09146999689983
+    preprocess_ms: 0.9211829965352081
+    inference_ms: 36.97290600393899
+    postprocess_ms: 2.715829999942798
+- input_key: real-followup-025213-last
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-025213-795692/images/capture-20261212-025213-795692-frame-000300.png
+  image_sha256: dabcbc65305d57ec9318ee36d8ff4e82beb364e4c4ac065d55193cf15751cf4c
+  domain: real
+  annotation: none
+  prediction_count: 6
+  class_counts:
+    H: 1
+    B: 4
+    C: 1
+  detections:
+  - detection_index: 0
+    class_id: 2
+    class_name: H
+    confidence: 0.8603183627128601
+    bbox_xyxy:
+    - 400.26312255859375
+    - 126.76187133789062
+    - 436.48931884765625
+    - 161.55520629882812
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.8393265604972839
+    bbox_xyxy:
+    - 317.660400390625
+    - 290.7432861328125
+    - 381.7825927734375
+    - 339.36083984375
+  - detection_index: 2
+    class_id: 0
+    class_name: B
+    confidence: 0.7041247487068176
+    bbox_xyxy:
+    - 70.41787719726562
+    - 87.039794921875
+    - 111.387451171875
+    - 136.18426513671875
+  - detection_index: 3
+    class_id: 0
+    class_name: B
+    confidence: 0.671398401260376
+    bbox_xyxy:
+    - 30.971750259399414
+    - 104.13528442382812
+    - 75.0679702758789
+    - 145.80795288085938
+  - detection_index: 4
+    class_id: 1
+    class_name: C
+    confidence: 0.5359190702438354
+    bbox_xyxy:
+    - 216.49606323242188
+    - 443.5096435546875
+    - 257.5642395019531
+    - 479.5582275390625
+  - detection_index: 5
+    class_id: 0
+    class_name: B
+    confidence: 0.25767630338668823
+    bbox_xyxy:
+    - 491.67462158203125
+    - 373.2249755859375
+    - 548.7330932617188
+    - 424.677734375
+  mask_pixels:
+  - 873
+  - 1780
+  - 1744
+  - 1280
+  - 955
+  - 1819
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-025213-last.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-025213-last-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 41.63605999929132
+    preprocess_ms: 0.9222859953297302
+    inference_ms: 37.696398998377845
+    postprocess_ms: 2.5575250037945807
+- input_key: real-followup-031611-first
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-031611-647553/images/capture-20261212-031611-647553-frame-000001.png
+  image_sha256: e3e6d363199479b30bba7f6781e6ef410db8f1742714e86cc073883ba4db85a2
+  domain: real
+  annotation: none
+  prediction_count: 6
+  class_counts:
+    H: 1
+    B: 4
+    C: 1
+  detections:
+  - detection_index: 0
+    class_id: 2
+    class_name: H
+    confidence: 0.8614848852157593
+    bbox_xyxy:
+    - 400.22119140625
+    - 126.78053283691406
+    - 436.517578125
+    - 161.5553741455078
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.854985773563385
+    bbox_xyxy:
+    - 317.82305908203125
+    - 290.816650390625
+    - 381.50885009765625
+    - 339.080078125
+  - detection_index: 2
+    class_id: 0
+    class_name: B
+    confidence: 0.7315014004707336
+    bbox_xyxy:
+    - 31.07494354248047
+    - 104.112548828125
+    - 74.88896179199219
+    - 145.18191528320312
+  - detection_index: 3
+    class_id: 0
+    class_name: B
+    confidence: 0.6715822815895081
+    bbox_xyxy:
+    - 70.41923522949219
+    - 87.13104248046875
+    - 112.1356201171875
+    - 137.2022705078125
+  - detection_index: 4
+    class_id: 1
+    class_name: C
+    confidence: 0.4836585223674774
+    bbox_xyxy:
+    - 216.17337036132812
+    - 443.3905029296875
+    - 257.6156311035156
+    - 479.7349853515625
+  - detection_index: 5
+    class_id: 0
+    class_name: B
+    confidence: 0.2955368757247925
+    bbox_xyxy:
+    - 491.55682373046875
+    - 373.29638671875
+    - 548.6609497070312
+    - 424.7384033203125
+  mask_pixels:
+  - 872
+  - 1816
+  - 1258
+  - 1836
+  - 971
+  - 1801
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-031611-first.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-031611-first-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 46.01593199913623
+    preprocess_ms: 1.1294130017631687
+    inference_ms: 41.54733299947111
+    postprocess_ms: 2.778488000330981
+- input_key: real-followup-031611-middle
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-031611-647553/images/capture-20261212-031611-647553-frame-000151.png
+  image_sha256: f57c65c36922f1d227bb79b3ddc7cfe02f51ebf9d96bf4c9c5d2b9e33ba4cc26
+  domain: real
+  annotation: none
+  prediction_count: 6
+  class_counts:
+    C: 2
+    B: 4
+  detections:
+  - detection_index: 0
+    class_id: 1
+    class_name: C
+    confidence: 0.8559737801551819
+    bbox_xyxy:
+    - 220.50909423828125
+    - 332.1601257324219
+    - 308.0487060546875
+    - 409.2438659667969
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.8238226771354675
+    bbox_xyxy:
+    - 317.4599914550781
+    - 290.8374328613281
+    - 382.6659240722656
+    - 342.6426696777344
+  - detection_index: 2
+    class_id: 0
+    class_name: B
+    confidence: 0.6770281195640564
+    bbox_xyxy:
+    - 30.183130264282227
+    - 104.64894104003906
+    - 74.75536346435547
+    - 146.1936798095703
+  - detection_index: 3
+    class_id: 0
+    class_name: B
+    confidence: 0.6622832417488098
+    bbox_xyxy:
+    - 70.70851135253906
+    - 86.94192504882812
+    - 111.5408935546875
+    - 136.43692016601562
+  - detection_index: 4
+    class_id: 1
+    class_name: C
+    confidence: 0.5767107605934143
+    bbox_xyxy:
+    - 216.64724731445312
+    - 443.9334716796875
+    - 257.3451232910156
+    - 479.539794921875
+  - detection_index: 5
+    class_id: 0
+    class_name: B
+    confidence: 0.2812386155128479
+    bbox_xyxy:
+    - 376.89324951171875
+    - 146.13296508789062
+    - 425.06536865234375
+    - 189.81008911132812
+  mask_pixels:
+  - 5388
+  - 1896
+  - 1264
+  - 1779
+  - 1023
+  - 1073
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-031611-middle.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-031611-middle-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 45.01188499853015
+    preprocess_ms: 1.1137539986521006
+    inference_ms: 40.2464599974337
+    postprocess_ms: 3.1468460001633503
+- input_key: real-followup-031611-last
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-031611-647553/images/capture-20261212-031611-647553-frame-000300.png
+  image_sha256: 182453ee862a67b88e4d0cf88e365138ce02ab3236098ccb286498da49a1dab4
+  domain: real
+  annotation: none
+  prediction_count: 5
+  class_counts:
+    C: 2
+    B: 3
+  detections:
+  - detection_index: 0
+    class_id: 1
+    class_name: C
+    confidence: 0.8644748330116272
+    bbox_xyxy:
+    - 220.9079132080078
+    - 336.97174072265625
+    - 303.99102783203125
+    - 411.95880126953125
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.8287407159805298
+    bbox_xyxy:
+    - 317.507568359375
+    - 290.90582275390625
+    - 382.2003173828125
+    - 339.339111328125
+  - detection_index: 2
+    class_id: 0
+    class_name: B
+    confidence: 0.6939175128936768
+    bbox_xyxy:
+    - 30.204795837402344
+    - 104.56826782226562
+    - 74.60321044921875
+    - 146.91415405273438
+  - detection_index: 3
+    class_id: 0
+    class_name: B
+    confidence: 0.673172116279602
+    bbox_xyxy:
+    - 70.24960327148438
+    - 86.997802734375
+    - 111.49711608886719
+    - 136.673095703125
+  - detection_index: 4
+    class_id: 1
+    class_name: C
+    confidence: 0.641068160533905
+    bbox_xyxy:
+    - 216.83111572265625
+    - 443.724853515625
+    - 257.55023193359375
+    - 479.55615234375
+  mask_pixels:
+  - 4897
+  - 1768
+  - 1267
+  - 1771
+  - 1025
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-031611-last.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/real-followup-031611-last-masks.npz
+  fixed_threshold_sample_metrics: null
+  timing_ms:
+    call_wall_ms: 40.32847299822606
+    preprocess_ms: 0.6576399973710068
+    inference_ms: 37.07120999752078
+    postprocess_ms: 2.2054360015317798
+- input_key: synthetic-01
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/ce55be1f4b61-000000036.png
+  image_sha256: 4ead757fadca30ea3bc983c813a15fdaa7048801bd50f5140428237c5b59aefe
+  domain: synthetic
+  annotation: simulator_ground_truth
+  prediction_count: 6
+  class_counts:
+    B: 3
+    C: 2
+    H: 1
+  detections:
+  - detection_index: 0
+    class_id: 0
+    class_name: B
+    confidence: 0.9288654327392578
+    bbox_xyxy:
+    - 681.20263671875
+    - 411.5040283203125
+    - 828.738037109375
+    - 529.941650390625
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.8938302993774414
+    bbox_xyxy:
+    - 437.47735595703125
+    - 435.8818359375
+    - 572.9514770507812
+    - 549.7491455078125
+  - detection_index: 2
+    class_id: 1
+    class_name: C
+    confidence: 0.8853198885917664
+    bbox_xyxy:
+    - 814.3778076171875
+    - 341.20263671875
+    - 964.8382568359375
+    - 458.829833984375
+  - detection_index: 3
+    class_id: 1
+    class_name: C
+    confidence: 0.8531327843666077
+    bbox_xyxy:
+    - 393.6304931640625
+    - 302.810791015625
+    - 484.151123046875
+    - 392.061279296875
+  - detection_index: 4
+    class_id: 2
+    class_name: H
+    confidence: 0.7160850167274475
+    bbox_xyxy:
+    - 678.7103271484375
+    - 250.5357666015625
+    - 783.0531005859375
+    - 384.6348876953125
+  - detection_index: 5
+    class_id: 0
+    class_name: B
+    confidence: 0.49403247237205505
+    bbox_xyxy:
+    - 525.5404052734375
+    - 328.2139892578125
+    - 659.7037353515625
+    - 441.6536865234375
+  mask_pixels:
+  - 10137
+  - 12563
+  - 10890
+  - 6494
+  - 9726
+  - 10756
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-01.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-01-masks.npz
+  fixed_threshold_sample_metrics:
+    gt: 6
+    tp: 5
+    fp: 1
+    fn: 1
+    mean_matched_mask_iou: 0.8935889875414491
+  timing_ms:
+    call_wall_ms: 39.5522409962723
+    preprocess_ms: 0.9842709987424314
+    inference_ms: 36.42959899298148
+    postprocess_ms: 1.7514969949843362
+- input_key: synthetic-02
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/e07f8518d568-000000050.png
+  image_sha256: e3f99541ad5febf4397d9f70243f687c8e335a03ab87bce71b839685b4999e3c
+  domain: synthetic
+  annotation: simulator_ground_truth
+  prediction_count: 6
+  class_counts:
+    B: 3
+    C: 2
+    H: 1
+  detections:
+  - detection_index: 0
+    class_id: 0
+    class_name: B
+    confidence: 0.8780763745307922
+    bbox_xyxy:
+    - 554.76025390625
+    - 239.27435302734375
+    - 633.514404296875
+    - 315.51153564453125
+  - detection_index: 1
+    class_id: 1
+    class_name: C
+    confidence: 0.8620432019233704
+    bbox_xyxy:
+    - 718.5980224609375
+    - 315.126220703125
+    - 790.4017333984375
+    - 385.35546875
+  - detection_index: 2
+    class_id: 2
+    class_name: H
+    confidence: 0.8315711617469788
+    bbox_xyxy:
+    - 692.7409057617188
+    - 244.34490966796875
+    - 750.4734497070312
+    - 309.06805419921875
+  - detection_index: 3
+    class_id: 0
+    class_name: B
+    confidence: 0.8283545970916748
+    bbox_xyxy:
+    - 595.9237670898438
+    - 346.7958984375
+    - 653.7282104492188
+    - 414.1927490234375
+  - detection_index: 4
+    class_id: 0
+    class_name: B
+    confidence: 0.7958450317382812
+    bbox_xyxy:
+    - 429.03485107421875
+    - 245.9854736328125
+    - 487.91717529296875
+    - 316.5184326171875
+  - detection_index: 5
+    class_id: 1
+    class_name: C
+    confidence: 0.5665745735168457
+    bbox_xyxy:
+    - 638.2708740234375
+    - 257.4422607421875
+    - 689.8682861328125
+    - 305.4964599609375
+  mask_pixels:
+  - 3645
+  - 4190
+  - 2963
+  - 3608
+  - 3856
+  - 1926
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-02.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-02-masks.npz
+  fixed_threshold_sample_metrics:
+    gt: 6
+    tp: 6
+    fp: 0
+    fn: 0
+    mean_matched_mask_iou: 0.9343668499313256
+  timing_ms:
+    call_wall_ms: 39.39405500568682
+    preprocess_ms: 0.8673019983689301
+    inference_ms: 36.50491000007605
+    postprocess_ms: 1.626914003281854
+- input_key: synthetic-03
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/e5781517b716-000000010.png
+  image_sha256: d1e29638061ef48fcfb456e3b4486082943aa54773a1d8f9031e7d08c98d14c2
+  domain: synthetic
+  annotation: simulator_ground_truth
+  prediction_count: 6
+  class_counts:
+    B: 3
+    C: 1
+    H: 2
+  detections:
+  - detection_index: 0
+    class_id: 0
+    class_name: B
+    confidence: 0.8862096667289734
+    bbox_xyxy:
+    - 554.3734741210938
+    - 239.5113525390625
+    - 631.5618286132812
+    - 316.68994140625
+  - detection_index: 1
+    class_id: 1
+    class_name: C
+    confidence: 0.8571232557296753
+    bbox_xyxy:
+    - 718.1102905273438
+    - 315.40380859375
+    - 789.4974975585938
+    - 384.44091796875
+  - detection_index: 2
+    class_id: 2
+    class_name: H
+    confidence: 0.83185213804245
+    bbox_xyxy:
+    - 693.1119384765625
+    - 244.0887451171875
+    - 752.09130859375
+    - 308.9539794921875
+  - detection_index: 3
+    class_id: 0
+    class_name: B
+    confidence: 0.8129852414131165
+    bbox_xyxy:
+    - 596.4801025390625
+    - 346.24407958984375
+    - 652.733642578125
+    - 414.21783447265625
+  - detection_index: 4
+    class_id: 0
+    class_name: B
+    confidence: 0.799915611743927
+    bbox_xyxy:
+    - 429.7883605957031
+    - 243.7015380859375
+    - 489.7471008300781
+    - 315.2237548828125
+  - detection_index: 5
+    class_id: 2
+    class_name: H
+    confidence: 0.5948098301887512
+    bbox_xyxy:
+    - 638.4258422851562
+    - 253.5078125
+    - 691.1305541992188
+    - 308.873046875
+  mask_pixels:
+  - 3617
+  - 4170
+  - 2934
+  - 3567
+  - 3887
+  - 2186
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-03.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-03-masks.npz
+  fixed_threshold_sample_metrics:
+    gt: 6
+    tp: 5
+    fp: 1
+    fn: 1
+    mean_matched_mask_iou: 0.9345745298048154
+  timing_ms:
+    call_wall_ms: 39.43504099879647
+    preprocess_ms: 0.917826997465454
+    inference_ms: 36.547691001032945
+    postprocess_ms: 1.540000994282309
+- input_key: synthetic-04
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/ed9e63261481-000000234.png
+  image_sha256: a6f84de26e88b61974aa6ec53b5e9468f8b230d1310747c64667659b9610b535
+  domain: synthetic
+  annotation: simulator_ground_truth
+  prediction_count: 6
+  class_counts:
+    C: 3
+    B: 2
+    H: 1
+  detections:
+  - detection_index: 0
+    class_id: 1
+    class_name: C
+    confidence: 0.9359138607978821
+    bbox_xyxy:
+    - 193.26019287109375
+    - 275.2354736328125
+    - 288.4549255371094
+    - 356.42041015625
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.929794430732727
+    bbox_xyxy:
+    - 133.57830810546875
+    - 337.3330078125
+    - 227.70547485351562
+    - 413.03759765625
+  - detection_index: 2
+    class_id: 2
+    class_name: H
+    confidence: 0.9287500381469727
+    bbox_xyxy:
+    - 286.9185791015625
+    - 228.34182739257812
+    - 362.930908203125
+    - 313.0482482910156
+  - detection_index: 3
+    class_id: 1
+    class_name: C
+    confidence: 0.9286124110221863
+    bbox_xyxy:
+    - 108.41856384277344
+    - 256.3935546875
+    - 181.94337463378906
+    - 311.04473876953125
+  - detection_index: 4
+    class_id: 0
+    class_name: B
+    confidence: 0.9259806871414185
+    bbox_xyxy:
+    - 293.962158203125
+    - 323.5196228027344
+    - 387.78216552734375
+    - 401.6247253417969
+  - detection_index: 5
+    class_id: 1
+    class_name: C
+    confidence: 0.9021394848823547
+    bbox_xyxy:
+    - 379.5986328125
+    - 281.4219055175781
+    - 473.4371337890625
+    - 357.8716125488281
+  mask_pixels:
+  - 4334
+  - 5570
+  - 4375
+  - 3309
+  - 4284
+  - 4576
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-04.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-04-masks.npz
+  fixed_threshold_sample_metrics:
+    gt: 6
+    tp: 6
+    fp: 0
+    fn: 0
+    mean_matched_mask_iou: 0.9742017079788413
+  timing_ms:
+    call_wall_ms: 38.79924299690174
+    preprocess_ms: 0.7773039978928864
+    inference_ms: 35.41430999757722
+    postprocess_ms: 2.201378003519494
+- input_key: synthetic-05
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/bd2ff2cfb2b9-000000036.png
+  image_sha256: f1957fbbca83ff95bfeb6894fd52c410ab78ba6fde862b894bf33b6a5ef6f7a2
+  domain: synthetic
+  annotation: simulator_ground_truth
+  prediction_count: 0
+  class_counts: {}
+  detections: []
+  mask_pixels: []
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-05.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-05-masks.npz
+  fixed_threshold_sample_metrics:
+    gt: 0
+    tp: 0
+    fp: 0
+    fn: 0
+    mean_matched_mask_iou: null
+  timing_ms:
+    call_wall_ms: 35.697961000551004
+    preprocess_ms: 0.6652640004176646
+    inference_ms: 34.36109000176657
+    postprocess_ms: 0.3007630002684891
+- input_key: synthetic-06
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/e07f8518d568-000002320.png
+  image_sha256: fa2dd729ead9e0a119fc60e04d9af42e59f12de3b3b203f96a0574832538bf40
+  domain: synthetic
+  annotation: simulator_ground_truth
+  prediction_count: 4
+  class_counts:
+    H: 3
+    B: 1
+  detections:
+  - detection_index: 0
+    class_id: 2
+    class_name: H
+    confidence: 0.8922250270843506
+    bbox_xyxy:
+    - 669.60693359375
+    - 328.483642578125
+    - 731.97900390625
+    - 392.047607421875
+  - detection_index: 1
+    class_id: 0
+    class_name: B
+    confidence: 0.8908617496490479
+    bbox_xyxy:
+    - 421.1393127441406
+    - 274.3638916015625
+    - 510.2448425292969
+    - 360.7813720703125
+  - detection_index: 2
+    class_id: 2
+    class_name: H
+    confidence: 0.8654301166534424
+    bbox_xyxy:
+    - 734.6318359375
+    - 367.4698486328125
+    - 812.75439453125
+    - 440.0615234375
+  - detection_index: 3
+    class_id: 2
+    class_name: H
+    confidence: 0.7981420755386353
+    bbox_xyxy:
+    - 568.6334228515625
+    - 226.228271484375
+    - 621.0140380859375
+    - 283.25537109375
+  mask_pixels:
+  - 3084
+  - 4550
+  - 4383
+  - 2403
+  annotated_image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-06.png
+  mask_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/frames/synthetic-06-masks.npz
+  fixed_threshold_sample_metrics:
+    gt: 4
+    tp: 4
+    fp: 0
+    fn: 0
+    mean_matched_mask_iou: 0.9204852817772446
+  timing_ms:
+    call_wall_ms: 51.991091000672895
+    preprocess_ms: 1.0528499988140538
+    inference_ms: 46.063140995102
+    postprocess_ms: 4.3652759995893575

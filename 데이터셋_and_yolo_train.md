@@ -41,12 +41,12 @@ MUJOCO_GL=egl bash src/robot1/scripts/prepare_mujoco.sh generate \
 
 ### 1-2. 형상 실제 이미지 데이터셋 생성
 
-다른 카메라 창을 Q로 종료하고 D435i를 연결한다. 최신 12/12 02:45 실행 로그에서 발견된 장치는 **SDK 시리얼 `263722071793`**, USB `2-2`다. `243722072302`와 `263822078177`은 앞선 실행에서 사용한 다른 장치다. 카메라를 교체하면 로그의 `Device with serial number ... was found` 값을 `NERO_CAMERA_SERIAL`에 사용한다. sysfs USB descriptor 시리얼을 대신 쓰지 않는다. 기존 터미널에서 복사한 명령도 새 번호로 바꿔야 한다.
+다른 카메라 창을 Q로 종료하고 현재 D435를 연결한다. 최신 12/12 12:34 실행 로그에서 발견된 장치는 **RealSense D435, SDK 시리얼 `013222070162`**, USB `2-2`다. 종류 필터는 `d435(?!i)`로 맞춘다. `243722072302`·`263822078177`·`263722071793`은 이전 D435i 장치 기록이다. 카메라를 교체하면 로그의 `Device with serial number ... was found` 값을 `NERO_CAMERA_SERIAL`에 사용한다. sysfs USB descriptor 시리얼을 대신 쓰지 않는다. 기존 터미널에서 복사한 명령도 새 번호로 바꿔야 한다.
 
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
 NERO_CAMERA_MODE=capture NERO_CAPTURE_TARGET=shape \
-NERO_CAMERA_DEVICE_TYPE=d435i NERO_CAMERA_SERIAL=263722071793 \
+NERO_CAMERA_DEVICE_TYPE='d435(?!i)' NERO_CAMERA_SERIAL=013222070162 \
 NERO_CAMERA_NAMESPACE=camera_shape_data NERO_CAPTURE_SPLIT=train \
 source src/robot1/scripts/run-shape-camera.sh
 ```
@@ -120,7 +120,7 @@ MUJOCO_GL=egl bash src/robot1/scripts/prepare_mujoco.sh generate \
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
 NERO_CAMERA_MODE=capture NERO_CAPTURE_TARGET=handling \
-NERO_CAMERA_DEVICE_TYPE=d435i NERO_CAMERA_SERIAL=263722071793 \
+NERO_CAMERA_DEVICE_TYPE='d435(?!i)' NERO_CAMERA_SERIAL=013222070162 \
 NERO_CAMERA_NAMESPACE=camera_label_data NERO_CAPTURE_SPLIT=train \
 source src/robot1/scripts/run-shape-camera.sh
 ```
@@ -152,7 +152,7 @@ train 촬영과 라벨링 창을 종료하고 물체를 다시 배치한다. 같
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
 NERO_CAMERA_MODE=capture NERO_CAPTURE_TARGET=handling \
-NERO_CAMERA_DEVICE_TYPE=d435i NERO_CAMERA_SERIAL=263722071793 \
+NERO_CAMERA_DEVICE_TYPE='d435(?!i)' NERO_CAMERA_SERIAL=013222070162 \
 NERO_CAMERA_NAMESPACE=camera_label_data NERO_CAPTURE_SPLIT=val \
 source src/robot1/scripts/run-shape-camera.sh
 ```

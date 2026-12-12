@@ -447,12 +447,12 @@ YOLO26은 `-seg`, `-cls`, `-pose` 등 **작업별 모델**을 제공한다. 기�
 
 ### 2차 실검증: train-11 중간 학습 모델
 
-최신 12/12 02:45 실행 로그에서 발견된 D435i는 **RealSense SDK 시리얼 `263722071793`**, USB `2-2`다. `243722072302`와 `263822078177`은 앞선 실행에서 사용한 다른 장치다. 카메라 교체 시 SDK/드라이버의 발견 로그를 다시 확인하며 sysfs USB descriptor serial로 대신하지 않는다. 기존 터미널에서 복사한 명령의 시리얼도 새 번호로 바꾼다. `train-11`은 32 epoch 후 수동 중단됐으며, 아래 명령은 그 run의 `best.pt`를 **진단용으로만** 사용한다. `best.pt`의 저장 epoch는 마지막 학습 epoch와 다를 수 있으며 실제 값은 화면과 `preview/session.yaml`에 기록한다. 학습 완료·기본 모델 선택은 변경하지 않는다.
+최신 12/12 12:34 실행 로그에서 발견된 장치는 **RealSense D435, SDK 시리얼 `013222070162`**, USB `2-2`다. 이전 D435i 시리얼 `263722071793`과 종류 필터 `d435i`를 그대로 사용해 장치 선택이 실패했다. 아래 명령은 현재 D435와 시리얼로 맞췄다. `243722072302`·`263822078177`·`263722071793`은 이전 장치 기록이다. 카메라 교체 시 SDK/드라이버의 발견 로그를 다시 확인하며 sysfs USB descriptor serial로 대신하지 않는다. 기존 터미널에서 복사한 명령의 시리얼도 새 번호로 바꾼다. `train-11`은 32 epoch 후 수동 중단됐으며, 아래 명령은 그 run의 `best.pt`를 **진단용으로만** 사용한다. `best.pt`의 저장 epoch는 마지막 학습 epoch와 다를 수 있으며 실제 값은 화면과 `preview/session.yaml`에 기록한다. 학습 완료·기본 모델 선택은 변경하지 않는다.
 
 ```bash
 NERO_CAMERA_MODE=shape \
-NERO_CAMERA_DEVICE_TYPE=d435i \
-NERO_CAMERA_SERIAL=263722071793 \
+NERO_CAMERA_DEVICE_TYPE='d435(?!i)' \
+NERO_CAMERA_SERIAL=013222070162 \
 NERO_CAMERA_NAMESPACE=camera_round2 \
 NERO_SHAPE_MODEL=output/runs/mujoco/train-11/weights/best.pt \
 NERO_SHAPE_DIAGNOSTIC=1 \
@@ -517,11 +517,11 @@ source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-ca
 
 ### N/H/F 스티커 실물 데이터 수집·정답 작성
 
-형상 B/C/H와 별도로 **N/H/F 취급 스티커 데이터**를 만들 수 있다. 기존 카메라 창은 Q로 종료하고 데스크톱 터미널에서 실행한다. 아래 시리얼은 최신 12/12 02:45 실행에서 발견한 D435i의 SDK 시리얼 `263722071793`다. 카메라 교체 시 발견 로그의 시리얼로 바꾼다. 모델·GPU 없이 원본 RGB를 저장하며, 기본 2초 간격·최대300장과 P/C/N/Q 조작은 형상 수집과 같다.
+형상 B/C/H와 별도로 **N/H/F 취급 스티커 데이터**를 만들 수 있다. 기존 카메라 창은 Q로 종료하고 데스크톱 터미널에서 실행한다. 아래 명령은 최신 12/12 12:34 실행에서 발견한 D435의 SDK 시리얼 `013222070162`와 D435 종류 필터를 사용한다. 카메라 교체 시 발견 로그의 시리얼로 바꾼다. 모델·GPU 없이 원본 RGB를 저장하며, 기본 2초 간격·최대300장과 P/C/N/Q 조작은 형상 수집과 같다.
 
 ```bash
 NERO_CAMERA_MODE=capture NERO_CAPTURE_TARGET=handling \
-NERO_CAMERA_DEVICE_TYPE=d435i NERO_CAMERA_SERIAL=263722071793 \
+NERO_CAMERA_DEVICE_TYPE='d435(?!i)' NERO_CAMERA_SERIAL=013222070162 \
 NERO_CAMERA_NAMESPACE=camera_label_data NERO_CAPTURE_SPLIT=train \
 source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
 ```

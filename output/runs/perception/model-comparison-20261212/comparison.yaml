@@ -1,0 +1,371 @@
+schema: nero-model-comparison-v1
+status: comparison_completed
+created_at: '2026-12-12T12:16:55.588626+09:00'
+models:
+- key: yolo11-baseline
+  name: YOLO11n-seg
+  condition: 기존 기준 모델
+  weights: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-5/weights/best.pt
+  weights_sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+  receipt: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-5/training.yaml
+  receipt_sha256: b3d37008636dbe073f6594fd26c7185659adad618955a6c316b83bd1c5cf7873
+  training_status: completed
+  training_data: /home/jelly/workspace/robot/output/datasets/prepared/accumulated-shape-7544e8b5cec460a4283d/segment/data.yaml
+  loaded_model:
+    head: Segment
+    end2end: false
+    checkpoint_epoch: -1
+  common_metrics_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo11-baseline/metrics-mask1.yaml
+  common_mask_map50_95: 0.27994292889714045
+  status: evaluated
+  finished_at_utc: '2026-12-12T03:21:01.386875+00:00'
+  preliminary_mask4_metrics_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo11-baseline/metrics.yaml
+  live_validation_settings:
+    mask_ratio: 1
+    overlap_mask: true
+    threads: 4
+    end2end: false
+- key: yolo11-continued
+  name: YOLO11n-seg
+  condition: 기존 추가 학습
+  weights: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-8/weights/best.pt
+  weights_sha256: 46c326d7577249650c4f4739212fec73e0ea2440f8f219fdc1ff2a44ed587b2d
+  receipt: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-8/training.yaml
+  receipt_sha256: dc95b9f391f8f577b5b5409718c5014fda3a75e4292e7c51704b2ad32341b083
+  training_status: completed
+  training_data: /home/polar/nero_detect_robot/output/datasets/prepared/accumulated-shape-b03c94313dc0c68c9088/segment/data.yaml
+  loaded_model:
+    head: Segment
+    end2end: false
+    checkpoint_epoch: -1
+  common_metrics_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo11-continued/metrics-mask1.yaml
+  common_mask_map50_95: 0.26150976125778685
+  status: evaluated
+  finished_at_utc: '2026-12-12T03:21:50.253399+00:00'
+  preliminary_mask4_metrics_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo11-continued/metrics.yaml
+  live_validation_settings:
+    mask_ratio: 1
+    overlap_mask: true
+    threads: 4
+    end2end: false
+- key: yolo26-synthetic
+  name: YOLO26n-seg
+  condition: 합성 학습
+  weights: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-10/weights/best.pt
+  weights_sha256: 64564c592840224ed850820f9fca2e7c2f67c0a0ce734f92b7d49bd46c208c6a
+  receipt: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-10/training.yaml
+  receipt_sha256: 4bfbdf05b3785dc3f344f58cf11ff41751458c6f56979c86dff2acf59109e6f1
+  training_status: interrupted
+  training_data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-4eef2c8c8c98911f9257/segment/data.yaml
+  loaded_model:
+    head: Segment26
+    end2end: false
+    checkpoint_epoch: 7
+  common_metrics_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/metrics-mask1.yaml
+  common_mask_map50_95: 0.9306593228707202
+  status: evaluated
+  finished_at_utc: '2026-12-12T03:22:36.704615+00:00'
+  preliminary_mask4_metrics_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-synthetic/metrics.yaml
+  live_validation_settings:
+    mask_ratio: 1
+    overlap_mask: true
+    threads: 4
+    end2end: false
+- key: yolo26-mixed
+  name: YOLO26n-seg
+  condition: 합성+실물·광학 증강
+  weights: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-11/weights/best.pt
+  weights_sha256: 96a79a521a847c31a26a2026ca5ab4457fbe5eecf6ff134b67fdfb11213b9e01
+  receipt: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-11/training.yaml
+  receipt_sha256: b449e4a412807697075a86274452ba637e9f5e972430e16ec2fb81cd8025f594
+  training_status: interrupted
+  training_data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-6474dd9976d909ecf3d6/segment/data.yaml
+  loaded_model:
+    head: Segment26
+    end2end: false
+    checkpoint_epoch: 28
+  common_metrics_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-mixed/metrics-mask1.yaml
+  common_mask_map50_95: 0.950288009160418
+  status: evaluated
+  finished_at_utc: '2026-12-12T03:23:23.126915+00:00'
+  preliminary_mask4_metrics_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-mixed/metrics.yaml
+  live_validation_settings:
+    mask_ratio: 1
+    overlap_mask: true
+    threads: 4
+    end2end: false
+- key: yolo26-repeat
+  name: YOLO26n-seg
+  condition: 혼합·증강 재학습
+  weights: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-12/weights/best.pt
+  weights_sha256: c507bbc5c74ceaba541308ab1d9f8af1e73c6d5362d01396f581ad8e0296a52e
+  receipt: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-12/training.yaml
+  receipt_sha256: 09b58fb4ae5ae452bec8fec5ba708453a25dec1c8c4fe6e06734ef11470f645c
+  training_status: interrupted
+  training_data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-6474dd9976d909ecf3d6/segment/data.yaml
+  loaded_model:
+    head: Segment26
+    end2end: false
+    checkpoint_epoch: 15
+  common_metrics_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-repeat/metrics-mask1.yaml
+  common_mask_map50_95: 0.9425210885250842
+  status: evaluated
+  finished_at_utc: '2026-12-12T03:24:10.414785+00:00'
+  preliminary_mask4_metrics_file: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/yolo26-repeat/metrics.yaml
+  live_validation_settings:
+    mask_ratio: 1
+    overlap_mask: true
+    threads: 4
+    end2end: false
+inputs:
+- key: real-previous-failure
+  image: /home/polar/nero_system/nero_detect_robot/output/runs/perception/model-comparison-20261212/inputs/previous-failure-rgb.png
+  domain: real
+  annotation: none
+  source: /home/polar/nero_system/nero_detect_robot/output/runs/perception/shape-camera-20261210-225946-1pfn0e/preview/first-frame.png
+  source_sha256: 79483278eedf14009a62cceeddaa089135c456299ae7fcb125aa09b86bf47785
+  crop_note: Remove 54px display-only header; original RGB pixels unchanged
+  training_exposure: original prior failure scene; no independent GT
+  image_sha256: e5e971562332bc88d9b6f9d55bfc78e43d035ef880e160cbdd18cb1b3eab87f6
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+- key: real-training-reference
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000001.png
+  domain: real
+  annotation: AI-reviewed training annotation
+  training_exposure: Training session included in mixed models; not independent evaluation
+  image_sha256: 99d29ae01576353bb5fbad4989f6cca86b933a3565d662fa157c6f296ac8c8ba
+  same_png_in_mixed_real_training_source: true
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+- key: real-followup-023152-first
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000001.png
+  domain: real
+  annotation: none
+  session: capture-20261212-023152-525430
+  scene: 0
+  frame: 1
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: 6441628eb5df0643cad0d9f0964974b0ba308cf84dfd8c3ad1325c38ae900403
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+  view_note: Side inspection or camera-motion frame, outside original overhead supply
+    composition
+- key: real-followup-023152-middle
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000151.png
+  domain: real
+  annotation: none
+  session: capture-20261212-023152-525430
+  scene: 0
+  frame: 151
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: 37c575cdfe82bdb4e59ee6fe3512a95fa442646d43b98195f00712d40073f7a1
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+  view_note: Side inspection or camera-motion frame, outside original overhead supply
+    composition
+- key: real-followup-023152-last
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000300.png
+  domain: real
+  annotation: none
+  session: capture-20261212-023152-525430
+  scene: 0
+  frame: 300
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: f5487391fd7ec67b91f6a8cf376b828635f5c352920066f3ff8722adb6285c2e
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+  view_note: Side inspection or camera-motion frame, outside original overhead supply
+    composition
+- key: real-followup-024859-first
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-024859-421304/images/capture-20261212-024859-421304-frame-000001.png
+  domain: real
+  annotation: none
+  session: capture-20261212-024859-421304
+  scene: 0
+  frame: 1
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: 3e0daafa73446a656e65a0e625528fbf9a6ee8ff302b493cf68e0591dde5582f
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+- key: real-followup-024859-middle
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-024859-421304/images/capture-20261212-024859-421304-frame-000012.png
+  domain: real
+  annotation: none
+  session: capture-20261212-024859-421304
+  scene: 0
+  frame: 12
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: 1598e59a8ed33c1a12584622e43f4e5a3c145c32c6bf616001dec955d21ec994
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+- key: real-followup-024859-last
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-024859-421304/images/capture-20261212-024859-421304-frame-000023.png
+  domain: real
+  annotation: none
+  session: capture-20261212-024859-421304
+  scene: 0
+  frame: 23
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: 3ef5c68c92b49085a55ef87351c556bbce87fc2775965d25538077eec6bbe7f0
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+- key: real-followup-025213-first
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-025213-795692/images/capture-20261212-025213-795692-frame-000001.png
+  domain: real
+  annotation: none
+  session: capture-20261212-025213-795692
+  scene: 0
+  frame: 1
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: c5a3193fd545c1c6bf63d645d857b2fb6dfcfa6627e11dfb0b534533b06adc8c
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+- key: real-followup-025213-middle
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-025213-795692/images/capture-20261212-025213-795692-frame-000151.png
+  domain: real
+  annotation: none
+  session: capture-20261212-025213-795692
+  scene: 0
+  frame: 151
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: 24666aee2c5e8a76a7a6b0dead0336afbf5ab0e49317eff0f7cb88ab192b751c
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+- key: real-followup-025213-last
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-025213-795692/images/capture-20261212-025213-795692-frame-000300.png
+  domain: real
+  annotation: none
+  session: capture-20261212-025213-795692
+  scene: 0
+  frame: 300
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: dabcbc65305d57ec9318ee36d8ff4e82beb364e4c4ac065d55193cf15751cf4c
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+- key: real-followup-031611-first
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-031611-647553/images/capture-20261212-031611-647553-frame-000001.png
+  domain: real
+  annotation: none
+  session: capture-20261212-031611-647553
+  scene: 0
+  frame: 1
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: e3e6d363199479b30bba7f6781e6ef410db8f1742714e86cc073883ba4db85a2
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+- key: real-followup-031611-middle
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-031611-647553/images/capture-20261212-031611-647553-frame-000151.png
+  domain: real
+  annotation: none
+  session: capture-20261212-031611-647553
+  scene: 0
+  frame: 151
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: f57c65c36922f1d227bb79b3ddc7cfe02f51ebf9d96bf4c9c5d2b9e33ba4cc26
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+- key: real-followup-031611-last
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-031611-647553/images/capture-20261212-031611-647553-frame-000300.png
+  domain: real
+  annotation: none
+  session: capture-20261212-031611-647553
+  scene: 0
+  frame: 300
+  training_exposure: Follow-up capture after compared shape training; PNG SHA absent
+    from the 86 real training images
+  image_sha256: 182453ee862a67b88e4d0cf88e365138ce02ab3236098ccb286498da49a1dab4
+  same_png_in_mixed_real_training_source: false
+  exposure_check_scope: PNG SHA against all 86 reviewed real training images; not
+    a scene-independent GT audit
+- key: synthetic-01
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/ce55be1f4b61-000000036.png
+  domain: synthetic
+  annotation: simulator_ground_truth
+  label: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/labels/val/ce55be1f4b61-000000036.txt
+  training_exposure: Common model-selection validation; not untouched test
+  image_sha256: 4ead757fadca30ea3bc983c813a15fdaa7048801bd50f5140428237c5b59aefe
+- key: synthetic-02
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/e07f8518d568-000000050.png
+  domain: synthetic
+  annotation: simulator_ground_truth
+  label: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/labels/val/e07f8518d568-000000050.txt
+  training_exposure: Common model-selection validation; not untouched test
+  image_sha256: e3f99541ad5febf4397d9f70243f687c8e335a03ab87bce71b839685b4999e3c
+- key: synthetic-03
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/e5781517b716-000000010.png
+  domain: synthetic
+  annotation: simulator_ground_truth
+  label: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/labels/val/e5781517b716-000000010.txt
+  training_exposure: Common model-selection validation; not untouched test
+  image_sha256: d1e29638061ef48fcfb456e3b4486082943aa54773a1d8f9031e7d08c98d14c2
+- key: synthetic-04
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/ed9e63261481-000000234.png
+  domain: synthetic
+  annotation: simulator_ground_truth
+  label: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/labels/val/ed9e63261481-000000234.txt
+  training_exposure: Common model-selection validation; not untouched test
+  image_sha256: a6f84de26e88b61974aa6ec53b5e9468f8b230d1310747c64667659b9610b535
+- key: synthetic-05
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/bd2ff2cfb2b9-000000036.png
+  domain: synthetic
+  annotation: simulator_ground_truth
+  label: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/labels/val/bd2ff2cfb2b9-000000036.txt
+  training_exposure: Common model-selection validation; not untouched test
+  image_sha256: f1957fbbca83ff95bfeb6894fd52c410ab78ba6fde862b894bf33b6a5ef6f7a2
+- key: synthetic-06
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/images/val/e07f8518d568-000002320.png
+  domain: synthetic
+  annotation: simulator_ground_truth
+  label: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/labels/val/e07f8518d568-000002320.txt
+  training_exposure: Common model-selection validation; not untouched test
+  image_sha256: fa2dd729ead9e0a119fc60e04d9af42e59f12de3b3b203f96a0574832538bf40
+common_validation:
+  data: /home/polar/nero_system/nero_detect_robot/output/datasets/current/segment/data.yaml
+  images: 976
+  instances: 4111
+  inventory_sha256: a15020e7a17cc93579fec2ffb65ec9e41b2ee088e31a7596a606efdc256c7984
+settings:
+  device: cpu
+  threads: 4
+  input_size: 640
+  rect: false
+  ap_confidence_floor: 0.001
+  ap_iou: 0.7
+  preview_confidence: 0.25
+  preview_iou: 0.45
+  retina_masks: true
+  batch: 4
+  ap_mask_ratio: 1
+  ap_overlap_mask: true
+selection_policy: 'Real: original failure, original training reference, then first/middle/last
+  records of four latest captures. Synthetic: first all-three-class frame per source
+  prefix plus empty frame and fixed index samples; selected before predictions.'
+runtime:
+  torch: 2.14.1+cu130
+  ultralytics: 8.4.216
+  cuda_available: false
+finished_at_utc: '2026-12-12T03:28:43.969932+00:00'
