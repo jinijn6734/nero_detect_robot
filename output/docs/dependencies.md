@@ -224,7 +224,7 @@ ros2 pkg prefix yolo_ros
 | 원본 `assets/`, 가중치·실행 이력·보정 | `output/datasets/`, `output/colcon/`, build/install/log, 컴파일된 라이브러리, loader 캐시 |
 | `.gitignore`, README, 시행착오 | 자격증명, 로컬 VS Code 설정, 실행 lock |
 
-현재 정책은 `output/datasets/` 전체 Git 제외·별도 이전이다. 다만 이 clone의 HEAD는 데이터셋 61,200경로를 여전히 추적한다. 환경 준비에서 원본은 복원하며 Git 이력·추적 해제·원격 업로드는 변경하지 않는다.
+2026-12-12 사용자 선택에 따라 이번 Label15 원본·주석·prepared·`label_current`는 Git에 포함하고 이미지·압축 파일은 기존 Git LFS로 전송한다. clone 후 `git lfs pull`로 실제 파일을 받는다. 범위는 [README의 Label15 업로드 안내](../../README.md#label15-데이터셋-업로드-범위)를 따른다. 그 밖의 미추적 Shape/과거 데이터셋은 별도 이전한다. 기존 추적 이력은 보존하며 환경 설치만으로 Git 추적이나 원격을 변경하지 않는다.
 
 ## 전역 ROS와 AVSim을 함께 사용
 

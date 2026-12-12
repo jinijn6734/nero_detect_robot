@@ -158,31 +158,46 @@ bash src/robot1/scripts/train.sh --target handling --dry-run
 | ROS 인식·인계·replay | ROS 2 Humble, `package.xml` 의존성, 외부 YOLO C++/ONNX Runtime 설치본 → 직접 colcon 빌드 |
 | 실물 카메라·NERO | 실제 장치에 맞는 RealSense·AgileX 드라이버와 보정. 설치 안내에서 별도로 확인 |
 
-`.gitignore`는 `.venv*`, `.runtime`, `.cache`, 설치 라이브러리, wheel/deb, 빌드 결과와 자격증명을 제외한다. **소스·원본 자료·가중치·보정·문서는 포함 대상이며 `output/datasets/`는 Git에서 제외**한다. 원본·prepared·train/val/test·current 링크를 포함한 데이터셋은 로컬에 보존하고 native Ubuntu로 별도 전송한다. 학습/수집/ROS 노드는 설치만으로 시작되지 않으며 사용자가 실행한다. 이미 준비된 다른 장비의 venv나 `install/`을 복사하지 말고 새 장비에서 다시 설치·빌드한다.
+`.gitignore`는 `.venv*`, `.runtime`, `.cache`, 설치 라이브러리, wheel/deb, 빌드 결과와 자격증명을 제외한다. **소스·원본 자료·가중치·보정·문서와 현재 Label15 데이터셋은 Git 포함 대상**이다. Label15는 실물·합성 원본, 주석, prepared의 train/val/test와 `label_current` 링크를 함께 관리한다. 그 밖의 미추적 Shape/과거 데이터셋은 로컬에 유지하고 별도 전송한다. 학습/수집/ROS 노드는 설치만으로 시작되지 않으며 사용자가 실행한다. 이미 준비된 다른 장비의 venv나 `install/`을 복사하지 말고 새 장비에서 다시 설치·빌드한다.
 
 업로드 전 프로젝트 루트에서 아래 읽기 명령으로 확인한다.
 
 ```bash
 git status --short
-# 출력이 없으면 현재 추적 파일 중 ignore 대상이 없다.
-git ls-files -ci --exclude-standard
+git lfs status
 ```
 
-이미 추적된 데이터셋은 `.gitignore`를 추가하는 것만으로 이전 commit에서 빠지지 않는다. 사용자 최신 결정은 데이터셋을 GitHub에 올리지 않는 것이다. 기존 가중치·bag·이미지 자료의 LFS 설정은 유지하며, 이를 받은 사람은 `git lfs pull`로 해당 원본을 받는다. 데이터셋은 별도 전송한다. 이전 장비의 immutable export를 함께 받았다면 기존 prepare가 절대경로 불일치로 거절할 수 있으므로, 아래 native 이전 기록처럼 원본을 보존한 새 snapshot과 registry를 준비한다.
+2026-12-12 사용자 선택은 **이번 Label15 전체 약 3GiB를 GitHub에 포함**하는 것이다. `.gitattributes`의 이미지·압축 파일·모델 LFS 설정을 재사용한다. clone한 뒤 `git lfs pull`로 실제 파일을 받는다. 이전 장비의 immutable export는 절대경로 불일치로 기존 prepare가 거절할 수 있으므로, 아래 native 이전 기록처럼 원본을 보존한 새 snapshot과 registry를 준비한다.
 
-### 데이터셋 제외와 현재 Git 상태
+### Label15 데이터셋 업로드 범위
 
-현재 업로드 정책은 `output/datasets/` 전체 제외다. `.gitignore`에 반영했으며 원본·prepared·학습 분할과 current 링크는 로컬에 보존한다. 이미 추적된 파일은 ignore만으로 index에서 빠지지 않으므로 별도 추적 해제가 필요하다.
+추가 추적 대상은 `output/datasets/label/`의 스티커 자산, `real/handling/`의 실물 원본과 주석, `mujoco/label15-*/`의 합성 수집본, `prepared/label15-*/`의 불변 export, `label_current` 링크다. 최신 통합본은 train 706장(합성 420+실물 286), val 53장이다. 미확정 실물 원본과 과거 Label15 실험본도 출처와 실패 기록을 보존하기 위해 포함하되 학습 입력으로 자동 편입하지 않는다. cache와 실행 lock은 제외한다. 기존 Shape 데이터의 추적 이력은 유지하며 이번 커밋에 미추적 Shape 자료를 추가하지 않는다.
+
+프로젝트 루트에서 다음 순서로 올린다. `git push`가 성공해야 원격 반영이 완료된다.
+
+```bash
+git add .gitignore .gitattributes README.md agents.md 시행착오.md \
+  데이터셋_and_yolo_train.md output/docs/dependencies.md \
+  output/datasets/label/ output/datasets/label_current \
+  output/datasets/real/handling/ \
+  'output/datasets/mujoco/label15-*' \
+  'output/datasets/prepared/label15-*'
+git diff --cached --stat
+git commit -m "Track Label15 datasets with Git LFS"
+git push origin main
+```
+
+### 과거 데이터셋 제외와 복원 기록
 
 2026-12-05 이번 확인 도중 기존 push가 완료되어 GitHub main이 `4330ce9a841b8c55b2f7850e85bda76b490db098`로 갱신됐다. 이제 뒤의4개commit은원격에도있다. 따라서앞서원격이첫commit일때안내했던reset후일반push절차는현재상태에그대로사용하지않는다. 기존이력을보존하고datasets추적만해제할지,첫commit이후이력까지교체할지는사용자확인대상이다. `.git`삭제·reset --hard·git clean은사용하지않는다.
 
-LFS 변환 후 이미지·모델이 pointer로 남은 것을 확인해 로컬cache에서 `git lfs checkout`을 실행했다. 현재HEAD의LFS33,098경로를확인하여잔여pointer0/크기불일치0,대표모델·원본shard·스티커의SHA일치를확인했다. dataset관련LFS경로는32,539개다. 복원은다운로드없는로컬파일복사이며,이세션의`.git`읽기전용으로index갱신및mixedreset은실패했다. 실제관측은 [복원기록](output/runs/migration/git-push-http500.yaml)과 [시행착오](시행착오.md)에남겼다.
+당시 LFS 변환 후 이미지·모델이 pointer로 남은 것을 확인해 로컬cache에서 `git lfs checkout`을 실행했다. 당시 HEAD의LFS33,098경로를확인하여잔여pointer0/크기불일치0,대표모델·원본shard·스티커의SHA일치를확인했다. dataset관련LFS경로는32,539개다. 복원은다운로드없는로컬파일복사이며,당시 세션의`.git`읽기전용으로index갱신및mixedreset은실패했다. 실제관측은 [복원기록](output/runs/migration/git-push-http500.yaml)과 [시행착오](시행착오.md)에남겼다.
 
-HEAD기준dataset제외대상은61,200경로다. 남는일반Git약12.9MiB와고유LFS약478.7MiB는가중치·bag·실행결과등이다. 따라서dataset제외만으로모델전송까지없어지는것은아니다. 기존로컬Git/LFS cache는임의로삭제하지않으며,서버에이미올라간LFS객체의할당량정리도현재작업에서수행하지않았다.
+당시 HEAD기준dataset제외대상은61,200경로였다. 남는일반Git약12.9MiB와고유LFS약478.7MiB는가중치·bag·실행결과등이었다. 따라서dataset제외만으로모델전송까지없어지는것은아니다. 기존로컬Git/LFS cache는임의로삭제하지않으며,서버에이미올라간LFS객체의할당량정리도수행하지않았다. 이 수치는 현재 Label15 추가 업로드 용량이 아니다.
 
 ### GitHub 업데이트 방식
 
-로컬파일저장과commit은로컬작업이며 **push가성공한뒤GitHub main에반영**된다. 처음조회에서는첫commit에머물렀지만이번확인도중기존push가완료되어최신commit반영을확인했다. 별도자동push프로그램이나저장시자동업로드hook은추가하지않았다. 이후업데이트는프로젝트루트에서 `git add -A` → `git commit -m "변경 설명"` → `git push` 순서로한다. datasets는 추적 해제가 완료된 뒤에만 ignore로 제외된다. 현재 clone은 61,200개 데이터셋 경로를 추적 중이므로 `git add -A` 전에 staged 목록과 데이터셋 포함 여부를 확인한다.
+로컬 파일 저장과 commit은 로컬 작업이며 **push가 성공한 뒤 GitHub main에 반영**된다. 별도 자동 push 프로그램이나 저장 시 자동 업로드 hook은 추가하지 않았다. 일반 업데이트는 프로젝트 루트에서 변경 범위를 `git add` → `git commit -m "변경 설명"` → `git push` 순서로 한다. Label15 업로드에는 위의 명시 경로를 사용하고 staged 목록에 cache·lock·범위 밖 자료가 들어가지 않았는지 확인한다. 이미 추적된 데이터셋은 ignore만으로 Git 이력에서 빠지지 않으며 이번 작업에서 이력을 교체하거나 추적을 해제하지 않는다.
 
 [구현·설정·실행 안내서 PDF](output/docs/robot1-implementation-guide.pdf) · [편집 가능한 Markdown](output/docs/robot1-implementation-guide.md)
 

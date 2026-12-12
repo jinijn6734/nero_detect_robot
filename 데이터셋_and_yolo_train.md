@@ -481,4 +481,4 @@ PYTHONPATH=src/robot1 /usr/bin/python3 -B src/robot1/robot1/learning.py predict 
 
 `predictions.yaml`과 표시 PNG가 새 출력 폴더에 생성된다. 같은 입력의 실제 명령 실행은 [기록](output/runs/label/sim-real/expanded-file-inference.log)에 남겼다.
 
-원본 PDF·STL·capture/shape/handling 원본·가중치를 보존했다. 새 데이터도 `output/datasets/`의 로컬 전송 대상이며 Git에 추가하지 않는다.
+원본 PDF·STL·capture/shape/handling 원본·가중치를 보존했다. 2026-12-12 사용자 선택으로 이번 Label15 데이터 전체는 원본·주석·prepared·`label_current`를 Git에 포함하고 이미지·압축 파일은 Git LFS로 전송한다. clone 후 `git lfs pull`로 실제 파일을 받는다. 추가 추적 범위와 명령은 [README의 업로드 안내](README.md#label15-데이터셋-업로드-범위)를 따른다. 그 밖의 미추적 Shape/과거 데이터셋은 별도 이전한다.

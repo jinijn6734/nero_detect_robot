@@ -1,0 +1,22 @@
+names:
+  0: label_N1
+  1: label_N2
+  2: label_N3
+  3: label_N4
+  4: label_N5
+  5: label_H1
+  6: label_H2
+  7: label_H3
+  8: label_H4
+  9: label_H5
+  10: label_F1
+  11: label_F2
+  12: label_F3
+  13: label_F4
+  14: label_F5
+nc: 15
+path: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-real-expanded-20261212
+real_train: real-train.txt
+test: images/test
+train: images/train
+val: images/val

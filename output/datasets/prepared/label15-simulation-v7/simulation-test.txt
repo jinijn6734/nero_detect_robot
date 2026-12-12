@@ -1,0 +1,10 @@
+/home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-v7/images/test/sim-2eb2ec6de453-000000036.png
+/home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-v7/images/test/sim-2eb2ec6de453-000000037.png
+/home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-v7/images/test/sim-2eb2ec6de453-000000082.png
+/home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-v7/images/test/sim-2eb2ec6de453-000000083.png
+/home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-v7/images/test/sim-2eb2ec6de453-000000086.png
+/home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-v7/images/test/sim-2eb2ec6de453-000000087.png
+/home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-v7/images/test/sim-2eb2ec6de453-000000098.png
+/home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-v7/images/test/sim-2eb2ec6de453-000000099.png
+/home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-v7/images/test/sim-2eb2ec6de453-000000114.png
+/home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-v7/images/test/sim-2eb2ec6de453-000000115.png
