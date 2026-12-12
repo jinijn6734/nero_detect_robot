@@ -1,0 +1,32 @@
+confidence: 0.7
+data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/data.yaml
+export_sha256: 4d970b1aa3545635d705f699856318e2a0642e48dd6040301f8e385d6625fcc7
+images:
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/val/simulation-a959f226aac406ff3eabe400.png
+  instances: 3
+  source: Simulation
+  split: val
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/val/simulation-ac5c52a05b8a4c594e0066c4.png
+  instances: 2
+  source: Simulation
+  split: val
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/val/simulation-a8086d84c6401256fb71cf32.png
+  instances: 2
+  source: Simulation
+  split: val
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/train/real-1ede6e9f46668a40596f9777.png
+  instances: 3
+  source: Real
+  split: train
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/train/real-06e112f6d806c1ae41e54309.png
+  instances: 3
+  source: Real
+  split: train
+- image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/train/real-d6fe0c1f7b3e046ad998a9f3.png
+  instances: 3
+  source: Real
+  split: train
+real_scope: training-image diagnostics only; no independent real evaluation
+selected_before_training: true
+selection: first three annotated synthetic validation records plus all three reviewed
+  real train records

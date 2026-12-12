@@ -1,0 +1,8 @@
+conditions: same seed/camera/geometry/decals; single XML setting changed per row
+sample: 45
+seconds:
+  ambient_on_fill: 1.0901139019988477
+  no_paper_shadows: 1.095392969000386
+  no_shadows: 0.939198938998743
+  original: 1.612031515003764
+  shadow_scale_1: 1.072250017998158

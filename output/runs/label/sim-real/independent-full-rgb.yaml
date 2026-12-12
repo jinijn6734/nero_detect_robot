@@ -1,0 +1,76 @@
+confidence: 0.7
+fallback:
+  candidates: []
+  enabled: false
+input_image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/train/real-1ede6e9f46668a40596f9777.png
+input_shape:
+- 480
+- 640
+- 3
+label_confidence: 0.7
+label_detections:
+- associated_shape_indices: []
+  association_status: unassociated
+  bbox_source_xyxy:
+  - 501.7708435058594
+  - 374.29376220703125
+  - 543.2445068359375
+  - 415.99664306640625
+  bbox_xyxy:
+  - 501.7708435058594
+  - 374.29376220703125
+  - 543.2445068359375
+  - 415.99664306640625
+  class_id: 7
+  class_name: label_H3
+  confidence: 0.8999465703964233
+  detection_index: 0
+- associated_shape_indices: []
+  association_status: unassociated
+  bbox_source_xyxy:
+  - 397.64105224609375
+  - 125.03523254394531
+  - 439.49273681640625
+  - 166.86293029785156
+  bbox_xyxy:
+  - 397.64105224609375
+  - 125.03523254394531
+  - 439.49273681640625
+  - 166.86293029785156
+  class_id: 6
+  class_name: label_H2
+  confidence: 0.8325108885765076
+  detection_index: 1
+label_model: /home/polar/nero_system/nero_detect_robot/output/runs/label/pretrain-expanded-real/weights/best.pt
+objects: []
+recognition_mode: independent_full_RGB_shape_and_label15
+roi_used: false
+scope: offline inference on a real training frame; no camera/ROS or independent-real-accuracy
+  claim
+shape_model: /home/polar/nero_system/nero_detect_robot/output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+shape_roi_source_xyxy:
+- 0
+- 0
+- 640
+- 480
+timings:
+  frame_pipeline_wall_ms: 197.20396300544962
+  full_RGB_label:
+    call_wall_ms: 54.27405200316571
+    inference_ms: 51.39739200240001
+    input: original_full_RGB
+    model_calls_per_frame: 1
+    postprocess_ms: 0.7291279907803982
+    preprocess_ms: 1.5352420014096424
+  handling: []
+  scope: one in-memory frame; cold first calls include predictor setup; excludes acquisition,
+    display and model loading
+  shape:
+    call_wall_ms: 142.15769300062675
+    inference_ms: 76.70791300188284
+    postprocess_ms: 0.2928489993792027
+    preprocess_ms: 0.6574039871338755
+  shape_source_grid_postprocess_ms: 0.12215899187140167
+  ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+    excluded Python crop/ownership/caption and model loading
+  unit: milliseconds

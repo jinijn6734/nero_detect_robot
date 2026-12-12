@@ -1,0 +1,69 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 3672.4±3043.2 MB/s, size: 325.1 KB)
+[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-v7/labels/train... 84 images, 57 backgrounds, 0 corrupt: 98% ━━━━━━━━━━━╸ 84/85 251.4it/s 0.1s<0.0s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-v7/labels/train... 85 images, 58 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 85/85 847.6it/s 0.1s
+New cache created: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-v7/labels/train.cache
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 5085.3±1989.0 MB/s, size: 391.6 KB)
+[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-v7/labels/val... 18 images, 7 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 18/18 911.0it/s 0.0s
+New cache created: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-v7/labels/val.cache
+Could not save font_manager cache JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_mpl/fontlist-v390.json
+/home/polar/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+bbox_policy: tight_visible_sticker_pixels_exclusive_xyxy
+classes:
+- label_N1
+- label_N2
+- label_N3
+- label_N4
+- label_N5
+- label_H1
+- label_H2
+- label_H3
+- label_H4
+- label_H5
+- label_F1
+- label_F2
+- label_F3
+- label_F4
+- label_F5
+created_at_utc: '2026-12-12T07:44:59.633156+00:00'
+duplicates_removed: []
+excluded:
+- image: images/test/sim-2eb2ec6de453-000000036.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-2eb2ec6de453-000000037.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-2eb2ec6de453-000000082.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-2eb2ec6de453-000000083.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-2eb2ec6de453-000000086.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-2eb2ec6de453-000000087.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-2eb2ec6de453-000000098.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-2eb2ec6de453-000000099.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-2eb2ec6de453-000000114.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-2eb2ec6de453-000000115.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+final_test_policy: unseen_real_capture_groups_only
+input: original_full_RGB
+kind: combined
+mixing:
+  actual: 0.03529411764705882
+  requested: null
+  sampling: whole_groups_without_duplication
+  unit: train_images
+schema: robot1-label15-full-rgb-v1
+source_exports_sha256:
+  /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-real-prototype/export.yaml: 2cb7b3162f5d2b80116803fde020ee9d544b1ea93c3b7147668bfbac7ffb7ec5
+  /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-v7/export.yaml: 37a984b9d7ac99785a2f9b0f421e257cc828adb56d44ad51ed5feef249760896
+status: awaiting_quality_review
+task: detect
+training_ready: false

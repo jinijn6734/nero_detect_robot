@@ -1,0 +1,131 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 3982.3±3316.6 MB/s, size: 360.0 KB)
+[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/train... 66 images, 0 backgrounds, 0 corrupt: 9% ━─────────── 66/706 191.2it/s 0.1s<3.3s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/train... 139 images, 0 backgrounds, 0 corrupt: 19% ━━────────── 139/706 351.5it/s 0.2s<1.6s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/train... 212 images, 0 backgrounds, 0 corrupt: 30% ━━━╸──────── 212/706 464.5it/s 0.3s<1.1s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/train... 286 images, 0 backgrounds, 0 corrupt: 40% ━━━━╸─────── 286/706 539.0it/s 0.4s<0.8s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/train... 378 images, 8 backgrounds, 0 corrupt: 53% ━━━━━━────── 378/706 652.7it/s 0.5s<0.5s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/train... 469 images, 30 backgrounds, 0 corrupt: 66% ━━━━━━━╸──── 469/706 726.3it/s 0.6s<0.3s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/train... 565 images, 44 backgrounds, 0 corrupt: 80% ━━━━━━━━━╸── 565/706 792.9it/s 0.7s<0.2s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/train... 658 images, 59 backgrounds, 0 corrupt: 93% ━━━━━━━━━━━─ 658/706 833.0it/s 0.8s<0.1s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/train... 706 images, 69 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 706/706 824.2it/s 0.9s
+New cache created: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/train.cache
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 3360.8±1160.3 MB/s, size: 357.5 KB)
+[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/val... 53 images, 7 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 53/53 881.1it/s 0.1s
+New cache created: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/labels/val.cache
+Could not save font_manager cache JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_mpl/fontlist-v390.json
+/home/polar/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+bbox_policy: tight_visible_sticker_pixels_exclusive_xyxy
+classes:
+- label_N1
+- label_N2
+- label_N3
+- label_N4
+- label_N5
+- label_H1
+- label_H2
+- label_H3
+- label_H4
+- label_H5
+- label_F1
+- label_F2
+- label_F3
+- label_F4
+- label_F5
+created_at_utc: '2026-12-12T09:34:42.179277+00:00'
+duplicates_removed: []
+excluded:
+- image: images/test/sim-82a13ab04d70-000000004.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000005.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000008.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000009.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000032.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000033.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000034.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000035.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000116.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000117.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000158.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000159.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000178.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000179.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000220.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000221.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000352.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000353.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000430.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000431.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000438.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000439.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000447.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000450.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000451.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000510.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000511.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000544.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000545.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000554.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000564.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000565.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000576.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000578.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000579.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000590.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000591.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000594.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000595.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000598.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-82a13ab04d70-000000599.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+final_test_policy: unseen_real_capture_groups_only
+input: original_full_RGB
+kind: combined
+mixing:
+  actual: 0.40509915014164305
+  requested: null
+  sampling: whole_groups_without_duplication
+  unit: train_images
+schema: robot1-label15-full-rgb-v1
+source_exports_sha256:
+  /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-simulation-600/export.yaml: ccb7e34a3647ef4fea8de7b4734b129d38a5e32d29b654631c98aaa64343dc1c
+  /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-real-expanded-20261212/export.yaml: 2f5f52be578db83e049f547f71ddda0e157f64d51172e5e112f2b11338224dc8
+status: awaiting_quality_review
+task: detect
+training_ready: false

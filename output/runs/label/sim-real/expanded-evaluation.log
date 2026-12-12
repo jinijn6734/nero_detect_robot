@@ -1,0 +1,12 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+/home/polar/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+project_pretrain_11epoch {'images': 53, 'gt_instances': 96, 'predictions': 1, 'TP': 1, 'FP': 0, 'FN': 95, 'empty_frames': 7, 'empty_false_positive_frames': 0, 'precision': 1.0, 'recall': 0.010416666666666666}
+/home/polar/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+expanded_real_8epoch {'images': 53, 'gt_instances': 96, 'predictions': 14, 'TP': 9, 'FP': 5, 'FN': 87, 'empty_frames': 7, 'empty_false_positive_frames': 0, 'precision': 0.6428571428571429, 'recall': 0.09375}
+complete {'recognition_mode': 'independent_full_RGB_shape_and_label15', 'shapes': 0, 'labels': 2}

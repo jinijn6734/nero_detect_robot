@@ -1,0 +1,93 @@
+accepted_images: 286
+accepted_instances: 911
+annotation_files:
+- /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-025213-795692/label_annotations-expanded-20261212.yaml
+- /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-031611-647553/label_annotations-expanded-20261212.yaml
+annotation_files_sha256:
+  ? /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-025213-795692/label_annotations-expanded-20261212.yaml
+  : a572242fdc876e79661bd14af84db924318b1f6f865452cc0ce77a643c70ff25
+  ? /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-031611-647553/label_annotations-expanded-20261212.yaml
+  : 3533c06befe039c66fb52a0a21f9d76943e76e2cb92140a22a7b67ff0f1f577b
+counts:
+  '025213':
+    accepted_images: 51
+    held_images: 249
+    instances: 206
+    label_F1: 48
+    label_F4: 48
+    label_F5: 5
+    label_H1: 48
+    label_H2: 3
+    label_H3: 3
+    label_H4: 51
+  '031611':
+    accepted_images: 235
+    held_images: 65
+    instances: 705
+    label_F1: 99
+    label_F2: 58
+    label_F3: 65
+    label_F4: 61
+    label_F5: 38
+    label_H1: 54
+    label_H2: 106
+    label_H3: 122
+    label_H4: 54
+    label_H5: 48
+frozen_review_note_corrections:
+  policy: Frozen source evidence, annotation revisions and exported dataset bytes
+    remain unchanged. This final report corrects only obsolete prose in the evidence
+    snapshot.
+  sessions.025213.held_reason: Historical draft note from the first 96-frame pass;
+    superseded by the final annotation decisions:51 accepted/249 held.
+  sessions.031611.full_frame_review_note: The phrase none accepted from025213 was
+    a historical draft note. Final025213 approvals are51; final031611 approvals are235.
+  source_evidence: /home/polar/nero_system/nero_detect_robot/output/runs/label/sim-real/real-review-decisions.yaml
+  source_sha256: 36e9136ebd2cfeb3386d7775ac2d10c78e96e9e3db07164fee4b39a78ea0ef51
+human_verified: false
+model_predictions_used_as_GT: false
+note: AI reviewed 286 full frames. Others remain held or unreviewed; they were not
+  discarded. Same original sessions/acquisition group stay train-only.
+old_prototype_annotation_preserved: true
+old_prototype_sha256: 989bedbe2571e8f4259beb243873b3afb5fbf84e1919c2546675f2f5dac83340
+original_real_capture_images: 929
+other_original_images_not_imported: 643
+rejected_model_classes: true
+rejected_template_classes: true
+review_decisions_sha256: 36e9136ebd2cfeb3386d7775ac2d10c78e96e9e3db07164fee4b39a78ea0ef51
+reviewed_main_session_pages:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+reviewed_secondary_session_pages:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+secondary_completion_pages:
+- 1
+- 2
+- 3
+status: reviewed_annotations_ready_for_export
+template_class_predictions_used_as_GT: false
+unreadable_secondary_frames:
+- 52

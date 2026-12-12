@@ -1,0 +1,37 @@
+concurrent.futures.process._RemoteTraceback: 
+'''
+Traceback (most recent call last):
+  File "/home/polar/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/process.py", line 432, in wait_result_broken_or_wakeup
+    result_item = result_reader.recv()
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/multiprocessing/connection.py", line 251, in recv
+    return _ForkingPickler.loads(buf.getbuffer())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: BackendUnavailable.__init__() missing 1 required positional argument: 'detail'
+'''
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/label_data.py", line 576, in <module>
+    main()
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/label_data.py", line 569, in main
+    result = args.function(args)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/label_data.py", line 139, in generate
+    return existing_generate(generation_parser().parse_args(command))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/dataset.py", line 627, in generate
+    for receipt in run_jobs(remaining, root, manifest, ref, args.workers, writer_lock_fd):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/dataset.py", line 551, in run_jobs
+    yield future.result()
+          ^^^^^^^^^^^^^^^
+  File "/home/polar/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/polar/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.

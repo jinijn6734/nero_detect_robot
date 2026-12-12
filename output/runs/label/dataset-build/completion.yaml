@@ -1,0 +1,105 @@
+bulk_ready: false
+counts:
+  Real:
+    test: {}
+    train:
+      images: 3
+      instances: 9
+      label_F1: 1
+      label_F3: 1
+      label_F5: 1
+      label_H1: 1
+      label_H2: 2
+      label_H3: 2
+      label_H4: 1
+      negatives: 0
+    val: {}
+  Simulation:
+    test: {}
+    train:
+      images: 82
+      instances: 32
+      label_F1: 2
+      label_F2: 1
+      label_F3: 1
+      label_F4: 1
+      label_F5: 1
+      label_H1: 2
+      label_H2: 3
+      label_H3: 2
+      label_H4: 3
+      label_H5: 4
+      label_N1: 4
+      label_N2: 2
+      label_N3: 2
+      label_N5: 4
+      negatives: 58
+    val:
+      images: 18
+      instances: 17
+      label_F1: 1
+      label_F3: 1
+      label_F5: 3
+      label_H1: 3
+      label_H2: 1
+      label_H3: 2
+      label_H5: 2
+      label_N3: 1
+      label_N4: 2
+      label_N5: 1
+      negatives: 7
+dataset_qa_recheck: passed
+document_new_local_links: passed
+label15_trained_inference: not_executed_no_trained_weights
+legacy_inference:
+  label_checkpoint: existing_completed_3_class_handling
+  mode: legacy_shape_and_handling_crop
+  objects: 9
+  scope: existing B/C/H + N/H/F crop compatibility only; no label15 trained model
+  shape_checkpoint_status: interrupted_diagnostic
+  source_and_models_sha256:
+    ? /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000001.png
+    : 99d29ae01576353bb5fbad4989f6cca86b933a3565d662fa157c6f296ac8c8ba
+    /home/polar/nero_system/nero_detect_robot/output/runs/handling/best.pt: 3e5d1b0e8b4b5b75f36b50f2e9e9a17e6633659e58766e6babca75e2151423f1
+    /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-11/weights/best.pt: 96a79a521a847c31a26a2026ca5ab4457fbe5eecf6ff134b67fdfb11213b9e01
+  source_bytes_unchanged: true
+  status: completed
+loader:
+  executed: true
+  model_loaded: false
+  splits:
+    test:
+      images: 0
+      status: missing_not_fabricated
+    train:
+      images: 85
+      instances: 41
+      sample_tensor_shape:
+      - 3
+      - 640
+      - 640
+      status: loaded
+    val:
+      images: 18
+      instances: 17
+      sample_tensor_shape:
+      - 3
+      - 640
+      - 640
+      status: loaded
+  training_started: false
+markdown_bash_blocks:
+  README.md: 34
+  output/docs/mujoco-learning.md: 27
+  데이터셋_and_yolo_train.md: 28
+new_JSON_files: 0
+new_camera_capture: not_executed_configuration_check_only
+original_best_weights_sha256_unchanged: 13
+original_dataset_links_unchanged: 2
+python_syntax: passed
+renderer_sources_match_v7: true
+shell_syntax: passed
+source_real_RGB_verified: 929
+status: prototype_completed_with_quality_findings
+training_ready: false
+training_started: false

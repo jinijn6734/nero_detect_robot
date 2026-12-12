@@ -1,0 +1,274 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 2933.5±1683.2 MB/s, size: 403.0 KB)
+[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-prototype/labels/train... 78 images, 55 backgrounds, 0 corrupt: 91% ━━━━━━━━━━━─ 78/85 232.9it/s 0.1s<0.0s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-prototype/labels/train... 85 images, 58 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 85/85 830.9it/s 0.1s
+New cache created: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-prototype/labels/train.cache
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 4645.5±918.1 MB/s, size: 320.7 KB)
+[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-prototype/labels/val... 18 images, 7 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 18/18 831.1it/s 0.0s
+New cache created: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-prototype/labels/val.cache
+Could not save font_manager cache JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_mpl/fontlist-v390.json
+/home/polar/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+augmentation_scope: train_only; no flips; config/label_dataset.yaml; not applied to
+  raw/split QA
+balance:
+  Real:
+    by_class:
+      label_F1: 1
+      label_F2: 0
+      label_F3: 1
+      label_F4: 0
+      label_F5: 1
+      label_H1: 1
+      label_H2: 2
+      label_H3: 2
+      label_H4: 1
+      label_H5: 0
+      label_N1: 0
+      label_N2: 0
+      label_N3: 0
+      label_N4: 0
+      label_N5: 0
+    family_percent:
+      F: 33.333333333333336
+      H: 66.66666666666667
+      N: 0.0
+    instance_percent:
+      label_F1: 11.11111111111111
+      label_F2: 0.0
+      label_F3: 11.11111111111111
+      label_F4: 0.0
+      label_F5: 11.11111111111111
+      label_H1: 11.11111111111111
+      label_H2: 22.22222222222222
+      label_H3: 22.22222222222222
+      label_H4: 11.11111111111111
+      label_H5: 0.0
+      label_N1: 0.0
+      label_N2: 0.0
+      label_N3: 0.0
+      label_N4: 0.0
+      label_N5: 0.0
+    instances: 9
+  Simulation:
+    by_class:
+      label_F1: 3
+      label_F2: 1
+      label_F3: 2
+      label_F4: 1
+      label_F5: 4
+      label_H1: 5
+      label_H2: 4
+      label_H3: 4
+      label_H4: 3
+      label_H5: 6
+      label_N1: 4
+      label_N2: 2
+      label_N3: 3
+      label_N4: 2
+      label_N5: 5
+    family_percent:
+      F: 22.448979591836736
+      H: 44.89795918367347
+      N: 32.6530612244898
+    instance_percent:
+      label_F1: 6.122448979591836
+      label_F2: 2.0408163265306123
+      label_F3: 4.081632653061225
+      label_F4: 2.0408163265306123
+      label_F5: 8.16326530612245
+      label_H1: 10.204081632653061
+      label_H2: 8.16326530612245
+      label_H3: 8.16326530612245
+      label_H4: 6.122448979591836
+      label_H5: 12.244897959183673
+      label_N1: 8.16326530612245
+      label_N2: 4.081632653061225
+      label_N3: 6.122448979591836
+      label_N4: 4.081632653061225
+      label_N5: 10.204081632653061
+    instances: 49
+bulk_ready: false
+contact_sheets:
+- contact-sheet-01.jpg
+- contact-sheet-02.jpg
+- contact-sheet-03.jpg
+- contact-sheet-04.jpg
+- contact-sheet-05.jpg
+- contact-sheet-06.jpg
+- contact-sheet-07.jpg
+- contact-sheet-08.jpg
+- contact-sheet-09.jpg
+counts:
+  Real:
+    test: {}
+    train:
+      images: 3
+      instances: 9
+      label_F1: 1
+      label_F3: 1
+      label_F5: 1
+      label_H1: 1
+      label_H2: 2
+      label_H3: 2
+      label_H4: 1
+      negatives: 0
+    val: {}
+  Simulation:
+    test: {}
+    train:
+      images: 82
+      instances: 32
+      label_F1: 2
+      label_F2: 1
+      label_F3: 1
+      label_F4: 1
+      label_F5: 1
+      label_H1: 2
+      label_H2: 3
+      label_H3: 2
+      label_H4: 3
+      label_H5: 4
+      label_N1: 4
+      label_N2: 2
+      label_N3: 2
+      label_N5: 4
+      negatives: 58
+    val:
+      images: 18
+      instances: 17
+      label_F1: 1
+      label_F3: 1
+      label_F5: 3
+      label_H1: 3
+      label_H2: 1
+      label_H3: 2
+      label_H5: 2
+      label_N3: 1
+      label_N4: 2
+      label_N5: 1
+      negatives: 7
+eligibility_failures:
+- 'Simulation/train: missing label_N4'
+- 'Simulation/val: missing label_N1,label_N2,label_H4,label_F2,label_F4'
+- 'Real/train: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H5,label_F2,label_F4'
+- 'Real/val: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- 'Real/test: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- actual camera intrinsics/identity not recorded for every source
+exact_RGB_duplicates: 0
+export_sha256: 75c7b03343390ff4693444dfda8b8c05a7c3785d73d5879fca80b8838300e517
+figures:
+- class-balance.png
+- domain-comparison.png
+- class-balance.csv
+group_split_overlap: 0
+loader:
+  executed: true
+  model_loaded: false
+  splits:
+    test:
+      images: 0
+      status: missing_not_fabricated
+    train:
+      images: 85
+      instances: 41
+      sample_tensor_shape:
+      - 3
+      - 640
+      - 640
+      status: loaded
+    val:
+      images: 18
+      instances: 17
+      sample_tensor_shape:
+      - 3
+      - 640
+      - 640
+      status: loaded
+  training_started: false
+measured_simulation_camera: false
+missing_class_domain_splits:
+- Simulation/train/label_N4
+- Simulation/val/label_N1
+- Simulation/val/label_N2
+- Simulation/val/label_H4
+- Simulation/val/label_F2
+- Simulation/val/label_F4
+- Simulation/test/label_N1
+- Simulation/test/label_N2
+- Simulation/test/label_N3
+- Simulation/test/label_N4
+- Simulation/test/label_N5
+- Simulation/test/label_H1
+- Simulation/test/label_H2
+- Simulation/test/label_H3
+- Simulation/test/label_H4
+- Simulation/test/label_H5
+- Simulation/test/label_F1
+- Simulation/test/label_F2
+- Simulation/test/label_F3
+- Simulation/test/label_F4
+- Simulation/test/label_F5
+- Real/train/label_N1
+- Real/train/label_N2
+- Real/train/label_N3
+- Real/train/label_N4
+- Real/train/label_N5
+- Real/train/label_H5
+- Real/train/label_F2
+- Real/train/label_F4
+- Real/val/label_N1
+- Real/val/label_N2
+- Real/val/label_N3
+- Real/val/label_N4
+- Real/val/label_N5
+- Real/val/label_H1
+- Real/val/label_H2
+- Real/val/label_H3
+- Real/val/label_H4
+- Real/val/label_H5
+- Real/val/label_F1
+- Real/val/label_F2
+- Real/val/label_F3
+- Real/val/label_F4
+- Real/val/label_F5
+- Real/test/label_N1
+- Real/test/label_N2
+- Real/test/label_N3
+- Real/test/label_N4
+- Real/test/label_N5
+- Real/test/label_H1
+- Real/test/label_H2
+- Real/test/label_H3
+- Real/test/label_H4
+- Real/test/label_H5
+- Real/test/label_F1
+- Real/test/label_F2
+- Real/test/label_F3
+- Real/test/label_F4
+- Real/test/label_F5
+near_duplicate_candidates: []
+near_duplicate_policy: review_before_training; perceptual hashes alone do not prove
+  leakage
+pending:
+- review original PDF textures and all prototype contact sheets
+- measured D435/D435i intrinsics
+- independent real validation/test coverage of 15 classes
+- review Sim/Real distribution differences and near duplicates
+review_status: pending
+same_split_domain_histogram_L1:
+  train:
+    B: 0.8419191438008129
+    G: 0.8450161966463414
+    H: 0.9506910569105689
+    R: 0.9130737106199187
+    S: 0.7086263550135501
+    V: 0.8212205178692413
+    brightness: 0.8996824716294038
+schema: robot1-label15-full-rgb-v1
+session_split_overlap: 0
+status: audited_not_training_approved
+training_ready: false

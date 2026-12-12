@@ -37,8 +37,12 @@ WORKSHOP_TEXTURES = (
 
 class BackendUnavailable(RuntimeError):
     def __init__(self, stage, detail):
-        self.stage = stage
+        self.stage, self.detail = stage, detail
         super().__init__(f"MuJoCo {stage}: {detail}")
+
+    def __reduce__(self):
+        # ProcessPool workers must preserve the actual renderer failure.
+        return type(self), (self.stage, self.detail)
 
 
 def backend_contract(scene):
@@ -50,7 +54,8 @@ def backend_contract(scene):
     return dict(name="mujoco", implementation_version=BACKEND_VERSION,
                 engine_version_required=ENGINE_VERSION, gl_backend=gl,
                 depth="Renderer_metric_optical_axial_Z", image_origin="top_left_pixel_center",
-                stickers=("source_top_face_depth_and_normal_checked_RGB_composite" if realsim_policy(scene)
+                stickers=("native_label15_surface_textures" if scene.get("label_dataset") else
+                          "source_top_face_depth_and_normal_checked_RGB_composite" if realsim_policy(scene)
                           else "existing_mask_clipped_top_plane_RGB_composite"))
 
 
@@ -402,7 +407,10 @@ class SceneBuilder(Renderer):
 
     def _stable_layout(self, rng, view):
         """Place transformed footprints first; contact dynamics is evaluated by the engine."""
-        names = rng.choice(tuple(self.meshes), int(rng.integers(*[self.count_range[0], self.count_range[1]+1])),
+        minimum = max(self.count_range[0], self.config.get("label_dataset", {}).get("layout_min_objects", 0))
+        if not 0 <= minimum <= self.count_range[1]:
+            raise ValueError("label layout_min_objects exceeds the scene count range")
+        names = rng.choice(tuple(self.meshes), int(rng.integers(*[minimum, self.count_range[1]+1])),
                            replace=self.asset_sampling == "with_replacement")
         for _ in range(60):
             objects = []
@@ -495,14 +503,15 @@ class SceneBuilder(Renderer):
         elif self.workshop:
             lights = meta["lighting"]
             cast = np.asarray(lights["rgb"])
+            ambient_on_fill = self.config.get("label_dataset", {}).get("unshadowed_ambient", False)
             ET.SubElement(world, "light", name="sample_light", type="directional", pos=_numbers(2*light),
-                          dir=_numbers(-light), ambient=_numbers(cast*lights["ambient"]),
+                          dir=_numbers(-light), ambient="0 0 0" if ambient_on_fill else _numbers(cast*lights["ambient"]),
                           diffuse=_numbers(cast*lights["key_diffuse"]),
                           specular=_numbers(cast*lights["key_specular"]), castshadow="true")
             fill = np.asarray(lights["fill_direction_work"])
             fill /= np.linalg.norm(fill)
             ET.SubElement(world, "light", name="workshop_fill", type="directional", pos=_numbers(2*fill),
-                          dir=_numbers(-fill), ambient="0 0 0", diffuse=_numbers(cast*lights["fill_diffuse"]),
+                          dir=_numbers(-fill), ambient=_numbers(cast*lights["ambient"]) if ambient_on_fill else "0 0 0", diffuse=_numbers(cast*lights["fill_diffuse"]),
                           specular="0 0 0", castshadow="false")
         else:
             ET.SubElement(world, "light", name="sample_light", type="directional", pos=_numbers(2*light),
@@ -560,6 +569,10 @@ class SceneBuilder(Renderer):
             if self.workshop:
                 attributes["material"] = "body_material"
             ET.SubElement(body, "geom", **attributes)
+            if self.config.get("label_dataset") and not dynamic:
+                from .label_stickers import add_native_sticker
+                add_native_sticker(asset, body, obj, self.config["label_dataset"]["texture_dir"],
+                                   cast_shadow=self.config["label_dataset"].get("paper_cast_shadow", True))
         return ET.tostring(root, encoding="unicode")
 
     def _workshop_world(self, asset, world, meta, rgba):
@@ -725,6 +738,10 @@ class MuJoCoRenderer(SceneBuilder):
         if self.realsim and "settling" not in prepared["metadata"]:
             prepared = copy.deepcopy(prepared)
             self.settle(prepared)
+        if self.config.get("label_dataset"):
+            prepared = copy.deepcopy(prepared)
+            from .label_stickers import prepare_labels
+            prepare_labels(self, prepared, prepared["metadata"]["rgb_augmentation_seed"])
         model, data = self._compile(prepared)
         meta = copy.deepcopy(prepared["metadata"])
         meta["compiled_mesh_bounds_checks"] = self._check_mesh_poses(model, data, meta)
@@ -738,6 +755,13 @@ class MuJoCoRenderer(SceneBuilder):
                     o["instance_id"] for o in meta["objects"]}
         if any(g < 0 for g in geom_ids):
             raise ValueError("Compiled instance geometry is missing")
+        if self.config.get("label_dataset"):
+            for obj in meta["objects"]:
+                if obj.get("label_sticker"):
+                    label_id = mj.mj_name2id(model, mj.mjtObj.mjOBJ_GEOM, obj["label_sticker"]["geom_name"])
+                    if label_id < 0:
+                        raise ValueError("Compiled sticker geometry is missing")
+                    geom_ids[label_id] = obj["instance_id"]
         renderer = None
         try:
             rgb_scale = meta.get("lighting", {}).get("rgb_supersample_axis", 1)
@@ -779,6 +803,9 @@ class MuJoCoRenderer(SceneBuilder):
         mask = instance_mask(segmentation, geom_ids, int(mj.mjtObj.mjOBJ_GEOM))
         depth[(segmentation[..., 0] < 0) | ~np.isfinite(depth) | (depth <= 0)] = 0
         view = np.asarray(meta["T_camera_from_work"])
+        if self.config.get("label_dataset"):
+            from .label_stickers import annotate_native_stickers
+            annotate_native_stickers(self, segmentation, model, meta)
         for obj in meta["objects"]:
             instance, name, key = obj["instance_id"], obj["asset_id"], obj["label_design_id"]
             if key is not None:
@@ -947,7 +974,10 @@ class MuJoCoRenderer(SceneBuilder):
                 image = 255*np.power(np.clip(image/255, 0, 1), 1/gamma)
         sigma = float(rng.uniform(0, settings["sensor_sigma_max_rgb"]))
         image += rng.normal(0, sigma, image.shape).astype(np.float32)
-        blur = float(rng.uniform(0, settings["blur_sigma_max_px"]))
+        blur_min = float(settings.get("blur_sigma_min_px", 0))
+        if not np.isfinite(blur_min) or not 0 <= blur_min <= settings["blur_sigma_max_px"]:
+            raise ValueError("Invalid lower optical blur sigma")
+        blur = float(rng.uniform(blur_min, settings["blur_sigma_max_px"]))
         if blur > .05:
             image = cv2.GaussianBlur(image, (0, 0), blur)
         metadata = dict(
@@ -1020,6 +1050,8 @@ class MuJoCoRenderer(SceneBuilder):
         """
         signature = yaml.safe_dump([meta["T_work_from_camera"], [
             [o["instance_id"], o["asset_id"], o["T_work_from_object"]] for o in meta["objects"]]])
+        if self.config.get("label_dataset"):
+            signature += yaml.safe_dump([o.get("label_sticker") for o in meta["objects"]])
         if getattr(self, "_qa_scene_signature", None) != signature:
             prepared = dict(metadata=copy.deepcopy(meta), object_colors={
                 o["instance_id"]: np.asarray(o["material_rgb"]) for o in meta["objects"]})
@@ -1028,9 +1060,15 @@ class MuJoCoRenderer(SceneBuilder):
             self._qa_scene_signature, self._qa_scene = signature, (model, data)
         model, data = self._qa_scene
         target = self.engine.mj_name2id(model, self.engine.mjtObj.mjOBJ_GEOM, f"instance_{obj['instance_id']}")
+        target_geoms = {target: obj["instance_id"]}
         for other in meta["objects"]:
             geom = self.engine.mj_name2id(model, self.engine.mjtObj.mjOBJ_GEOM, f"instance_{other['instance_id']}")
             model.geom_group[geom] = 0 if geom == target else 1
+            if self.config.get("label_dataset") and other.get("label_sticker"):
+                sticker = self.engine.mj_name2id(model, self.engine.mjtObj.mjOBJ_GEOM, other["label_sticker"]["geom_name"])
+                model.geom_group[sticker] = 0 if geom == target else 1
+                if geom == target:
+                    target_geoms[sticker] = obj["instance_id"]
         option = self.engine.MjvOption()
         option.geomgroup[1] = 0
         renderer = None
@@ -1045,7 +1083,7 @@ class MuJoCoRenderer(SceneBuilder):
         finally:
             if renderer is not None:
                 renderer.close()
-        mask = instance_mask(segmentation, {target: obj["instance_id"]}, int(self.engine.mjtObj.mjOBJ_GEOM))
+        mask = instance_mask(segmentation, target_geoms, int(self.engine.mjtObj.mjOBJ_GEOM))
         count = int(np.count_nonzero(mask))
         if count < obj["visible_pixels"]:
             raise ValueError("MuJoCo visible mask exceeds the same-engine isolated silhouette")

@@ -1,0 +1,89 @@
+contact_sheets:
+- contact-sheet-01.jpg
+- contact-sheet-02.jpg
+- contact-sheet-03.jpg
+- contact-sheet-04.jpg
+- contact-sheet-05.jpg
+- contact-sheet-06.jpg
+- contact-sheet-07.jpg
+- contact-sheet-08.jpg
+- contact-sheet-09.jpg
+- contact-sheet-10.jpg
+counts:
+  Real:
+    test: {}
+    train:
+      images: 3
+      instances: 9
+      label_F1: 1
+      label_F3: 1
+      label_F5: 1
+      label_H1: 1
+      label_H2: 2
+      label_H3: 2
+      label_H4: 1
+      negatives: 0
+    val: {}
+  Simulation:
+    test: {}
+    train:
+      images: 420
+      instances: 709
+      label_F1: 39
+      label_F2: 51
+      label_F3: 44
+      label_F4: 49
+      label_F5: 56
+      label_H1: 35
+      label_H2: 30
+      label_H3: 55
+      label_H4: 53
+      label_H5: 53
+      label_N1: 45
+      label_N2: 56
+      label_N3: 51
+      label_N4: 53
+      label_N5: 39
+      negatives: 69
+    val:
+      images: 53
+      instances: 96
+      label_F1: 6
+      label_F2: 8
+      label_F3: 8
+      label_F4: 6
+      label_F5: 4
+      label_H1: 7
+      label_H2: 8
+      label_H3: 4
+      label_H4: 6
+      label_H5: 5
+      label_N1: 3
+      label_N2: 8
+      label_N3: 7
+      label_N4: 3
+      label_N5: 13
+      negatives: 7
+data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/data.yaml
+exact_duplicates: 0
+experimental_scope: 15-class synthetic validation and reviewed real training
+export_sha256: 4d970b1aa3545635d705f699856318e2a0642e48dd6040301f8e385d6625fcc7
+frames_shown: 120
+group_overlap: 0
+human_verified: false
+limitations:
+- sample visual review, not manual review of all 476 frames
+- real labels remain AI-reviewed, human_verified=False
+- real validation/test and measured RGB intrinsics missing
+- new synthetic contrast and sharpness are below the three real images
+near_candidates: 0
+production_training_approved: false
+quality_sha256: a14978839d10aa5fd7d9d2ebba0f2172fcc56958aad5045d1fbe32535a39fae6
+reviewer: Codex AI visual inspection
+scope:
+- all ten QA contact sheets; 120 selected full-RGB frames
+- PDF texture identity and sticker-only bbox correspondence
+- planar and wrapped stickers, partial visibility, negatives, all three reviewed real
+  frames
+session_overlap: 0
+status: reviewed_for_experimental_training

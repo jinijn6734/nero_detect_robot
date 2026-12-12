@@ -1,0 +1,3 @@
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+ValueError: NERO_SHAPE_CONF must be within [0.7, 1]

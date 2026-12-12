@@ -1,0 +1,22 @@
+records:
+- class_name: label_N4
+  original_NCC: 0.8052351531248702
+  sample_id: 9
+  source_texture_sha256: 19b6c1b7eb1f26fd75522239f744d9a57d9bf38b6f3d8956f8fe809f4a7d4395
+  vertical_mirror_NCC: 0.32961849766250545
+- class_name: label_N3
+  original_NCC: 0.8073838221378877
+  sample_id: 42
+  source_texture_sha256: c8ed1236a293b0d5c7f889d9ea242251d1c172e5d30e1516757cff6dd8fe4bde
+  vertical_mirror_NCC: 0.6868833878003322
+- class_name: label_H2
+  original_NCC: 0.8661486310381592
+  sample_id: 45
+  source_texture_sha256: 7b58386f679d875ee953691900fbe24ea098673be6a0e82612d5b65ab3761afb
+  vertical_mirror_NCC: 0.5500583971358942
+- class_name: label_F2
+  original_NCC: 0.7607434148486382
+  sample_id: 63
+  source_texture_sha256: 35bd527847daf6759dc404ba6e2852af5e1f1210d286fb743d3a628fec1fbee6
+  vertical_mirror_NCC: 0.5409912061298361
+scope: selected planar texture orientation only; not detection accuracy

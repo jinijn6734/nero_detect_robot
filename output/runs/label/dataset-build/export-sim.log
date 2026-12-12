@@ -1,0 +1,48 @@
+bbox_policy: tight_visible_sticker_pixels_exclusive_xyxy
+camera_measured: false
+classes:
+- label_N1
+- label_N2
+- label_N3
+- label_N4
+- label_N5
+- label_H1
+- label_H2
+- label_H3
+- label_H4
+- label_H5
+- label_F1
+- label_F2
+- label_F3
+- label_F4
+- label_F5
+created_at_utc: '2026-12-12T07:33:10.419310+00:00'
+held_frames:
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 6
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 11
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 19
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 24
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 25
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 31
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 43
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 90
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 101
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 104
+input: original_full_RGB
+kind: simulation
+manifest_sha256: c3d888b1660657c765ebadeb3f98e128dee9baeb8d0be5d31e35be1e0b6a94d2
+original_collection: /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/label15-prototype-v6
+schema: robot1-label15-full-rgb-v1
+status: prototype_awaiting_real_data_and_review
+task: detect
+training_ready: false

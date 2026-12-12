@@ -1,6 +1,8 @@
 # Robot 1 · 작업대 상부 RGB-D 인식
 
-**복사해서 실행하는 데이터 생성·학습 명령은 [데이터셋 만들기와 모델 학습 안내](데이터셋_and_yolo_train.md)에 모았다.** 합성/실물 × 형상/라벨 네 경로, 정답 준비, 학습 검사와 시작을 순서대로 따른다. 형상 학습은 `learning.py`, N/H/F 라벨 전용 학습은 `learning_label.py`다.
+**현재 Label15는 실물 주석을3→286장으로 확대하고 COCO 없는 프로젝트 가중치로8epoch 추가 학습을 마쳤다.** [확대·학습 근거](output/docs/mujoco-learning.md#기존-실물929장의-재검토와286장-확대)와 [Simulation 자동 labeling 실행법](데이터셋_and_yolo_train.md#4-1-원본-texture와-simulation-자동-labeling)을 따른다. Train은 합성420장+실물286장=706장·1,620개 스티커, val은 합성53장·96개다. [후보 가중치](output/runs/label/pretrain-expanded-real/weights/best.pt)는 합성val mAP50–95 0.30764이며 conf0.7 Recall은9.38%로 미검출이 많이 남았다. 실물 원본929장·미편입643장을 보존하고 실물N1~N5·실측 K·독립 real val/test 미확보로 production 준비 상태false를 유지한다.
+
+**복사해서 실행하는 데이터 생성·학습 명령은 [데이터셋 만들기와 모델 학습 안내](데이터셋_and_yolo_train.md)에 모았다.** 형상 학습은 `learning.py`, Label 학습은 `learning_label.py`다. 아래 기존 `--target handling` 안내는 과거 N/H/F 물체 crop 모델의 재현 경로다. `learning_label.py`의 인자 없는 실행/F5는 새 15종 Label을 선택한다.
 
 **12/12 중간보고 흐름과 최신 근거는 [12.12 중간보고용.md](12.12%20중간보고용.md)에 모았다.** 실물 미검출, YOLO11→26 전환, RGB·정답 전처리, 합성·실물 혼합 수량, 실제 parameter 변경, 합성 validation과 실물 검출 사례를 순서대로 설명한다.
 
@@ -14,7 +16,7 @@
 
 12/11 후속 설정에서는 **실물 AI 주석 86장·756개를 train에 등록**했다. 기본 형상 데이터는 train 8,711 / val 976 / test 1,028장이고, 평가 두 split은 기존 합성 이미지·라벨 그대로다. 다음 기본 형상 학습은 이 혼합본과 추가 광학 증강을 사용한다. 기존 train-10의 고정 입력과 현재 카메라 모델은 보존했다. [실물 등록·조명 증강 실행 방법](output/docs/dataset.md#실물-ai-주석을-학습에-등록하고-조명-증강-사용) · [방법·측정 근거](output/docs/mujoco-learning.md#실물-ai-주석-편입과-조명-증강-구현)
 
-사용자가 선택한 **label(N/H/F) 선행 학습은 완료**됐다. 준비된 GT 물체 crop으로 학습하므로 신규 shape 학습과 독립적이다. 추가 학습의 형상 설정은 [learning.py](src/robot1/robot1/learning.py), 라벨 설정과 전용 실행은 [learning_label.py](src/robot1/robot1/learning_label.py)의 `TRAIN_PARAMS`에서 각각 관리한다. 아래는 수집 종료 후 준비된 최신 누적 라벨 데이터로 **새 학습을 시작하는 명령**이다. 실제 학습 터미널에서 `nvidia-smi`가 성공하는지 먼저 확인한다.
+이전 **3클래스 label(N/H/F) 선행 학습은 완료**됐다. 아래 명령은 이 legacy GT 물체 crop 모델의 추가 학습이며 현재 Label15와 별도다. 형상 설정은 [learning.py](src/robot1/robot1/learning.py), 라벨 설정은 [learning_label.py](src/robot1/robot1/learning_label.py)의 legacy `TRAIN_PARAMS`와 현재15종 `LABEL_TRAIN_PARAMS`에서 관리한다. 아래 GPU 명령은 실제 학습 터미널에서 `nvidia-smi`가 성공하는지 먼저 확인한다.
 
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
@@ -44,7 +46,7 @@ D435i 수집 원본181장을 검사하고 마스크 초안을 생성했다. GPT 
   --out output/runs/perception/augmentation-next
 ```
 
-공식 사전학습 PT는 아직 없다. 인터넷이 되는 사용자 터미널에서 아래 준비 명령을 실행한다. [공식 배포](https://github.com/ultralytics/assets/releases/tag/v8.4.0)의 YOLO26n-seg를 받아 실제 nano/Segment26 구조와 COCO 80클래스를 검사한 뒤 `SHAPE_TRAIN_PARAMS.initial_model` 경로에 저장한다. 이 COCO 모델은 B/C/H 학습의 초기화에 사용하며 아직 형상 학습 완료 모델은 아니다. 기존 파일이 있으면 검사만 하고 덮어쓰지 않는다. 실패·중단 때는 임시 다운로드를 정리한다. 이번 도구 환경의 다운로드는 DNS 오류로 실패했다.
+공식 COCO 사전학습 PT는 현재 `output/runs/mujoco/yolo26n-seg.pt`에 있으며 최근 Shape train10/11/12가 이 파일로 초기화됐다. [train11 기록](output/runs/mujoco/train-11/training.yaml)에 `initialization: yolo26n_seg_pretrained_initializer`, `pretrained: true`와 초기 파일 SHA가 남아 있다. 아래 준비 명령은 [공식 배포](https://github.com/ultralytics/assets/releases/tag/v8.4.0)의 nano/Segment26 구조와 COCO 80클래스를 검사하며 기존 파일을 덮어쓰지 않는다. 최초 도구 환경의 다운로드는 DNS 오류로 실패했으나 이후 확보한 파일을 사용했다. 현재 Label15는 별도 요청에 따라 COCO 없이 YOLO26n YAML에서 시작한다.
 
 ```bash
 env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
@@ -54,7 +56,7 @@ bash src/robot1/scripts/train.sh --target shape --dry-run
 
 다운로드가 안 되는 환경에서는 인터넷이 되는 다른 환경에서 [공식 PT](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt)를 받아 `output/runs/mujoco/yolo26n-seg.pt`로 복사하고 같은 명령을 실행하면 기존 파일을 검사한다. 초기 모델 경로를 바꿨으면 `fetch-model --out 경로.pt`를 사용한다. 학습과 dry-run은 자동 다운로드를 수행하지 않으며 YOLO11이나 랜덤 초기화로 대신 시작하지 않는다.
 
-`settings.json: JSON writes are disabled` 경고는 상류 라이브러리 최초 import의 설정 저장을 프로젝트 JSON 금지 정책이 차단한 것이다. 이후 설정은 `learning_settings/Ultralytics/settings.yaml`에 저장한다. 이 경고 뒤의 `model/initial_model must be an existing local .pt checkpoint`가 이번 학습 중단 원인이며, 오류에 위 준비 명령도 표시한다.
+`settings.json: JSON writes are disabled` 경고는 상류 라이브러리 최초 import의 설정 저장을 프로젝트 JSON 금지 정책이 차단한 것이다. 이후 설정은 `learning_settings/Ultralytics/settings.yaml`에 저장한다. 최초 준비 때의 `model/initial_model must be an existing local .pt checkpoint` 오류는 초기 파일 부재였으며 위 파일 확보로 해소했다.
 
 위 dry-run은 **합성 current(train8,625/val976/test1,028장)**를 점검한다. 이번 실물 라벨86장은 아직 포함되지 않았다. 합성 학습만 시작하려면 준비 검사 통과 후 `bash src/robot1/scripts/train.sh --target shape`를 실행한다. 실물 추가 학습은 [실물 주석·학습 연결 절차](output/docs/dataset.md#이번-수집본의-ai-주석과-증강)와 [랩미팅 기록](output/docs/mujoco-learning.md#실물-주석과-yolo26n-seg-전환)을 따른다.
 
@@ -267,7 +269,7 @@ Windows의 `\\wsl.localhost\Ubuntu-22.04\home\jelly\workspace\avsim-assignment`�
 
 첫 source는 Humble 도구·기본 패키지를, 두 번째는 이 장비의 YOLO 의존성을 등록한다. `colcon list`로 패키지를 보고, `colcon build`는 소스를 `output/colcon/build`와 `install`로 빌드·설치한다. 마지막 source로 이번 설치본을 현재 터미널에 등록한다. 새 터미널에서는 source를 다시 실행하고, 소스를 수정했을 때 build 후 overlay를 다시 source한다.
 
-위 launch는 실제 로봇 드라이버를 시작하지 않는 로컬 서버다. 같은 `state_path`를 재사용하며 재시작 HOLD를 파일 삭제로 해제하지 않는다. 상태 파일은 build 산출물과 별개다. 카메라/YOLO 입력 대기는 [인식 launch](output/docs/perception-ros.md#설치-launch로-연결)를 사용한다. `camera_profile`을 지정할 때 native depth K/D·scale·depth→color extrinsics가 필요하고 16UC1은 검증한 `depth_unit_m`도 전달한다. RGB CameraInfo만으로는 실물 adapter를 준비할 수 없다.
+위 launch는 실제 로봇 드라이버를 시작하지 않는 로컬 서버다. 같은 `state_path`를 재사용하며 재시작 HOLD를 파일 삭제로 해제하지 않는다. 상태 파일은 build 산출물과 별개다. 카메라/YOLO 입력 대기는 [인식 launch](output/docs/perception-ros.md#직접-sourcebuild실행)를 사용한다. `camera_profile`을 지정할 때 native depth K/D·scale·depth→color extrinsics가 필요하고 16UC1은 검증한 `depth_unit_m`도 전달한다. RGB CameraInfo만으로는 실물 adapter를 준비할 수 없다.
 
 ## 사용자 담당 파트의 현재 준비
 
@@ -471,7 +473,7 @@ source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-ca
 
 고정본은 `output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt`다. 원본 best·완료 기록·학습 인자·결과를 독립 복사하고 해시를 확인했으며 보관 파일은 읽기 전용이다. 향후 학습이 task 기본 `best.pt` 링크를 갱신해도 이 실행기의 모델은 바뀌지 않는다. `--shape-only`로 handling 모델의 선택·로드·추론을 모두 생략하고 화면에는 B/C/H·신뢰도와 원본 RGB 격자의 예측 마스크·윤곽을 표시한다.
 
-설정은 [run-shape-camera.sh 상단](src/robot1/scripts/run-shape-camera.sh)에 모았다. 현재 사용자 설정의 새 카메라 기본값은 D435i 필터 `d435i(?!i)`, RGB 640×480@30, `/camera/camera/color/image_raw`, 모델 입력 640, confidence 0.25, device auto다. **장치가 D435이면 `NERO_CAMERA_DEVICE_TYPE`을 `d435(?!i)`로 바꾼다.** 같은 종류의 카메라가 여러 대면 `NERO_CAMERA_SERIAL`을 지정한다. 기존 dual launch의 `/camera/d435/color/image_raw`를 쓰려면 `NERO_CAMERA_NAME`을 `d435`로 설정한다. CPU를 명시하려면 `NERO_SHAPE_DEVICE`를 `cpu`로 설정한다.
+설정은 [run-shape-camera.sh 상단](src/robot1/scripts/run-shape-camera.sh)에 모았다. 현재 사용자 설정의 새 카메라 기본값은 D435i 필터 `d435i(?!i)`, RGB 640×480@30, `/camera/camera/color/image_raw`, 모델 입력 640, confidence 0.7, device auto다. Shape·Label의 실제 추론 confidence는0.7 이상만 허용한다. **장치가 D435이면 `NERO_CAMERA_DEVICE_TYPE`을 `d435(?!i)`로 바꾼다.** 같은 종류의 카메라가 여러 대면 `NERO_CAMERA_SERIAL`을 지정한다. 기존 dual launch의 `/camera/d435/color/image_raw`를 쓰려면 `NERO_CAMERA_NAME`을 `d435`로 설정한다. CPU를 명시하려면 `NERO_SHAPE_DEVICE`를 `cpu`로 설정한다.
 
 기존 RGB publisher가 있으면 해당 토픽을 재사용하며 그 장치의 serial·프로필·스트림 설정은 바꾸지 않는다. 없을 때만 RGB 전용 드라이버를 시작한다. 같은 ROS domain에서 새 RGB 프레임을 확인한 뒤 인식 창을 열며, 조회 실패·중복 publisher·프레임 timeout이면 종료한다. `Q`·`Esc`·창 닫기로 종료하면 실행기가 직접 시작한 드라이버만 정리하고 기존 드라이버는 유지한다. source 호출자의 환경과 작업 디렉터리도 유지한다.
 
@@ -559,7 +561,7 @@ env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
 
 train·val에 양성 정답이 있어야 `training_ready: true`다. 준비한 실물 데이터는 `train.sh --target handling --data output/datasets/prepared/real-handling-v1/data.yaml --dry-run`으로 점검할 수 있다. 이 명시 데이터는 별도 실물 실험 입력이며 기존 합성 누적 데이터·current·가중치를 바꾸지 않는다. 실제 학습은 사용자가 dry-run을 제거해 시작한다. 이번 구현에서는 카메라 촬영과 실제 GUI 조작·학습을 실행하지 않았다.
 
-경로를 직접 고르지 않고 준비하려면 `learning_label.py prepare-real`을 실행한다. 정상 주석 세션을 합쳐 새 실물 export와 별도 `real_handling_current`를 준비한다. `learning_label.py --real-data --dry-run` 후 `learning_label.py --real-data`로 학습한다. 원본·정답·전체 crop/TXT inventory가 준비 시점과 일치하는지 확인하며 기존 합성 `handling_current`는 유지한다. [전체 복사 실행 절차](데이터셋_and_yolo_train.md#2-2-라벨-실제-이미지-데이터셋-생성)를 따른다.
+경로를 직접 고르지 않고 준비하려면 `learning_label.py prepare-real`을 실행한다. 정상 주석 세션을 합쳐 새 실물 export와 별도 `real_handling_current`를 준비한다. `learning_label.py --target handling --real-data --dry-run` 후 `learning_label.py --target handling --real-data`로 학습한다. 원본·정답·전체 crop/TXT inventory가 준비 시점과 일치하는지 확인하며 기존 합성 `handling_current`는 유지한다. [전체 복사 실행 절차](데이터셋_and_yolo_train.md#2-2-라벨-실제-이미지-데이터셋-생성)를 따른다.
 
 ### 다른 형상 모델의 실물 비교
 

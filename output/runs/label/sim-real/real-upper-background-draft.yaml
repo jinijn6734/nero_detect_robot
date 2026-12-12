@@ -1,0 +1,121 @@
+frames:
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 49
+  ordinal: 36
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 49
+  ordinal: 37
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 49
+  ordinal: 38
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 49
+  ordinal: 39
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 50
+  ordinal: 40
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 50
+  ordinal: 41
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 48
+  ordinal: 42
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 49
+  ordinal: 43
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 49
+  ordinal: 45
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 49
+  ordinal: 46
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 49
+  ordinal: 47
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 49
+  ordinal: 49
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 222
+  - 13
+  - 256
+  - 49
+  ordinal: 50
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 272
+  - 3
+  - 288
+  - 30
+  ordinal: 52
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 224
+  - 16
+  - 258
+  - 53
+  ordinal: 53
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 224
+  - 16
+  - 258
+  - 53
+  ordinal: 54
+  status: held_requires_visual_type_review
+- bbox_xyxy:
+  - 224
+  - 16
+  - 258
+  - 53
+  ordinal: 55
+  status: held_requires_visual_type_review
+status: unverified_not_training_input

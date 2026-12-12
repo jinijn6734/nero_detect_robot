@@ -186,6 +186,8 @@ def renderer_sources(scene):
     sources["taxonomy.py"] = file_hash(PACKAGE / "taxonomy.py")
     if scene.get("backend", "cpu") == "mujoco":
         sources["mj_backend.py"] = file_hash(PACKAGE / "mj_backend.py")
+        if scene.get("label_dataset"):
+            sources["label_stickers.py"] = file_hash(PACKAGE / "label_stickers.py")
         from .workshop_light import PROFILE
         if scene.get("appearance_profile") == PROFILE:
             sources["workshop_light.py"] = file_hash(PACKAGE / "workshop_light.py")
@@ -215,6 +217,11 @@ def build_manifest(camera, scene, ref, seed, shard_size, variants):
               if p.is_file() and p.suffix.lower() == ".stl"}
     for p in sorted(resource_path("assets/stickers").glob("*.png")):
         assets["stickers/" + p.name] = file_hash(p)
+    if scene.get("label_dataset"):
+        texture_dir = Path(scene["label_dataset"]["texture_dir"])
+        for p in sorted(texture_dir.glob("*")):
+            if p.is_file():
+                assets["label15/" + p.name] = file_hash(p)
     if scene.get("appearance_profile") == "workshop_panel_v3":
         from .mj_backend import MAT_DETAIL
         assets[MAT_DETAIL] = file_hash(resource_path("assets") / MAT_DETAIL)

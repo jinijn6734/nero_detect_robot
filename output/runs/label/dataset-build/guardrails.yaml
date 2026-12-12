@@ -1,0 +1,48 @@
+bulk_without_review_rejected: Bulk generation needs a reviewed prototype report in
+  config/label_dataset.yaml
+cross_session_split_rejected: Cross-source group/session split leakage
+mix50:
+  actual: 0.42857142857142855
+  counts:
+    Real:
+      test: {}
+      train:
+        images: 3
+        instances: 9
+        label_F1: 1
+        label_F3: 1
+        label_F5: 1
+        label_H1: 1
+        label_H2: 2
+        label_H3: 2
+        label_H4: 1
+        negatives: 0
+      val: {}
+    Simulation:
+      test: {}
+      train:
+        images: 4
+        instances: 0
+        negatives: 4
+      val:
+        images: 18
+        instances: 17
+        label_F1: 1
+        label_F3: 1
+        label_F5: 3
+        label_H1: 3
+        label_H2: 1
+        label_H3: 2
+        label_H5: 2
+        label_N3: 1
+        label_N4: 2
+        label_N5: 1
+        negatives: 7
+  duplicates: 0
+  group_split_preserved: true
+training_before_quality_rejected: 'Dataset quality gate is pending: [''Simulation/train:
+  missing label_N4'', ''Simulation/val: missing label_N1,label_N2,label_H4,label_F2,label_F4'',
+  ''Real/train: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H5,label_F2,label_F4'',
+  ''Real/val: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'',
+  ''Real/test: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'',
+  ''actual camera intrinsics/identity not recorded for every source'']'

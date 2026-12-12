@@ -1,0 +1,139 @@
+- candidates:
+  - area: 568
+    box:
+    - 399
+    - 125
+    - 438
+    - 164
+    kind: white
+    score: 0.3950768431313533
+  - area: 147
+    box:
+    - 398
+    - 124
+    - 440
+    - 166
+    kind: dark
+    score: -0.013456321835018187
+  image: images/capture-20261212-031611-647553-frame-000001.png
+  station: 0
+- candidates: []
+  image: images/capture-20261212-031611-647553-frame-000001.png
+  station: 1
+- candidates:
+  - area: 875
+    box:
+    - 502
+    - 375
+    - 542
+    - 415
+    kind: color
+    score: 0.9527566210733496
+  image: images/capture-20261212-031611-647553-frame-000001.png
+  station: 2
+- candidates:
+  - area: 825
+    box:
+    - 384
+    - 148
+    - 423
+    - 188
+    kind: color
+    score: 0.15203315889257046
+  image: images/capture-20261212-031611-647553-frame-000151.png
+  station: 0
+- candidates:
+  - area: 907
+    box:
+    - 256
+    - 350
+    - 295
+    - 390
+    kind: color
+    score: 0.24170962259628498
+  image: images/capture-20261212-031611-647553-frame-000151.png
+  station: 1
+- candidates:
+  - area: 831
+    box:
+    - 516
+    - 367
+    - 558
+    - 410
+    kind: color
+    score: 0.3086047262019355
+  - area: 174
+    box:
+    - 523
+    - 374
+    - 551
+    - 404
+    kind: white
+    score: -0.1485743246062159
+  image: images/capture-20261212-031611-647553-frame-000151.png
+  station: 2
+- candidates:
+  - area: 547
+    box:
+    - 389
+    - 126
+    - 428
+    - 165
+    kind: white
+    score: 0.16655739035622275
+  - area: 314
+    box:
+    - 383
+    - 122
+    - 432
+    - 171
+    kind: dark
+    score: -0.24276184497359019
+  image: images/capture-20261212-031611-647553-frame-000300.png
+  station: 0
+- candidates:
+  - area: 727
+    box:
+    - 248
+    - 353
+    - 292
+    - 398
+    kind: color
+    score: 0.09091092108441501
+  - area: 278
+    box:
+    - 253
+    - 358
+    - 282
+    - 388
+    kind: white
+    score: -0.0469838520428526
+  - area: 221
+    box:
+    - 244
+    - 376
+    - 291
+    - 408
+    kind: dark
+    score: -0.6643996403559119
+  image: images/capture-20261212-031611-647553-frame-000300.png
+  station: 1
+- candidates:
+  - area: 617
+    box:
+    - 497
+    - 372
+    - 541
+    - 416
+    kind: white
+    score: 0.28990479524595936
+  - area: 155
+    box:
+    - 497
+    - 371
+    - 541
+    - 416
+    kind: dark
+    score: -0.07003658606956052
+  image: images/capture-20261212-031611-647553-frame-000300.png
+  station: 2

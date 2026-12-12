@@ -1,0 +1,15 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+/home/polar/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+capture-20261212-015541-312732 frames 2 draft detections 0
+capture-20261212-022148-528006 frames 2 draft detections 0
+capture-20261212-022423-331918 frames 2 draft detections 0
+capture-20261212-023152-525430 frames 300 draft detections 126
+capture-20261212-024859-421304 frames 23 draft detections 0
+capture-20261212-025213-795692 frames 300 draft detections 16
+capture-20261212-031611-647553 frames 300 draft detections 25
+saved 929 draft frames 80

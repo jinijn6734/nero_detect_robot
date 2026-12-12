@@ -1,0 +1,150 @@
+actual_head:
+  nc: 15
+  reg_max: 1
+  type: Detect
+architecture_sha256: b1d1fa0c69eced64f9939536038bd8d697c32e72200b34187a767de431af7ef0
+architecture_source: /home/polar/.local/lib/python3.10/site-packages/ultralytics/cfg/models/26/yolo26.yaml
+auto_update_best: false
+class_schema: robot1-label15-full-rgb-v1
+classes:
+- label_N1
+- label_N2
+- label_N3
+- label_N4
+- label_N5
+- label_H1
+- label_H2
+- label_H3
+- label_H4
+- label_H5
+- label_F1
+- label_F2
+- label_F3
+- label_F4
+- label_F5
+coco_weights_loaded: false
+data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/data.yaml
+deployment_confidence_minimum: 0.7
+initial_architecture: yolo26n.yaml
+initial_weights: null
+initial_weights_sha256: null
+initialization: random_from_local_YOLO26_architecture
+initialization_mode: scratch
+initialization_only: true
+initialization_transferred_tensors: 0
+model_family: yolo26n
+options:
+  agnostic_nms: false
+  amp: false
+  augment: false
+  augmentations: []
+  batch: 4
+  bgr: 0.0
+  box: 7.5
+  cache: false
+  channels_last: null
+  classes: null
+  close_mosaic: 10
+  cls: 0.5
+  cls_pw: 0.0
+  cls_remap: true
+  compile: false
+  conf: null
+  copy_paste: 0.0
+  copy_paste_mode: flip
+  cos_lr: false
+  cutmix: 0.0
+  data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/data.yaml
+  degrees: 10.0
+  deterministic: true
+  device: cpu
+  dfl: 0.0
+  dis: 6.0
+  distill_model: null
+  epochs: 20
+  exist_ok: false
+  fliplr: 0.0
+  flipud: 0.0
+  fraction: 1.0
+  freeze: null
+  hsv_h: 0.005
+  hsv_s: 0.2
+  hsv_v: 0.25
+  imgsz: 640
+  iou: null
+  lr0: 0.01
+  lrf: 0.01
+  max_det: 300
+  mixup: 0.0
+  mode: train
+  model: /home/polar/.local/lib/python3.10/site-packages/ultralytics/cfg/models/26/yolo26n.yaml
+  momentum: 0.937
+  mosaic: 0.0
+  multi_scale: 0.0
+  name: pretrain-sim-real
+  nbs: 16
+  nms: null
+  optimizer: auto
+  patience: 0
+  perspective: 0.0
+  plots: true
+  pretrained: false
+  profile: false
+  project: /home/polar/nero_system/nero_detect_robot/output/runs/label
+  quantize: null
+  rect: false
+  resume: false
+  save: true
+  save_conf: false
+  save_json: false
+  save_period: -1
+  save_txt: false
+  scale: 0.2
+  seed: 20261205
+  shear: 0.0
+  show_conf: true
+  show_labels: true
+  single_cls: false
+  split: val
+  task: detect
+  tile: false
+  time: null
+  translate: 0.05
+  val: true
+  verbose: true
+  visualize: false
+  warmup_bias_lr: 0.1
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  weight_decay: 0.0005
+  workers: 0
+photometric:
+  contrast:
+  - 0.8
+  - 1.2
+  gamma:
+  - 0.7
+  - 1.4
+  mode: oneof
+  noise_std:
+  - 1.0
+  - 5.0
+  p: 0.7
+  shadow_sigma:
+  - 0.2
+  - 0.5
+  shadow_transmission:
+  - 0.55
+  - 0.85
+  weights:
+    contrast: 1.0
+    gamma: 1.0
+    noise: 0.0
+    shadow: 1.0
+photometric_implementation_sha256: 6dad2c0ebbd4f449dc96f86bb42ed941448d453f221305ea95418cb4127920d3
+photometric_train_only_verified: true
+production_approved: false
+started_at_utc: '2026-12-12T08:46:21.982280+00:00'
+status: in_progress
+target: label
+training_scope: experimental_simval_realtrain

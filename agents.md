@@ -182,7 +182,7 @@
 
 ## 6. 보정·인식·학습
 
-- 학습·예측 클래스는 B(직육면체), C(원기둥), H(육각기둥) 3개로 고정한다. B1–B6/C1–C4/H1–H3은 치수가 다른 13개 합성 자산 ID이며 학습 클래스나 실제 물체 ID가 아니다. taxonomy.py의 클래스 순서·schema를 생성/export/학습/ROS 소비자가 함께 사용한다. 취급 N/H/F·스티커 외관 ID도 별도다. 과거 13클래스 데이터/가중치는 읽기·초기화 자산으로 보존하고 3클래스 완료모델로 오인하지 않는다.
+- 형상 학습·예측 클래스는 B(직육면체), C(원기둥), H(육각기둥) 3개로 고정한다. B1–B6/C1–C4/H1–H3은 치수가 다른 13개 합성 자산 ID이며 학습 클래스나 실제 물체 ID가 아니다. taxonomy.py의 클래스 순서·schema를 생성/export/학습/ROS 소비자가 함께 사용한다. 취급 N/H/F·스티커 외관 ID도 별도다. 과거 13클래스 데이터/가중치는 읽기·초기화 자산으로 보존하고 3클래스 완료모델로 오인하지 않는다.
 - 본체 재질은 검정/흰색만 사용하며 스티커·조명은 별도로 변형한다. 이전 다색 데이터셋과 새 흑백 데이터셋을 분리한다. 실제로 바뀐 최신 수량·설정은 이력과 실제 파일에서 확인한다.
 - 공급 상부용 합성 장면에서는 물체를 안정 자세에 두고 x/y/yaw만 바꾸며 카메라는 상부에서 내려다본다. 상판 기준 카메라 높이·장면별 외부 파라미터를 저장한다. 검사 측면과 기울인 바닥 관측은 별도 view role·장면·성능 범위로 구분한다. 시뮬레이션을 보며 수집할 때는 MuJoCo 3D 창과 프레임별 PNG 자동 저장을 함께 실행하는 기존 `live` 명령을 안내한다.
 - 실제 D435i의 보정 RGB 격자에 RGB·미터 단위 RGB 광축 깊이·인스턴스 마스크·기하 중심을 맞춘다. native depth Z, aligned pixel 위치, RGB optical Z를 구분하고 실제 adapter와 설치된 SDK 동작을 확인한다. depth intrinsics/scale·depth→color extrinsics가 없으면 실물 변환을 NOT_READY로 두며 identity로 추정하지 않는다.
@@ -198,7 +198,10 @@
 - 명시 prepare-real은 검토된 실물 전체 프레임의 RGB/TXT/uint16 mask와 원본 capture를 대조한 뒤 train-only source로 등록한다. 합성 val/test는 보존하고 real session/scene을 가짜 seed로 바꾸지 않는다. 등록된 실물은 다음 기본 누적 준비에도 유지하며 원본 주석의 standalone 준비 상태와 혼합본의 학습 입력 준비를 구분한다.
 - 형상 추가 광학 증강은 learning.py 상단 SHAPE_TRAIN_PARAMS.photometric에서 설정한다. photometric.py의 image-only 변환을 기존 segmentation trainer의 train dataset에서 HSV 직전에 넣고 mosaic 종료 후 재구축에도 유지한다. 원본·정답 좌표·handling·평가/실제 추론 RGB는 보존한다. photometric-preview의 디지털 밝기를 lux/cd/m²나 실물 인식 개선 결과로 보고하지 않는다.
 - 실물 shape 미검출 이후의 라벨 독립 시험은 같은 source 실행기의 NERO_CAMERA_MODE=label 및 preview --label-only를 사용한다. 수동 물체 ROI의 8px padding crop을 처리하며 shape 모델은 로드하지 않는다. 이 진단은 mask 소속 미평가로 기록하고 객체/파지 결과와 분리한다. Depth 자동 crop은 실측 RGB-D 프로필과 component mask 연결 후 별도 검증한다.
-- 인식은 B/C/H 물체 segmentation → 원본 RGB 물체 crop → N/H/F 라벨 detection으로 연결한다. bbox에는 형상과 취급 라벨을 구분해 표시하며 라벨 없음·미검출·모델 부재·판독 불확실은 UNKNOWN으로 표시하고 원인을 따로 기록한다. UNKNOWN은 학습 클래스가 아니며 N으로 대체하지 않는다. 파일 추론 확인을 ROS 실시간·실물 라벨 판독 성공으로 보고하지 않는다.
+- 현재 Label은 label_N1..N5/H1..H5/F1..F5의15종 full-RGB detection이며 형상 segmentation과 독립적으로 원본 RGB를 입력한다. 두 결과는 Object Association에서 연결하고 Robot Decision에서만 N/H/F 의미로 압축한다. 미검출·낮은 confidence·가림·모델 부재는 UNKNOWN이며 N으로 대체하지 않는다. 기존3종 handling crop/수동ROI 진단·데이터·가중치는 명시적인 legacy 경로로 보존한다. 새 데이터/모델은 label_current/output/runs/label로 분리하고 learning_label.py 기본 target은 label이다. Label15의 기본 사전학습은 COCO·Shape .pt 없이 YOLO26n YAML 무작위 초기화다. Shape와 같은 train 전용 Photometric 구현을 사용하며 실제 Shape·Label 추론 conf는0.7 이상이다. AP 평가 floor와 구분한다.
+- 사용자 명시 요청의 연구용 공동학습은 label의 --experimental 경로를 사용한다. 합성 train/val15종·검토된 실물 train·원본/주석 SHA·그룹 분리·fresh QA/loader를 확인하고 미실측 K·독립 real val/test 부재를 production 승인으로 바꾸지 않는다. 설정된 유한 수집 상한과 실험 후보 자동 선택/best 게시 차단을 유지한다. 이 경로의 실제 실행 여부는 현재 사용자 요청에 따르며 과거 사용자 직접 실행 합의만으로 새 명시 요청을 중단하지 않는다.
+- Label의 명시 experimental warm-start는 검증된 COCO 없는 프로젝트15종 가중치를 초기값으로 사용할 수 있다. 중단 donor는 중단 상태·실제 checkpoint epoch·가중치/receipt/원래 불변 입력 SHA를 기록하고 새 optimizer/run으로 구분한다. production 완료검사·자동 모델 선택의 예외로 확대하지 않는다. 이미 export가 참조한 주석·검토 evidence는 동결하며, 추가 실물은 새 annotation revision과 누적 export로 편입한다. 과거 동결 문구 정정은 최종 기록에 원본 SHA와 함께 연결한다.
+- label_data.py의 전체 프레임 complete/confirmed_empty/held 정책과 source/session/acquisition group·원본/정답 SHA를 유지한다. 미확정 실물 주석을 편입하거나 독립 real val/test를 복제하지 않는다. 합성 geom의 가시 스티커 bbox·35mm 표면·텍스처 문자 방향·누출·출처별 instance 분포/영상 통계·loader를 소규모에서 확인한다. nominal K prototype과 실측 장치 생성을 구분하고 실제 학습·ROS·실물 정확도를 실행 근거 없이 보고하지 않는다.
 - 100장 QA, 소규모 학습, ONNX, ROS replay는 각각 실행 증거를 확인한다. 사용자 실행 출력·실제 산출물로 확인한 범위만 기록한다. 학습과 대량 생성은 별도 실행으로 다루고 현재의 사용자 직접 실행 합의를 유지한다.
 - 합성 mAP, 유효한 소수 표본의 중심 오차, IK 해, 모델상의 틈을 실물 전체 성능·경로 가능성·안전 여유로 보고하지 않는다. 분모·거절 비율·평가 환경·미검증 단계까지 적는다.
 

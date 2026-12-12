@@ -1,0 +1,37 @@
+brightness_median: 106.3032177734375
+classes_by_split:
+  test:
+    label_F1: 2
+    label_F2: 2
+    label_H3: 2
+    label_H4: 3
+    label_H5: 1
+    label_N1: 4
+    label_N2: 1
+    label_N4: 2
+  train:
+    label_F1: 2
+    label_F2: 5
+    label_F3: 3
+    label_F4: 3
+    label_F5: 4
+    label_H1: 1
+    label_H2: 1
+    label_H3: 3
+    label_H4: 5
+    label_H5: 1
+    label_N1: 2
+    label_N2: 5
+    label_N3: 3
+    label_N4: 2
+    label_N5: 2
+  val:
+    label_F1: 1
+    label_F5: 1
+    label_H5: 2
+counts:
+  annotated: 63
+  held: 8
+  images: 40
+  not_visible: 3
+sharpness_median: 439.5643418581645

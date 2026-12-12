@@ -77,13 +77,15 @@ def read_inference_config(path):
         raise ValueError("YOLO input grid differs from the actual ONNX; regenerate the config")
     if config["model"].get("repo") or config["model"].get("filename"):
         raise ValueError("Remote model repo/filename must not override the local verified ONNX")
+    from .recognition import inference_confidence
+    inference_confidence(config.get("inference", {}).get("threshold", 0), "replay threshold")
     return config
 
 
 def yolo_config(args):
     model = args.model.resolve(strict=True)
-    if model.suffix != ".onnx" or not 0 < args.threshold < 1:
-        raise ValueError("Specify a local .onnx and threshold in (0,1)")
+    if model.suffix != ".onnx" or not .7 <= args.threshold <= 1:
+        raise ValueError("Specify a local .onnx and threshold within [0.7,1]")
     if args.out.suffix.lower() not in (".yaml", ".yml"):
         raise ValueError("YOLO replay configuration must use .yaml or .yml")
     contract = onnx_shape_contract(model)
@@ -202,7 +204,7 @@ def main():
     c = sub.add_parser("config")
     c.add_argument("--model", type=Path, required=True)
     c.add_argument("--out", type=Path, required=True)
-    c.add_argument("--threshold", type=float, default=0.25)
+    c.add_argument("--threshold", type=float, default=0.7)
     c.add_argument("--rgb-topic", default=RGB)
     c.add_argument("--depth-topic", default=DEPTH)
     c.add_argument("--info-topic", default=INFO)

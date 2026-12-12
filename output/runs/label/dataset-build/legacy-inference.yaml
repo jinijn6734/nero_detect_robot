@@ -1,0 +1,12 @@
+label_checkpoint: existing_completed_3_class_handling
+mode: legacy_shape_and_handling_crop
+objects: 9
+scope: existing B/C/H + N/H/F crop compatibility only; no label15 trained model
+shape_checkpoint_status: interrupted_diagnostic
+source_and_models_sha256:
+  ? /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271/images/capture-20261210-235928-162271-frame-000001.png
+  : 99d29ae01576353bb5fbad4989f6cca86b933a3565d662fa157c6f296ac8c8ba
+  /home/polar/nero_system/nero_detect_robot/output/runs/handling/best.pt: 3e5d1b0e8b4b5b75f36b50f2e9e9a17e6633659e58766e6babca75e2151423f1
+  /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/train-11/weights/best.pt: 96a79a521a847c31a26a2026ca5ab4457fbe5eecf6ff134b67fdfb11213b9e01
+source_bytes_unchanged: true
+status: completed

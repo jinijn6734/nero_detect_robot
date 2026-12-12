@@ -1,0 +1,43 @@
+UV:
+  planar_sample9_N4:
+    original_NCC: 0.80524
+    vertical_mirror_NCC: 0.32962
+  scope: specific visible examples, not recognition accuracy
+  wrapped_sample36_H3:
+    correct_UV_correlation: 0.521
+    vertical_mirror_correlation: 0.339
+bulk_ready: false
+contact_sheet_frames: 103
+contact_sheets: 9
+export_sha256: 16b0a046fc797a74ea2803583cd29656b511eaef2b805203c8cba015dfb2e06d
+findings:
+- brightness_median_gray8:
+  - 143.11439127604166
+  - 99.16025065104166
+  sharpness_median_laplacian_variance:
+  - 4345.078542037852
+  - 997.6965275065106
+  type: domain_gap
+- asset: H3
+  cause: unconfirmed; investigate native lighting/shadows; side sticker is not_visible
+    in geometry metadata
+  observation: black checker/stripe pattern on white end face
+  sample_id: 45
+  type: surface_pattern
+- items:
+  - actual camera intrinsics
+  - independent real val/test
+  - train label_N4
+  - real Normal and other absent classes
+  type: missing_inputs
+real_original_frames: 3
+real_sticker_instances: 9
+reviews:
+  cooperative_manager: gpt-6.1-sol/xhigh read-only prior review
+  critical_manager: gpt-6.1-sol/xhigh read-only source/v7 pixel/loader review
+schema: robot1-label15-full-rgb-v1
+scope: thumbnail contact sheets, original real RGB, original texture atlas; not independent
+  GT
+source_PDF_pages: 3
+status: reviewed_with_unresolved_findings
+training_ready: false

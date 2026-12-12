@@ -1,0 +1,4 @@
+fine_class_preserved: true
+low_confidence_unknown: true
+scope: pure ownership and Robot Decision helpers; no learned label15 inference
+unknown_not_normal: true

@@ -107,9 +107,19 @@ def install(dataset, parameters):
 def segmentation_trainer(parameters):
     """Use the installed segmentation trainer; preserve augmentation on loader rebuilds."""
     from ultralytics.models.yolo.segment import SegmentationTrainer
+    return _photometric_trainer(SegmentationTrainer, parameters)
+
+
+def detection_trainer(parameters):
+    """Same image-only recipe for label boxes; validation remains unaugmented."""
+    from ultralytics.models.yolo.detect import DetectionTrainer
+    return _photometric_trainer(DetectionTrainer, parameters)
+
+
+def _photometric_trainer(base_trainer, parameters):
     parameters = validate_config(parameters)
 
-    class PhotometricSegmentationTrainer(SegmentationTrainer):
+    class PhotometricTrainer(base_trainer):
         def build_dataset(self, img_path, mode="train", batch=None):
             dataset = super().build_dataset(img_path, mode, batch)
             if mode == "train":
@@ -120,7 +130,7 @@ def segmentation_trainer(parameters):
             super()._close_dataloader_mosaic()
             install(self.train_loader.dataset, parameters)
 
-    return PhotometricSegmentationTrainer
+    return PhotometricTrainer
 
 
 def digital_statistics(image, mask=None):

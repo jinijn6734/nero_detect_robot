@@ -1,11 +1,14 @@
-"""N/H/F 취급 스티커 전용 학습. 직접 실행/F5: 새 라벨 학습, --dry-run: 검사만.
+"""Label 15종 full-RGB 검출. --dry-run은 검사만, dataset 하위 명령은 데이터 구축.
 
-합성: learning_label.py --dry-run → learning_label.py
-실물: learning_label.py prepare-real → learning_label.py --real-data --dry-run
-공통 학습 실행·완료 검사는 learning.py를 재사용하고 설정은 이 파일이 소유한다.
+Label15: YOLO26n 구조 무작위 초기화 → 프로젝트 Sim+Real 공동 사전학습(COCO 미사용).
+실측 K·독립 실물 평가가 없는 연구 학습은 --experimental로 구분한다.
+기존 실물 crop: prepare-real → --target handling --real-data --dry-run
+기존 N/H/F crop은 --target handling 및 prepare-real 경로로 보존한다.
+공통 학습 실행·완료 검사는 learning.py를 재사용한다. --dry-run은 학습하지 않는다.
 """
 
 # ==================== 사용자 라벨 학습 설정 ====================
+# 현재15종 기본값은 아래 LABEL_TRAIN_PARAMS다. TRAIN_PARAMS는 과거3종 호환용이다.
 # 형상 learning.py의 TRAIN_PARAMS/SHAPE_TRAIN_PARAMS와 독립된 N/H/F 기본값.
 # epochs/batch/imgsz/device/optimizer/lr0/증강 등을 아래에서 변경한다.
 # CLI key=value, --data 및 --config YAML이 이 기본값을 덮어쓴다.
@@ -106,6 +109,14 @@ TRAIN_PARAMS = {
 import argparse
 from pathlib import Path
 import sys
+from copy import deepcopy
+
+# Current project pretraining: random YOLO26n, no COCO/Shape .pt initialization.
+LABEL_TRAIN_PARAMS = deepcopy(TRAIN_PARAMS)
+LABEL_TRAIN_PARAMS.update(model="yolo26n.yaml", initialization_mode="scratch", pretrained=False,
+    initial_model=None, initial_architecture="yolo26n.yaml",
+    model_family="yolo26n", dfl=0.0, data="output/datasets/label_current/data.yaml",
+    project="output/runs/label", epochs=100, cache=False, visualize=False)
 
 if not __package__:
     # Direct file execution/F5 works without a ROS overlay or a sys.path change.
@@ -130,6 +141,10 @@ if not __package__:
 def main(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     root = Path(__file__).resolve().parents[3]
+    if arguments and arguments[0] == "dataset":
+        from .label_data import main as dataset_main
+        dataset_main(arguments[1:])
+        return
     if arguments and arguments[0] == "prepare-real":
         from .real_handling import prepare
         parser = argparse.ArgumentParser(description="Prepare annotated real N/H/F sessions for learning_label.py --real-data; never train")
@@ -139,23 +154,28 @@ def main(argv=None):
         prepare(parser.parse_args(arguments[1:]))
         return
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target", choices=("label", "handling"), default="label",
+                        help="label=15-class full RGB; handling=legacy N/H/F object crops")
     parser.add_argument("--project-root", type=Path, default=root)
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--data", type=Path, help="Explicit YOLO N/H/F data.yaml; preserves synthetic current")
+    selection.add_argument("--data", type=Path, help="Explicit YOLO data.yaml for the selected target")
     selection.add_argument("--real-data", action="store_true", help="Use the real_handling_current prepared by prepare-real")
     parser.add_argument("--config", type=Path, help="Optional label training overrides in YAML")
     parser.add_argument("--prepare", type=Path, help="Prepare a committed simulation collection before label training")
     parser.add_argument("--prepare-only", action="store_true", help="Prepare accumulated synthetic label inputs, never train")
-    parser.add_argument("--dry-run", action="store_true", help="Validate data, settings and completed model; never train")
-    parser.add_argument("overrides", nargs="*", help="key=value overrides for this file's TRAIN_PARAMS")
+    parser.add_argument("--dry-run", action="store_true", help="Validate data and initialization settings; never train")
+    parser.add_argument("--experimental", action="store_true", help="Explicit mixed-data research run; no production approval or best publication")
+    parser.add_argument("--threads", type=int, help="Bound CPU intra-op threads for this run")
+    parser.add_argument("overrides", nargs="*", help="key=value overrides for the selected target's training settings")
     args = parser.parse_args(arguments)
     args.project_root = args.project_root.expanduser().resolve(strict=True)
     if args.real_data:
+        if args.target != "handling":
+            parser.error("--real-data is the legacy crop export; select --target handling. Label15 uses dataset merge")
         if args.prepare is not None or args.prepare_only:
             parser.error("--real-data cannot be combined with simulation --prepare/--prepare-only")
         from .real_handling import verify_export
         args.data = verify_export(args.project_root / "output/datasets/real_handling_current/data.yaml")
-    args.target = "handling"
     from .learning import configured_train
     configured_train(args)
 

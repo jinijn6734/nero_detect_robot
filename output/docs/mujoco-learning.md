@@ -318,6 +318,8 @@ N/H/F는 물체 crop에서 취급 스티커를 찾는 별도 detection 작업이
 
 ### Shape part와 Label part의 학습·실행 절차
 
+현재 실행 예시의 운영 confidence는 2026-12-12 요청에 따라0.7 이상으로 갱신했다. 앞선0.25/0.5 평가 수치는 당시 저장 결과이며 아래 새 운영점의 재측정 수치로 옮겨 쓰지 않는다. 이 절의 N/H/F crop 경로는 legacy이며, 현재 Label15 자체 사전학습은 뒤의 추가 절을 따른다.
+
 이 절은 2026-12-10의 로컬 소스를 기준으로 두 모델의 학습 목적과 실행 방법을 정리한 연구·실행 문서다. 사용자의 최신 결정에 따라 **label 학습 → GT crop에서 라벨 성능 확인 → shape 학습 및 D435 형상 확인 → 두 모델 결합 평가** 순으로 진행한다. 신규 합성 모델의 실물 성능과 아래 실제 학습 예시의 결과는 아직 확보하지 않았다. 저장소에 문서를 반영하는 것과 해당 로컬 소스·학습 데이터·가중치를 배포하는 것은 별도 작업이다.
 
 #### 두 모델을 분리한 목적과 학습 순서의 근거
@@ -348,7 +350,7 @@ D435 RGB → shape: B/C/H 검출·분할 → 원본 RGB 물체 crop
 
 #### 코드 상단의 하이퍼파라미터 설정
 
-형상 설정과 직접 실행/F5는 `src/robot1/robot1/learning.py`, 라벨 설정과 직접 실행/F5는 별도 `learning_label.py`다. 라벨 파일은 N/H/F detection으로 고정한다. 기존 `train.sh --target handling`도 같은 라벨 설정을 사용한다. 데이터 준비 함수의 기본값은 shape를 유지해 수집 종료 후 shape와 handling을 모두 준비하며, `evaluate`·`select-model`의 기본 target은 별개다.
+형상 설정과 직접 실행/F5는 `src/robot1/robot1/learning.py`, 라벨 설정과 직접 실행/F5는 별도 `learning_label.py`다. 기존 N/H/F crop 재현은 명시 --target handling을 사용한다. 최신 Label 기본값은 아래 15종 full-RGB 절을 따른다. 기존 `train.sh --target handling`도 같은 라벨 설정을 사용한다. 데이터 준비 함수의 기본값은 shape를 유지해 수집 종료 후 shape와 handling을 모두 준비하며, `evaluate`·`select-model`의 기본 target은 별개다.
 
 각 파일의 `AUTO_UPDATE_BEST=True`는 정상 학습 완료 후 해당 작업의 기본 가중치 링크를 자동 갱신한다. 실행 제어용 Python 설정이며 Ultralytics 학습 인자로 전달하지 않는다.
 
@@ -470,7 +472,7 @@ NERO_SHAPE_WEIGHTS='/실제/완료된/shape_run/weights/best.pt'
 env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
   /usr/bin/python3 -B src/robot1/robot1/learning.py evaluate \
   --target shape --weights "$NERO_SHAPE_WEIGHTS" --data "$NERO_SHAPE_DATA" \
-  --imgsz 640 --device cpu --deployment-conf 0.25 \
+  --imgsz 640 --device cpu --deployment-conf 0.7 \
   --out output/runs/mujoco/shape-synthetic-evaluation-01.yaml
 ```
 
@@ -511,7 +513,7 @@ NERO_LABEL_WEIGHTS='/실제/완료된/label_run/weights/best.pt'
 env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
   /usr/bin/python3 -B src/robot1/robot1/learning.py evaluate \
   --target handling --weights "$NERO_LABEL_WEIGHTS" --data "$NERO_LABEL_DATA" \
-  --imgsz 640 --device cpu --label-conf 0.5 \
+  --imgsz 640 --device cpu --label-conf 0.7 \
   --out output/runs/handling/label-synthetic-evaluation-01.yaml
 ```
 
@@ -530,7 +532,7 @@ NERO_RGB_IMAGE='/실제/D435/원본_RGB.png'
 env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
   /usr/bin/python3 -B src/robot1/robot1/learning.py predict \
   --image "$NERO_RGB_IMAGE" --shape-model "$NERO_SHAPE_WEIGHTS" \
-  --imgsz 640 --conf 0.25 --device cpu \
+  --imgsz 640 --conf 0.7 --device cpu \
   --out output/runs/perception/shape-file-01
 
 # shape와 label 결합: 두 모델을 모두 학습한 뒤 실행
@@ -538,7 +540,7 @@ env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
   /usr/bin/python3 -B src/robot1/robot1/learning.py predict \
   --image "$NERO_RGB_IMAGE" --shape-model "$NERO_SHAPE_WEIGHTS" \
   --label-model "$NERO_LABEL_WEIGHTS" \
-  --imgsz 640 --label-imgsz 640 --conf 0.25 --label-conf 0.5 --device cpu \
+  --imgsz 640 --label-imgsz 640 --conf 0.7 --label-conf 0.7 --device cpu \
   --out output/runs/perception/shape-label-file-01
 ```
 
@@ -569,14 +571,14 @@ ros2 topic list
 env -u PYTHONHOME -u PYTHONNOUSERSITE \
   /usr/bin/python3 -B src/robot1/robot1/learning.py preview \
   --topic /camera/camera/color/image_raw --shape-model "$NERO_SHAPE_WEIGHTS" \
-  --shape-only --imgsz 640 --conf 0.25 --device cpu
+  --shape-only --imgsz 640 --conf 0.7 --device cpu
 
 # 앞 창을 닫은 뒤, 두 완료 모델을 함께 확인
 env -u PYTHONHOME -u PYTHONNOUSERSITE \
   /usr/bin/python3 -B src/robot1/robot1/learning.py preview \
   --topic /camera/camera/color/image_raw --shape-model "$NERO_SHAPE_WEIGHTS" \
   --label-model "$NERO_LABEL_WEIGHTS" \
-  --imgsz 640 --label-imgsz 640 --conf 0.25 --label-conf 0.5 --device cpu
+  --imgsz 640 --label-imgsz 640 --conf 0.7 --label-conf 0.7 --device cpu
 ```
 
 `preview`는 명시한 후보에도 학습 완료 기록 검사를 적용한다. `--label-model`만 생략하면 선택된 handling 모델을 찾아 사용하므로, 형상 단독 실행에는 `--shape-only`를 명시한다. 두 옵션은 함께 사용할 수 없다. 수동 preview에서 Q·Esc·창 닫기는 인식 창을 종료하고, S는 표시 영상을 저장한다. 수동 실행의 기본 결과는 `output/runs/perception/d435-<시각>/session.yaml`과 화면 PNG다. 이 화면의 범위는 RGB 인식이며 깊이·3차원 중심·로봇 동작을 실행하지 않는다.
@@ -1136,3 +1138,188 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /usr/bin/python3 -m robot1.score_center
 최종 근거는 `output/runs/mujoco/final_eval_seed20261203/`의 `experiment.json`, `test640.json`, `ros_replay.log`, `ros_receipts.yaml`, `ros_masks.json`, `comparison.json`, `gt_centers.json`, `gt_per_class.json`, `verification.json`에 있다. 클래스별 GT 수는 B1의 1개부터 C1의 6개까지로 작은 표본이다. 이 결과도 이상적 합성 깊이·미실측 보정/치수·오프라인 중심 scoring을 사용했으며, 별도 프로세스 DDS·실물 카메라·로봇 성능/안전성은 미검증이다.
 
 단계별 근거와 현재 완료 상태의 색인은 `output/runs/mujoco/learning-verification.json`이다. `smoke-verification.json`은 추가 학습 전 시점의 원본 스냅샷으로 보존했다.
+
+
+## Label 15종 full-RGB 데이터셋 구축
+
+이 절은 2026-12-12 17:01까지의 최초 prototype 기록이다. 이후 COCO 없는 YOLO26 자체 사전학습은 아래 추가 절과 시행착오의 후속 기록에서 구분한다.
+
+
+이번 단계의 질문은 형상 모델이 물체를 놓쳐도 별도의 Label 모델이 원본 RGB에서 스티커를 찾을 수 있는지, 그리고 합성 영상과 실물 영상의 차이를 학습 전에 드러낼 수 있는지다. 기존 N/H/F 모델은 물체 crop마다 스티커의 의미를 바로 예측했다. 새 데이터 계약은 스티커 디자인 15종을 검출·연결 단계까지 유지하고, Robot Decision에서만 Normal/Heavy/Fragile로 바꾼다. 미검출과 낮은 confidence는 UNKNOWN을 유지한다. 두 모델의 입력 의존성을 없애기 위해 Label은 형상 bbox crop을 입력으로 쓰지 않는다.
+
+```mermaid
+flowchart LR
+  RGB[원본 전체 RGB] --> Shape[Shape B/C/H segmentation]
+  RGB --> Label[Label 15종 detection]
+  Shape --> Association[Object Association]
+  Label --> Association
+  Association --> Decision[Robot Decision: N/H/F 또는 UNKNOWN]
+```
+
+새 Label schema는 `robot1-label15-full-rgb-v1`이다. 클래스 순서는 `label_N1..N5`, `label_H1..H5`, `label_F1..F5`이며 ID0~14를 사용한다. 형상의 육각기둥 asset H1~H3와 이름·의미·ID를 공유하지 않는다. 새로운 `label_current`와 `output/runs/label`을 사용하고 기존 shape/handling source, prepared, best.pt 링크와 가중치는 보존했다. Label 완료 가중치는 아직 없다.
+
+### 원본과 합성 정답의 관계
+
+기존 MuJoCo 4.0.1의 STL 로딩, stable-pose/settling, 작업대, 흑·백 물체 재질, 조명과 RGB-D 샤드 저장을 재사용했다. 새로운 시뮬레이터는 만들지 않았다. PDF의 첫 인쇄본15종을 물리 좌표로 추출해 512×512 텍스처와 원본 PDF·추출 PNG SHA를 저장했다. [원본 텍스처 대조표](../runs/label/dataset-build/original-textures.png)에서 클래스와 디자인을 확인했다. MuJoCo의 mesh/texture 설정은 [4.0.1 XML reference](https://mujoco.readthedocs.io/en/4.0.1/XMLreference.html#asset-mesh)를 기준으로 실제 설치 버전에서 컴파일했다.
+
+스티커는35×35mm 종이 표면 mesh로 렌더링한다. 평면에서는 STL 면 내부에 회전한 정사각형 전체가 들어가는지 검사하고, 원기둥 측면에서는 실제 STL 단면 둘레를 따라35mm 폭으로 감싼다. 클래스는 물체 asset과 독립적으로 뽑는다. 부착 위치·회전·면, 원래 상부/바닥/측면, camera 거리0.52~0.78m와 기울기0~32도, 물체 재질·조명·노출을 변형한다. 바닥 관찰은 물체의 stable-pose 반전을 이용하며 작업대를 투과해서 관찰하지 않는다. 재질·광원은 측정된 반사율·lux·색온도로 간주하지 않는다.
+
+비충돌·질량0인 스티커 geom의 가시 segmentation을 읽어 스티커 자체 bbox를 만든다. 스티커 geom도 소유 물체의 instance mask에 합쳐 물체 마스크에 구멍이 생기지 않게 했다. 기존 top-plane RGB composite는 이 모드에서 끈다. bbox는 보이는 스티커 픽셀의 tight xyxy이고 끝점은 exclusive다. 완전히 보이지 않는 스티커는 주석하지 않는다. 가시 픽셀32 미만, 짧은 변5px 미만, 투영 면적 대비 가시 비율35% 미만은 프레임 전체를 보류한다. 부분 가림의 정답 일부만 누락한 채 전체 RGB를 학습에 넣지 않는다. 빈 작업대·미부착 물체·완전히 숨겨진 스티커 장면은 관측 RGB의 음성으로 남긴다.
+
+### 실물 검토와 분할
+
+기존 real/handling 7세션929장에는 15종 정답과 실측 내부 파라미터가 없었다. 검사대 한 세션의 원본 1·151·300번을 직접 열어 PDF15종과 비교하고, 전체 프레임에서 보이는9개를 주석했다. 세부 클래스는 H1/H2/H3/H4/F1/F3/F5의7종이다. 이는 AI 시각 검토이며 human_verified=false다. 나머지297장은 보류했고 pseudo label 모델로 자동 확정하지 않았다. 크기별 shape asset은 확인되지 않아 null로 남겼다.
+
+새 실물 수집은 기존 ROS RGB 수집기를 재사용하고 label 목적·camera profile·view role·acquisition group을 기록하도록 확장했다. 실제 이미지와 profile 해상도가 다르면 저장을 거절한다. 주석기는 전체 프레임의 모든 스티커·정확한15종 ID·bbox를 확인해야 complete가 되며, 명시적 confirmed_empty와 held를 구분한다. 이번에 신규 카메라 촬영과 수동 GUI 조작은 실행하지 않았다.
+
+합성은 master seed+scene 그룹, 실물은 session과 공통 acquisition group을 기준으로 분할한다. 같은 작업대 배치를 세션만 바꿔 촬영한 경우에도 그룹을 공유한다. 모든 이미지의 출처·클래스·shape(확인될 때)·camera/촬영조건·split·scene/session·원본/주석 SHA를 보존한다. 같은 그룹·session 또는 같은 decoded RGB가 서로 다른 split에 나오면 병합을 거절한다. 혼합 비율은 기본 null이며 확정 자료 전체를 사용한다. 목표 train 실물 비율은 그룹 단위 subsampling으로 바꿀 수 있고, 이미지를 복제해 맞추지 않는다. 실제 달성 비율을 따로 기록한다.
+
+### 최초 v7 prototype 생성·통합 결과
+
+최초 v7 prototype의 data.yaml과 전수 검사는 [label_current](../../output/datasets/prepared/label15-combined-v7/data.yaml), [quality.yaml](../../output/datasets/prepared/label15-combined-v7/quality.yaml)에 있다. native 원본120장·60scene에서 완결 주석110장을 얻었고10장은 가림/작은 스티커 정책으로 보류했다. 합성 source의 train82/val18/test10은 보존한다. 최종 혼합 test를 독립 실물로 한정하기 위해 합성 test10장은 source에 남기고 혼합본에는 포함하지 않았다.
+
+| 최종 split | Simulation 이미지/스티커 | Real 이미지/스티커 | 합계 이미지/스티커 |
+|---|---:|---:|---:|
+| Train | 82 / 32 | 3 / 9 | 85 / 41 |
+| Validation | 18 / 17 | 0 / 0 | 18 / 17 |
+| Test | 0 / 0 | 0 / 0 | 0 / 0 |
+| 합계 | 100 / 49 | 3 / 9 | 103 / 58 |
+
+실물은 train 이미지의3.53%이며 이 비율을 권장값으로 확정하지 않았다. 동일 촬영 그룹의3장을 val/test에 복사하지 않았다. 현재 test는 미확보이고 val은 합성뿐이다. YOLO loader는 train85장/41개, val18장/17개를 그대로 읽고 실제 `[3,640,640]` 입력 tensor를 만들었다. source별 그룹·session 교차와 exact decoded RGB 중복은0이었다. 이는 존재하는 자료의 누출 검사 결과이며 독립 실물 test 확보를 대신하지 않는다.
+
+[클래스 instance 분포](../../output/datasets/prepared/label15-combined-v7/class-balance.png)와 [분할별15종 CSV](../../output/datasets/prepared/label15-combined-v7/class-balance.csv)는 이미지 장수가 아닌 bbox instance를 센다. 합성 선택본49개는 N32.65%/H44.90%/F22.45%, 실물9개는 N0%/H66.67%/F33.33%다. 전체15종은 등장하지만 train에 label_N4가 없고 합성 val도5종이 없다. 실물은8종이 미확보다. 균형 목표인 개별6.67%·family33.33%는 아직 달성되지 않았다. 합성 수량으로 실물 부족분이 해결됐다고 표시하지 않는다.
+
+### Sim-to-Real 차이와 다음 조정
+
+QA는 같은 원본 해상도에서 이미지별 RGB/HSV histogram, grayscale 밝기·대비, Canny edge 비율, Laplacian sharpness, 스티커 bbox 크기를 계산한다. histogram은32bin으로 정규화하며 H는OpenCV0~179, RGB/S/V/밝기는0~255다. [출처별 영상 분포](../../output/datasets/prepared/label15-combined-v7/domain-comparison.png)와 quality.yaml의 분위수·histogram L1을 함께 읽는다. 이 값은 인식 AP가 아니다. 실물3장은 한 촬영 그룹이므로 카메라 환경 전체의 분포로 일반화하지 않는다.
+
+현재 합성 train82장은 실물3장보다 밝고 선명하다. 아래는 전체 RGB의 이미지별 측정값 median이다. 밝기는8bit gray code이며 lux 측정이 아니다. bbox는 해당 split의 모든 스티커 instance를 센다.
+
+| 지표 | Simulation train | Real train |
+|---|---:|---:|
+| 이미지 수 | 82 | 3 |
+| 평균 grayscale 밝기의 median | 143.11 | 99.16 |
+| grayscale 표준편차(대비) median | 78.25 | 74.54 |
+| Laplacian 분산(선명도) median | 4345.08 | 997.70 |
+| 스티커 짧은 변 median, imgsz640 환산 | 35px (32개) | 38px (9개) |
+
+합성 train에는 짧은 변6px의 작은 스티커도 있다. 읽을 수 있는15종 패턴의 최소 크기를 실물로 확인한 뒤 현재5px 하한을 다시 정해야 한다. source별 RGB/HSV·밝기 histogram L1도 남겼다(밝기0.89968, 범위0~2). 통계상 차이가 남아 있어 대량 생성을 진행하지 않았다. 다음 비교는 같은 검사대 시야·가시 물체 배치·camera K를 맞춘 뒤 노출과 optical blur를 조절하는 것이다. 일반 작업대 시야와 작은 회전 검사대 시야의 차이가 밝기·edge 통계에도 섞여 있으므로 train 증강만 강하게 해서 해결됐다고 주장하지 않는다.
+
+train 전용 초기 기하/색 증강은 설정 한 원본 `config/label_dataset.yaml`에 모았다. 회전±15도·이동±5%·scale±20%·perspective0.0002·HSV(.005/.15/.20)를 보수적인 비교 시작값으로 두며 최적값으로 검증하지 않았다. horizontal/vertical flip, mosaic, mixup, cutmix, copy-paste는0이고 optional Albumentations가 설치돼도 추가 필터가 생기지 않게 []를 명시한다. 합성의 조명·센서 noise·Gaussian blur는 렌더링 조건이며 train augmentation과 구분한다. 추가 motion blur·강한 WB/노이즈는 아직 켜지 않았다. 실제 영상 분포와 클래스 가독성을 확인한 뒤 범위를 결정한다.
+
+### 구현·검증 범위와 다음 단계
+
+기존 generator와 renderer에 opt-in 모드를 넣고, `label_data.py` 운영 명령을 `learning_label.py dataset`과 ROS 패키지 console entry로 연결했다. `generate`, `export-sim`, `init-real`, `annotate-real`, `export-real`, `merge`, `qa`, `approve`를 제공한다. 원본·prepared를 덮어쓰지 않고 새 dataset snapshot을 만든다. 기존 shape/handling 수집·학습·완료 가중치는 그대로 보존한다. 설치 자원은 기존 package resource 경로로 찾는다.
+
+파일 추론과 preview의 새15종 경로는 Label 모델에 원본 전체 RGB를 한 번 넣고, 형상 결과가0개여도 Label 결과를 보존하도록 연결했다. 이후 mask 소속으로 객체에 연결하고15종 ID를 유지한다. `decision_label`에서만 N/H/F 의미로 변환하며 미검출·낮은 신뢰도는 UNKNOWN이다. 기존3종 checkpoint는 명시적 호환 경로로 읽고 기존 `--label-only` 물체 ROI 진단도 보존한다. 학습된15종 가중치가 없으므로 새15종 모델의 실제 추론 정확도·지연·실시간 ROS 성능은 미검증이다. 두 모델 입력의 독립성과 GPU의 실제 동시 실행 성능은 구분한다.
+
+검사 과정에서는 XML texture 속성·C1의35mm 면 적합성·숨겨진 geom group·isolated silhouette의 스티커 픽셀 누락·원통 shell 방향·PNG UV 방향을 순서대로 수정했다. 이전 생성본과 실패 로그는 보존하고 최종 링크는v7만 선택했다. 특히 N4의 sample9를 역투영해 원본과 비교한 NCC는0.805, 상하반전 비교는0.330이었다. 이는 해당 텍스처 방향 확인이며 모델 정확도가 아니다. 최종 contact sheet9장의103프레임과 실물3원본을 검토했다. sample45의 흰H3 끝면에는 checker/stripe 모양의 렌더링 패턴이 남아 원인을 확인해야 한다. 해당 물체의 옆면 스티커는 depth상 보이지 않아 이 패턴을 미주석 스티커로 단정하지 않았다. [시각 검토와 미해결 항목](../runs/label/dataset-build/visual-review.yaml)에 관측과 추정을 구분했다.
+
+협조 관리자 사전 검토 후 구현하고 비판 관리자에게 수정본·v7 실제 픽셀·출처·loader를 읽기 검토받았다. wrapped mesh 전체 winding, 설치 자원 경로, source annotation 재검사, QA/export SHA 결합과 camera 격자·legacy checkpoint 호환 지적을 반영했다. 최종 읽기 검토에서 추가 차단 결함은 없었다. `--real-fraction 0.5` 임시 운영 실행은 전체 그룹을 보존해 실제42.86%를 달성했고, 다른 split에 같은 session을 넣는 병합·미검토121장 생성·준비 전 학습 gate는 거절했다. 검사 입력/사본은 작업용 /tmp에서만 사용했다. source 실행기의 label 수집 `--check`와 기존3종 모델 파일 추론도 확인했다. 새 ROS console entry는 설정했지만 colcon 재빌드·새 카메라 촬영·실시간15종 인식은 실행하지 않았다.
+
+`learning_label.py --dry-run device=cpu workers=0`은 공통 준비 엔진에서 로컬 YOLO11n detect 초기 구조·호환 가중치 전달·15종 데이터 설정까지 확인했다. 15종 출력층 학습·새 checkpoint·ONNX·ROS perception 메시지 변경·로봇 제어는 실행하지 않았다. 기존3종 모델을15종 완료 모델로 재명명하지 않았다.
+
+대량 생성과 실제 학습은 false gate를 유지한다. 실제 camera K/왜곡 모델·serial/mode, train label_N4를 포함한 클래스 분포,15종 실물 촬영과 독립 val/test, source 간 장면·밝기·sharpness 차이를 보완한 뒤 contact sheet/near-duplicate 후보/loader를 검토한다. QA는 해당 export SHA에 연결되며 자료가 바뀌면 재검사한다. `approve`는 부족한 자료를 승인하지 않고 실제 학습도 호출하지 않는다. [복사 실행 절차](../../데이터셋_and_yolo_train.md#4-label-15종-full-rgb-데이터셋)와 [원시 실행 로그](../runs/label/dataset-build/)로 이어간다.
+
+## Label YOLO26 자체 사전학습
+
+2026-12-12 후속 요청에 따라 추가 합성 데이터를 생성하고 검토된 실물과 병합해 공동 사전학습을 진행했다. 최근 Shape train10/11/12는 공식 COCO `yolo26n-seg.pt`에서 시작했다. [train11 receipt](../runs/mujoco/train-11/training.yaml)의 초기 파일·SHA와 `pretrained:true`가 근거다. 이번 Label은 **YOLO26n detection YAML의 무작위 초기화**이며 COCO·Shape·legacy handling `.pt`를 초기화 또는 teacher로 불러오지 않는다. 여기서 자체 사전학습은 프로젝트15종 정답으로 처음부터 학습해 후속 미세조정에 사용할 프로젝트 가중치를 만드는 과정이다.
+
+### 추가 합성과 통합 입력
+
+기존 MuJoCo·STL·settling·불변 shard 경로를 재사용했다. 새 master seed2026121201,300개 scene의 외관2개씩으로600장을 생성했다. [raw collection](../datasets/mujoco/label15-pretrain-20261212/)은 공칭/example K 기반 연구 수집으로 기록했다. 같은 scene의 두 외관은 같은 split에 둔다. 작은 bbox/심한 가림으로 주석을 완결할 수 없는86장은 전체 프레임을 보류하고514장을 export했다. 합성 source test41장은 별도로 보존하고 최종 test는 독립 실물만 사용하는 정책을 유지했다.
+
+| 통합 split | Simulation 이미지/스티커 | Real 이미지/스티커 | 합계 이미지/스티커 |
+|---|---:|---:|---:|
+| Train | 420 / 709 | 3 / 9 | 423 / 718 |
+| Validation | 53 / 96 | 0 / 0 | 53 / 96 |
+| Test | 0 / 0 | 0 / 0 | 0 / 0 |
+| 합계 | 473 / 805 | 3 / 9 | 476 / 814 |
+
+[새 통합 data.yaml](../datasets/prepared/label15-pretrain-combined/data.yaml)과 [QA](../datasets/prepared/label15-pretrain-combined/quality.yaml)를 `label_current`로 선택했다. 합성 train과 val에15종이 모두 존재하며, train의 클래스별 instance 수는30~56개다. 실물은 같은 촬영 그룹의3장·9개·7종으로 train 이미지의0.71%다. 실물 부족분이나 실물 class imbalance가 합성으로 해소됐다고 해석하지 않는다. 전체 그룹·session 교차, 정확 RGB 중복과 근접 중복 후보는 모두0이다. YOLO loader는 train423장/718개·val53장/96개를 그대로 읽고 `[3,640,640]` tensor를 생성했다. Test는 없는 상태를 명시했다.
+
+[분포 그림](../datasets/prepared/label15-pretrain-combined/class-balance.png)과 [instance CSV](../datasets/prepared/label15-pretrain-combined/class-balance.csv), contact sheet10장의120프레임을 검토했다. source texture와 실제 bbox의 대응, 평면/원통의 투영, 부분 가림, 무스티커·빈 작업대,15종 prefix와 실물3장을 확인했다. 이는 sample 시각 검토이며476장 전체의 수동 정답 검수를 뜻하지 않는다. 기존 v7·pilot40·모든 실물 원본은 보존했다. v7의 renderer artifact와 pilot의 중복 seed 때문에 두 원본은 이번 입력에 추가하지 않았다.
+
+### Shape 개선의 재사용과 남은 영상 차이
+
+Shape의 광학 증강 구현을 detection trainer에서도 그대로 사용한다. train에만 Photometric oneof를 확률0.7로 설치하고 gamma0.7–1.4,대비0.8–1.2,완만한 암부 투과율0.55–0.85 중 하나를 적용한다. HSV(.005/.20/.25),회전±10도·이동±5%·scale±20%를 사용하며 flip·mosaic·mixup·cutmix·copy-paste는0이다. YOLO26의 `reg_max=1`에 맞춰 dfl=0으로 설정했다. Validation에는 train의 무작위 증강을 넣지 않는다.
+
+동일 sample45의 camera·geometry·seed를 고정한 [5조건 렌더 비교](../runs/label/sim-real/shadow-comparison.png)에서 흰H3의 checker는 얇은 paper 그림자만 꺼도 남고, ambient를 그림자 없는 fill 광원으로 옮기면 사라졌다. Label opt-in 설정에서 이 조치를 적용해 물체 그림자를 유지했다. 노출 범위0.62–0.82와 optical blur sigma0.35–0.85px도 새 수집에 기록했다. 스티커 bbox는64가시픽셀·짧은 변8px·가시율35% 이상을 요구한다.
+
+| 이미지별 측정값의 median | 최초 v7 합성 train | 새 합성 train | 실물 train |
+|---|---:|---:|---:|
+| Grayscale 밝기 | 143.11 | 105.21 | 99.16 |
+| Grayscale 표준편차 | 78.25 | 51.71 | 74.54 |
+| Laplacian 분산 | 4345.08 | 319.19 | 997.70 |
+| 스티커 짧은 변,640 입력 환산 | 35px | 33px | 38px |
+
+밝기 median 차이는43.95→6.05로 줄었지만 새 합성의 대비와 sharpness는 실물보다 낮다. 렌더 artifact 제거와 blur·노출 변경을 함께 적용했으므로 각 변경의 효과를 분리한 수치로 해석하지 않는다. 실제 검사대와 합성 공급판의 구도도 달라 [RGB/HSV·밝기 분포 비교](../datasets/prepared/label15-pretrain-combined/domain-comparison.png)를 계속 확인해야 한다. 실물3장으로 장치 전체의 영상 특성을 확정하지 않았다.
+
+### 초기화·운영 confidence·실행 범위
+
+`learning_label.py`의 기본값은 `initialization_mode=scratch`, `initial_model=null`, `pretrained=False`, `distill_model=null`, `initial_architecture=yolo26n.yaml`이다. 이 분기는 완료 `.pt` 자동 선택과 특징 전달을 거치지 않는다. [실제 입력 dry-run](../runs/label/sim-real/pretrain-dry-run.log)은 `coco_weights_loaded:false`, transferred tensors0, random architecture, auto_update_bestfalse를 기록했다. 실측 K·독립 실물 val/test가 없는 상태에서는 `--experimental`만 사용하며 production quality flag는 false로 유지한다. 실험 모델은 자동 best 게시·자동 모델 선택에서 제외한다.
+
+첫 실행은 GPU가 노출되지 않아 CPU·batch4·nbs16·imgsz640·최대20epoch·patience0으로 시작했다. [pretrain.log](../runs/label/sim-real/pretrain.log)는12epoch 저장 후13번째 도중SIGTERM으로 끝났다. 종료 신호의 원인은 확인되지 않았다. 중단 가중치·CSV·receipt를 보존했고 완료 상태로 바꾸지 않았다. 첫 실행의 명시thread 설정을 상류CPU 선택이 덮는 문제는 준비 callback에서 재적용하고 실효값을 기록하도록 고쳤다. 상류가 만든 새 loader cache만 학습 종료 시 정리해 불변 입력 inventory를 유지한다.
+
+실제 Shape·Label 검출 confidence는0.7 이상으로 고정하며 파일/preview/ROI/replay와 고정 운영점 평가에서 하한을 검사한다. AP 곡선 평가의 후보 floor .001과 구분한다. 낮은 confidence·미검출은 UNKNOWN이다.
+
+### 기존 실물929장의 재검토와286장 확대
+
+사용자가 약500장 수집한 실물이 있는데 왜3장만 사용했는지 지적했다. 원본은7세션929장으로 실제 존재했다(2+2+2+300+23+300+300). 마지막031611 세션만15종 주석 worksheet가 있었고 complete3/held297의 보류 사유는 `not_reviewed`였다. **3장만 사용한 원인은 초기 prototype 검토분을 그대로 학습에 연결한 것이며 원본 수량 부족이나 혼합 비율 제한이 아니었다.**
+
+이후 두300장 상부 검사대 세션의 모든 review page를 확인했다. 모델(conf0.7) 및 회전PDF template의 종류 예측에는 오분류·미검출이 많아 이를 정답으로 채택하지 않았다. HSV/edge bbox는 초안으로만 사용하고, 프레임별 전체RGB·확대 스티커·bbox·변한 배경을 원본15종과 대조했다. [원본 디자인 비교](../runs/label/sim-real/real-design-reference.png), [전체 프레임을 완결한 예](../runs/label/sim-real/real-completion-page-01.jpg), [배경F4 확대 검토](../runs/label/sim-real/real-extra-background-f4-review.jpg)가 근거다.
+
+검사대3개 외에도 배경에 놓인F4와 화면 끝에 잘린H4를 주석했다. 종류를 식별할 수 있는 부분 스티커는 가시 영역의 bbox로 표시했다. 025213의52번처럼 추가 배경 스티커가 케이블에 가려 종류를 확정하지 못하면 프레임 전체를 보류했다. 208~220번도 화면 끝에 매우 작은 붉은 조각이 남아3개 검사대만 주석한 채 편입하지 않았다. 손·전환 중의 물체, bbox가 글자/테두리를 자른 프레임과 주석이 미완결인 나머지 자료는 보존했다.
+
+| 확정 real source | 원본 이미지 | 편입 이미지 | 스티커 instance |
+|---|---:|---:|---:|
+| capture-20261212-025213-795692 | 300 | 51 | 206 |
+| capture-20261212-031611-647553 | 300 | 235 | 705 |
+| 나머지5개 capture | 329 | 0 | 0 |
+| 합계 | **929** | **286** | **911** |
+
+실물 편입은3→286장,정답은9→911개로 증가했다. 미편입643장은 주석 미완결·미검토와 가림/읽기 불가를 구분하며 삭제하지 않았다. 기존3장 주석·bbox·PNG·export와 첫 학습 입력을 보존하고, 새 `label_annotations-expanded-20261212.yaml` 두 개로 누적 real export를 만들었다. AI 검토이며 사람 검수·독립 GT로 표시하지 않는다. [확정 수량·원본/주석 SHA·동결 메모 정정](../runs/label/sim-real/real-expansion.yaml)에 세부 근거가 있다. 동결된 초안 evidence의 과거 “025213 승인 없음” 문구는 이 최종 기록에서 당시 메모로 명시했다.
+
+### 확대 통합본과 COCO 없는 프로젝트 가중치 사용
+
+[확대 data.yaml](../datasets/prepared/label15-expanded-combined-20261212/data.yaml)을 현재 `label_current`로 선택했다. 기존 real3장 export는 새 누적 real286장으로 교체해 같은 원본을 중복 편입하지 않았다. 합성 source와 분할은 그대로 유지했다.
+
+| 최종 split | Simulation 이미지/스티커 | Real 이미지/스티커 | 합계 이미지/스티커 |
+|---|---:|---:|---:|
+| Train | 420 / 709 | 286 / 911 | **706 / 1,620** |
+| Validation | 53 / 96 | 0 / 0 | **53 / 96** |
+| Test | 0 / 0 | 0 / 0 | 0 / 0 |
+| 합계 | 473 / 805 | 286 / 911 | **759 / 1,716** |
+
+[최신 QA](../datasets/prepared/label15-expanded-combined-20261212/quality.yaml)에서 group/session 교차·정확RGB 중복·근접 중복 후보는 모두0이다. Loader는 train706장/1,620개,val53장/96개와 `[3,640,640]` tensor를 확인했다. 실물은 train 이미지의40.51%로 실제 확보된 확정분 전체를 사용한 결과다. 고정 권장 혼합 비율이 아니다. 실제 train 파일 수를 별도로 센 Shape8,711장과 혼동하지 않는다.
+
+실물H/F10종은 각각H1=102,H2=109,H3=125,H4=105,H5=48,F1=147,F2=58,F3=65,F4=109,F5=43개다. **실물N1~N5는0개**이며 독립 real val/test와 실측camera K도 여전히 없다. [클래스 분포](../datasets/prepared/label15-expanded-combined-20261212/class-balance.png)·[영상 분포](../datasets/prepared/label15-expanded-combined-20261212/domain-comparison.png)를 유지하고 production training/bulk ready는 false로 둔다.
+
+새 학습은 첫 프로젝트 자체 사전학습의 **best11epoch**를 명시 초기값으로 읽고 새 optimizer로8epoch를 실행한다. 첫 실행의 CSV12epoch와 선택best11epoch를 구분하며, 두 실행을 단일20epoch 연속 학습으로 합산하지 않는다. `pretrained=True`는 이 명시 프로젝트15종 checkpoint의 재사용이고 COCO 파일을 선택하는 의미가 아니다. [실제 dry-run](../runs/label/sim-real/expanded-dry-run.log)에 donor epoch·SHA·원래 불변 data/export SHA·중단 source 상태·COCO 없는 계보를 기록했다.
+
+이 초기화는 명시 `--experimental`,Label15,YOLO26n,검증된 프로젝트 receipt,teacher=null일 때만 허용한다. 기존 production 완료검사·자동 선택·best 게시 계약은 유지한다. 첫 중단 run의 파일을 덮지 않고 별도 `pretrain-expanded-real` run을 사용한다. Simulation 자동 labeling의 복사 실행 순서는 [실행 안내4-1절](../../데이터셋_and_yolo_train.md#4-1-원본-texture와-simulation-자동-labeling)에 정리했다.
+
+### 추가 학습 완료와 conf0.7 실제 결과
+
+새8epoch는 정상 종료했다. [완료 receipt](../runs/label/pretrain-expanded-real/training.yaml)와 [CSV](../runs/label/pretrain-expanded-real/results.csv)에 head=Detect/nc15/reg_max1,실효CPU threads4,train 전용 Photometric,COCOFalse와 자동best게시false가 남았다. [새 best.pt](../runs/label/pretrain-expanded-real/weights/best.pt)의 SHA는 `9390463833579019d43ab72643700ee86486847712baadefc228c4b589fb361f`이며 최종화된 epoch=-1/optimizer=null을 실제 로드로 확인했다. 기존 donor SHA와13개 기존가중치·원본929/181PNG·texture15개는 유지됐다. 새 cache 정리 후 전체 dataset 원본/정답/hash 검사를 다시 통과했다.
+
+| 같은 합성 validation53장·96개, 학습 CSV 기준 | 프로젝트 사전학습 best11epoch | 실물 확대 후 별도8epoch | 차이 |
+|---|---:|---:|---:|
+| bbox mAP50 | 0.41484 | 0.50764 | +9.28%p |
+| bbox mAP50–95 | 0.22269 | 0.30764 | +8.50%p |
+
+이는15종 Label의 합성 평가이며 Shape의3종 mask AP와 직접 비교하지 않는다. 추가 데이터와 계속된 학습을 함께 적용했으므로 실물 장수 증가 하나만의 효과로 분리하지 않는다. AP의 낮은 후보 floor와 실제 conf0.7 성능은 별도로 확인했다.
+
+| 저장 모델의 conf0.7 고정 추론, 같은 val53장 전체 | best11epoch | 확대8epoch |
+|---|---:|---:|
+| 전체 예측 | 1 | 14 |
+| 올바른 class·bbox IoU≥0.5 일대일 TP | 1 | 9 |
+| FP / FN | 0 / 95 | 5 / 87 |
+| Recall(TP/정답96개) | 1.04% | **9.38%** |
+| 빈 영상7장 중 오탐 영상 | 0 | 0 |
+
+conf0.7에서는 미검출이 여전히 많다. **초기 연구 모델이며 운영 준비가 완료된 것으로 보지 않는다.** 입력의 실물N5종·독립 real val/test와 학습량을 보완해야 한다. [고정 운영점 원시 결과](../runs/label/sim-real/expanded-operating-point.yaml)에 전체수량·매칭규칙·모델SHA를 저장했다.
+
+예측 전에 정해 둔 합성val3장과 기존 real train3장에 두 모델을 같은 conf0.7로 실행했다. 합성3장에서는 두 모델 모두0검출인 실패가 남았다. [실물3장 비교 그림](../runs/label/sim-real/label-comparison-real.jpg)에서는0→5개 출력이 나타났지만9개 스티커 중4개는 놓쳤다. 이3장은 학습에 포함된 진단 영상으로 독립 실물 정확도가 아니다.
+
+[원본 RGB 독립 입력 결과](../runs/label/sim-real/independent-full-rgb.png)와 [기록](../runs/label/sim-real/independent-full-rgb.yaml)에서는 Shape0개여도 Label2개(H2/H3)가 보존됐다. 실제 `learning.py predict` 파일 명령도 같은 결과로 종료했다. 이 결과는 저장 RGB의 오프라인 추론이며 실시간 카메라/ROS·동시GPU 처리나 로봇 운전 확인은 포함하지 않는다. 새 모델은 후보로만 보관하고 production best 링크는 만들지 않았다.

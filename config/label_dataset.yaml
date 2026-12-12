@@ -1,0 +1,58 @@
+# Separate full-RGB label15 data. Existing shape/handling config and data stay intact.
+schema: robot1-label15-build-v1
+scene: config/scene_realsim.yaml
+texture_dir: output/datasets/label/textures
+seed: 20261212
+variants: 2
+scene_overrides:
+  appearance_profile: workshop_reference_v2
+  min_objects: 0
+  max_objects: 4
+  camera_tilt_jitter_deg: 0.0
+  sticker_probability: 0.0  # Disable legacy top-face composite. Native decals below.
+  noisy_depth: false
+  rgb_noise:
+    blur_sigma_min_px: 0.35
+    blur_sigma_max_px: 0.85
+label_dataset:
+  sticker_probability: 0.90
+  empty_scene_probability: 0.10
+  layout_min_objects: 1
+  visible_surface_probability: 0.85
+  unshadowed_ambient: true
+  paper_cast_shadow: false
+  camera_tilt_deg: [0.0, 32.0]
+  camera_distance_m: [0.52, 0.78]
+  exposure_multiplier: [0.62, 0.82]
+  annotation:
+    bbox: tight_visible_pixels_exclusive_xyxy
+    minimum_pixels: 64
+    minimum_side_px: 8
+    minimum_visible_fraction: 0.35
+    incomplete_frame: hold_entire_frame
+mixing:
+  # No fixed Sim:Real ratio; retain all available verified data by default.
+  train_real_fraction: null
+  seed: 20261212
+augmentation:
+  degrees: 10.0
+  translate: 0.05
+  scale: 0.20
+  perspective: 0.0
+  hsv_h: 0.005
+  hsv_s: 0.20
+  hsv_v: 0.25
+  fliplr: 0.0
+  flipud: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  augmentations: []
+  # Blur/noise/exposure are rendered and measured first; no uncalibrated
+  # extra training filter is silently enabled by an optional dependency.
+quality:
+  bulk_generation_approved: false
+  reviewed_prototype: null
+  require_measured_camera_for_bulk: true
+  experimental_max_images: 1200

@@ -1,0 +1,12 @@
+actual_training_uses_this_initializer: false
+compatible_tensors: 708
+head: Detect
+initialization_only: true
+reason: User subsequently requested random initialization without COCO or shape weights
+reg_max: 1
+scale: n
+source_checkpoint: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/yolo26n-seg.pt
+status: superseded_before_training
+target_tensors: 708
+task: detect
+training_started: false

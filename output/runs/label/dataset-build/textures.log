@@ -1,0 +1,155 @@
+extraction: Poppler 400 dpi vector raster, first of five print copies per design
+schema: robot1-label15-textures-v1
+source: /home/polar/nero_system/nero_detect_robot/assets/reference/label_stickers.pdf
+source_sha256: 394da46f7aecc3662cad962de9982862afa61f920d275c8d3b46e387e2e7a76e
+textures:
+- bbox_mm:
+  - 10.0
+  - 39.0
+  - 45.0
+  - 74.0
+  class_id: 0
+  class_name: label_N1
+  page: 1
+  sha256: 7bd9660a056742d3eb653de031303cfa7c3eb860c2402b21922e1628712a237c
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 88.0
+  - 45.0
+  - 123.0
+  class_id: 1
+  class_name: label_N2
+  page: 1
+  sha256: 13796002d04de0aa31bd8fc06dae8e801d678c2d2bb0831db92ca456437c82f4
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 137.0
+  - 45.0
+  - 172.0
+  class_id: 2
+  class_name: label_N3
+  page: 1
+  sha256: c8ed1236a293b0d5c7f889d9ea242251d1c172e5d30e1516757cff6dd8fe4bde
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 186.0
+  - 45.0
+  - 221.0
+  class_id: 3
+  class_name: label_N4
+  page: 1
+  sha256: 19b6c1b7eb1f26fd75522239f744d9a57d9bf38b6f3d8956f8fe809f4a7d4395
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 235.0
+  - 45.0
+  - 270.0
+  class_id: 4
+  class_name: label_N5
+  page: 1
+  sha256: b7a437837cae38e9b1b90ff2a5aeb8ed53627a8c8e19c3395de589582f2d0c02
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 39.0
+  - 45.0
+  - 74.0
+  class_id: 5
+  class_name: label_H1
+  page: 2
+  sha256: 7aa69d03ce9115ba40f9aa86fa92eba7b8614ee2ab80dd371a8fb077a946652f
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 88.0
+  - 45.0
+  - 123.0
+  class_id: 6
+  class_name: label_H2
+  page: 2
+  sha256: 7b58386f679d875ee953691900fbe24ea098673be6a0e82612d5b65ab3761afb
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 137.0
+  - 45.0
+  - 172.0
+  class_id: 7
+  class_name: label_H3
+  page: 2
+  sha256: f77f0052637d7e4d4b622539927a13b3b14af0fad4137f94fcc8721d35a9f77b
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 186.0
+  - 45.0
+  - 221.0
+  class_id: 8
+  class_name: label_H4
+  page: 2
+  sha256: d580febd3ecfeeb1eb364d9308da31efa5a5a4f7a8766e4d9895d609fb4472bd
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 235.0
+  - 45.0
+  - 270.0
+  class_id: 9
+  class_name: label_H5
+  page: 2
+  sha256: c51068752bce9df9b75f1ac49a2b91353b37a88a20d10304299a08349da0c87f
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 39.0
+  - 45.0
+  - 74.0
+  class_id: 10
+  class_name: label_F1
+  page: 3
+  sha256: 08bf9256c79a5dbc736ef15c7c3e338380f37b5859cc736ea36d3228f96792f1
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 88.0
+  - 45.0
+  - 123.0
+  class_id: 11
+  class_name: label_F2
+  page: 3
+  sha256: 35bd527847daf6759dc404ba6e2852af5e1f1210d286fb743d3a628fec1fbee6
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 137.0
+  - 45.0
+  - 172.0
+  class_id: 12
+  class_name: label_F3
+  page: 3
+  sha256: ec7e16a8f3b780ffbf5edfd481b09fae319a3ddb9b43f8b0350bac94a81386ea
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 186.0
+  - 45.0
+  - 221.0
+  class_id: 13
+  class_name: label_F4
+  page: 3
+  sha256: c8856d5a9f56d6296c33b3003a6d86223015656591cf3c0fb1503f59eafc015b
+  side_m: 0.035
+- bbox_mm:
+  - 10.0
+  - 235.0
+  - 45.0
+  - 270.0
+  class_id: 14
+  class_name: label_F5
+  page: 3
+  sha256: 6899da4d96f0dd5feedaaa0477130aef203831b54767959e5881dcfe5a0c4f75
+  side_m: 0.035

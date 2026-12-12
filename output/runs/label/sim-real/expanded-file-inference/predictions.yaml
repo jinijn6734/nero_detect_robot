@@ -1,0 +1,130 @@
+schema: robot1-two-stage-prediction-v1
+status: completed
+purpose: offline_file_inference
+deployment_readiness: not_assessed
+created_at_utc: '2026-12-12T10:07:30.585686+00:00'
+image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-031611-647553/images/capture-20261212-031611-647553-frame-000001.png
+image_sha256: e3e6d363199479b30bba7f6781e6ef410db8f1742714e86cc073883ba4db85a2
+image_width: 640
+image_height: 480
+coordinate_grid: source_rgb
+coordinate_convention: xyxy_pixels_with_exclusive_upper_bounds
+shape_schema: robot1-shape-v1
+shape_classes:
+- B
+- C
+- H
+handling_schema: robot1-handling-v1
+handling_classes:
+- N
+- H
+- F
+shape_model:
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+  sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+  task: segment
+  checkpoint_epoch: -1
+  checkpoint_finalized: true
+  training_completion_verified: false
+  diagnostic_only: true
+label_model:
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/label/pretrain-expanded-real/weights/best.pt
+  sha256: 9390463833579019d43ab72643700ee86486847712baadefc228c4b589fb361f
+  task: detect
+  checkpoint_epoch: -1
+  checkpoint_finalized: true
+  training_completion_verified: false
+  diagnostic_only: true
+label_model_status: supplied
+conf: 0.7
+label_conf: 0.7
+label_candidate_conf: 0.7
+min_label_mask_overlap: 0.8
+label_ownership_policy: exclusive_foreground_share_v2
+crop_padding_pixels: 8
+imgsz: 640
+label_imgsz: 640
+letterbox: square
+nms_iou: 0.45
+shape_roi_source_xyxy:
+- 0
+- 0
+- 640
+- 480
+roi_used: false
+fallback:
+  enabled: false
+  candidates: []
+recognition_mode: independent_full_RGB_shape_and_label15
+label_detections:
+- detection_index: 0
+  class_id: 7
+  class_name: label_H3
+  confidence: 0.8999465703964233
+  bbox_xyxy:
+  - 501.77081298828125
+  - 374.29376220703125
+  - 543.2445678710938
+  - 415.99664306640625
+  bbox_source_xyxy:
+  - 501.77081298828125
+  - 374.29376220703125
+  - 543.2445678710938
+  - 415.99664306640625
+  associated_shape_indices: []
+  association_status: unassociated
+- detection_index: 1
+  class_id: 6
+  class_name: label_H2
+  confidence: 0.8325111269950867
+  bbox_xyxy:
+  - 397.64105224609375
+  - 125.03523254394531
+  - 439.49273681640625
+  - 166.86293029785156
+  bbox_source_xyxy:
+  - 397.64105224609375
+  - 125.03523254394531
+  - 439.49273681640625
+  - 166.86293029785156
+  associated_shape_indices: []
+  association_status: unassociated
+label_schema: robot1-label15-full-rgb-v1
+label_classes:
+- label_N1
+- label_N2
+- label_N3
+- label_N4
+- label_N5
+- label_H1
+- label_H2
+- label_H3
+- label_H4
+- label_H5
+- label_F1
+- label_F2
+- label_F3
+- label_F4
+- label_F5
+roi_policy: original pixels; shape boxes and masks translated exactly to source RGB;
+  handling crops use source RGB
+device: cpu
+object_count: 0
+objects: []
+annotated_image: annotated.png
+timings:
+  unit: milliseconds
+  shape:
+    call_wall_ms: 111.0822540067602
+    preprocess_ms: 0.540303997695446
+    inference_ms: 57.734574991627596
+    postprocess_ms: 0.4263300070306286
+  handling: []
+  scope: single offline frame; cold first calls include predictor setup; no warmup
+    or camera/ROS latency
+  ultralytics_speed_scope: per-call model-reported preprocess/inference/postprocess;
+    excluded Python crop/ownership/caption and model loading
+  input_preparation_ms: 5.184933004784398
+  model_load_and_sha256_ms: 1204.3060139985755
+  shape_source_grid_postprocess_ms: 0.19061801140196621
+  frame_pipeline_wall_ms: 1232.253545007552

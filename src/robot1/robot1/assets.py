@@ -11,6 +11,47 @@ from .paths import resource_path
 from .dataset import read_metadata, yaml_bytes
 
 
+def extract_stickers(pdf, out):
+    """Extract the first printed 35 mm square of each of the PDF's 15 rows.
+
+    Poppler rasterizes the vector original; existing legacy PNGs are untouched.
+    Coordinates are PDF points from the supplied A4, five-row print layout.
+    """
+    import subprocess
+    import tempfile
+    from PIL import Image
+    from .dataset import atomic_yaml, file_hash
+    from .label_stickers import LABEL_CLASSES
+    pdf, out = Path(pdf).resolve(strict=True), Path(out).absolute()
+    if out.exists():
+        raise FileExistsError(out)
+    out.mkdir(parents=True)
+    entries = []
+    # Print layout: first column x=10 mm, rows at 39, 88, 137, 186, 235 mm.
+    with tempfile.TemporaryDirectory(prefix="robot1-stickers-") as temp:
+        prefix = Path(temp) / "page"
+        subprocess.run(["pdftoppm", "-r", "400", "-png", str(pdf), str(prefix)], check=True,
+                       stdout=subprocess.DEVNULL)
+        pages = sorted(Path(temp).glob("page-*.png"))
+        if len(pages) != 3:
+            raise ValueError("Expected the supplied three-page N/H/F sticker PDF")
+        for index, name in enumerate(LABEL_CLASSES):
+            page, row = divmod(index, 5)
+            # Use physical print coordinates, independently of glyph bounds.
+            box_mm = [10., 39.+49.*row, 45., 74.+49.*row]
+            image = Image.open(pages[page]).convert("RGB")
+            box = [round(v*400/25.4) for v in box_mm]
+            texture = image.crop(box).resize((512, 512), Image.Resampling.LANCZOS)
+            texture.save(out / (name+".png"))
+            entries.append(dict(class_id=index, class_name=name, page=page+1, bbox_mm=box_mm,
+                                side_m=.035, sha256=file_hash(out / (name+".png"))))
+    report = dict(schema="robot1-label15-textures-v1", source=str(pdf), source_sha256=file_hash(pdf),
+                  extraction="Poppler 400 dpi vector raster, first of five print copies per design",
+                  textures=entries)
+    atomic_yaml(out / "textures.yaml", report)
+    return report
+
+
 def audit(reference, spec):
     specifications = read_metadata(spec)
     items = []
@@ -47,8 +88,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--reference", type=Path, default=resource_path("assets/reference"))
     p.add_argument("--spec", type=Path, default=resource_path("config/assignment_dimensions_mm.yaml"))
+    p.add_argument("--extract-stickers", type=Path, metavar="OUTPUT", help="Extract original 15 PDF textures; never overwrite")
     a = p.parse_args()
-    print(yaml_bytes(audit(a.reference, a.spec)).decode(), end="")
+    result = (extract_stickers(a.reference / "label_stickers.pdf", a.extract_stickers)
+              if a.extract_stickers else audit(a.reference, a.spec))
+    print(yaml_bytes(result).decode(), end="")
 
 
 if __name__ == "__main__":

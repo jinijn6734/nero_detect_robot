@@ -1,0 +1,9 @@
+label15_prototype: unsupported facetexcoord XML attribute; exception pickle also repaired
+label15_prototype_v2: C1 50mm cap initial random offsets could miss its valid 35mm
+  centered placement
+label15_prototype_v3: native decals in hidden visualization group, no positive stickers
+label15_prototype_v4: isolated silhouette omitted native decal owner pixels
+label15_prototype_v5: wrapped shell inward winding
+label15_prototype_v6: inverse UV reconstruction found vertically flipped paper text
+source_originals_preserved: true
+training_started: false

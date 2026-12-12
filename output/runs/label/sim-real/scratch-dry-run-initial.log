@@ -1,0 +1,17 @@
+[학습 준비] label: 설정과 입력 경로 확인
+[학습 준비] train/val/test 라벨과 클래스 확인
+[학습 준비] 수집 출처와 장면별 분할 집계
+[학습 준비] 완료 가중치 선택과 모델 설정 확인
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Traceback (most recent call last):
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning_label.py", line 183, in <module>
+    main()
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning_label.py", line 179, in main
+    configured_train(args)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py", line 831, in configured_train
+    raise ValueError("Scratch initialization must create a random YOLO26n detect model without a checkpoint")
+ValueError: Scratch initialization must create a random YOLO26n detect model without a checkpoint

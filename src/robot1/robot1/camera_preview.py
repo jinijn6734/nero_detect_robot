@@ -239,6 +239,10 @@ def save_capture_frame(directory, manifest, frame, scene_id):
     if (bgr.dtype != np.uint8 or bgr.ndim != 3 or bgr.shape[2] != 3
             or not all(bgr.shape[:2])):
         raise ValueError("Raw capture requires a nonempty uint8 BGR frame")
+    if manifest.get("camera"):
+        native = manifest["camera"]["raw_color"]
+        if bgr.shape[:2] != (native["height"], native["width"]):
+            raise ValueError("Captured RGB resolution differs from the recorded camera intrinsics")
     directory = Path(directory)
     # Include the original grid, then RGB channel bytes, independent of PNG encoding.
     digest = sha256(str(bgr.shape).encode() + bgr[:, :, ::-1].tobytes()).hexdigest()
@@ -304,6 +308,7 @@ def run_capture(args):
     from .learning import write_yaml
     from .taxonomy import CLASS_SCHEMA, SHAPE_CLASSES
     from .handling import HANDLING_SCHEMA, HANDLING_CLASSES
+    from .label_stickers import LABEL_SCHEMA, LABEL_CLASSES
 
     if (not all(math.isfinite(x) for x in (args.interval, args.min_change, args.seconds, args.wait_seconds))
             or args.interval <= 0 or not 0 <= args.min_change <= 255
@@ -312,8 +317,13 @@ def run_capture(args):
     if not args.topic.startswith("/"):
         raise ValueError("Use an absolute ROS RGB topic")
     root = args.project_root.expanduser().resolve()
-    destination = args.capture_dir or root / ("output/datasets/real/handling" if args.target == "handling"
+    destination = args.capture_dir or root / ("output/datasets/real/label" if args.target == "label" else
+                                             "output/datasets/real/handling" if args.target == "handling"
                                              else "output/datasets/real/d435")
+    camera_profile = None
+    if getattr(args, "camera_profile", None):
+        from .camera import load_camera
+        camera_profile = load_camera(args.camera_profile, allow_example=False)
     destination = destination.expanduser()
     if not destination.is_absolute():
         destination = root / destination
@@ -324,6 +334,7 @@ def run_capture(args):
     if args.check:
         print(yaml.safe_dump(dict(status="configuration_checked", topic=args.topic,
               directory=str(destination.resolve()), target=args.target, split=args.split, settings=settings,
+              camera=camera_profile, camera_status="measured" if camera_profile else "missing",
               model_required=False, camera_started=False), sort_keys=False), end="")
         return
     if not args.headless and not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
@@ -338,8 +349,11 @@ def run_capture(args):
         started_at_utc=datetime.now(timezone.utc).isoformat(), topic=args.topic,
         split=args.split, split_policy="one split for the complete capture session",
         target=args.target,
-        class_schema=HANDLING_SCHEMA if args.target == "handling" else CLASS_SCHEMA,
-        classes=list(HANDLING_CLASSES if args.target == "handling" else SHAPE_CLASSES), annotation_status="unlabelled",
+        class_schema=LABEL_SCHEMA if args.target == "label" else HANDLING_SCHEMA if args.target == "handling" else CLASS_SCHEMA,
+        classes=list(LABEL_CLASSES if args.target == "label" else HANDLING_CLASSES if args.target == "handling" else SHAPE_CLASSES), annotation_status="unlabelled",
+        camera=camera_profile, camera_status="measured" if camera_profile else "not_recorded",
+        acquisition_group=getattr(args, "acquisition_group", None) or session,
+        view_role=getattr(args, "view_role", "unconfirmed"),
         capture_mode="automatic_original_rgb", status="waiting", settings=settings,
         current_scene_id=0, images_saved=0, duplicate_captures=0, similar_frames_skipped=0,
         frames_considered=0, records=[])
@@ -390,6 +404,10 @@ def run_capture(args):
                     break
                 if fresh and frame[0] != last_sequence:
                     last_sequence, bgr, *_ = frame
+                    if camera_profile is not None:
+                        native = camera_profile["raw_color"]
+                        if bgr.shape[:2] != (native["height"], native["width"]):
+                            raise ValueError("Camera profile does not describe this native RGB resolution")
                     if grid is not None and grid != bgr.shape:
                         raise ValueError("RGB grid changed during capture; start a new capture session")
                     grid = bgr.shape
@@ -461,9 +479,10 @@ def run(args):
     import numpy as np
     from .learning import (configure_runtime_paths, selected_checkpoint, completed_checkpoint,
                            load_yolo, class_names, sha256, write_yaml, read_yaml)
-    from .recognition import infer_frame, infer_label_roi, _model_record
+    from .recognition import infer_frame, infer_label_roi, _model_record, inference_confidence, MIN_INFERENCE_CONF
     from .taxonomy import CLASS_SCHEMA, SHAPE_CLASSES
     from .handling import HANDLING_CLASSES
+    from .label_stickers import LABEL_CLASSES
 
     configure_runtime_paths(args.project_root)
     import cv2
@@ -487,10 +506,17 @@ def run(args):
     if diagnostic and (not args.shape_model or not args.shape_only or args.label_only):
         raise ValueError("--diagnostic-checkpoint requires explicit --shape-model and --shape-only")
     models, records = [], []
+    label_target = "handling" if args.label_only else "label"
+    label_names = HANDLING_CLASSES if args.label_only else LABEL_CLASSES
+    if args.label_model and not args.label_only and not args.shape_only:
+        receipt_path = args.label_model.expanduser().resolve(strict=True).parent.parent / "training.yaml"
+        receipt = read_yaml(receipt_path) if receipt_path.is_file() else {"target": "handling"}
+        if receipt.get("target") == "handling":
+            label_target, label_names = "handling", HANDLING_CLASSES
     for target, explicit, task, names in (
             ("shape", args.shape_model, "segment", SHAPE_CLASSES),
-            ("handling", args.label_model, "detect", HANDLING_CLASSES)):
-        if (target == "handling" and args.shape_only) or (target == "shape" and args.label_only):
+            (label_target, args.label_model, "detect", label_names)):
+        if (target in ("handling", "label") and args.shape_only) or (target == "shape" and args.label_only):
             models.append(None)
             records.append(None)
             continue
@@ -534,11 +560,12 @@ def run(args):
 
     # Default operating points follow the evaluation used to select each model.
     # Explicit model/options still support candidate inspection before promotion.
-    for index, confidence_name, size_name, fallback in ((0, "conf", "imgsz", .25),
-                                                       (1, "label_conf", "label_imgsz", .5)):
+    for index, confidence_name, size_name, fallback in ((0, "conf", "imgsz", .7),
+                                                       (1, "label_conf", "label_imgsz", .7)):
         settings = records[index]["deployment_selection"].get("settings", {}) if records[index] else {}
         if getattr(args, confidence_name) is None:
-            setattr(args, confidence_name, settings.get("decision_confidence", fallback))
+            setattr(args, confidence_name, max(MIN_INFERENCE_CONF, settings.get("decision_confidence", fallback)))
+        setattr(args, confidence_name, inference_confidence(getattr(args, confidence_name), confidence_name))
         if getattr(args, size_name) is None:
             setattr(args, size_name, settings.get("input_size", 640))
         if records[index]:
@@ -655,6 +682,9 @@ def run(args):
                                          label_conf=args.label_conf, imgsz=args.imgsz,
                                          label_imgsz=args.label_imgsz, roi=args.roi,
                                          candidate_roi=args.candidate_roi, shape_only=args.shape_only)
+                summary["latest_label_detections"] = result.get("label_detections", [])
+                if not args.label_only:
+                    summary["recognition_mode"] = result["recognition_mode"]
                 shown = cv2.copyMakeBorder(result["annotated_bgr"], 54, 0, 0, 0,
                                            cv2.BORDER_CONSTANT, value=(25, 25, 25))
                 rate_count += 1

@@ -213,6 +213,10 @@ def training_contract(target):
         from .handling import HANDLING_CLASSES, HANDLING_SCHEMA
         return dict(classes=list(HANDLING_CLASSES), schema=HANDLING_SCHEMA, task="detect",
                     runs="output/runs/handling", current="handling_current", data_suffix="data.yaml")
+    if target == "label":
+        from .label_stickers import LABEL_CLASSES, LABEL_SCHEMA
+        return dict(classes=list(LABEL_CLASSES), schema=LABEL_SCHEMA, task="detect",
+                    runs="output/runs/label", current="label_current", data_suffix="data.yaml")
     raise ValueError(f"Unknown training target: {target}")
 
 
@@ -221,6 +225,13 @@ def training_defaults(target):
     if target == "handling":
         from .learning_label import TRAIN_PARAMS as label_params
         return deepcopy(label_params)
+    if target == "label":
+        from .learning_label import LABEL_TRAIN_PARAMS
+        from .paths import resource_path
+        options = deepcopy(LABEL_TRAIN_PARAMS)
+        options.setdefault("photometric", deepcopy(SHAPE_TRAIN_PARAMS["photometric"]))
+        options.update(read_yaml(resource_path("config/label_dataset.yaml"))["augmentation"])
+        return options
     options = deepcopy(TRAIN_PARAMS)
     options.update(deepcopy(SHAPE_TRAIN_PARAMS))
     return options
@@ -392,13 +403,13 @@ def validate_training_data(data, *, splits=("train", "val"), target="shape", req
             label = labels / (image.stem + ".txt")
             for line in label.read_text().splitlines():
                 values = np.asarray([float(value) for value in line.split()])
-                correct_length = (len(values) == 5 if target == "handling"
+                correct_length = (len(values) == 5 if contract["task"] == "detect"
                                   else len(values) >= 7 and len(values) % 2 == 1)
                 if (not correct_length or not np.isfinite(values).all()
                         or values[0] != int(values[0]) or not 0 <= values[0] < len(names)
                         or np.any(values[1:] < 0) or np.any(values[1:] > 1)):
                     raise ValueError(f"Invalid {target} label: {label}")
-                if target == "handling" and (np.any(values[3:] <= 0)
+                if contract["task"] == "detect" and (np.any(values[3:] <= 0)
                         or np.any(values[1:3] - values[3:]/2 < -1e-7)
                         or np.any(values[1:3] + values[3:]/2 > 1+1e-7)):
                     raise ValueError(f"Detection box is empty or outside crop: {label}")
@@ -426,6 +437,8 @@ def prepare_real(args):
 
 def prepare_training(project_root, collection_root=None, *, target="shape"):
     """Collection completion prepares both tasks; neither task starts training."""
+    if target == "label":
+        raise ValueError("Prepare label15 with learning_label.py dataset merge; legacy crop accumulation is separate")
     from .training_data import prepare_accumulated
     if collection_root is None:
         return prepare_accumulated(project_root, target=target)
@@ -521,15 +534,58 @@ def completed_checkpoint(weights, *, target="shape"):
     return completed
 
 
+def project_label_pretrain(weights, project_root):
+    """Explicit research initializer; an interrupted donor stays interrupted."""
+    from .label_data import verify_dataset
+
+    weights = Path(weights).resolve(strict=True)
+    run = weights.parent.parent
+    receipt = run / "training.yaml"
+    source = read_yaml(receipt)
+    contract = training_contract("label")
+    lineage = source.get("project_pretrain") or {}
+    if (not run.is_relative_to(project_root / "output/runs/label")
+            or source.get("status") not in ("completed", "interrupted")
+            or source.get("target") != "label" or source.get("class_schema") != contract["schema"]
+            or source.get("classes") != contract["classes"] or source.get("model_family") != "yolo26n"
+            or source.get("training_scope") != "experimental_simval_realtrain"
+            or source.get("coco_weights_loaded") is not False
+            or source.get("initialization_mode") != "scratch" and lineage.get("coco_weights_loaded") is not False
+            or source.get("options", {}).get("distill_model") is not None):
+        raise ValueError("Experimental Label initialization requires a recorded COCO-free project Label15 pretrain")
+    digest = sha256(weights)
+    if source["status"] == "completed":
+        completed_checkpoint(weights, target="label")
+    model = load_yolo(weights)
+    if (model.task != "detect" or class_names(model.names) != contract["classes"]
+            or not matches_model_family(model, "yolo26n")):
+        raise ValueError("Project pretrain must contain the 15-class YOLO26n detection head")
+    if source["status"] == "interrupted" and (model.ckpt.get("epoch", -1) < 0 or model.ckpt.get("optimizer") is None):
+        raise ValueError("Interrupted project pretrain lacks its original training-state evidence")
+    source_data = Path(source["data"]).resolve(strict=True)
+    if Path(model.ckpt.get("train_args", {}).get("data", "")).resolve() != source_data:
+        raise ValueError("Project pretrain checkpoint and receipt name different input snapshots")
+    verify_dataset(source_data)
+    if sha256(weights) != digest:
+        raise ValueError("Project pretrain changed while loading its weights")
+    return model, dict(source_status=source["status"], weights=str(weights), weights_sha256=digest,
+        checkpoint_epoch=int(model.ckpt["epoch"]),
+        checkpoint_epoch_one_based=int(model.ckpt["epoch"])+1 if model.ckpt["epoch"] >= 0 else None,
+        source_receipt_sha256=sha256(receipt), data=str(source_data),
+        data_yaml_sha256=sha256(source_data), export_sha256=sha256(source_data.parent / "export.yaml"),
+        coco_weights_loaded=False, optimizer_state_reused=False,
+        scope="explicit project weights initialize a new research run; no completion or production approval inherited")
+
+
 def matches_model_family(model, family):
     if family is None:
         return True
-    if family != "yolo26n-seg":
+    if family not in ("yolo26n-seg", "yolo26n"):
         raise ValueError(f"Unsupported model_family: {family}")
     architecture = model.model.yaml
-    return (model.task == "segment" and architecture.get("scale") == "n"
+    return (model.task == ("segment" if family == "yolo26n-seg" else "detect") and architecture.get("scale") == "n"
             and architecture.get("reg_max") == 1
-            and model.model.model[-1].__class__.__name__ == "Segment26")
+            and model.model.model[-1].__class__.__name__ == ("Segment26" if family == "yolo26n-seg" else "Detect"))
 
 
 def fetch_model(args):
@@ -596,6 +652,9 @@ def latest_checkpoint(project_root, *, target="shape", model_family=None):
         candidates.add(runs / "best.pt")
     for weights in candidates:
         try:
+            receipt = weights.resolve().parent.parent / "training.yaml"
+            if receipt.is_file() and read_yaml(receipt).get("training_scope", "production") != "production":
+                continue
             completed = completed_checkpoint(weights, target=target)
             if model_family is not None and not matches_model_family(load_yolo(weights), model_family):
                 continue
@@ -618,6 +677,9 @@ def selected_checkpoint(project_root, *, target="shape"):
         return None, dict(status="not_selected")
     weights = link.resolve(strict=True)
     completed_checkpoint(weights, target=target)
+    receipt = weights.parent.parent / "training.yaml"
+    if receipt.is_file() and read_yaml(receipt).get("training_scope", "production") != "production":
+        raise ValueError("Experimental pretraining is preserved as a candidate; automatic best publication is disabled")
     receipt = weights.parent.parent / "selection.yaml"
     if not receipt.is_file():
         return weights, dict(status="legacy_selection_unverified", weights_sha256=sha256(weights),
@@ -638,6 +700,9 @@ def publish_completed_best(project_root, weights, *, target):
     contract = training_contract(target)
     weights = Path(weights).resolve(strict=True)
     completed_checkpoint(weights, target=target)
+    completion = weights.parent.parent / "training.yaml"
+    if completion.is_file() and read_yaml(completion).get("training_scope", "production") != "production":
+        raise ValueError("Experimental pretraining cannot automatically publish the production best.pt")
     link = Path(project_root) / contract["runs"] / "best.pt"
     if link.exists() and not link.is_symlink():
         raise FileExistsError(f"Preserving existing non-symlink: {link}")
@@ -668,13 +733,24 @@ def configured_train(args):
     project_root = args.project_root.resolve(strict=True)
     target = getattr(args, "target", TRAIN_TARGET)
     contract = training_contract(target)
-    if target == "handling":
+    experimental = getattr(args, "experimental", False)
+    if experimental and target != "label":
+        raise ValueError("--experimental is limited to the explicit Label15 mixed-data workflow")
+    training_scope = "experimental_simval_realtrain" if experimental else "production"
+    if target in ("handling", "label"):
         from .learning_label import AUTO_UPDATE_BEST as auto_update_best
     else:
         auto_update_best = AUTO_UPDATE_BEST
     if type(auto_update_best) is not bool:
         raise ValueError("AUTO_UPDATE_BEST must be True or False")
     configure_runtime_paths(project_root)
+    if getattr(args, "threads", None) is not None:
+        if args.threads < 1:
+            raise ValueError("--threads must be positive")
+        import torch
+        torch.set_num_threads(args.threads)
+    if experimental:
+        auto_update_best = False
     # This lock covers preparation, selection and the entire actual training.
     with exclusive_lock(project_root / contract["runs"] / ".training.lock"):
         print(f"[학습 준비] {target}: 설정과 입력 경로 확인", file=sys.stderr, flush=True)
@@ -712,14 +788,17 @@ def configured_train(args):
             data_explicit = True
         initial_model = options.pop("initial_model", None)
         initial_architecture = options.pop("initial_architecture", None)
+        initialization_mode = options.pop("initialization_mode", "warm_start")
+        if initialization_mode not in ("scratch", "warm_start"):
+            raise ValueError("initialization_mode must be scratch or warm_start")
         model_family = options.pop("model_family", None)
         photometric = options.pop("photometric", None)
         if photometric is not None:
-            if target != "shape":
-                raise ValueError("photometric is supported only for shape segmentation")
+            if target not in ("shape", "label"):
+                raise ValueError("photometric is supported for shape and Label15")
             from .photometric import validate_config
             photometric = validate_config(photometric)
-        if target == "handling":
+        if contract["task"] == "detect":
             for key in ("overlap_mask", "mask_ratio"):
                 options.pop(key, None)  # Detection has box targets, not mask targets.
         required = dict(task=contract["task"], mode="train", resume=False, exist_ok=False,
@@ -754,7 +833,7 @@ def configured_train(args):
                 raise ValueError("Requested augmentations require Albumentations in LEARN_PY; it will not be installed automatically")
         default_data = f"output/datasets/{contract['current']}/{contract['data_suffix']}"
         selection = None
-        if options["data"] == default_data and not data_explicit and not args.dry_run:
+        if target != "label" and options["data"] == default_data and not data_explicit and not args.dry_run:
             print("[학습 준비] 등록된 수집본과 누적 데이터 검사", file=sys.stderr, flush=True)
             selection = prepare_training(project_root, target=target)
             if not selection["promoted"]:
@@ -766,63 +845,101 @@ def configured_train(args):
         print("[학습 준비] train/val/test 라벨과 클래스 확인", file=sys.stderr, flush=True)
         counts = validate_training_data(Path(options["data"]), splits=("train", "val", "test"),
                                         required_splits=("train", "val"), target=target)
-        from .training_data import scene_coverage
         print("[학습 준비] 수집 출처와 장면별 분할 집계", file=sys.stderr, flush=True)
-        coverage = scene_coverage(options["data"], target=target)
-        print("[학습 준비] 완료 가중치 선택과 모델 설정 확인", file=sys.stderr, flush=True)
-        initialization_only = False
-        if automatic_model:
-            completed = latest_checkpoint(project_root, target=target, model_family=model_family)
-            if completed is None:
-                if not initial_model:
-                    raise ValueError(f"No completed {target} checkpoint; configure a local initial_model")
-                bootstrap = Path(initial_model)
-                options["model"] = str((project_root / bootstrap).resolve() if not bootstrap.is_absolute() else bootstrap.resolve())
-                initialization_only = True
-            else:
-                options["model"] = str(completed)
-        if not Path(options["model"]).is_file() or Path(options["model"]).suffix != ".pt":
-            message = f"model/initial_model must be an existing local .pt checkpoint: {options['model']}"
-            if initialization_only and model_family == "yolo26n-seg":
-                command = shlex.join(["env", "-u", "PYTHONHOME", "-u", "PYTHONPATH", "-u", "PYTHONNOUSERSITE",
-                                      "/usr/bin/python3", "-B", str(Path(__file__).resolve()),
-                                      "fetch-model", "--project-root", str(project_root), "--out", options["model"]])
-                message += f"\n공식 사전학습 가중치를 먼저 준비하세요(학습은 실행하지 않음):\n{command}"
-            raise ValueError(message)
-        initialization = "completed_checkpoint"
-        if not initialization_only:
-            completed_checkpoint(Path(options["model"]), target=target)
-        donor = load_yolo(options["model"])
-        if not matches_model_family(donor, model_family):
-            raise ValueError(f"Expected {model_family}; a different architecture will not be used automatically")
-        if initialization_only and target == "handling":
-            if donor.task not in ("segment", "detect"):
-                raise ValueError("handling initial_model must provide local detect/segment initialization weights")
-            if initial_architecture != "yolo11n.yaml":
-                raise ValueError("handling initialization currently requires initial_architecture=yolo11n.yaml")
-            import ultralytics
-            model_dir = Path(ultralytics.__file__).parent / "cfg/models/11"
-            if not (model_dir / "yolo11.yaml").is_file():
-                raise ValueError("Installed Ultralytics is missing the local YOLO11 detection architecture")
-            # The library resolves n to the installed base YAML and sets scale=n.
-            model = load_yolo(model_dir / initial_architecture).load(donor.model)
-            if model.task != "detect" or model.model.yaml.get("scale") != "n":
-                raise ValueError("Expected the local YOLO11n detection architecture")
-            initialization = ("architecture_only" if options.get("pretrained") is False
-                              else "compatible_weight_transfer_into_new_detect_model")
-        elif initialization_only and target == "shape" and model_family == "yolo26n-seg":
-            if initial_architecture != "yolo26n-seg.yaml" or len(class_names(donor.names)) not in (3, 80):
-                raise ValueError("YOLO26n-seg initialization requires the official COCO model or a B/C/H initializer")
-            model = donor
-            initialization = "yolo26n_seg_pretrained_initializer"
+        if target == "label":
+            from .label_data import verify_dataset, experimental_training_inputs
+            label_export, domain_counts = (experimental_training_inputs(options["data"]) if experimental else
+                verify_dataset(options["data"], require_training=not args.dry_run))
+            coverage = dict(total_groups=len({r["group_id"] for r in label_export["records"]}),
+                            domain_counts=domain_counts, quality_status=label_export["status"],
+                            training_ready=label_export["training_ready"],
+                            source="label15 full-frame acquisition groups; no crop preparation")
         else:
-            model = donor
-            expected_names = (contract["classes"], list(ASSET_IDS)) if initialization_only else (contract["classes"],)
-            if model.task != contract["task"] or class_names(model.names) not in expected_names:
-                raise ValueError(f"model must predict {contract['classes']}; other weights are initializer-only")
-            if initialization_only:
-                initialization = ("legacy_shape_initializer" if class_names(model.names) == list(ASSET_IDS)
-                                  else "explicit_shape_initializer")
+            from .training_data import scene_coverage
+            coverage = scene_coverage(options["data"], target=target)
+        print("[학습 준비] 완료 가중치 선택과 모델 설정 확인", file=sys.stderr, flush=True)
+        scratch = initialization_mode == "scratch"
+        transferred_tensors = 0 if scratch else None
+        architecture_source = None
+        pretrain_source = None
+        if scratch:
+            if target != "label" or model_family != "yolo26n" or initial_architecture != "yolo26n.yaml":
+                raise ValueError("Scratch initialization currently uses Label15 YOLO26n detection")
+            if (model_explicit or initial_model is not None or options.get("pretrained") is not False
+                    or options.get("distill_model") is not None):
+                raise ValueError("Scratch mode requires pretrained=False, initial_model=null, distill_model=null and no model checkpoint override")
+            import ultralytics
+            model_dir = Path(ultralytics.__file__).parent / "cfg/models/26"
+            architecture_source = model_dir / "yolo26.yaml"
+            if not architecture_source.is_file():
+                raise ValueError("Installed YOLO26 architecture is missing; no pretrained download is used")
+            options["model"] = str(model_dir / initial_architecture)
+            model = load_yolo(options["model"])
+            if getattr(model, "ckpt", None) or not matches_model_family(model, "yolo26n"):
+                raise ValueError("Scratch initialization must create a random YOLO26n detect model without a checkpoint")
+            initialization_only = True
+            initialization = "random_from_local_YOLO26_architecture"
+        else:
+            initialization_only = False
+            if automatic_model:
+                completed = latest_checkpoint(project_root, target=target, model_family=model_family)
+                if completed is None:
+                    if not initial_model:
+                        raise ValueError(f"No completed {target} checkpoint; configure a local initial_model")
+                    bootstrap = Path(initial_model)
+                    options["model"] = str((project_root / bootstrap).resolve() if not bootstrap.is_absolute() else bootstrap.resolve())
+                    initialization_only = True
+                else:
+                    options["model"] = str(completed)
+            if not Path(options["model"]).is_file() or Path(options["model"]).suffix != ".pt":
+                message = f"model/initial_model must be an existing local .pt checkpoint: {options['model']}"
+                if initialization_only and model_family == "yolo26n-seg":
+                    command = shlex.join(["env", "-u", "PYTHONHOME", "-u", "PYTHONPATH", "-u", "PYTHONNOUSERSITE",
+                                          "/usr/bin/python3", "-B", str(Path(__file__).resolve()),
+                                          "fetch-model", "--project-root", str(project_root), "--out", options["model"]])
+                    message += f"\n공식 사전학습 가중치를 먼저 준비하세요(학습은 실행하지 않음):\n{command}"
+                raise ValueError(message)
+            initialization = "completed_checkpoint"
+            donor = None
+            if not initialization_only:
+                if target == "label" and experimental and model_explicit:
+                    if options.get("pretrained") is not True or options.get("distill_model") is not None:
+                        raise ValueError("Project pretrain warm-start requires pretrained=True and distill_model=null")
+                    donor, pretrain_source = project_label_pretrain(options["model"], project_root)
+                    initialization = "explicit_COCO_free_project_pretrain"
+                else:
+                    completed_checkpoint(Path(options["model"]), target=target)
+            donor = donor if donor is not None else load_yolo(options["model"])
+            if not matches_model_family(donor, model_family):
+                raise ValueError(f"Expected {model_family}; a different architecture will not be used automatically")
+            if initialization_only and target == "handling":
+                if donor.task not in ("segment", "detect"):
+                    raise ValueError("handling initial_model must provide local detect/segment initialization weights")
+                if initial_architecture != "yolo11n.yaml":
+                    raise ValueError("handling initialization currently requires initial_architecture=yolo11n.yaml")
+                import ultralytics
+                model_dir = Path(ultralytics.__file__).parent / "cfg/models/11"
+                if not (model_dir / "yolo11.yaml").is_file():
+                    raise ValueError("Installed Ultralytics is missing the local YOLO11 detection architecture")
+                # The library resolves n to the installed base YAML and sets scale=n.
+                model = load_yolo(model_dir / initial_architecture).load(donor.model)
+                if model.task != "detect" or model.model.yaml.get("scale") != "n":
+                    raise ValueError("Expected the local YOLO11n detection architecture")
+                initialization = ("architecture_only" if options.get("pretrained") is False
+                                  else "compatible_weight_transfer_into_new_detect_model")
+            elif initialization_only and target == "shape" and model_family == "yolo26n-seg":
+                if initial_architecture != "yolo26n-seg.yaml" or len(class_names(donor.names)) not in (3, 80):
+                    raise ValueError("YOLO26n-seg initialization requires the official COCO model or a B/C/H initializer")
+                model = donor
+                initialization = "yolo26n_seg_pretrained_initializer"
+            else:
+                model = donor
+                expected_names = (contract["classes"], list(ASSET_IDS)) if initialization_only else (contract["classes"],)
+                if model.task != contract["task"] or class_names(model.names) not in expected_names:
+                    raise ValueError(f"model must predict {contract['classes']}; other weights are initializer-only")
+                if initialization_only:
+                    initialization = ("legacy_shape_initializer" if class_names(model.names) == list(ASSET_IDS)
+                                      else "explicit_shape_initializer")
         from ultralytics.cfg import get_cfg
         effective = get_cfg(overrides=options)  # Canonicalize e.g. quantize='int8'.
         options = {key: getattr(effective, key) for key in options}
@@ -862,6 +979,11 @@ def configured_train(args):
             if missing_label_sources:
                 notices.append("Some shape collections have no verified handling export; listed in missing_label_sources")
         summary = dict(status="dry_run" if args.dry_run else "ready", target=target, data=options["data"],
+                       training_scope=training_scope, production_approved=False,
+                       initialization_transferred_tensors=transferred_tensors,
+                       initialization_mode=initialization_mode,
+                       coco_weights_loaded=False if scratch or pretrain_source else None,
+                       project_pretrain=pretrain_source,
                        model=options["model"], class_schema=contract["schema"], classes=contract["classes"],
                        architecture_task=model.task, architecture=str(model.model.yaml.get("yaml_file", "")),
                        data_selection=("explicit_data" if data_explicit else "existing_current_read_only"
@@ -870,9 +992,9 @@ def configured_train(args):
                        scene_groups=coverage.get("total_groups"), scene_coverage=coverage,
                        missing_label_sources=missing_label_sources,
                        settings_source=str(Path(__file__).resolve().with_name("learning_label.py")
-                                           if target == "handling" else Path(__file__).resolve()),
+                                           if target in ("handling", "label") else Path(__file__).resolve()),
                        initialization_only=initialization_only, initialization=initialization,
-                       model_selection="latest_completed_candidate" if automatic_model else "explicit_checkpoint",
+                       model_selection="random_architecture" if scratch else "latest_completed_candidate" if automatic_model else "explicit_checkpoint",
                        auto_update_best=auto_update_best,
                        deployment_selection=("update best.pt after normal completion; real evaluation remains separate"
                                              if auto_update_best else "unchanged; automatic best update disabled"),
@@ -896,6 +1018,9 @@ def configured_train(args):
         if args.dry_run:
             return
         record = dict(status="in_progress", started_at_utc=datetime.now(timezone.utc).isoformat(),
+                      training_scope=training_scope, production_approved=False,
+                      initialization_transferred_tensors=transferred_tensors,
+                      deployment_confidence_minimum=.7,
                       target=target, class_schema=contract["schema"], classes=contract["classes"],
                       auto_update_best=auto_update_best,
                       initialization_only=initialization_only, initialization=initialization,
@@ -904,11 +1029,39 @@ def configured_train(args):
                       photometric_implementation_sha256=(sha256(Path(__file__).with_name("photometric.py"))
                                                          if photometric is not None else None),
                       initial_architecture=initial_architecture if initialization_only else None,
-                      data=options["data"], initial_weights=options["model"],
-                      initial_weights_sha256=sha256(options["model"]), options=options)
+                      data=options["data"], initial_weights=None if scratch else options["model"],
+                      initial_weights_sha256=None if scratch else sha256(options["model"]),
+                      initialization_mode=initialization_mode,
+                      coco_weights_loaded=False if scratch or pretrain_source else None,
+                      project_pretrain=pretrain_source,
+                      architecture_source=str(architecture_source) if architecture_source else None,
+                      architecture_sha256=sha256(architecture_source) if architecture_source else None, options=options)
         end_received = False
 
         def started(trainer):
+            write_yaml(Path(trainer.save_dir) / "training.yaml", record)
+
+        def prepared_model(trainer):
+            import torch
+            # Upstream CPU device selection resets its thread count after the
+            # entry point setting; apply an explicit limit once loaders exist.
+            requested_threads = getattr(args, "threads", None)
+            if requested_threads is not None:
+                torch.set_num_threads(requested_threads)
+            record["torch_threads"] = dict(requested=requested_threads,
+                                           actual_intra_op=torch.get_num_threads())
+            head = trainer.model.model[-1]
+            record["actual_head"] = dict(type=type(head).__name__, nc=int(head.nc), reg_max=int(head.reg_max))
+            if target == "label" and (head.nc != 15 or model_family == "yolo26n" and head.reg_max != 1):
+                raise ValueError("Training model violates the 15-class YOLO26 contract")
+            if photometric is not None and photometric["mode"] != "off":
+                from .photometric import Photometric
+                train_transforms = trainer.train_loader.dataset.transforms.transforms
+                val_transforms = trainer.test_loader.dataset.transforms.transforms
+                record["photometric_train_only_verified"] = (sum(isinstance(t, Photometric) for t in train_transforms) == 1
+                                                           and not any(isinstance(t, Photometric) for t in val_transforms))
+                if not record["photometric_train_only_verified"]:
+                    raise ValueError("Photometric augmentation must appear exactly once in train and never in validation")
             write_yaml(Path(trainer.save_dir) / "training.yaml", record)
 
         def ended(trainer):
@@ -916,13 +1069,18 @@ def configured_train(args):
             end_received = True
 
         model.add_callback("on_pretrain_routine_start", started)
+        model.add_callback("on_pretrain_routine_end", prepared_model)
         model.add_callback("on_train_end", ended)
+        label_cache_dir = Path(options["data"]).parent / "labels"
+        label_caches_before = set(label_cache_dir.glob("*.cache")) if target == "label" else set()
         try:
             trainer_options = {}
             if photometric is not None and photometric["mode"] != "off":
-                from .photometric import segmentation_trainer
-                trainer_options["trainer"] = segmentation_trainer(photometric)
+                from .photometric import segmentation_trainer, detection_trainer
+                trainer_options["trainer"] = (segmentation_trainer if contract["task"] == "segment" else detection_trainer)(photometric)
             model.train(**trainer_options, **options)
+            if pretrain_source and sha256(pretrain_source["weights"]) != pretrain_source["weights_sha256"]:
+                raise ValueError("Project pretrain donor changed during training")
             best = Path(model.trainer.best).resolve(strict=True)
             if not end_received:
                 raise RuntimeError("Training returned without its completion callback")
@@ -940,6 +1098,12 @@ def configured_train(args):
             if getattr(model, "trainer", None) is not None:
                 write_yaml(Path(model.trainer.save_dir) / "training.yaml", record)
             raise
+        finally:
+            if target == "label":
+                # Upstream caches are disposable loader state, not immutable
+                # dataset records. Preserve every cache that predates this run.
+                for cache in set(label_cache_dir.glob("*.cache")) - label_caches_before:
+                    cache.unlink(missing_ok=True)
         # Publishing failure must not turn a successfully completed run into a
         # failed training record. The previous best link remains the fallback.
         if auto_update_best:
@@ -1080,7 +1244,9 @@ def evaluate_handling_decisions(model, args):
     from time import perf_counter
     import cv2
     from .handling import HANDLING_CLASSES
-    from .recognition import LABEL_CANDIDATE_CONF, _detections, resolve_handling
+    from .recognition import _detections, inference_confidence, resolve_handling
+
+    label_conf = inference_confidence(args.label_conf)
 
     names = list(HANDLING_CLASSES)
     matrix = {truth: dict.fromkeys([*names, "UNKNOWN"], 0) for truth in [*names, "NO_LABEL"]}
@@ -1100,7 +1266,7 @@ def evaluate_handling_decisions(model, args):
             raise ValueError(f"Could not decode handling crop: {image}")
         started = perf_counter()
         results = model.predict(source=bgr, device=args.device,
-                                conf=min(LABEL_CANDIDATE_CONF, args.label_conf),
+                                conf=label_conf,
                                 iou=.45, rect=False, imgsz=args.imgsz, save=False, save_txt=False,
                                 save_conf=False, save_crop=False, save_json=False,
                                 verbose=False, stream=False)
@@ -1108,7 +1274,7 @@ def evaluate_handling_decisions(model, args):
             raise ValueError("Expected one prediction on the unchanged crop pixel grid")
         detections = _detections(results[0], HANDLING_CLASSES)
         decision = resolve_handling([dict(label=d["class_name"], confidence=d["confidence"])
-                                     for d in detections], args.label_conf)
+                                     for d in detections], label_conf)
         wall_ms.append((perf_counter() - started) * 1000)
         matrix[truth][decision["handling_label"]] += 1
         if decision["handling_label"] == "UNKNOWN":
@@ -1124,8 +1290,8 @@ def evaluate_handling_decisions(model, args):
         return numerator / denominator if denominator else None
 
     return dict(scope="exported GT object-crop class decisions; excludes shape misses, source-mask ownership and box localization",
-                confidence_threshold=args.label_conf, nms_iou=.45,
-                candidate_confidence_floor=min(LABEL_CANDIDATE_CONF, args.label_conf),
+                confidence_threshold=label_conf, nms_iou=.45,
+                candidate_confidence_floor=label_conf,
                 decision_policy="same resolve_handling as file inference; multiple accepted candidates become UNKNOWN",
                 decision_matrix=matrix, unknown_reasons=dict(reasons),
                 counts=dict(positive_crops=positives, correct=correct, misclassified=misclassified,
@@ -1203,7 +1369,8 @@ def evaluation_inputs(data, *, target, project_root, weights):
 def evaluate_shape_decisions(model, args):
     """Count class-correct mask matches and empty-frame FP at preview settings."""
     import cv2
-    from .recognition import _array, _detections, _prediction
+    from .recognition import _array, _detections, _prediction, inference_confidence
+    deployment_conf = inference_confidence(args.deployment_conf)
     data = args.data.resolve()
     definition = read_yaml(data)
     instances = matched = empty = empty_fp = predictions = 0
@@ -1215,7 +1382,7 @@ def evaluate_shape_decisions(model, args):
             raise ValueError(f"Could not decode shape image: {image}")
         rows = [list(map(float, line.split())) for line in
                 (data.parent / "labels/test" / (image.stem + ".txt")).read_text().splitlines() if line.strip()]
-        result = _prediction(model, bgr, device=args.device, confidence=args.deployment_conf,
+        result = _prediction(model, bgr, device=args.device, confidence=deployment_conf,
                              imgsz=args.imgsz, segment=True)
         detections = _detections(result, CLASSES)
         masks = (_array(result.masks.data) >= .5 if result.masks is not None
@@ -1248,7 +1415,7 @@ def evaluate_shape_decisions(model, args):
                 used_predictions.add(prediction_index)
         matched += len(used_truth)
     return dict(scope="class-correct one-to-one mask IoU>=0.5 on all test instances; empty frames have no GT polygons",
-                confidence_threshold=args.deployment_conf, nms_iou=.45,
+                confidence_threshold=deployment_conf, nms_iou=.45,
                 counts=dict(instances=instances, matched_instances=matched, predictions=predictions,
                             empty_frames=empty, empty_frames_with_false_positive=empty_fp),
                 rates=dict(detection_coverage=matched / instances if instances else None,
@@ -1257,6 +1424,10 @@ def evaluate_shape_decisions(model, args):
 
 def evaluate(args):
     configure_runtime_paths(args.project_root.resolve(strict=True))
+    from .recognition import inference_confidence
+
+    args.label_conf = inference_confidence(args.label_conf)
+    args.deployment_conf = inference_confidence(args.deployment_conf)
     if args.out.suffix not in (".yaml", ".yml"):
         raise ValueError("Evaluation --out must end in .yaml or .yml")
     if args.out.exists() or args.out.is_symlink():
@@ -1270,9 +1441,8 @@ def evaluate(args):
     import torch
 
     if (args.threads < 1 or args.imgsz < 1 or not 0 < args.conf < 1
-            or not 0 < args.iou <= 1 or not 0 <= args.label_conf <= 1
-            or not 0 < args.deployment_conf < 1):
-        raise ValueError("Evaluation needs positive threads/imgsz, 0<conf/deployment-conf<1, 0<iou<=1 and 0<=label-conf<=1")
+            or not 0 < args.iou <= 1):
+        raise ValueError("Evaluation needs positive threads/imgsz, 0<conf<1 and 0<iou<=1")
     torch.set_num_threads(args.threads)
     weights_sha = sha256(args.weights)
     model = load_yolo(args.weights)
@@ -1627,7 +1797,7 @@ def parse_args(argv=None):
     augmentation.set_defaults(run=preview_augmentation)
     configured = sub.add_parser("configured-train", help="Select prepared data and completed weights; train only when requested")
     configured.add_argument("--project-root", type=Path, required=True)
-    configured.add_argument("--target", choices=("shape", "handling"), default=TRAIN_TARGET,
+    configured.add_argument("--target", choices=("shape", "handling", "label"), default=TRAIN_TARGET,
                             help=f"shape=B/C/H segmentation; handling=N/H/F crop detection (TRAIN_TARGET={TRAIN_TARGET})")
     configured.add_argument("--config", type=Path, help="YAML overrides; shape defaults in learning.py, handling defaults in learning_label.py")
     configured.add_argument("--data", type=Path,
@@ -1635,6 +1805,8 @@ def parse_args(argv=None):
     configured.add_argument("--prepare", type=Path, help="Prepare this committed collection before selection")
     configured.add_argument("--prepare-only", action="store_true", help="Prepare/select data without loading a model or training")
     configured.add_argument("--dry-run", action="store_true", help="Resolve and validate inputs; do not train")
+    configured.add_argument("--experimental", action="store_true", help="Label15 mixed-data research run; no production best publication")
+    configured.add_argument("--threads", type=int, help="Bound CPU intra-op threads")
     configured.add_argument("overrides", nargs="*", help="key=value arguments override TRAIN_PARAMS and optional YAML")
     configured.set_defaults(run=configured_train)
     t = sub.add_parser("train")
@@ -1668,9 +1840,9 @@ def parse_args(argv=None):
     v.add_argument("--device", default="cpu")
     v.add_argument("--conf", type=float, default=.001, help="AP candidate floor; reported P/R uses the F1 curve optimum")
     v.add_argument("--iou", type=float, default=.7, help="NMS IoU threshold")
-    v.add_argument("--label-conf", type=float, default=.5,
+    v.add_argument("--label-conf", type=float, default=.7,
                    help="handling only: fixed decision threshold for UNKNOWN/misclassification rates")
-    v.add_argument("--deployment-conf", type=float, default=.25,
+    v.add_argument("--deployment-conf", type=float, default=.7,
                    help="shape only: fixed mask coverage/empty-board FP threshold; NMS IoU=0.45 as in preview")
     v.set_defaults(run=evaluate)
     selection = sub.add_parser("select-model", help="Select best.pt after independent real test evaluation; never trains")
@@ -1682,21 +1854,21 @@ def parse_args(argv=None):
     selection.add_argument("--min-coverage", type=float, required=True, help="Minimum correct mask/crop coverage among GT instances")
     selection.add_argument("--max-negative-fp-rate", type=float, required=True, help="Maximum false-positive fraction among empty-board/no-label images")
     selection.set_defaults(run=select_model)
-    from .recognition import run as recognize
-    p = sub.add_parser("predict", help="Object segmentation -> original RGB crops -> N/H/F bbox status")
+    from .recognition import run as recognize, inference_confidence
+    p = sub.add_parser("predict", help="Independent full-RGB Shape + Label15; legacy N/H/F crops remain supported")
     p.add_argument("--project-root", type=Path, required=True)
     p.add_argument("--image", type=Path, required=True)
     p.add_argument("--shape-model", type=Path, required=True, help="Local B/C/H segmentation .pt")
-    p.add_argument("--label-model", type=Path, help="Local N/H/F detection .pt; absent -> UNKNOWN/model_not_ready")
+    p.add_argument("--label-model", type=Path, help="Local Label15 or legacy N/H/F detection .pt; absent -> UNKNOWN/model_not_ready")
     p.add_argument("--out", type=Path, required=True,
                    help="New output directory; capture replay returns only saved-observation predictions.yaml")
     p.add_argument("--device", default="cpu")
-    p.add_argument("--conf", type=float, default=.25)
-    p.add_argument("--label-conf", type=float, default=.5)
+    p.add_argument("--conf", type=inference_confidence, default=.7)
+    p.add_argument("--label-conf", type=inference_confidence, default=.7)
     p.add_argument("--imgsz", type=int, default=640)
     p.add_argument("--label-imgsz", type=int, default=640)
     p.add_argument("--roi", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"),
-                   help="Optional original RGB crop; bbox/masks are restored to the full image")
+                   help="Optional Shape ROI; bbox/masks return to the full grid and Label15 keeps the full original RGB")
     p.add_argument("--object-id", help="Explicit process object ID for one selected detection")
     p.add_argument("--candidate-roi", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"),
                    help="Explicit supply-board ROI for independent HSV UNKNOWN candidates; never counted as YOLO objects")
@@ -1710,7 +1882,10 @@ def parse_args(argv=None):
     capture = sub.add_parser("capture", help="Automatically save unlabelled original RGB from an already running camera; no YOLO")
     capture.add_argument("--project-root", type=Path, required=True)
     capture.add_argument("--topic", default="/camera/camera/color/image_raw")
-    capture.add_argument("--target", choices=("shape", "handling"), default="shape", help="Dataset purpose; does not load a model or infer labels")
+    capture.add_argument("--target", choices=("shape", "handling", "label"), default="shape", help="Dataset purpose; does not load a model or infer labels")
+    capture.add_argument("--camera-profile", type=Path, help="Measured profile imported from this unit's CameraInfo")
+    capture.add_argument("--acquisition-group", help="Same unchanged scene across camera sessions must share this group")
+    capture.add_argument("--view-role", choices=("top", "side", "bottom", "unconfirmed"), default="unconfirmed")
     capture.add_argument("--capture-dir", type=Path, help="Dataset root; default: output/datasets/real/d435 (shape), real/handling (N/H/F)")
     capture.add_argument("--split", choices=("train", "val", "test"), default=CAPTURE_PARAMS["split"])
     capture.add_argument("--interval", type=float, default=CAPTURE_PARAMS["interval"], help="Seconds between automatic save attempts")
@@ -1737,8 +1912,8 @@ def parse_args(argv=None):
                          help="With --label-only: fixed original-pixel object box; otherwise select with the mouse")
     preview.add_argument("--out", type=Path, help="New session directory; default: output/runs/perception/d435-<time>")
     preview.add_argument("--device", default="auto", help="auto selects CUDA when available; cpu or 0 also supported")
-    preview.add_argument("--conf", type=float, help="Default: selected evaluation threshold, otherwise 0.25")
-    preview.add_argument("--label-conf", type=float, help="Default: selected evaluation threshold, otherwise 0.5")
+    preview.add_argument("--conf", type=inference_confidence, help="Inference threshold >=0.7; default clamps prior selections to 0.7")
+    preview.add_argument("--label-conf", type=inference_confidence, help="Label inference threshold >=0.7")
     preview.add_argument("--imgsz", type=int, help="Default: selected evaluation input size, otherwise 640")
     preview.add_argument("--label-imgsz", type=int, help="Default: selected evaluation input size, otherwise 640")
     preview.add_argument("--seconds", type=float, default=0, help="Stop after this many seconds; 0 keeps window open")

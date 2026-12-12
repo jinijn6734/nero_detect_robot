@@ -1,0 +1,286 @@
+accepted_images: 286
+accepted_instances: 911
+background_review:
+- real-main-background-changes.png
+- real-secondary-background-changes.png
+- real-completion-page-01.jpg
+- real-completion-page-02.jpg
+- real-completion-page-03.jpg
+- real-extra-background-f4-review.jpg
+- real-edge-clear-review.png
+bbox_draft_sha256: c1b736ca202055ccc98baa40a94c9754bae506b1e6ed8186dbf0e934145b5d64
+human_verified: false
+model_or_template_classes_copied_to_GT: false
+policy: all visible labels in the full original RGB must be identified and boxed;
+  no class is copied from model/template predictions
+reviewed_at_utc: '2026-12-12T09:34:08.997773+00:00'
+reviewer: Codex AI per-frame full-image and magnified-sticker review against original
+  PDF
+sessions:
+  '025213':
+    accepted_ranges:
+    - classes:
+      - H2
+      - H4
+      - H3
+      start: 298
+      stop: 300
+    additional_background_F4_ordinals:
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 45
+    - 46
+    - 47
+    - 49
+    - 50
+    - 53
+    - 54
+    - 55
+    full_frame_completion_ordinals:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 45
+    - 46
+    - 47
+    - 49
+    - 50
+    - 53
+    - 54
+    - 55
+    held_reason: extra visible background/edge labels and missing station-3 boxes
+      require full-frame completion; none accepted yet
+    held_specific:
+      52: upper background F4 cable-occluded; type not confirmed
+      208: tiny unidentifiable red sticker fragment at right image edge; applies208-220
+    note: 'Every accepted frame includes all visible stickers: stationary background
+      F4 and identifiable cropped H4 are explicitly annotated. Remaining frames have
+      hands, partial/unreadable extra stickers or unfinished full-frame boxes.'
+    reviewed_ordinals:
+    - 1
+    - 300
+    reviewed_pages:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+  '031611':
+    accepted_ranges:
+    - classes:
+      - H2
+      - H4
+      - H3
+      start: 1
+      stop: 13
+    - classes:
+      - F1
+      - F2
+      - H2
+      start: 19
+      stop: 29
+    - classes:
+      - F1
+      - H5
+      - H3
+      start: 34
+      stop: 44
+    - classes:
+      - H4
+      - H3
+      - H1
+      start: 49
+      stop: 60
+    - classes:
+      - F3
+      - H2
+      - F4
+      start: 65
+      stop: 80
+    - classes:
+      - H4
+      - F5
+      - F1
+      start: 85
+      stop: 96
+    - classes:
+      - H4
+      - F5
+      - F1
+      start: 97
+      stop: 98
+    - classes:
+      - H5
+      - H2
+      - H3
+      start: 103
+      stop: 114
+    - classes:
+      - F2
+      - H1
+      - F4
+      start: 120
+      stop: 137
+    - classes:
+      - H3
+      - F3
+      - F1
+      start: 141
+      stop: 161
+    - classes:
+      - F5
+      - H2
+      - F1
+      start: 168
+      stop: 172
+    - classes:
+      - F5
+      - H2
+      - F1
+      start: 174
+      stop: 176
+    - classes:
+      - F5
+      - H2
+      - F1
+      start: 178
+      stop: 181
+    - classes:
+      - H3
+      - H5
+      - H1
+      start: 185
+      stop: 192
+    - classes:
+      - H3
+      - H5
+      - H1
+      start: 193
+      stop: 196
+    - classes:
+      - F4
+      - H3
+      - F3
+      start: 201
+      stop: 213
+    - classes:
+      - H2
+      - F1
+      - F2
+      start: 217
+      stop: 232
+    - classes:
+      - H4
+      - H3
+      - F3
+      start: 236
+      stop: 250
+    - classes:
+      - H5
+      - F2
+      - H3
+      start: 254
+      stop: 266
+    - classes:
+      - F1
+      - F4
+      - H2
+      start: 270
+      stop: 271
+    - classes:
+      - F1
+      - F4
+      - H2
+      start: 273
+      stop: 284
+    - classes:
+      - H2
+      - H1
+      - F5
+      start: 289
+      stop: 300
+    bbox_candidate_overrides:
+      '289:2': 1
+      '290:2': 1
+      '292:2': 1
+      '293:2': 1
+      '295:2': 1
+      '297:2': 1
+    explicit_bbox_holds:
+    - 173
+    - 177
+    - 272
+    full_frame_review_note: 025213 has additional edge/background labels; none accepted
+      from that session yet. 031611 selected frames show only three visible stickers;
+      transition/hands/incorrect boxes remain held.
+    held_reason: transition/hand/frame not included in verified ranges; not silently
+      converted to background
+    reviewed_ordinals:
+    - 1
+    - 300
+    reviewed_pages:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+status: completed_AI_visual_review_for_selected_frames

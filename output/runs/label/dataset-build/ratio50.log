@@ -1,0 +1,14 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 2997.3±1756.6 MB/s, size: 398.2 KB)
+[KScanning /tmp/nero-label-task/ratio50/labels/train... 7 images, 4 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 7/7 553.2it/s 0.0s
+New cache created: /tmp/nero-label-task/ratio50/labels/train.cache
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 5021.4±514.7 MB/s, size: 338.5 KB)
+[KScanning /tmp/nero-label-task/ratio50/labels/val... 18 images, 7 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 18/18 758.9it/s 0.0s
+New cache created: /tmp/nero-label-task/ratio50/labels/val.cache
+Could not save font_manager cache JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_mpl/fontlist-v390.json
+/home/polar/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "

@@ -11,7 +11,10 @@ nero_project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd -P
 NERO_CAMERA_MODE="${NERO_CAMERA_MODE:-shape}" # shape / label / capture(카메라 연결 후 자동 원본 수집)
 # 빈 수집 설정은 camera_preview.py 상단 CAPTURE_PARAMS 기본값을 사용한다.
 NERO_CAPTURE_DIR="${NERO_CAPTURE_DIR:-}"
-NERO_CAPTURE_TARGET="${NERO_CAPTURE_TARGET:-shape}" # shape / handling(N/H/F 원본)
+NERO_CAPTURE_TARGET="${NERO_CAPTURE_TARGET:-shape}" # shape / handling(기존 crop) / label(15종 full RGB)
+NERO_CAPTURE_CAMERA_PROFILE="${NERO_CAPTURE_CAMERA_PROFILE:-}"
+NERO_CAPTURE_GROUP="${NERO_CAPTURE_GROUP:-}"
+NERO_CAPTURE_VIEW_ROLE="${NERO_CAPTURE_VIEW_ROLE:-unconfirmed}"
 NERO_CAPTURE_SPLIT="${NERO_CAPTURE_SPLIT:-}"
 NERO_CAPTURE_INTERVAL="${NERO_CAPTURE_INTERVAL:-}"
 NERO_CAPTURE_MAX_IMAGES="${NERO_CAPTURE_MAX_IMAGES:-}"
@@ -19,13 +22,13 @@ NERO_CAPTURE_MIN_CHANGE="${NERO_CAPTURE_MIN_CHANGE:-}"
 NERO_CAPTURE_SECONDS="${NERO_CAPTURE_SECONDS:-}"
 NERO_CAPTURE_HEADLESS="${NERO_CAPTURE_HEADLESS:-0}" # 1: 화면 없이 수집, Ctrl+C 종료
 NERO_LABEL_MODEL="${NERO_LABEL_MODEL:-$nero_project_dir/output/runs/handling/best.pt}"
-NERO_LABEL_CONF="${NERO_LABEL_CONF:-0.5}"
+NERO_LABEL_CONF="${NERO_LABEL_CONF:-0.7}"
 NERO_LABEL_IMGSZ="${NERO_LABEL_IMGSZ:-640}"
 NERO_SHAPE_ARCHIVE="${NERO_SHAPE_ARCHIVE:-$nero_project_dir/output/runs/perception/archive/shape-train5-2dab8e2e5b36}"
 NERO_SHAPE_MODEL="${NERO_SHAPE_MODEL:-}" # 빈 값: archive / 예: output/runs/mujoco/train-8/weights/best.pt
 NERO_SHAPE_DIAGNOSTIC="${NERO_SHAPE_DIAGNOSTIC:-0}" # 1: 명시한 중단 checkpoint를 진단용으로만 사용
 NERO_SHAPE_DEVICE="${NERO_SHAPE_DEVICE:-auto}" # auto: CUDA 가능 시 GPU, 아니면 CPU
-NERO_SHAPE_CONF="${NERO_SHAPE_CONF:-0.25}"
+NERO_SHAPE_CONF="${NERO_SHAPE_CONF:-0.7}"
 NERO_SHAPE_IMGSZ="${NERO_SHAPE_IMGSZ:-640}"
 NERO_CAMERA_NAMESPACE="${NERO_CAMERA_NAMESPACE:-camera}"
 NERO_CAMERA_NAME="${NERO_CAMERA_NAME:-camera}" # 기존 dual launch는 d435로 지정
@@ -76,6 +79,9 @@ export PYTHONDONTWRITEBYTECODE=1
 if [[ "$NERO_CAMERA_MODE" == capture ]]; then
     # No model checks. Reuse a publisher, or start an owned RGB driver below.
     nero_capture_args=(capture --project-root "$nero_project_dir" --topic "$nero_topic" --target "$NERO_CAPTURE_TARGET")
+    [[ -z "$NERO_CAPTURE_CAMERA_PROFILE" ]] || nero_capture_args+=(--camera-profile "$NERO_CAPTURE_CAMERA_PROFILE")
+    [[ -z "$NERO_CAPTURE_GROUP" ]] || nero_capture_args+=(--acquisition-group "$NERO_CAPTURE_GROUP")
+    nero_capture_args+=(--view-role "$NERO_CAPTURE_VIEW_ROLE")
     [[ -z "$NERO_CAPTURE_DIR" ]] || nero_capture_args+=(--capture-dir "$NERO_CAPTURE_DIR")
     [[ -z "$NERO_CAPTURE_SPLIT" ]] || nero_capture_args+=(--split "$NERO_CAPTURE_SPLIT")
     [[ -z "$NERO_CAPTURE_INTERVAL" ]] || nero_capture_args+=(--interval "$NERO_CAPTURE_INTERVAL")
@@ -97,15 +103,19 @@ if [[ "$NERO_CAMERA_MODE" == capture ]]; then
 else
 
 # Check only the selected source; preview also validates the loaded model contract.
-env PYTHONNOUSERSITE=1 /usr/bin/python3 -s - "$NERO_SHAPE_ARCHIVE" "$nero_model" "$NERO_SHAPE_DIAGNOSTIC" <<'PY'
+env PYTHONNOUSERSITE=1 /usr/bin/python3 -s - "$NERO_SHAPE_ARCHIVE" "$nero_model" "$NERO_SHAPE_DIAGNOSTIC" "$NERO_SHAPE_CONF" "$NERO_LABEL_CONF" <<'PY'
 from pathlib import Path
 import hashlib
 import sys
+import math
 import yaml
 import rclpy
 from ament_index_python.packages import get_package_share_directory
 
 archive = Path(sys.argv[1]).resolve()
+for name, value in zip(("NERO_SHAPE_CONF", "NERO_LABEL_CONF"), sys.argv[4:6]):
+    if not math.isfinite(float(value)) or not .7 <= float(value) <= 1:
+        raise ValueError(name + " must be within [0.7, 1]")
 get_package_share_directory("realsense2_camera")
 weights = Path(sys.argv[2]).resolve(strict=True)
 diagnostic = sys.argv[3] == "1"

@@ -1,0 +1,66 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 1703.8±756.1 MB/s, size: 381.7 KB)
+[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-prototype/labels/train... 77 images, 55 backgrounds, 0 corrupt: 90% ━━━━━━━━━━╸─ 77/85 230.9it/s 0.1s<0.0s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-prototype/labels/train... 85 images, 58 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 85/85 815.7it/s 0.1s
+New cache created: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-prototype/labels/train.cache
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 4569.4±693.4 MB/s, size: 378.8 KB)
+[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-prototype/labels/val... 18 images, 7 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 18/18 822.4it/s 0.0s
+New cache created: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-combined-prototype/labels/val.cache
+bbox_policy: tight_visible_sticker_pixels_exclusive_xyxy
+classes:
+- label_N1
+- label_N2
+- label_N3
+- label_N4
+- label_N5
+- label_H1
+- label_H2
+- label_H3
+- label_H4
+- label_H5
+- label_F1
+- label_F2
+- label_F3
+- label_F4
+- label_F5
+created_at_utc: '2026-12-12T07:33:12.883323+00:00'
+duplicates_removed: []
+excluded:
+- image: images/test/sim-c3d888b16606-000000036.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-c3d888b16606-000000037.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-c3d888b16606-000000082.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-c3d888b16606-000000083.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-c3d888b16606-000000086.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-c3d888b16606-000000087.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-c3d888b16606-000000098.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-c3d888b16606-000000099.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-c3d888b16606-000000114.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+- image: images/test/sim-c3d888b16606-000000115.png
+  reason: simulation_test_preserved_in_source_final_test_real_only
+final_test_policy: unseen_real_capture_groups_only
+input: original_full_RGB
+kind: combined
+mixing:
+  actual: 0.03529411764705882
+  requested: null
+  sampling: whole_groups_without_duplication
+  unit: train_images
+schema: robot1-label15-full-rgb-v1
+source_exports_sha256:
+  /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-real-prototype/export.yaml: 2cb7b3162f5d2b80116803fde020ee9d544b1ea93c3b7147668bfbac7ffb7ec5
+  /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-simulation-prototype/export.yaml: c09ee8578654baa9797635577e1a18a06352f219741d3a3d41e194919f792168
+status: awaiting_quality_review
+task: detect
+training_ready: false

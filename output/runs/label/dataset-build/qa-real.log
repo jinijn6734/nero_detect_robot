@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/label_data.py", line 646, in <module>
+    main()
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/label_data.py", line 639, in main
+    result = args.function(args)
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/label_data.py", line 528, in qa
+    per_image={name: _summary(values[:, i]) for i, name in enumerate(feature_names)},
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/label_data.py", line 528, in <dictcomp>
+    per_image={name: _summary(values[:, i]) for i, name in enumerate(feature_names)},
+  File "/home/polar/nero_system/nero_detect_robot/src/robot1/robot1/label_data.py", line 487, in _summary
+    return dict(count=len(values), quantiles=dict(zip(("min", "p05", "median", "p95", "max"),
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()

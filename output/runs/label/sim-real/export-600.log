@@ -1,0 +1,200 @@
+bbox_policy: tight_visible_sticker_pixels_exclusive_xyxy
+camera_measured: false
+classes:
+- label_N1
+- label_N2
+- label_N3
+- label_N4
+- label_N5
+- label_H1
+- label_H2
+- label_H3
+- label_H4
+- label_H5
+- label_F1
+- label_F2
+- label_F3
+- label_F4
+- label_F5
+created_at_utc: '2026-12-12T08:43:14.522722+00:00'
+held_frames:
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 12
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 18
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 28
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 29
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 41
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 46
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 47
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 48
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 50
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 64
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 68
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 76
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 78
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 80
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 94
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 101
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 108
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 110
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 115
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 131
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 143
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 153
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 174
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 187
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 191
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 196
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 199
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 203
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 212
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 223
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 226
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 233
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 246
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 263
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 264
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 265
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 269
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 272
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 281
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 286
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 298
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 300
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 309
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 320
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 326
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 330
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 336
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 350
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 359
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 362
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 369
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 378
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 386
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 392
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 394
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 395
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 399
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 406
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 413
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 416
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 432
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 433
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 446
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 463
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 468
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 469
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 479
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 484
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 494
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 502
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 507
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 523
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 525
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 536
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 540
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 551
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 555
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 560
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 561
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 562
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 572
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 575
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 577
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 580
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 587
+- reason: incomplete_visible_sticker_annotations
+  sample_id: 592
+input: original_full_RGB
+kind: simulation
+manifest_sha256: 82a13ab04d70b7790baf9cd3b9c55badaed7b1ddc168c682481b01992f8ae375
+original_collection: /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/label15-pretrain-20261212
+schema: robot1-label15-full-rgb-v1
+status: prototype_awaiting_real_data_and_review
+task: detect
+training_ready: false

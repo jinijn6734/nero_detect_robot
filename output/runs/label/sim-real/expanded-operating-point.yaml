@@ -1,0 +1,146 @@
+coco_weights_loaded: false
+confidence: 0.7
+data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-expanded-combined-20261212/data.yaml
+data_export_sha256: 8a497f179467e7eeac5e88c098223dbffbe155dc7635003d81bfd4a481832012
+examples:
+- after: []
+  before: []
+  figure: label-compare-01.png
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/val/simulation-a959f226aac406ff3eabe400.png
+  image_sha256: b0e9120a9869bb7f5e364e2a0b245516fd2c9ec1acef84fe018298c302ad115c
+  instances: 3
+  source: Simulation
+  split: val
+- after: []
+  before: []
+  figure: label-compare-02.png
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/val/simulation-ac5c52a05b8a4c594e0066c4.png
+  image_sha256: 5ff1fb72de0c1215a9832acaee06992243450c6474eb7e3061cd872ef0eb67ff
+  instances: 2
+  source: Simulation
+  split: val
+- after: []
+  before: []
+  figure: label-compare-03.png
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/val/simulation-a8086d84c6401256fb71cf32.png
+  image_sha256: c83ca5519988221d348c6bb9419d517e484740f477b8ac9c26130cbf314f398e
+  instances: 2
+  source: Simulation
+  split: val
+- after:
+  - bbox_xyxy:
+    - 501.7708435058594
+    - 374.29376220703125
+    - 543.2445068359375
+    - 415.99664306640625
+    class_id: 7
+    class_name: label_H3
+    confidence: 0.8999465703964233
+  - bbox_xyxy:
+    - 397.64105224609375
+    - 125.03523254394531
+    - 439.49273681640625
+    - 166.86293029785156
+    class_id: 6
+    class_name: label_H2
+    confidence: 0.8325108885765076
+  before: []
+  figure: label-compare-04.png
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/train/real-1ede6e9f46668a40596f9777.png
+  image_sha256: e3e6d363199479b30bba7f6781e6ef410db8f1742714e86cc073883ba4db85a2
+  instances: 3
+  source: Real
+  split: train
+- after:
+  - bbox_xyxy:
+    - 382.12188720703125
+    - 148.43609619140625
+    - 423.18707275390625
+    - 189.76141357421875
+    class_id: 7
+    class_name: label_H3
+    confidence: 0.8769201636314392
+  before: []
+  figure: label-compare-05.png
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/train/real-06e112f6d806c1ae41e54309.png
+  image_sha256: f57c65c36922f1d227bb79b3ddc7cfe02f51ebf9d96bf4c9c5d2b9e33ba4cc26
+  instances: 3
+  source: Real
+  split: train
+- after:
+  - bbox_xyxy:
+    - 248.4248046875
+    - 352.694091796875
+    - 293.27374267578125
+    - 399.635986328125
+    class_id: 5
+    class_name: label_H1
+    confidence: 0.9440708756446838
+  - bbox_xyxy:
+    - 386.75982666015625
+    - 125.3238525390625
+    - 430.45953369140625
+    - 168.31256103515625
+    class_id: 6
+    class_name: label_H2
+    confidence: 0.8239085674285889
+  before: []
+  figure: label-compare-06.png
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-pretrain-combined/images/train/real-d6fe0c1f7b3e046ad998a9f3.png
+  image_sha256: 182453ee862a67b88e4d0cf88e365138ce02ab3236098ccb286498da49a1dab4
+  instances: 3
+  source: Real
+  split: train
+heads:
+  expanded_real_8epoch:
+    end2end: false
+    nc: 15
+    reg_max: 1
+    type: Detect
+  project_pretrain_11epoch:
+    end2end: false
+    nc: 15
+    reg_max: 1
+    type: Detect
+independent_full_rgb:
+  labels: 2
+  recognition_mode: independent_full_RGB_shape_and_label15
+  shapes: 0
+matching: same-class, bbox IoU>=0.5, one-to-one greedy IoU descending
+new_training_status: completed_experimental
+new_weights: /home/polar/nero_system/nero_detect_robot/output/runs/label/pretrain-expanded-real/weights/best.pt
+new_weights_sha256: 9390463833579019d43ab72643700ee86486847712baadefc228c4b589fb361f
+nms_iou_argument: 0.45
+operating_points:
+  expanded_real_8epoch:
+    FN: 87
+    FP: 5
+    TP: 9
+    empty_false_positive_frames: 0
+    empty_frames: 7
+    gt_instances: 96
+    images: 53
+    precision: 0.6428571428571429
+    predictions: 14
+    recall: 0.09375
+  project_pretrain_11epoch:
+    FN: 95
+    FP: 0
+    TP: 1
+    empty_false_positive_frames: 0
+    empty_frames: 7
+    gt_instances: 96
+    images: 53
+    precision: 1.0
+    predictions: 1
+    recall: 0.010416666666666666
+production_selection_unchanged: true
+real_example_scope: three original training frames selected before training; diagnostics
+  only
+schema: robot1-label15-operating-point-v1
+source_selected_epoch: 11
+source_training_status: interrupted
+source_weights: /home/polar/nero_system/nero_detect_robot/output/runs/label/pretrain-sim-real/weights/best.pt
+source_weights_sha256: eee2679acdb2fd4f798830795f15b57f35d569e9e8fb4d0e8d13d30331aa12ae
+strict_dataset_reverification_passed: true
+validation_scope: all53 synthetic validation frames/96GT; not independent real performance

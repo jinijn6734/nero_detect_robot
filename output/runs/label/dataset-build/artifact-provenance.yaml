@@ -1,0 +1,12 @@
+current_UV_panel: texture-UV-v7.png
+current_dataset: output/datasets/prepared/label15-combined-v7
+intermediate_images:
+  native-stickers-first.png: 'v3 rejected: hidden decal visualization group'
+  native-visible-00.png: direct rendering diagnostic before final winding and UV corrections
+  native-visible-08.png: direct rendering diagnostic before final winding and UV corrections
+  native-visible-10.png: direct rendering diagnostic before final winding and UV corrections
+  native-visible-17.png: direct rendering diagnostic before final winding and UV corrections
+  real-reviewed-boxes.png: early full-frame review; final tightened boxes are in combined-v7
+    contact-sheet-09.jpg
+  texture-UV-reconstruction.png: 'v6 rejected: vertically mirrored UV comparison'
+source_originals_preserved: true

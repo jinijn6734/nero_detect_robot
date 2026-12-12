@@ -1,0 +1,20 @@
+status: configuration_checked
+topic: /camera/camera/color/image_raw
+directory: /home/polar/nero_system/nero_detect_robot/output/datasets/real/label
+target: label
+split: train
+settings:
+  interval_seconds: 2.0
+  max_images: 300
+  min_change_mae: 2.0
+  comparison_grid:
+  - 160
+  - 120
+  comparison_reference: last_successfully_saved_frame
+  seconds: 0.0
+  wait_seconds: 30.0
+  headless: false
+camera: null
+camera_status: missing
+model_required: false
+camera_started: false
