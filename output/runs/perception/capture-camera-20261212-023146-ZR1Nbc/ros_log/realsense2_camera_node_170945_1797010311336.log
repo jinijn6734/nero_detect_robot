@@ -1,0 +1,28 @@
+[INFO] [1797010311.397770155] [camera_label_data.camera]: RealSense ROS v4.59.2
+[INFO] [1797010311.397841749] [camera_label_data.camera]: Built with LibRealSense v2.59.2
+[INFO] [1797010311.397850526] [camera_label_data.camera]: Running with LibRealSense v2.59.2
+[INFO] [1797010311.616427565] [camera_label_data.camera]: Device with serial number 263822078177 was found.
+
+[INFO] [1797010311.616488819] [camera_label_data.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.
+[INFO] [1797010311.616498067] [camera_label_data.camera]: Device with name RealSense D435I was found.
+[INFO] [1797010311.616605658] [camera_label_data.camera]: Device with port number 2-2 was found.
+[INFO] [1797010311.616615757] [camera_label_data.camera]: Device USB type: 3.2
+[INFO] [1797010311.616623261] [camera_label_data.camera]: Starting device RealSense D435I (Product ID: 0x0B3A)
+[INFO] [1797010311.616674697] [camera_label_data.camera]: getParameters...
+[INFO] [1797010311.616842921] [camera_label_data.camera]: JSON file is not provided
+[INFO] [1797010311.616853090] [camera_label_data.camera]: Device Name: RealSense D435I
+[INFO] [1797010311.616858611] [camera_label_data.camera]: Device Serial No: 263822078177
+[INFO] [1797010311.616863770] [camera_label_data.camera]: Device physical port: /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4
+[INFO] [1797010311.616869551] [camera_label_data.camera]: Device FW version: 5.15.1.55
+[INFO] [1797010311.616874761] [camera_label_data.camera]: Device Product ID: 0x0B3A
+[INFO] [1797010311.616882245] [camera_label_data.camera]: Sync Mode: Off
+[INFO] [1797010311.701218404] [camera_label_data.camera]: Set ROS param depth_module.depth_profile to default: 848x480x30
+[INFO] [1797010311.701454766] [camera_label_data.camera]: Set ROS param depth_module.infra_profile to default: 848x480x30
+[WARN] [1797010311.704973203] [camera_label_data.camera]: re-enable the stream for the change to take effect.
+[INFO] [1797010311.705165061] [camera_label_data.camera]: Set ROS param gyro_fps to default: 200
+[INFO] [1797010311.705188134] [camera_label_data.camera]: Set ROS param accel_fps to default: 100
+[INFO] [1797010311.706654936] [camera_label_data.camera]: Stopping Sensor: RGB Camera
+[INFO] [1797010311.716596539] [camera_label_data.camera]: Starting Sensor: RGB Camera
+[INFO] [1797010311.718595906] [camera_label_data.camera]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30
+[INFO] [1797010311.722142405] [camera_label_data.camera]: RealSense Node Is Up!
+[INFO] [1797010946.250230287] [rclcpp]: signal_handler(SIGINT/SIGTERM)

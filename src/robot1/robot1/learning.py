@@ -5,9 +5,8 @@
 TRAIN_TARGET = "shape"  # 현재 우선: 실물 B/C/H 물체 마스크. N/H/F는 --target handling
 AUTO_UPDATE_BEST = True    # 정상 완료 뒤 해당 task의 best.pt 링크 갱신; 이전 run은 보존
 
-# TRAIN_PARAMS는 두 task의 공통 학습값과 shape 기본 경로다.
-# label도 epochs/batch/lr0/증강 등을 아래에서 수정한다.
-# task에서만 다른 값은 SHAPE_TRAIN_PARAMS / HANDLING_TRAIN_PARAMS에 추가한다.
+# TRAIN_PARAMS와 SHAPE_TRAIN_PARAMS는 형상 학습 설정이다.
+# N/H/F 라벨 설정과 직접 실행은 learning_label.py가 소유한다.
 # 우선순위: TRAIN_PARAMS < task별 설정 < --config YAML < key=value.
 # 설치된 YOLO11 detect/segment 학습 옵션을 모았다. 고정 계약값은 마지막 구역에 있다.
 # 첫 학습은 initial_model로 출력층을 재구성한다. 이후 최신 완료 후보로 새 학습을 시작한다.
@@ -160,20 +159,6 @@ SHAPE_TRAIN_PARAMS = {
     "cutmix": 0.0,
     "copy_paste": 0.0,
 }
-# --target handling: 공통 하이퍼파라미터는 위 TRAIN_PARAMS를 사용한다.
-# 아래는 라벨 task에 필요한 차이만 덮어쓴다. UNKNOWN은 학습 클래스가 아니다.
-# label 전용 조정 예: 아래 dict에 "batch": 4 또는 "epochs": 100을 추가한다.
-# 같은 key가 없으면 TRAIN_PARAMS 값을 그대로 사용한다. 아래 경로는 자동 연결용이다.
-# 첫 라벨 학습은 설치된 YOLO11n detect 구조에 기존 로컬 모델의 호환 가중치만
-# 옮겨 시작한다. 초기화된 모델은 N/H/F 학습 완료 모델이 아니다.
-HANDLING_TRAIN_PARAMS = {
-    "task": "detect",                # 물체는 segmentation, handling은 detect로 override
-    "model": "output/runs/handling/best.pt", # 학습 시 최신 완료 후보 자동 선택; 배포 링크와 분리
-    "initial_model": "output/runs/mujoco/train_16e640/weights/best.pt",
-    "initial_architecture": "yolo11n.yaml", # 설치된 YOLO11n detection 구조; 다운로드 없음
-    "data": "output/datasets/handling_current/data.yaml", # 자동 누적 데이터; --data로 고정 snapshot 선택
-    "project": "output/runs/handling", # task별 학습 결과의 상위 경로
-}
 # 다른 작업 전용(pose/kobj/rle, angle, depth loss, dropout/auto_augment/erasing),
 # 영상 스트리밍·tracking·export 전용 인자는 segment 학습 하이퍼파라미터가 아니다.
 # ================================================================
@@ -233,8 +218,11 @@ def training_contract(target):
 
 def training_defaults(target):
     training_contract(target)
+    if target == "handling":
+        from .learning_label import TRAIN_PARAMS as label_params
+        return deepcopy(label_params)
     options = deepcopy(TRAIN_PARAMS)
-    options.update(deepcopy(SHAPE_TRAIN_PARAMS if target == "shape" else HANDLING_TRAIN_PARAMS))
+    options.update(deepcopy(SHAPE_TRAIN_PARAMS))
     return options
 
 
@@ -680,9 +668,12 @@ def configured_train(args):
     project_root = args.project_root.resolve(strict=True)
     target = getattr(args, "target", TRAIN_TARGET)
     contract = training_contract(target)
-    if type(AUTO_UPDATE_BEST) is not bool:
+    if target == "handling":
+        from .learning_label import AUTO_UPDATE_BEST as auto_update_best
+    else:
+        auto_update_best = AUTO_UPDATE_BEST
+    if type(auto_update_best) is not bool:
         raise ValueError("AUTO_UPDATE_BEST must be True or False")
-    auto_update_best = AUTO_UPDATE_BEST
     configure_runtime_paths(project_root)
     # This lock covers preparation, selection and the entire actual training.
     with exclusive_lock(project_root / contract["runs"] / ".training.lock"):
@@ -878,7 +869,8 @@ def configured_train(args):
                        collection_sources=coverage.get("collection_sources", []),
                        scene_groups=coverage.get("total_groups"), scene_coverage=coverage,
                        missing_label_sources=missing_label_sources,
-                       settings_source=str(Path(__file__).resolve()),
+                       settings_source=str(Path(__file__).resolve().with_name("learning_label.py")
+                                           if target == "handling" else Path(__file__).resolve()),
                        initialization_only=initialization_only, initialization=initialization,
                        model_selection="latest_completed_candidate" if automatic_model else "explicit_checkpoint",
                        auto_update_best=auto_update_best,
@@ -1578,7 +1570,7 @@ def parse_args(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     if not arguments or arguments[0].startswith("-") or "=" in arguments[0]:
         arguments.insert(0, "configured-train")
-    if arguments[0] in ("configured-train", "fetch-model", "predict", "preview", "capture", "annotate-real", "review-real", "prepare-real", "photometric-preview", "augment-preview", "evaluate", "select-model", "export") and not any(
+    if arguments[0] in ("configured-train", "fetch-model", "predict", "preview", "capture", "annotate-handling", "export-handling-real", "annotate-real", "review-real", "prepare-real", "photometric-preview", "augment-preview", "evaluate", "select-model", "export") and not any(
             arg == "--project-root" or arg.startswith("--project-root=") for arg in arguments):
         workspace = Path(__file__).resolve().parents[3]
         if (workspace / "src/robot1/package.xml").is_file():
@@ -1589,6 +1581,17 @@ def parse_args(argv=None):
     fetch.add_argument("--project-root", type=Path, required=True)
     fetch.add_argument("--out", type=Path, help="Local .pt destination; defaults to SHAPE_TRAIN_PARAMS.initial_model")
     fetch.set_defaults(run=fetch_model)
+    from .real_handling import annotate as annotate_handling, export as export_real_handling
+    handling = sub.add_parser("annotate-handling", help="Manually annotate object crops and N/H/F sticker boxes; resume saved YAML")
+    handling.add_argument("--project-root", type=Path, required=True)
+    handling.add_argument("--capture", type=Path, help="Stopped RGB session; default: latest stopped output/datasets/real/handling/capture-*")
+    handling.add_argument("--check", action="store_true", help="Verify source and saved annotations without opening a window or writing files")
+    handling.set_defaults(run=annotate_handling)
+    handling_export = sub.add_parser("export-handling-real", help="Export manually annotated sessions to a new YOLO N/H/F crop dataset; never train")
+    handling_export.add_argument("--project-root", type=Path, required=True)
+    handling_export.add_argument("--annotations", type=Path, nargs="+", required=True, help="Session handling_annotations.yaml files; each keeps its capture split")
+    handling_export.add_argument("--out", type=Path, required=True, help="New immutable dataset directory; existing output is preserved")
+    handling_export.set_defaults(run=export_real_handling)
     from .real_annotation import run as annotate_real, finalize as finalize_real
     annotation = sub.add_parser("annotate-real", help="Generate inspectable HSV/contour annotation drafts for a stopped fixed-board capture")
     annotation.add_argument("--project-root", type=Path, required=True)
@@ -1626,7 +1629,7 @@ def parse_args(argv=None):
     configured.add_argument("--project-root", type=Path, required=True)
     configured.add_argument("--target", choices=("shape", "handling"), default=TRAIN_TARGET,
                             help=f"shape=B/C/H segmentation; handling=N/H/F crop detection (TRAIN_TARGET={TRAIN_TARGET})")
-    configured.add_argument("--config", type=Path, help="Optional YAML overrides; defaults are TRAIN_PARAMS at the top of learning.py")
+    configured.add_argument("--config", type=Path, help="YAML overrides; shape defaults in learning.py, handling defaults in learning_label.py")
     configured.add_argument("--data", type=Path,
                             help="Use this immutable data.yaml explicitly; preserves current and bypasses accumulated selection")
     configured.add_argument("--prepare", type=Path, help="Prepare this committed collection before selection")
@@ -1707,7 +1710,8 @@ def parse_args(argv=None):
     capture = sub.add_parser("capture", help="Automatically save unlabelled original RGB from an already running camera; no YOLO")
     capture.add_argument("--project-root", type=Path, required=True)
     capture.add_argument("--topic", default="/camera/camera/color/image_raw")
-    capture.add_argument("--capture-dir", type=Path, help="Dataset root; default: output/datasets/real/d435")
+    capture.add_argument("--target", choices=("shape", "handling"), default="shape", help="Dataset purpose; does not load a model or infer labels")
+    capture.add_argument("--capture-dir", type=Path, help="Dataset root; default: output/datasets/real/d435 (shape), real/handling (N/H/F)")
     capture.add_argument("--split", choices=("train", "val", "test"), default=CAPTURE_PARAMS["split"])
     capture.add_argument("--interval", type=float, default=CAPTURE_PARAMS["interval"], help="Seconds between automatic save attempts")
     capture.add_argument("--max-images", type=int, default=CAPTURE_PARAMS["max_images"], help="Stop after this many saved PNGs; 0 means unlimited")

@@ -1,5 +1,7 @@
 # MuJoCo 인식·학습 근거와 중간보고 자료
 
+12/12 발표용 진행 흐름·데이터 구성·parameter 비교·결과와 발표 문장은 [12.12 중간보고용.md](../../12.12%20중간보고용.md)에 별도로 정리했다.
+
 ## 랩미팅 연구보고
 
 ### 연구 목적과 현재 판단
@@ -346,11 +348,11 @@ D435 RGB → shape: B/C/H 검출·분할 → 원본 RGB 물체 crop
 
 #### 코드 상단의 하이퍼파라미터 설정
 
-설정 원본은 `src/robot1/robot1/learning.py` 상단이다. `TRAIN_TARGET="handling"`이면 F5, 파일 직접 실행, 인자 없는 `train.sh`가 label을 선택하고, `"shape"`이면 형상을 선택한다. 명시한 `--target`이 이 기본값보다 우선한다. 데이터 준비 함수의 기본값은 shape를 유지해 수집 종료 후 shape와 handling을 모두 준비하며, `evaluate`·`select-model`의 기본 target도 이 학습 선택과 별개다.
+형상 설정과 직접 실행/F5는 `src/robot1/robot1/learning.py`, 라벨 설정과 직접 실행/F5는 별도 `learning_label.py`다. 라벨 파일은 N/H/F detection으로 고정한다. 기존 `train.sh --target handling`도 같은 라벨 설정을 사용한다. 데이터 준비 함수의 기본값은 shape를 유지해 수집 종료 후 shape와 handling을 모두 준비하며, `evaluate`·`select-model`의 기본 target은 별개다.
 
-바로 아래 `AUTO_UPDATE_BEST=True`는 정상 학습 완료 후 기본 가중치 링크를 자동 갱신하는 선택값이다. 이 두 값은 실행 제어용 Python 설정이며 Ultralytics 학습 인자로 전달하지 않는다. optimizer·증강 등은 아래 두 dict에서 조정한다.
+각 파일의 `AUTO_UPDATE_BEST=True`는 정상 학습 완료 후 해당 작업의 기본 가중치 링크를 자동 갱신한다. 실행 제어용 Python 설정이며 Ultralytics 학습 인자로 전달하지 않는다.
 
-`TRAIN_PARAMS`의 학습값은 두 모델이 공유한다. label 전용 차이는 바로 아래 `HANDLING_TRAIN_PARAMS`에 같은 key로 지정한다. 예를 들어 공통 `batch`를 바꾸면 두 모델에 적용되고, label에서만 batch를 줄이려면 `HANDLING_TRAIN_PARAMS`에 `"batch": 4`를 추가한다. 분할·클래스·완료 기록을 보호하는 마지막 계약값은 일반적인 튜닝 항목과 구분한다.
+두 파일의 `TRAIN_PARAMS`는 독립적이다. 라벨의 batch를4로 줄이려면 `learning_label.py`의 `"batch": 4`를 수정한다. 형상용 설정은 그 변경의 영향을 받지 않는다. 데이터·모델 검사와 학습 완료 처리는 기존 공통 엔진을 재사용한다. 분할·클래스·완료 기록을 보호하는 계약값은 일반 튜닝 항목과 구분한다. [터미널 복사 실행 안내](../../데이터셋_and_yolo_train.md)에 합성·실물 생성부터 학습까지 연결했다.
 
 | 설정 영역 | 상단에서 조정하는 항목 | 효과와 확인 사항 |
 | --- | --- | --- |
@@ -427,7 +429,7 @@ nvidia-smi && bash src/robot1/scripts/train.sh --target handling
 
 #### 공통 실행 환경과 경로 지정
 
-아래 명령은 현재 native Ubuntu 작업 경로 기준이다. 학습과 파일 추론은 ROS 실행 없이 사용할 수 있고, D435 미리보기에는 기존 ROS 카메라 드라이버가 필요하다. 기본 학습 Python은 `/usr/bin/python3`이며, 기본 설정은 `learning.py`의 `TRAIN_PARAMS`다. label은 `HANDLING_TRAIN_PARAMS`의 task·데이터·출력 경로 등을 덮어쓴다. 기본 학습 설정은 현재 `epochs=500`, `time=null`, `patience=30`, `batch=8`, `imgsz=640`, `device=cuda`다. 학습을 실행할 호스트의 CUDA 환경은 시작 전에 확인한다.
+아래 명령은 현재 native Ubuntu 작업 경로 기준이다. 학습과 파일 추론은 ROS 없이 사용할 수 있고, D435 미리보기에는 기존 ROS 카메라 드라이버가 필요하다. 기본 Python은 `/usr/bin/python3`이며 형상 설정은 `learning.py`, 라벨 설정은 별도 `learning_label.py`의 `TRAIN_PARAMS`다. 현재 기본은 `epochs=500`, `time=null`, `patience=30`, `batch=-1`, `imgsz=640`, `device=cuda`다. 학습 호스트의 CUDA 환경은 시작 전에 확인한다.
 
 아래 shape/label의 상세 비교 예시는 현재 준비된 두 데이터 링크를 절대 경로로 해석하여 **동일한 불변 snapshot을 학습과 평가에 사용**한다. `--data`를 지정하면 등록된 수집본의 자동 누적 선택을 건너뛰고 그 snapshot을 사용한다. 새 자료를 계속 반영할 일반 실행에는 바로 위의 `--data` 없는 명령을 사용하고, 아래 고정 경로 예시는 비교 실험을 재현할 때 사용한다.
 
@@ -741,7 +743,7 @@ evaluation:
 | --- | --- | --- |
 | 물체 데이터 누적 | training_data.py, 수집 종료/learning.py에서 호출 | 현재10,629장; train8,625/val976/test1,028; 빈 보드200장 포함 |
 | 라벨 정답 준비 | export.py의 export_handling, handling.py 공용 crop 계약 | 현재15,488crop; 양성4,681/음성10,807; train12,651/val1,494/test1,343 |
-| 학습 | learning.py의 TRAIN_PARAMS와 HANDLING_TRAIN_PARAMS | shape/handling 별도 task·schema·완료 best. 학습은 사용자 실행 |
+| 학습 | learning.py의 형상 설정 / learning_label.py의 라벨 설정 | 독립 기본값·task·schema·완료 best. 학습은 사용자 실행 |
 | 파일 추론·화면 표시 | recognition.py, learning.py predict 진입점 | 실제 shape 추론과 UNKNOWN 표시 확인. N/H/F 모델을 연결할 경로 구현 |
 | ROS/공정 연결 | 기존 pbl_perception·pbl_interfaces 유지 | 새 라벨 모델/ONNX 이후 별도 검증. 외부 메시지 class_name을 취급 라벨로 덮지 않음 |
 

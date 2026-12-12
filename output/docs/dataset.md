@@ -1,5 +1,7 @@
 # 상부 카메라 합성·실물 데이터셋
 
+**터미널에서 순서대로 복사 실행하려면 [데이터셋 만들기와 모델 학습 안내](../../데이터셋_and_yolo_train.md)를 사용한다.** 이 문서는 생성 원리·파일 형식·검토 근거를 설명한다. 형상 학습은 `learning.py`, 별도 라벨 학습은 `learning_label.py`다.
+
 경로는 프로젝트 루트 기준이다. 소스 전용 Python 예시는 `PYTHONPATH="$PWD/src/robot1"`를 사용한다. ROS 명령은 underlay와 프로젝트 overlay의 설치 패키지를 사용하며, MuJoCo 생성·QA는 별도 Python 3.12 환경으로 실행한다. `기존 실행 발췌`는 보존된 결과를 설명하는 명령이며, 새 실행에서는 출력 경로를 새로 정한다. 이미 존재하는 YOLO export·bag 경로는 재사용하지 않는다.
 
 프로젝트 루트에서 실행한다. 카메라 프로필의 픽셀 격자와 보정된 초점거리·주점은 고정되고, 광학 중심의 상판 기준 높이는 물리 장면마다 바뀐다. 기본 0.85–1.25 m 범위에는 **시뮬레이션용** 로봇 높이 0.70 m와 여유 0.15 m가 반영되어 있다. 실제 작업대에서는 도구를 장착한 로봇의 전체 동작 범위와 브래킷·카메라 하단의 위치를 측정해 설정한다. 장착 위치를 측정하면 `config/scene.yaml`의 `T_work_from_camera`에 optical → work_surface 강체 변환을 넣고 `height_min_m`, `height_max_m`를 정한다. 이 행렬에서 높이만 매 장면 샘플링한다.
@@ -189,6 +191,18 @@ bash src/robot1/scripts/train.sh --target shape
 
 이미 실행 중인 train-10에는 새 데이터나 증강이 소급 적용되지 않는다. 기존 완료 best 게시 규칙도 유지한다. 데이터는 Git과 별도로 이전하며, 이전 도구는 등록 snapshot의 실물 출처와 파일 SHA도 확인한다. 다만 raw annotations.yaml의 과거 source_capture 절대 경로는 보존되므로 이사 후 같은 raw 보고서를 다시 import하려면 새 주소를 반영한 검토본이 필요하다.
 
+### N/H/F 취급 스티커 실물 수집과 수동 정답
+
+형상 수집과 같은 source 실행기에 `NERO_CAMERA_MODE=capture NERO_CAPTURE_TARGET=handling`을 지정하면 `output/datasets/real/handling/capture-*`에 N/H/F 목적의 원본 RGB를 저장한다. 수집 단계에서는 예측이나 빈 정답을 만들지 않는다. 카메라 연결·시리얼 설정과 전체 실행 예는 [README의 실물 라벨 수집 절차](../../README.md#nhf-스티커-실물-데이터-수집정답-작성)를 따른다.
+
+`learning.py annotate-handling`은 가장 최근 stopped 라벨 수집본을 열고, `--capture`로 이전 형상·라벨 원본을 지정할 수도 있다. O로 물체 전체, N/H/F로 그 물체의 스티커 bbox를 선택하고 S로 확정한다. 0은 관측 가능한 물체에서 스티커가 없음을 직접 확인한 경우에만 쓴다. 불확실·가림은 건너뛰며 UNKNOWN이라는 네 번째 클래스를 만들지 않는다. Space/B는 사진 이동, D는 마지막 물체 정답 취소, Q는 종료다. 매 확정마다 `handling_annotations.yaml`을 원자적으로 저장하며 재실행 시 원본 manifest/PNG/decoded RGB SHA·격자·split과 기존 bbox를 검사해 이어서 편집한다.
+
+물체 bbox는 추론·합성 export와 같은 `object_crop_box(..., padding=8)`로 확장한다. 원본 RGB와 여백 배경을 그대로 사용하며, 학습 crop 확대 창에서 다른 물체의 스티커가 포함되지 않았는지 확인한다. N/H/F 정답은 선택한 물체 내부 스티커 bbox이고 YOLO class는 0=N/1=H/2=F다. 물체 bbox·스티커 원본 좌표·crop 좌표·원본 SHA·session/scene·split을 모두 기록한다.
+
+`learning.py export-handling-real --annotations TRAIN_YAML VAL_YAML [TEST_YAML] --out NEW_DIRECTORY`는 지정한 사람 정답만 새 YOLO crop 데이터로 내보낸다. 원본 픽셀과 동일한 crop RGB를 PNG로 저장하고 스티커 bbox만 crop 정규화 좌표로 바꾼다. 명시적 NONE crop은 빈 TXT가 된다. 같은 crop은 같은 split에서 정답이 같을 때만 중복 제거하며 split 간 중복·상충 정답은 거절한다. 원본·정답 편집 중 변경과 기존 출력 덮어쓰기를 거절하고, 원본 수집본과 별도로 불변 export를 게시한다.
+
+train/val/test는 새 배치의 별도 촬영 세션으로 확보한다. 세션별 원본 split을 유지하고 프레임별 랜덤 분할을 하지 않는다. `export.yaml`의 `training_ready`는 train·val 양성 존재 조건이며 사람 주석의 정확도나 모델 성능 측정값이 아니다. 기존 누적 합성 current에는 자동 등록하지 않고, 사용자가 명시 `train.sh --target handling --data NEW_DIRECTORY/data.yaml --dry-run`으로 새 실물 실험 입력을 선택한다. 기본 형상·기존 handling 학습과 가중치는 보존한다.
+
 ### 3. 필요할 때만 작은 실물 적응 학습
 
 라벨 준비와 현재 shape 학습 종료 후 다음 dry-run을 먼저 실행한다. 학습 잠금이 걸린 동안 두 번째 학습을 시작하지 않는다. 다음 값은 첫 실물 실험을 위한 명시 override이며 `TRAIN_PARAMS` 기본값을 바꾸지 않는다.
@@ -295,7 +309,7 @@ bash src/robot1/scripts/train.sh --prepare output/datasets/mujoco/collection --p
 
 prepare는 원본 writer lock 안에서 샤드·receipt·지문을 고정하며 같은 snapshot은 재사용한다. 새 작은 배치에 val이 없어도 기존 누적분에 합칠 수 있다. 합친 결과의 train/val이 부족하거나 split 충돌·변조가 있으면 current를 교체하지 않는다. 학습은 누적 snapshot 절대경로를 확정한 뒤 진행하므로 추가 수집과 섞이지 않는다.
 
-학습 설정 원본은 `learning.py` 상단 `TRAIN_PARAMS`와 라벨 작업의 차이만 둔 `HANDLING_TRAIN_PARAMS`다. 기본은640·mask_ratio1·batch=-1·최대500epoch·time=None·patience30·workers0·고정seed다. ROS 없이 `/usr/bin/python3`로 직접 실행하며 `--target handling`으로 라벨 작업을 선택한다. 정상 완료된 모델만 task별 `output/runs/mujoco/best.pt`, `output/runs/handling/best.pt`로 승격한다. 실패·중단 모델을 완료 warm start로 자동 선택하지 않는다.
+형상 설정은 `learning.py`의 `TRAIN_PARAMS`/`SHAPE_TRAIN_PARAMS`, 라벨은 `learning_label.py`의 독립 `TRAIN_PARAMS`다. 두 파일을 ROS 없이 `/usr/bin/python3`로 직접 실행한다. 기본은640·batch=-1·최대500epoch·time=None·patience30·workers0·고정seed이며 mask_ratio1은 형상 전용이다. 기존 `--target handling`도 새 라벨 설정을 읽는다. 정상 완료된 모델만 task별 `output/runs/mujoco/best.pt`, `output/runs/handling/best.pt`로 승격하고 실패·중단 모델은 자동 선택하지 않는다.
 
 ## 100장 검증
 

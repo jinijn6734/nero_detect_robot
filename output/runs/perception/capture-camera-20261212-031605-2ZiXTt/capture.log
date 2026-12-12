@@ -1,0 +1,373 @@
+Original RGB dataset: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-031611-647553
+Settings: {'interval_seconds': 2.0, 'max_images': 300, 'min_change_mae': 2.0, 'comparison_grid': [160, 120], 'comparison_reference': 'last_successfully_saved_frame', 'seconds': 0.0, 'wait_seconds': 30.0, 'headless': False}
+P: pause/resume | C: capture fresh frame | N: new scene after rearrangement | Q: stop
+Saving unlabelled original PNGs from the ROS camera; YOLO is not required.
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+Saved 1: images/capture-20261212-031611-647553-frame-000001.png | scene=0
+saved=1 similar_skips=1 RGB=fresh
+Saved 2: images/capture-20261212-031611-647553-frame-000002.png | scene=0
+Saved 3: images/capture-20261212-031611-647553-frame-000003.png | scene=0
+Saved 4: images/capture-20261212-031611-647553-frame-000004.png | scene=0
+saved=4 similar_skips=3 RGB=fresh
+Saved 5: images/capture-20261212-031611-647553-frame-000005.png | scene=0
+Saved 6: images/capture-20261212-031611-647553-frame-000006.png | scene=0
+Saved 7: images/capture-20261212-031611-647553-frame-000007.png | scene=0
+Saved 8: images/capture-20261212-031611-647553-frame-000008.png | scene=0
+Saved 9: images/capture-20261212-031611-647553-frame-000009.png | scene=0
+Saved 10: images/capture-20261212-031611-647553-frame-000010.png | scene=0
+Saved 11: images/capture-20261212-031611-647553-frame-000011.png | scene=0
+Saved 12: images/capture-20261212-031611-647553-frame-000012.png | scene=0
+Saved 13: images/capture-20261212-031611-647553-frame-000013.png | scene=0
+saved=13 similar_skips=3 RGB=fresh
+Saved 14: images/capture-20261212-031611-647553-frame-000014.png | scene=0
+Saved 15: images/capture-20261212-031611-647553-frame-000015.png | scene=0
+saved=15 similar_skips=4 RGB=fresh
+Saved 16: images/capture-20261212-031611-647553-frame-000016.png | scene=0
+saved=16 similar_skips=5 RGB=fresh
+Saved 17: images/capture-20261212-031611-647553-frame-000017.png | scene=0
+Saved 18: images/capture-20261212-031611-647553-frame-000018.png | scene=0
+Saved 19: images/capture-20261212-031611-647553-frame-000019.png | scene=0
+Saved 20: images/capture-20261212-031611-647553-frame-000020.png | scene=0
+Saved 21: images/capture-20261212-031611-647553-frame-000021.png | scene=0
+Saved 22: images/capture-20261212-031611-647553-frame-000022.png | scene=0
+Saved 23: images/capture-20261212-031611-647553-frame-000023.png | scene=0
+Saved 24: images/capture-20261212-031611-647553-frame-000024.png | scene=0
+Saved 25: images/capture-20261212-031611-647553-frame-000025.png | scene=0
+Saved 26: images/capture-20261212-031611-647553-frame-000026.png | scene=0
+Saved 27: images/capture-20261212-031611-647553-frame-000027.png | scene=0
+saved=27 similar_skips=5 RGB=fresh
+Saved 28: images/capture-20261212-031611-647553-frame-000028.png | scene=0
+Saved 29: images/capture-20261212-031611-647553-frame-000029.png | scene=0
+Saved 30: images/capture-20261212-031611-647553-frame-000030.png | scene=0
+Saved 31: images/capture-20261212-031611-647553-frame-000031.png | scene=0
+saved=31 similar_skips=5 RGB=fresh
+Saved 32: images/capture-20261212-031611-647553-frame-000032.png | scene=0
+Saved 33: images/capture-20261212-031611-647553-frame-000033.png | scene=0
+Saved 34: images/capture-20261212-031611-647553-frame-000034.png | scene=0
+saved=34 similar_skips=5 RGB=fresh
+Saved 35: images/capture-20261212-031611-647553-frame-000035.png | scene=0
+Saved 36: images/capture-20261212-031611-647553-frame-000036.png | scene=0
+Saved 37: images/capture-20261212-031611-647553-frame-000037.png | scene=0
+Saved 38: images/capture-20261212-031611-647553-frame-000038.png | scene=0
+Saved 39: images/capture-20261212-031611-647553-frame-000039.png | scene=0
+Saved 40: images/capture-20261212-031611-647553-frame-000040.png | scene=0
+Saved 41: images/capture-20261212-031611-647553-frame-000041.png | scene=0
+Saved 42: images/capture-20261212-031611-647553-frame-000042.png | scene=0
+Saved 43: images/capture-20261212-031611-647553-frame-000043.png | scene=0
+Saved 44: images/capture-20261212-031611-647553-frame-000044.png | scene=0
+saved=44 similar_skips=5 RGB=fresh
+Saved 45: images/capture-20261212-031611-647553-frame-000045.png | scene=0
+Saved 46: images/capture-20261212-031611-647553-frame-000046.png | scene=0
+saved=46 similar_skips=6 RGB=fresh
+saved=46 similar_skips=8 RGB=fresh
+saved=46 similar_skips=11 RGB=fresh
+Saved 47: images/capture-20261212-031611-647553-frame-000047.png | scene=0
+Saved 48: images/capture-20261212-031611-647553-frame-000048.png | scene=0
+Saved 49: images/capture-20261212-031611-647553-frame-000049.png | scene=0
+Saved 50: images/capture-20261212-031611-647553-frame-000050.png | scene=0
+Saved 51: images/capture-20261212-031611-647553-frame-000051.png | scene=0
+saved=51 similar_skips=11 RGB=fresh
+Saved 52: images/capture-20261212-031611-647553-frame-000052.png | scene=0
+Saved 53: images/capture-20261212-031611-647553-frame-000053.png | scene=0
+Saved 54: images/capture-20261212-031611-647553-frame-000054.png | scene=0
+Saved 55: images/capture-20261212-031611-647553-frame-000055.png | scene=0
+Saved 56: images/capture-20261212-031611-647553-frame-000056.png | scene=0
+Saved 57: images/capture-20261212-031611-647553-frame-000057.png | scene=0
+Saved 58: images/capture-20261212-031611-647553-frame-000058.png | scene=0
+Saved 59: images/capture-20261212-031611-647553-frame-000059.png | scene=0
+Saved 60: images/capture-20261212-031611-647553-frame-000060.png | scene=0
+saved=60 similar_skips=12 RGB=fresh
+Saved 61: images/capture-20261212-031611-647553-frame-000061.png | scene=0
+Saved 62: images/capture-20261212-031611-647553-frame-000062.png | scene=0
+saved=62 similar_skips=12 RGB=fresh
+Saved 63: images/capture-20261212-031611-647553-frame-000063.png | scene=0
+Saved 64: images/capture-20261212-031611-647553-frame-000064.png | scene=0
+Saved 65: images/capture-20261212-031611-647553-frame-000065.png | scene=0
+saved=65 similar_skips=12 RGB=fresh
+Saved 66: images/capture-20261212-031611-647553-frame-000066.png | scene=0
+Saved 67: images/capture-20261212-031611-647553-frame-000067.png | scene=0
+Saved 68: images/capture-20261212-031611-647553-frame-000068.png | scene=0
+Saved 69: images/capture-20261212-031611-647553-frame-000069.png | scene=0
+Saved 70: images/capture-20261212-031611-647553-frame-000070.png | scene=0
+Saved 71: images/capture-20261212-031611-647553-frame-000071.png | scene=0
+Saved 72: images/capture-20261212-031611-647553-frame-000072.png | scene=0
+Saved 73: images/capture-20261212-031611-647553-frame-000073.png | scene=0
+Saved 74: images/capture-20261212-031611-647553-frame-000074.png | scene=0
+Saved 75: images/capture-20261212-031611-647553-frame-000075.png | scene=0
+Saved 76: images/capture-20261212-031611-647553-frame-000076.png | scene=0
+Saved 77: images/capture-20261212-031611-647553-frame-000077.png | scene=0
+Saved 78: images/capture-20261212-031611-647553-frame-000078.png | scene=0
+Saved 79: images/capture-20261212-031611-647553-frame-000079.png | scene=0
+Saved 80: images/capture-20261212-031611-647553-frame-000080.png | scene=0
+saved=80 similar_skips=12 RGB=fresh
+Saved 81: images/capture-20261212-031611-647553-frame-000081.png | scene=0
+saved=81 similar_skips=13 RGB=fresh
+Saved 82: images/capture-20261212-031611-647553-frame-000082.png | scene=0
+Saved 83: images/capture-20261212-031611-647553-frame-000083.png | scene=0
+Saved 84: images/capture-20261212-031611-647553-frame-000084.png | scene=0
+saved=84 similar_skips=13 RGB=fresh
+Saved 85: images/capture-20261212-031611-647553-frame-000085.png | scene=0
+Saved 86: images/capture-20261212-031611-647553-frame-000086.png | scene=0
+Saved 87: images/capture-20261212-031611-647553-frame-000087.png | scene=0
+Saved 88: images/capture-20261212-031611-647553-frame-000088.png | scene=0
+Saved 89: images/capture-20261212-031611-647553-frame-000089.png | scene=0
+Saved 90: images/capture-20261212-031611-647553-frame-000090.png | scene=0
+saved=90 similar_skips=14 RGB=fresh
+Saved 91: images/capture-20261212-031611-647553-frame-000091.png | scene=0
+Saved 92: images/capture-20261212-031611-647553-frame-000092.png | scene=0
+Saved 93: images/capture-20261212-031611-647553-frame-000093.png | scene=0
+Saved 94: images/capture-20261212-031611-647553-frame-000094.png | scene=0
+Saved 95: images/capture-20261212-031611-647553-frame-000095.png | scene=0
+Saved 96: images/capture-20261212-031611-647553-frame-000096.png | scene=0
+Saved 97: images/capture-20261212-031611-647553-frame-000097.png | scene=0
+Saved 98: images/capture-20261212-031611-647553-frame-000098.png | scene=0
+saved=98 similar_skips=14 RGB=fresh
+Saved 99: images/capture-20261212-031611-647553-frame-000099.png | scene=0
+Saved 100: images/capture-20261212-031611-647553-frame-000100.png | scene=0
+Saved 101: images/capture-20261212-031611-647553-frame-000101.png | scene=0
+saved=101 similar_skips=14 RGB=fresh
+Saved 102: images/capture-20261212-031611-647553-frame-000102.png | scene=0
+Saved 103: images/capture-20261212-031611-647553-frame-000103.png | scene=0
+Saved 104: images/capture-20261212-031611-647553-frame-000104.png | scene=0
+Saved 105: images/capture-20261212-031611-647553-frame-000105.png | scene=0
+Saved 106: images/capture-20261212-031611-647553-frame-000106.png | scene=0
+Saved 107: images/capture-20261212-031611-647553-frame-000107.png | scene=0
+Saved 108: images/capture-20261212-031611-647553-frame-000108.png | scene=0
+Saved 109: images/capture-20261212-031611-647553-frame-000109.png | scene=0
+saved=109 similar_skips=14 RGB=fresh
+Saved 110: images/capture-20261212-031611-647553-frame-000110.png | scene=0
+Saved 111: images/capture-20261212-031611-647553-frame-000111.png | scene=0
+Saved 112: images/capture-20261212-031611-647553-frame-000112.png | scene=0
+Saved 113: images/capture-20261212-031611-647553-frame-000113.png | scene=0
+Saved 114: images/capture-20261212-031611-647553-frame-000114.png | scene=0
+Saved 115: images/capture-20261212-031611-647553-frame-000115.png | scene=0
+saved=115 similar_skips=14 RGB=fresh
+Saved 116: images/capture-20261212-031611-647553-frame-000116.png | scene=0
+Saved 117: images/capture-20261212-031611-647553-frame-000117.png | scene=0
+Saved 118: images/capture-20261212-031611-647553-frame-000118.png | scene=0
+saved=118 similar_skips=14 RGB=fresh
+Saved 119: images/capture-20261212-031611-647553-frame-000119.png | scene=0
+Saved 120: images/capture-20261212-031611-647553-frame-000120.png | scene=0
+Saved 121: images/capture-20261212-031611-647553-frame-000121.png | scene=0
+Saved 122: images/capture-20261212-031611-647553-frame-000122.png | scene=0
+Saved 123: images/capture-20261212-031611-647553-frame-000123.png | scene=0
+Saved 124: images/capture-20261212-031611-647553-frame-000124.png | scene=0
+saved=124 similar_skips=14 RGB=fresh
+Saved 125: images/capture-20261212-031611-647553-frame-000125.png | scene=0
+Saved 126: images/capture-20261212-031611-647553-frame-000126.png | scene=0
+Saved 127: images/capture-20261212-031611-647553-frame-000127.png | scene=0
+Saved 128: images/capture-20261212-031611-647553-frame-000128.png | scene=0
+Saved 129: images/capture-20261212-031611-647553-frame-000129.png | scene=0
+Saved 130: images/capture-20261212-031611-647553-frame-000130.png | scene=0
+Saved 131: images/capture-20261212-031611-647553-frame-000131.png | scene=0
+Saved 132: images/capture-20261212-031611-647553-frame-000132.png | scene=0
+Saved 133: images/capture-20261212-031611-647553-frame-000133.png | scene=0
+Saved 134: images/capture-20261212-031611-647553-frame-000134.png | scene=0
+Saved 135: images/capture-20261212-031611-647553-frame-000135.png | scene=0
+Saved 136: images/capture-20261212-031611-647553-frame-000136.png | scene=0
+saved=136 similar_skips=14 RGB=fresh
+saved=136 similar_skips=17 RGB=fresh
+saved=136 similar_skips=19 RGB=fresh
+saved=136 similar_skips=22 RGB=fresh
+saved=136 similar_skips=24 RGB=fresh
+Saved 137: images/capture-20261212-031611-647553-frame-000137.png | scene=0
+saved=137 similar_skips=26 RGB=fresh
+saved=137 similar_skips=28 RGB=fresh
+saved=137 similar_skips=31 RGB=fresh
+saved=137 similar_skips=33 RGB=fresh
+saved=137 similar_skips=36 RGB=fresh
+saved=137 similar_skips=38 RGB=fresh
+saved=137 similar_skips=40 RGB=fresh
+Saved 138: images/capture-20261212-031611-647553-frame-000138.png | scene=0
+Saved 139: images/capture-20261212-031611-647553-frame-000139.png | scene=0
+saved=139 similar_skips=41 RGB=fresh
+Saved 140: images/capture-20261212-031611-647553-frame-000140.png | scene=0
+saved=140 similar_skips=42 RGB=fresh
+Saved 141: images/capture-20261212-031611-647553-frame-000141.png | scene=0
+Saved 142: images/capture-20261212-031611-647553-frame-000142.png | scene=0
+Saved 143: images/capture-20261212-031611-647553-frame-000143.png | scene=0
+Saved 144: images/capture-20261212-031611-647553-frame-000144.png | scene=0
+Saved 145: images/capture-20261212-031611-647553-frame-000145.png | scene=0
+Saved 146: images/capture-20261212-031611-647553-frame-000146.png | scene=0
+Saved 147: images/capture-20261212-031611-647553-frame-000147.png | scene=0
+Saved 148: images/capture-20261212-031611-647553-frame-000148.png | scene=0
+Saved 149: images/capture-20261212-031611-647553-frame-000149.png | scene=0
+Saved 150: images/capture-20261212-031611-647553-frame-000150.png | scene=0
+Saved 151: images/capture-20261212-031611-647553-frame-000151.png | scene=0
+Saved 152: images/capture-20261212-031611-647553-frame-000152.png | scene=0
+Saved 153: images/capture-20261212-031611-647553-frame-000153.png | scene=0
+saved=153 similar_skips=42 RGB=fresh
+Saved 154: images/capture-20261212-031611-647553-frame-000154.png | scene=0
+Saved 155: images/capture-20261212-031611-647553-frame-000155.png | scene=0
+Saved 156: images/capture-20261212-031611-647553-frame-000156.png | scene=0
+Saved 157: images/capture-20261212-031611-647553-frame-000157.png | scene=0
+Saved 158: images/capture-20261212-031611-647553-frame-000158.png | scene=0
+Saved 159: images/capture-20261212-031611-647553-frame-000159.png | scene=0
+Saved 160: images/capture-20261212-031611-647553-frame-000160.png | scene=0
+Saved 161: images/capture-20261212-031611-647553-frame-000161.png | scene=0
+saved=161 similar_skips=43 RGB=fresh
+saved=161 similar_skips=45 RGB=fresh
+saved=161 similar_skips=48 RGB=fresh
+saved=161 similar_skips=50 RGB=fresh
+saved=161 similar_skips=53 RGB=fresh
+Saved 162: images/capture-20261212-031611-647553-frame-000162.png | scene=0
+saved=162 similar_skips=54 RGB=fresh
+Saved 163: images/capture-20261212-031611-647553-frame-000163.png | scene=0
+Saved 164: images/capture-20261212-031611-647553-frame-000164.png | scene=0
+saved=164 similar_skips=55 RGB=fresh
+Saved 165: images/capture-20261212-031611-647553-frame-000165.png | scene=0
+Saved 166: images/capture-20261212-031611-647553-frame-000166.png | scene=0
+saved=166 similar_skips=55 RGB=fresh
+Saved 167: images/capture-20261212-031611-647553-frame-000167.png | scene=0
+Saved 168: images/capture-20261212-031611-647553-frame-000168.png | scene=0
+Saved 169: images/capture-20261212-031611-647553-frame-000169.png | scene=0
+Saved 170: images/capture-20261212-031611-647553-frame-000170.png | scene=0
+Saved 171: images/capture-20261212-031611-647553-frame-000171.png | scene=0
+Saved 172: images/capture-20261212-031611-647553-frame-000172.png | scene=0
+Saved 173: images/capture-20261212-031611-647553-frame-000173.png | scene=0
+Saved 174: images/capture-20261212-031611-647553-frame-000174.png | scene=0
+Saved 175: images/capture-20261212-031611-647553-frame-000175.png | scene=0
+Saved 176: images/capture-20261212-031611-647553-frame-000176.png | scene=0
+Saved 177: images/capture-20261212-031611-647553-frame-000177.png | scene=0
+Saved 178: images/capture-20261212-031611-647553-frame-000178.png | scene=0
+Saved 179: images/capture-20261212-031611-647553-frame-000179.png | scene=0
+Saved 180: images/capture-20261212-031611-647553-frame-000180.png | scene=0
+Saved 181: images/capture-20261212-031611-647553-frame-000181.png | scene=0
+saved=181 similar_skips=55 RGB=fresh
+Saved 182: images/capture-20261212-031611-647553-frame-000182.png | scene=0
+saved=182 similar_skips=56 RGB=fresh
+Saved 183: images/capture-20261212-031611-647553-frame-000183.png | scene=0
+Saved 184: images/capture-20261212-031611-647553-frame-000184.png | scene=0
+Saved 185: images/capture-20261212-031611-647553-frame-000185.png | scene=0
+Saved 186: images/capture-20261212-031611-647553-frame-000186.png | scene=0
+Saved 187: images/capture-20261212-031611-647553-frame-000187.png | scene=0
+Saved 188: images/capture-20261212-031611-647553-frame-000188.png | scene=0
+saved=188 similar_skips=56 RGB=fresh
+Saved 189: images/capture-20261212-031611-647553-frame-000189.png | scene=0
+Saved 190: images/capture-20261212-031611-647553-frame-000190.png | scene=0
+Saved 191: images/capture-20261212-031611-647553-frame-000191.png | scene=0
+Saved 192: images/capture-20261212-031611-647553-frame-000192.png | scene=0
+Saved 193: images/capture-20261212-031611-647553-frame-000193.png | scene=0
+Saved 194: images/capture-20261212-031611-647553-frame-000194.png | scene=0
+Saved 195: images/capture-20261212-031611-647553-frame-000195.png | scene=0
+Saved 196: images/capture-20261212-031611-647553-frame-000196.png | scene=0
+Saved 197: images/capture-20261212-031611-647553-frame-000197.png | scene=0
+saved=197 similar_skips=56 RGB=fresh
+Saved 198: images/capture-20261212-031611-647553-frame-000198.png | scene=0
+Saved 199: images/capture-20261212-031611-647553-frame-000199.png | scene=0
+saved=199 similar_skips=56 RGB=fresh
+Saved 200: images/capture-20261212-031611-647553-frame-000200.png | scene=0
+Saved 201: images/capture-20261212-031611-647553-frame-000201.png | scene=0
+Saved 202: images/capture-20261212-031611-647553-frame-000202.png | scene=0
+Saved 203: images/capture-20261212-031611-647553-frame-000203.png | scene=0
+Saved 204: images/capture-20261212-031611-647553-frame-000204.png | scene=0
+Saved 205: images/capture-20261212-031611-647553-frame-000205.png | scene=0
+Saved 206: images/capture-20261212-031611-647553-frame-000206.png | scene=0
+Saved 207: images/capture-20261212-031611-647553-frame-000207.png | scene=0
+Saved 208: images/capture-20261212-031611-647553-frame-000208.png | scene=0
+Saved 209: images/capture-20261212-031611-647553-frame-000209.png | scene=0
+Saved 210: images/capture-20261212-031611-647553-frame-000210.png | scene=0
+Saved 211: images/capture-20261212-031611-647553-frame-000211.png | scene=0
+Saved 212: images/capture-20261212-031611-647553-frame-000212.png | scene=0
+Saved 213: images/capture-20261212-031611-647553-frame-000213.png | scene=0
+saved=213 similar_skips=56 RGB=fresh
+Saved 214: images/capture-20261212-031611-647553-frame-000214.png | scene=0
+Saved 215: images/capture-20261212-031611-647553-frame-000215.png | scene=0
+Saved 216: images/capture-20261212-031611-647553-frame-000216.png | scene=0
+saved=216 similar_skips=56 RGB=fresh
+Saved 217: images/capture-20261212-031611-647553-frame-000217.png | scene=0
+Saved 218: images/capture-20261212-031611-647553-frame-000218.png | scene=0
+Saved 219: images/capture-20261212-031611-647553-frame-000219.png | scene=0
+Saved 220: images/capture-20261212-031611-647553-frame-000220.png | scene=0
+Saved 221: images/capture-20261212-031611-647553-frame-000221.png | scene=0
+Saved 222: images/capture-20261212-031611-647553-frame-000222.png | scene=0
+Saved 223: images/capture-20261212-031611-647553-frame-000223.png | scene=0
+Saved 224: images/capture-20261212-031611-647553-frame-000224.png | scene=0
+Saved 225: images/capture-20261212-031611-647553-frame-000225.png | scene=0
+Saved 226: images/capture-20261212-031611-647553-frame-000226.png | scene=0
+saved=226 similar_skips=56 RGB=fresh
+Saved 227: images/capture-20261212-031611-647553-frame-000227.png | scene=0
+Saved 228: images/capture-20261212-031611-647553-frame-000228.png | scene=0
+Saved 229: images/capture-20261212-031611-647553-frame-000229.png | scene=0
+Saved 230: images/capture-20261212-031611-647553-frame-000230.png | scene=0
+Saved 231: images/capture-20261212-031611-647553-frame-000231.png | scene=0
+Saved 232: images/capture-20261212-031611-647553-frame-000232.png | scene=0
+Saved 233: images/capture-20261212-031611-647553-frame-000233.png | scene=0
+saved=233 similar_skips=56 RGB=fresh
+Saved 234: images/capture-20261212-031611-647553-frame-000234.png | scene=0
+Saved 235: images/capture-20261212-031611-647553-frame-000235.png | scene=0
+Saved 236: images/capture-20261212-031611-647553-frame-000236.png | scene=0
+Saved 237: images/capture-20261212-031611-647553-frame-000237.png | scene=0
+saved=237 similar_skips=56 RGB=fresh
+Saved 238: images/capture-20261212-031611-647553-frame-000238.png | scene=0
+Saved 239: images/capture-20261212-031611-647553-frame-000239.png | scene=0
+Saved 240: images/capture-20261212-031611-647553-frame-000240.png | scene=0
+Saved 241: images/capture-20261212-031611-647553-frame-000241.png | scene=0
+Saved 242: images/capture-20261212-031611-647553-frame-000242.png | scene=0
+Saved 243: images/capture-20261212-031611-647553-frame-000243.png | scene=0
+Saved 244: images/capture-20261212-031611-647553-frame-000244.png | scene=0
+Saved 245: images/capture-20261212-031611-647553-frame-000245.png | scene=0
+Saved 246: images/capture-20261212-031611-647553-frame-000246.png | scene=0
+Saved 247: images/capture-20261212-031611-647553-frame-000247.png | scene=0
+Saved 248: images/capture-20261212-031611-647553-frame-000248.png | scene=0
+Saved 249: images/capture-20261212-031611-647553-frame-000249.png | scene=0
+Saved 250: images/capture-20261212-031611-647553-frame-000250.png | scene=0
+saved=250 similar_skips=56 RGB=fresh
+Saved 251: images/capture-20261212-031611-647553-frame-000251.png | scene=0
+Saved 252: images/capture-20261212-031611-647553-frame-000252.png | scene=0
+saved=252 similar_skips=57 RGB=fresh
+Saved 253: images/capture-20261212-031611-647553-frame-000253.png | scene=0
+Saved 254: images/capture-20261212-031611-647553-frame-000254.png | scene=0
+Saved 255: images/capture-20261212-031611-647553-frame-000255.png | scene=0
+Saved 256: images/capture-20261212-031611-647553-frame-000256.png | scene=0
+Saved 257: images/capture-20261212-031611-647553-frame-000257.png | scene=0
+Saved 258: images/capture-20261212-031611-647553-frame-000258.png | scene=0
+saved=258 similar_skips=57 RGB=fresh
+Saved 259: images/capture-20261212-031611-647553-frame-000259.png | scene=0
+Saved 260: images/capture-20261212-031611-647553-frame-000260.png | scene=0
+Saved 261: images/capture-20261212-031611-647553-frame-000261.png | scene=0
+Saved 262: images/capture-20261212-031611-647553-frame-000262.png | scene=0
+Saved 263: images/capture-20261212-031611-647553-frame-000263.png | scene=0
+Saved 264: images/capture-20261212-031611-647553-frame-000264.png | scene=0
+Saved 265: images/capture-20261212-031611-647553-frame-000265.png | scene=0
+Saved 266: images/capture-20261212-031611-647553-frame-000266.png | scene=0
+Saved 267: images/capture-20261212-031611-647553-frame-000267.png | scene=0
+saved=267 similar_skips=57 RGB=fresh
+Saved 268: images/capture-20261212-031611-647553-frame-000268.png | scene=0
+Saved 269: images/capture-20261212-031611-647553-frame-000269.png | scene=0
+saved=269 similar_skips=57 RGB=fresh
+Saved 270: images/capture-20261212-031611-647553-frame-000270.png | scene=0
+Saved 271: images/capture-20261212-031611-647553-frame-000271.png | scene=0
+Saved 272: images/capture-20261212-031611-647553-frame-000272.png | scene=0
+Saved 273: images/capture-20261212-031611-647553-frame-000273.png | scene=0
+Saved 274: images/capture-20261212-031611-647553-frame-000274.png | scene=0
+Saved 275: images/capture-20261212-031611-647553-frame-000275.png | scene=0
+Saved 276: images/capture-20261212-031611-647553-frame-000276.png | scene=0
+Saved 277: images/capture-20261212-031611-647553-frame-000277.png | scene=0
+Saved 278: images/capture-20261212-031611-647553-frame-000278.png | scene=0
+Saved 279: images/capture-20261212-031611-647553-frame-000279.png | scene=0
+Saved 280: images/capture-20261212-031611-647553-frame-000280.png | scene=0
+Saved 281: images/capture-20261212-031611-647553-frame-000281.png | scene=0
+Saved 282: images/capture-20261212-031611-647553-frame-000282.png | scene=0
+Saved 283: images/capture-20261212-031611-647553-frame-000283.png | scene=0
+Saved 284: images/capture-20261212-031611-647553-frame-000284.png | scene=0
+saved=284 similar_skips=57 RGB=fresh
+Saved 285: images/capture-20261212-031611-647553-frame-000285.png | scene=0
+Saved 286: images/capture-20261212-031611-647553-frame-000286.png | scene=0
+saved=286 similar_skips=57 RGB=fresh
+Saved 287: images/capture-20261212-031611-647553-frame-000287.png | scene=0
+Saved 288: images/capture-20261212-031611-647553-frame-000288.png | scene=0
+Saved 289: images/capture-20261212-031611-647553-frame-000289.png | scene=0
+Saved 290: images/capture-20261212-031611-647553-frame-000290.png | scene=0
+Saved 291: images/capture-20261212-031611-647553-frame-000291.png | scene=0
+Saved 292: images/capture-20261212-031611-647553-frame-000292.png | scene=0
+saved=292 similar_skips=57 RGB=fresh
+Saved 293: images/capture-20261212-031611-647553-frame-000293.png | scene=0
+Saved 294: images/capture-20261212-031611-647553-frame-000294.png | scene=0
+Saved 295: images/capture-20261212-031611-647553-frame-000295.png | scene=0
+Saved 296: images/capture-20261212-031611-647553-frame-000296.png | scene=0
+Saved 297: images/capture-20261212-031611-647553-frame-000297.png | scene=0
+Saved 298: images/capture-20261212-031611-647553-frame-000298.png | scene=0
+Saved 299: images/capture-20261212-031611-647553-frame-000299.png | scene=0
+Saved 300: images/capture-20261212-031611-647553-frame-000300.png | scene=0
+Capture stopped: 300 PNGs | /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-031611-647553

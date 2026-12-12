@@ -303,6 +303,7 @@ def run_capture(args):
     import yaml
     from .learning import write_yaml
     from .taxonomy import CLASS_SCHEMA, SHAPE_CLASSES
+    from .handling import HANDLING_SCHEMA, HANDLING_CLASSES
 
     if (not all(math.isfinite(x) for x in (args.interval, args.min_change, args.seconds, args.wait_seconds))
             or args.interval <= 0 or not 0 <= args.min_change <= 255
@@ -311,7 +312,8 @@ def run_capture(args):
     if not args.topic.startswith("/"):
         raise ValueError("Use an absolute ROS RGB topic")
     root = args.project_root.expanduser().resolve()
-    destination = args.capture_dir or root / "output/datasets/real/d435"
+    destination = args.capture_dir or root / ("output/datasets/real/handling" if args.target == "handling"
+                                             else "output/datasets/real/d435")
     destination = destination.expanduser()
     if not destination.is_absolute():
         destination = root / destination
@@ -321,7 +323,7 @@ def run_capture(args):
                     wait_seconds=args.wait_seconds, headless=args.headless)
     if args.check:
         print(yaml.safe_dump(dict(status="configuration_checked", topic=args.topic,
-              directory=str(destination.resolve()), split=args.split, settings=settings,
+              directory=str(destination.resolve()), target=args.target, split=args.split, settings=settings,
               model_required=False, camera_started=False), sort_keys=False), end="")
         return
     if not args.headless and not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
@@ -335,7 +337,9 @@ def run_capture(args):
         preview_session_id=session, preview_directory=str(runtime),
         started_at_utc=datetime.now(timezone.utc).isoformat(), topic=args.topic,
         split=args.split, split_policy="one split for the complete capture session",
-        class_schema=CLASS_SCHEMA, classes=list(SHAPE_CLASSES), annotation_status="unlabelled",
+        target=args.target,
+        class_schema=HANDLING_SCHEMA if args.target == "handling" else CLASS_SCHEMA,
+        classes=list(HANDLING_CLASSES if args.target == "handling" else SHAPE_CLASSES), annotation_status="unlabelled",
         capture_mode="automatic_original_rgb", status="waiting", settings=settings,
         current_scene_id=0, images_saved=0, duplicate_captures=0, similar_frames_skipped=0,
         frames_considered=0, records=[])
@@ -346,7 +350,7 @@ def run_capture(args):
     print(f"Original RGB dataset: {directory}\nSettings: {settings}\n{controls}\n"
           "Saving unlabelled original PNGs from the ROS camera; YOLO is not required.", flush=True)
     stream = None
-    title = "NERO | automatic real RGB dataset"
+    title = f"NERO | {args.target} real RGB dataset"
     started = last_report = last_fresh = time.monotonic()
     next_capture, last_sequence, scene_id = started, 0, 0
     reference, grid, paused, force = None, None, False, False

@@ -1,0 +1,65 @@
+Original RGB dataset: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-024859-421304
+Settings: {'interval_seconds': 2.0, 'max_images': 300, 'min_change_mae': 2.0, 'comparison_grid': [160, 120], 'comparison_reference': 'last_successfully_saved_frame', 'seconds': 0.0, 'wait_seconds': 30.0, 'headless': False}
+P: pause/resume | C: capture fresh frame | N: new scene after rearrangement | Q: stop
+Saving unlabelled original PNGs from the ROS camera; YOLO is not required.
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+Saved 1: images/capture-20261212-024859-421304-frame-000001.png | scene=0
+Saved 2: images/capture-20261212-024859-421304-frame-000002.png | scene=0
+saved=2 similar_skips=0 RGB=fresh
+saved=2 similar_skips=2 RGB=fresh
+Saved 3: images/capture-20261212-024859-421304-frame-000003.png | scene=0
+saved=3 similar_skips=4 RGB=fresh
+Saved 4: images/capture-20261212-024859-421304-frame-000004.png | scene=0
+saved=4 similar_skips=5 RGB=fresh
+saved=4 similar_skips=8 RGB=fresh
+saved=4 similar_skips=10 RGB=fresh
+saved=4 similar_skips=13 RGB=fresh
+Saved 5: images/capture-20261212-024859-421304-frame-000005.png | scene=0
+Saved 6: images/capture-20261212-024859-421304-frame-000006.png | scene=0
+saved=6 similar_skips=13 RGB=fresh
+Saved 7: images/capture-20261212-024859-421304-frame-000007.png | scene=0
+Saved 8: images/capture-20261212-024859-421304-frame-000008.png | scene=0
+Saved 9: images/capture-20261212-024859-421304-frame-000009.png | scene=0
+saved=9 similar_skips=13 RGB=fresh
+saved=9 similar_skips=15 RGB=fresh
+saved=9 similar_skips=18 RGB=fresh
+saved=9 similar_skips=20 RGB=fresh
+saved=9 similar_skips=22 RGB=fresh
+saved=9 similar_skips=25 RGB=fresh
+saved=9 similar_skips=27 RGB=fresh
+saved=9 similar_skips=30 RGB=fresh
+saved=9 similar_skips=32 RGB=fresh
+saved=9 similar_skips=35 RGB=fresh
+saved=9 similar_skips=37 RGB=fresh
+saved=9 similar_skips=40 RGB=fresh
+saved=9 similar_skips=42 RGB=fresh
+saved=9 similar_skips=45 RGB=fresh
+saved=9 similar_skips=47 RGB=fresh
+saved=9 similar_skips=50 RGB=fresh
+saved=9 similar_skips=52 RGB=fresh
+saved=9 similar_skips=55 RGB=fresh
+saved=9 similar_skips=57 RGB=fresh
+saved=9 similar_skips=60 RGB=fresh
+saved=9 similar_skips=62 RGB=fresh
+saved=9 similar_skips=65 RGB=fresh
+Saved 10: images/capture-20261212-024859-421304-frame-000010.png | scene=0
+saved=10 similar_skips=66 RGB=fresh
+Saved 11: images/capture-20261212-024859-421304-frame-000011.png | scene=0
+Saved 12: images/capture-20261212-024859-421304-frame-000012.png | scene=0
+Saved 13: images/capture-20261212-024859-421304-frame-000013.png | scene=0
+saved=13 similar_skips=66 RGB=fresh
+Saved 14: images/capture-20261212-024859-421304-frame-000014.png | scene=0
+Saved 15: images/capture-20261212-024859-421304-frame-000015.png | scene=0
+saved=15 similar_skips=66 RGB=fresh
+Saved 16: images/capture-20261212-024859-421304-frame-000016.png | scene=0
+Saved 17: images/capture-20261212-024859-421304-frame-000017.png | scene=0
+saved=17 similar_skips=66 RGB=fresh
+Saved 18: images/capture-20261212-024859-421304-frame-000018.png | scene=0
+Saved 19: images/capture-20261212-024859-421304-frame-000019.png | scene=0
+Saved 20: images/capture-20261212-024859-421304-frame-000020.png | scene=0
+saved=20 similar_skips=66 RGB=fresh
+Saved 21: images/capture-20261212-024859-421304-frame-000021.png | scene=0
+Saved 22: images/capture-20261212-024859-421304-frame-000022.png | scene=0
+Saved 23: images/capture-20261212-024859-421304-frame-000023.png | scene=0
+saved=23 similar_skips=66 RGB=fresh
+Capture stopped: 23 PNGs | /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-024859-421304

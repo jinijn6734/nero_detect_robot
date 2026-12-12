@@ -1,0 +1,231 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+status: dry_run
+target: shape
+data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-6474dd9976d909ecf3d6/segment/data.yaml
+model: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/yolo26n-seg.pt
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+architecture_task: segment
+architecture: yolo26n-seg.yaml
+data_selection: existing_current_read_only
+collection_sources: &id001
+- /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/collection
+- /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/live_bw
+- /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/realsim_collection
+- /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/workshop_empty_collection
+- /home/polar/nero_system/nero_detect_robot/output/datasets/mujoco/workshop_panel_collection
+- /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271
+scene_groups: 975
+scene_coverage:
+  status: available
+  identity: synthetic master seed + scene_id; real capture session_id + scene_id
+  independent_physical_scenes_verified: false
+  total_groups: 975
+  groups_by_class:
+    B: 781
+    C: 680
+    H: 571
+  by_split:
+    train:
+      groups: 785
+      groups_by_class:
+        B: 625
+        C: 555
+        H: 465
+    val:
+      groups: 92
+      groups_by_class:
+        B: 75
+        C: 61
+        H: 51
+    test:
+      groups: 98
+      groups_by_class:
+        B: 81
+        C: 64
+        H: 55
+  collection_sources: *id001
+  real_training_sources:
+  - source_root: /home/polar/nero_system/nero_detect_robot/output/datasets/real/d435/capture-20261210-235928-162271
+    samples: 86
+    annotation_source: AI-reviewed CV-derived annotations
+    human_verified: false
+    independent_ground_truth_available: false
+missing_label_sources: []
+settings_source: /home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py
+initialization_only: true
+initialization: yolo26n_seg_pretrained_initializer
+model_selection: latest_completed_candidate
+auto_update_best: true
+deployment_selection: update best.pt after normal completion; real evaluation remains
+  separate
+resume: false
+optimizer_state: fresh; selected weights initialize a new run
+initial_architecture: yolo26n-seg.yaml
+handling_label_training: false
+stop_policy:
+  mode: epochs
+  maximum: 500
+  behavior: epoch limit or early stopping, whichever occurs first
+  early_stopping:
+    enabled: true
+    patience_epochs: 30
+    metric: validation fitness reported by the installed Ultralytics trainer
+early_stopping_patience: 30
+notices: []
+center_estimation: RGB-D shape fitting with verified support plane
+counts:
+  train:
+    images: 8711
+    instances: 35097
+    instances_by_class:
+      B: 16275
+      C: 10928
+      H: 7894
+  val:
+    images: 976
+    instances: 4111
+    instances_by_class:
+      B: 1997
+      C: 1247
+      H: 867
+  test:
+    images: 1028
+    instances: 4100
+    instances_by_class:
+      B: 1969
+      C: 1192
+      H: 939
+counts_scope: complete selected export before any training fraction override
+totals:
+  images: 10715
+  instances: 43308
+  instances_by_class:
+    B: 20241
+    C: 13367
+    H: 9700
+ultralytics_version: 8.4.216
+model_family: yolo26n-seg
+photometric:
+  mode: oneof
+  p: 0.7
+  gamma:
+  - 0.7
+  - 1.4
+  contrast:
+  - 0.8
+  - 1.2
+  shadow_transmission:
+  - 0.55
+  - 0.85
+  shadow_sigma:
+  - 0.2
+  - 0.5
+  noise_std:
+  - 1.0
+  - 5.0
+  weights:
+    gamma: 1.0
+    contrast: 1.0
+    shadow: 1.0
+    noise: 0.0
+options:
+  model: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/yolo26n-seg.pt
+  data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/accumulated-shape-6474dd9976d909ecf3d6/segment/data.yaml
+  project: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco
+  name: train
+  epochs: 500
+  time: null
+  patience: 30
+  batch: -1
+  imgsz: 640
+  device: cpu
+  workers: 0
+  cache: ram
+  fraction: 1.0
+  seed: 20261205
+  deterministic: true
+  verbose: true
+  pretrained: true
+  cls_remap: true
+  freeze: null
+  amp: false
+  compile: false
+  channels_last: null
+  multi_scale: 0.0
+  profile: false
+  quantize: null
+  distill_model: null
+  dis: 6.0
+  optimizer: auto
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  cos_lr: false
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  nbs: 64
+  overlap_mask: true
+  mask_ratio: 1
+  box: 7.5
+  cls: 0.5
+  cls_pw: 0.0
+  dfl: 0.0
+  hsv_h: 0.005
+  hsv_s: 0.2
+  hsv_v: 0.25
+  degrees: 10.0
+  translate: 0.05
+  scale: 0.2
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.0
+  bgr: 0.0
+  mosaic: 0.0
+  close_mosaic: 10
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  copy_paste_mode: flip
+  augmentations: []
+  rect: false
+  conf: null
+  iou: null
+  max_det: 300
+  nms: null
+  tile: false
+  agnostic_nms: false
+  augment: false
+  plots: true
+  visualize: true
+  show_labels: true
+  show_conf: true
+  save_txt: false
+  save_conf: false
+  save_period: -1
+  task: segment
+  mode: train
+  single_cls: false
+  classes: null
+  split: val
+  resume: false
+  exist_ok: false
+  save: true
+  val: true
+  save_json: false
+
+[학습 준비] shape: 설정과 입력 경로 확인
+[학습 준비] train/val/test 라벨과 클래스 확인
+[학습 준비] 수집 출처와 장면별 분할 집계
+[학습 준비] 완료 가중치 선택과 모델 설정 확인
+[학습 준비] 준비 완료 (10.4초)

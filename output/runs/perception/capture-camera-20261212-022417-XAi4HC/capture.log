@@ -1,0 +1,9 @@
+Original RGB dataset: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-022423-331918
+Settings: {'interval_seconds': 2.0, 'max_images': 300, 'min_change_mae': 2.0, 'comparison_grid': [160, 120], 'comparison_reference': 'last_successfully_saved_frame', 'seconds': 0.0, 'wait_seconds': 30.0, 'headless': False}
+P: pause/resume | C: capture fresh frame | N: new scene after rearrangement | Q: stop
+Saving unlabelled original PNGs from the ROS camera; YOLO is not required.
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+Saved 1: images/capture-20261212-022423-331918-frame-000001.png | scene=0
+Saved 2: images/capture-20261212-022423-331918-frame-000002.png | scene=0
+saved=2 similar_skips=0 RGB=fresh
+Capture stopped: 2 PNGs | /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-022423-331918

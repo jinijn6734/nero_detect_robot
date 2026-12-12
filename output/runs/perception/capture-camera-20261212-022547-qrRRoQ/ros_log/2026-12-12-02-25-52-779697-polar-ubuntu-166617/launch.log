@@ -1,0 +1,5 @@
+1797009952.7804585 [INFO] [launch]: All log files can be found below /home/polar/nero_system/nero_detect_robot/output/runs/perception/capture-camera-20261212-022547-qrRRoQ/ros_log/2026-12-12-02-25-52-779697-polar-ubuntu-166617
+1797009952.7805803 [INFO] [launch]: Default logging verbosity is set to INFO
+1797009952.8056095 [INFO] [launch.user]: 🚀 Launching as Normal ROS Node
+1797009952.8120043 [INFO] [realsense2_camera_node-1]: process started with pid [166642]
+1797009984.1062136 [INFO] [realsense2_camera_node-1]: process has finished cleanly [pid 166642]

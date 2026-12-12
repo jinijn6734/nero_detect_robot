@@ -1,6 +1,10 @@
 # Robot 1 · 작업대 상부 RGB-D 인식
 
-연구 목적·방법 선택 이유·이론적 근거·검증 결과·후속 실험은 [랩미팅 연구보고](output/docs/mujoco-learning.md#랩미팅-연구보고)에 정리한다. 보고 기준은 2026-12-10이며 합성 학습 준비 결과와 실제 D435 성능 평가를 구분한다. 아래 기존 안내는 작성 당시의 기록을 포함하므로 현행 수량·학습 설정·모델 선택·완료 범위는 연구보고의 기준 시점과 대상 소스를 함께 확인한다.
+**복사해서 실행하는 데이터 생성·학습 명령은 [데이터셋 만들기와 모델 학습 안내](데이터셋_and_yolo_train.md)에 모았다.** 합성/실물 × 형상/라벨 네 경로, 정답 준비, 학습 검사와 시작을 순서대로 따른다. 형상 학습은 `learning.py`, N/H/F 라벨 전용 학습은 `learning_label.py`다.
+
+**12/12 중간보고 흐름과 최신 근거는 [12.12 중간보고용.md](12.12%20중간보고용.md)에 모았다.** 실물 미검출, YOLO11→26 전환, RGB·정답 전처리, 합성·실물 혼합 수량, 실제 parameter 변경, 합성 validation과 실물 검출 사례를 순서대로 설명한다.
+
+연구 목적·방법 선택 이유·이론적 근거·검증 결과·후속 실험은 [랩미팅 연구보고](output/docs/mujoco-learning.md#랩미팅-연구보고)에 정리한다. 기존 본문은 2026-12-10 이후의 단계별 기록을 포함한다. 현행 수량·학습 설정·모델 선택·완료 범위는 위 최신 정리의 기준 시점과 대상 소스를 함께 확인한다.
 
 [Shape part·Label part 학습 및 실행 방법](output/docs/mujoco-learning.md#shape-part와-label-part의-학습실행-절차): 두 가중치의 역할과 분리 근거, 각 학습·평가 명령, 파일 추론 및 D435 결합 미리보기, 결과 해석을 정리했다.
 
@@ -10,7 +14,7 @@
 
 12/11 후속 설정에서는 **실물 AI 주석 86장·756개를 train에 등록**했다. 기본 형상 데이터는 train 8,711 / val 976 / test 1,028장이고, 평가 두 split은 기존 합성 이미지·라벨 그대로다. 다음 기본 형상 학습은 이 혼합본과 추가 광학 증강을 사용한다. 기존 train-10의 고정 입력과 현재 카메라 모델은 보존했다. [실물 등록·조명 증강 실행 방법](output/docs/dataset.md#실물-ai-주석을-학습에-등록하고-조명-증강-사용) · [방법·측정 근거](output/docs/mujoco-learning.md#실물-ai-주석-편입과-조명-증강-구현)
 
-사용자가 선택한 **label(N/H/F) 선행 학습은 완료**됐다. 준비된 GT 물체 crop으로 학습하므로 신규 shape 학습과 독립적이다. 추가 학습 시 [learning.py 상단](src/robot1/robot1/learning.py)의 `TRAIN_TARGET`으로 기본 대상을, `TRAIN_PARAMS`로 두 모델의 공통 하이퍼파라미터를 설정한다. label에서만 다른 값은 `HANDLING_TRAIN_PARAMS`에 같은 key를 추가한다. 아래는 수집 종료 후 준비된 최신 누적 라벨 데이터로 **새 학습을 시작하는 명령**이다. 실제 학습 터미널에서 `nvidia-smi`가 성공하는지 먼저 확인한다.
+사용자가 선택한 **label(N/H/F) 선행 학습은 완료**됐다. 준비된 GT 물체 crop으로 학습하므로 신규 shape 학습과 독립적이다. 추가 학습의 형상 설정은 [learning.py](src/robot1/robot1/learning.py), 라벨 설정과 전용 실행은 [learning_label.py](src/robot1/robot1/learning_label.py)의 `TRAIN_PARAMS`에서 각각 관리한다. 아래는 수집 종료 후 준비된 최신 누적 라벨 데이터로 **새 학습을 시작하는 명령**이다. 실제 학습 터미널에서 `nvidia-smi`가 성공하는지 먼저 확인한다.
 
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
@@ -344,7 +348,7 @@ bash src/robot1/scripts/train.sh --target shape
 
 파일 실행은 소스 위치로 프로젝트 루트를 찾고 같은 패키지의 상대 import를 연결한다. 임의 sys.path 삽입이나 ROS 설정에 의존하지 않는다. `python -m robot1.learning configured-train ...`과 설치 console 명령도 유지하며, 설치본은 명시 `--project-root`를 받는다. 새 VS Code JSON 설정 파일은 만들지 않았다.
 
-우선순위는 `TRAIN_PARAMS` → `SHAPE_TRAIN_PARAMS` 또는 `HANDLING_TRAIN_PARAMS`의 작업별 차이 → 명시 `--config 경로.yaml` → 명령줄 `key=value`다. 세 설정 블록은 같은 learning.py 상단에 있다. 별도 YAML은 선택 사항이며 프로젝트에 설정 사본을 만들지 않는다. 과거 `robot1.learning train` 진입점도 같은 설정·완료 처리로 연결했다.
+형상 설정 우선순위는 `learning.py`의 `TRAIN_PARAMS` → `SHAPE_TRAIN_PARAMS` → 명시 `--config 경로.yaml` → 명령줄 `key=value`다. 라벨은 `learning_label.py`의 독립 `TRAIN_PARAMS` → 명시 YAML → CLI 순서다. 별도 YAML은 선택 사항이다. 과거 `robot1.learning train` 및 `train.sh --target handling`도 해당 작업의 설정·완료 처리를 공유한다.
 
 ## 수집 → 학습 경로 자동 연결
 
@@ -443,12 +447,12 @@ YOLO26은 `-seg`, `-cls`, `-pose` 등 **작업별 모델**을 제공한다. 기�
 
 ### 2차 실검증: train-11 중간 학습 모델
 
-가장 최근 연결한 D435i는 USB `8-1`, **RealSense SDK 시리얼 `243722072302`**다. 드라이버의 `Device with serial number ... was found`와 physical ID의 USB `8-1`을 대조했다. sysfs의 USB descriptor serial `253243060049`는 다른 값이므로 `NERO_CAMERA_SERIAL`에 사용하지 않는다. `train-11`은 32 epoch 후 수동 중단됐으며, 아래 명령은 그 run의 `best.pt`를 **진단용으로만** 사용한다. `best.pt`의 저장 epoch는 마지막 학습 epoch와 다를 수 있으며 실제 값은 화면과 `preview/session.yaml`에 기록한다. 학습 완료·기본 모델 선택은 변경하지 않는다.
+최신 12/12 02:45 실행 로그에서 발견된 D435i는 **RealSense SDK 시리얼 `263722071793`**, USB `2-2`다. `243722072302`와 `263822078177`은 앞선 실행에서 사용한 다른 장치다. 카메라 교체 시 SDK/드라이버의 발견 로그를 다시 확인하며 sysfs USB descriptor serial로 대신하지 않는다. 기존 터미널에서 복사한 명령의 시리얼도 새 번호로 바꾼다. `train-11`은 32 epoch 후 수동 중단됐으며, 아래 명령은 그 run의 `best.pt`를 **진단용으로만** 사용한다. `best.pt`의 저장 epoch는 마지막 학습 epoch와 다를 수 있으며 실제 값은 화면과 `preview/session.yaml`에 기록한다. 학습 완료·기본 모델 선택은 변경하지 않는다.
 
 ```bash
 NERO_CAMERA_MODE=shape \
 NERO_CAMERA_DEVICE_TYPE=d435i \
-NERO_CAMERA_SERIAL=243722072302 \
+NERO_CAMERA_SERIAL=263722071793 \
 NERO_CAMERA_NAMESPACE=camera_round2 \
 NERO_SHAPE_MODEL=output/runs/mujoco/train-11/weights/best.pt \
 NERO_SHAPE_DIAGNOSTIC=1 \
@@ -510,6 +514,52 @@ source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-ca
 ```
 
 `NERO_CAPTURE_MIN_CHANGE`는 유사도 기준(기본2.0), `NERO_CAPTURE_SECONDS`는 총 실행시간(기본0=시간 제한 없음), `NERO_CAPTURE_DIR`은 저장 root다. 설정만 검사하려면 source 명령 끝에 `--check`를 붙인다. 수집기가 직접 시작한 RGB 드라이버는 수집 종료 시 함께 정리하고, 기존 드라이버는 유지한다. ROS 조회 실패나 중복 publisher는 오류로 종료한다. 카메라 실행 로그는 `output/runs/perception/capture-camera-<시각>-<식별자>/camera.log`, 수집 로그는 같은 경로의 `capture.log`에 있다. 상세 원리와 라벨링 절차는 [실물 데이터 수집 문서](output/docs/dataset.md#1-환경-참조독립-평가용-원본-rgb-수집)를 따른다.
+
+### N/H/F 스티커 실물 데이터 수집·정답 작성
+
+형상 B/C/H와 별도로 **N/H/F 취급 스티커 데이터**를 만들 수 있다. 기존 카메라 창은 Q로 종료하고 데스크톱 터미널에서 실행한다. 아래 시리얼은 최신 12/12 02:45 실행에서 발견한 D435i의 SDK 시리얼 `263722071793`다. 카메라 교체 시 발견 로그의 시리얼로 바꾼다. 모델·GPU 없이 원본 RGB를 저장하며, 기본 2초 간격·최대300장과 P/C/N/Q 조작은 형상 수집과 같다.
+
+```bash
+NERO_CAMERA_MODE=capture NERO_CAPTURE_TARGET=handling \
+NERO_CAMERA_DEVICE_TYPE=d435i NERO_CAMERA_SERIAL=263722071793 \
+NERO_CAMERA_NAMESPACE=camera_label_data NERO_CAPTURE_SPLIT=train \
+source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
+```
+
+원본은 `output/datasets/real/handling/capture-<시각>/images/`에 저장한다. 촬영을 끝낸 뒤 다음 명령으로 **가장 최근에 정상 종료한 라벨 수집본**을 연다. 특정 수집본은 `--capture 경로`로 지정할 수 있으며 기존 형상용 원본도 명시적으로 열 수 있다. 창 없이 원본·기존 정답만 검사하려면 `--check`를 붙인다.
+
+```bash
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B src/robot1/robot1/learning.py annotate-handling
+```
+
+| 키 | 동작 |
+|---|---|
+| O | 물체 전체를 드래그하고 Enter로 확정. Esc는 영역 선택 취소 |
+| N / H / F | 해당 종류를 선택하고 **스티커만** 드래그·Enter로 확정 |
+| 0 | 선택한 물체에 스티커가 없음을 직접 확인 |
+| S | 현재 물체 정답 저장. 같은 사진의 다음 물체는 O부터 반복 |
+| Space / B | 다음 / 이전 사진. 저장하지 않은 선택은 취소 |
+| D | 현재 사진에서 마지막 저장 물체 정답 취소 |
+| Q / Esc | 종료. 저장한 정답은 다음 실행에서 이어서 편집 |
+
+한 crop에는 물체 하나와 그 물체의 스티커 하나만 포함한다. 확대 창은 학습에 저장할 **8px 여백 포함 원본 RGB crop**과 선택한 스티커 상자를 보여준다. 이웃 스티커가 들어오면 배치나 물체 영역을 다시 잡는다. 가려졌거나 판독하기 어려운 물체는 건너뛰며 0으로 표시하지 않는다. 0은 무스티커 음성이고 N은 별도 양성 클래스다. 저장한 정답은 해당 capture의 `handling_annotations.yaml`에 원본 SHA와 함께 남는다.
+
+검증용은 촬영 명령의 `NERO_CAPTURE_SPLIT=val`, 최종 평가용은 `test`로 바꿔 **별도 세션·다른 배치**에서 촬영하고 각각 주석을 작성한다. 같은 배치를 여러 split으로 나누지 않는다. 아래 `capture-TRAIN`, `capture-VAL`은 실제 수집 폴더명으로 바꾼다.
+
+```bash
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B src/robot1/robot1/learning.py export-handling-real \
+  --annotations output/datasets/real/handling/capture-TRAIN/handling_annotations.yaml \
+                output/datasets/real/handling/capture-VAL/handling_annotations.yaml \
+  --out output/datasets/prepared/real-handling-v1
+```
+
+새 폴더에 `images/{train,val,test}`, `labels/{train,val,test}`, `data.yaml`, 출처·수량을 기록한 `export.yaml`을 만든다. YOLO ID는 **0=N, 1=H, 2=F**이고 TXT bbox는 crop 기준 정규화 좌표다. 명시적 무스티커 물체만 빈 TXT를 생성한다. 세션 split을 보존하고 원본 RGB나 crop이 서로 다른 split에 중복되면 거절한다. 기존 출력은 덮어쓰지 않는다.
+
+train·val에 양성 정답이 있어야 `training_ready: true`다. 준비한 실물 데이터는 `train.sh --target handling --data output/datasets/prepared/real-handling-v1/data.yaml --dry-run`으로 점검할 수 있다. 이 명시 데이터는 별도 실물 실험 입력이며 기존 합성 누적 데이터·current·가중치를 바꾸지 않는다. 실제 학습은 사용자가 dry-run을 제거해 시작한다. 이번 구현에서는 카메라 촬영과 실제 GUI 조작·학습을 실행하지 않았다.
+
+경로를 직접 고르지 않고 준비하려면 `learning_label.py prepare-real`을 실행한다. 정상 주석 세션을 합쳐 새 실물 export와 별도 `real_handling_current`를 준비한다. `learning_label.py --real-data --dry-run` 후 `learning_label.py --real-data`로 학습한다. 원본·정답·전체 crop/TXT inventory가 준비 시점과 일치하는지 확인하며 기존 합성 `handling_current`는 유지한다. [전체 복사 실행 절차](데이터셋_and_yolo_train.md#2-2-라벨-실제-이미지-데이터셋-생성)를 따른다.
 
 ### 다른 형상 모델의 실물 비교
 

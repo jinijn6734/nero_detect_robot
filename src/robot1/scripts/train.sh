@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start TRAIN_TARGET from robot1/learning.py; --target explicitly overrides it.
-# Edit TRAIN_PARAMS for common values and HANDLING_TRAIN_PARAMS for label overrides.
+# Shape settings: learning.py; independent N/H/F settings: learning_label.py.
 # --dry-run resolves the existing current without publishing a dataset/best link.
 # --data PATH explicitly selects an immutable baseline; current stays selected.
 set -euo pipefail

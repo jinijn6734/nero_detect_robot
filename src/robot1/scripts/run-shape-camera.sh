@@ -11,6 +11,7 @@ nero_project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd -P
 NERO_CAMERA_MODE="${NERO_CAMERA_MODE:-shape}" # shape / label / capture(카메라 연결 후 자동 원본 수집)
 # 빈 수집 설정은 camera_preview.py 상단 CAPTURE_PARAMS 기본값을 사용한다.
 NERO_CAPTURE_DIR="${NERO_CAPTURE_DIR:-}"
+NERO_CAPTURE_TARGET="${NERO_CAPTURE_TARGET:-shape}" # shape / handling(N/H/F 원본)
 NERO_CAPTURE_SPLIT="${NERO_CAPTURE_SPLIT:-}"
 NERO_CAPTURE_INTERVAL="${NERO_CAPTURE_INTERVAL:-}"
 NERO_CAPTURE_MAX_IMAGES="${NERO_CAPTURE_MAX_IMAGES:-}"
@@ -74,7 +75,7 @@ export PYTHONDONTWRITEBYTECODE=1
 
 if [[ "$NERO_CAMERA_MODE" == capture ]]; then
     # No model checks. Reuse a publisher, or start an owned RGB driver below.
-    nero_capture_args=(capture --project-root "$nero_project_dir" --topic "$nero_topic")
+    nero_capture_args=(capture --project-root "$nero_project_dir" --topic "$nero_topic" --target "$NERO_CAPTURE_TARGET")
     [[ -z "$NERO_CAPTURE_DIR" ]] || nero_capture_args+=(--capture-dir "$NERO_CAPTURE_DIR")
     [[ -z "$NERO_CAPTURE_SPLIT" ]] || nero_capture_args+=(--split "$NERO_CAPTURE_SPLIT")
     [[ -z "$NERO_CAPTURE_INTERVAL" ]] || nero_capture_args+=(--interval "$NERO_CAPTURE_INTERVAL")
