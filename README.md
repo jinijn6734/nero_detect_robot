@@ -1,5 +1,7 @@
 # Robot 1 · 작업대 상부 RGB-D 인식
 
+**WSL 형상 추가 학습 결과** · [YOLO26n-seg 합성 test와 실물 파일 비교](output/docs/mujoco-learning.md#wsl-형상-추가-학습-평가)에서 301 epoch 실행의 best는 합성 5장면·10장·54개 중 52개를 맞혔다. 마스크 mAP50–95는 0.8325였다. 별도 실물 파일 11장 중 6장에서 검출이 나왔으며 배포 가중치는 유지했다.
+
 **현재 Label15는 실물 주석을3→286장으로 확대하고 COCO 없는 프로젝트 가중치로8epoch 추가 학습을 마쳤다.** [확대·학습 근거](output/docs/mujoco-learning.md#기존-실물929장의-재검토와286장-확대)와 [Simulation 자동 labeling 실행법](데이터셋_and_yolo_train.md#4-1-원본-texture와-simulation-자동-labeling)을 따른다. Train은 합성420장+실물286장=706장·1,620개 스티커, val은 합성53장·96개다. [후보 가중치](output/runs/label/pretrain-expanded-real/weights/best.pt)는 합성val mAP50–95 0.30764이며 conf0.7 Recall은9.38%로 미검출이 많이 남았다. 실물 원본929장·미편입643장을 보존하고 실물N1~N5·실측 K·독립 real val/test 미확보로 production 준비 상태false를 유지한다.
 
 **복사해서 실행하는 데이터 생성·학습 명령은 [데이터셋 만들기와 모델 학습 안내](데이터셋_and_yolo_train.md)에 모았다.** 형상 학습은 `learning.py`, Label 학습은 `learning_label.py`다. 아래 기존 `--target handling` 안내는 과거 N/H/F 물체 crop 모델의 재현 경로다. `learning_label.py`의 인자 없는 실행/F5는 새 15종 Label을 선택한다.
@@ -14,20 +16,25 @@
 
 기본 실물 시험은 **보관한 train-5 형상 모델**을 사용한다. 2차 시험에서는 명시적 진단 옵션으로 **train-11의 중간 학습 best.pt**를 선택한다. [카메라와 형상 모델을 source 한 번으로 실행](#기존-camera-workspace와-실시간-인식-화면)하며, N/H/F 모델은 불러오지 않는다.
 
-12/11 후속 설정에서는 **실물 AI 주석 86장·756개를 train에 등록**했다. 기본 형상 데이터는 train 8,711 / val 976 / test 1,028장이고, 평가 두 split은 기존 합성 이미지·라벨 그대로다. 다음 기본 형상 학습은 이 혼합본과 추가 광학 증강을 사용한다. 기존 train-10의 고정 입력과 현재 카메라 모델은 보존했다. [실물 등록·조명 증강 실행 방법](output/docs/dataset.md#실물-ai-주석을-학습에-등록하고-조명-증강-사용) · [방법·측정 근거](output/docs/mujoco-learning.md#실물-ai-주석-편입과-조명-증강-구현)
+## 현재 WSL clone — N/H/F 라벨 학습
 
-이전 **3클래스 label(N/H/F) 선행 학습은 완료**됐다. 아래 명령은 이 legacy GT 물체 crop 모델의 추가 학습이며 현재 Label15와 별도다. 형상 설정은 [learning.py](src/robot1/robot1/learning.py), 라벨 설정은 [learning_label.py](src/robot1/robot1/learning_label.py)의 legacy `TRAIN_PARAMS`와 현재15종 `LABEL_TRAIN_PARAMS`에서 관리한다. 아래 GPU 명령은 실제 학습 터미널에서 `nvidia-smi`가 성공하는지 먼저 확인한다.
+이 WSL에서 [learning.py](src/robot1/robot1/learning.py)를 직접 실행하거나 F5로 시작할 때와 인자 없는 `train.sh`의 기본 대상은 **N/H/F 3종 물체 crop 검출(`handling`)**이다. 형상 학습은 `--target shape`로 선택한다. [learning_label.py](src/robot1/robot1/learning_label.py)를 직접 실행하거나 F5로 시작하면 원본 RGB의 **Label15(`label`)**를 선택한다. 이 파일의 `TRAIN_PARAMS`는 N/H/F용이고 `LABEL_TRAIN_PARAMS`는 Label15용이다.
+
+학습은 ROS 없이 `/usr/bin/python3` 3.10.12에서 실행한다. ROS Humble은 [현재 WSL clone의 Python과 ROS 준비](output/docs/dependencies.md#현재-wsl-clone의-python과-ros-준비)를 따른다. 이전 N/H/F 선행 학습은 완료됐으며 기존 YOLO11n 가중치를 재사용할 수 있다. 이 WSL에서 새로 준비할 [N/H/F 학습 데이터](output/docs/mujoco-learning.md#새-nhf-학습-데이터-형식)는 과거 장비의 누적 경로 대신 아래처럼 지정한다.
 
 ```bash
-cd /home/polar/nero_system/nero_detect_robot
-nvidia-smi && bash src/robot1/scripts/train.sh --target handling
+# 프로젝트 루트에서, 새로 준비한 data.yaml 경로를 넣어 확인한다.
+NERO_LABEL_DATA="$PWD/output/datasets/내_라벨_데이터셋/data.yaml"
+bash src/robot1/scripts/train.sh --target handling --data "$NERO_LABEL_DATA" --dry-run
 ```
 
-출력은 `output/runs/handling/`의 새 run에 저장된다. `bash src/robot1/scripts/train.sh --target handling --dry-run`으로 학습 없이 현재 입력을 확인한다. 현재는 실물 형상 우선 요청에 따라 `TRAIN_TARGET="shape"`다. F5 또는 인자 없는 `train.sh`는 형상을 선택하며 라벨은 위의 명시 `--target handling`을 사용한다. 상세 설정·[현재 시뮬레이션 수집과 자동 연결](output/docs/mujoco-learning.md#시뮬레이션-데이터-수집과-자동-연결)·평가·가중치 지정 방법은 위 실행 문서를 따른다. 이전에 안내한 `--data ...accumulated-handling-5428...` 명령은 재현용 고정 snapshot이므로 새 수집분을 자동 반영하지 않는다.
+입력 확인과 학습 터미널의 `nvidia-smi` 확인이 끝나면 같은 명령에서 `--dry-run`만 제거해 시작한다. 출력은 `output/runs/handling/`의 새 run에 저장된다.
 
 `AUTO_UPDATE_BEST=True`이면 정상 학습 완료 후 task의 기본 best.pt 링크가 새 run을 가리킨다. 이전 run·가중치는 보존하고, 실패·중단이면 갱신하지 않는다. 최신 완료 모델 선택과 실물 성능 검증은 별도 상태로 기록한다. 코드 변경 전에 시작한 첫 라벨 run은 완료 후 검증해 `output/runs/handling/best.pt → train/weights/best.pt` 연결을 보완했다. [정답·crop 생성 검사와 소속 판정 수정](output/docs/mujoco-learning.md#정답crop-생성-정확성-검토)도 함께 기록했다.
 
 공급 영역의 물체를 B/C/H 3가지 형태로 인스턴스 분할한다. B1–B6/C1–C4/H1–H3은 크기가 다른 13개 STL 자산이다. 2026-12-06 발표 피드백을 반영한 새 합성 프로필은 명목 390×230 mm 공급 영역과 안정 자세를 사용한다. 보이는 매트와 작업대는 실제 D435 사진에 맞췄다. 종전 500×350 mm 장면·데이터·가중치는 비교 기준으로 보존한다. 별도 N/H/F 라벨 모델은 합성 test까지 확인했으며 실물 판독 성능은 아직 측정하지 않았다.
+
+이전 native 장비에서는 실물 형상 주석 86장·756개를 train에 등록했다. 당시 혼합본은 train 8,711 / val 976 / test 1,028장이며 val과 test는 기존 합성 자료를 유지했다. train-10의 고정 입력도 보존했다. [방법·측정 근거](output/docs/mujoco-learning.md#실물-ai-주석-편입과-조명-증강-구현) · [실물 등록·조명 증강 실행 방법](output/docs/dataset.md#실물-ai-주석을-학습에-등록하고-조명-증강-사용)
 
 ## 실물 마스크·증강·YOLO26n-seg 준비
 
@@ -124,7 +131,7 @@ source "$ROBOT1_YOLO_SETUP"
 source output/colcon/install/local_setup.bash
 ```
 
-`check_dependencies.py`는 현재 형제 `realsense_ws/install`을 검사한다. AVSim 추가 진단은 `--avsim-root`를 명시했을 때만 수행한다. [현재 장비 환경과 확인 결과](output/docs/dependencies.md#현재-native-장비)를 먼저 읽고, 아래 WSL 당시 기록은 과거 근거로 사용한다.
+`check_dependencies.py`는 현재 형제 `realsense_ws/install`을 검사한다. AVSim 추가 진단은 `--avsim-root`를 명시했을 때만 수행한다. [이전 native 장비 환경과 확인 결과](output/docs/dependencies.md#이전-native-장비)에서 당시 검증 범위를 확인한다.
 
 학습 시작 전에는 누적 데이터 검사가 실행된다. `[학습 준비]`와 `[데이터 준비] ... 500/3031`처럼 단계와 검사 개수가 표시되는 동안 기다리면 된다. 이 단계의 `KeyboardInterrupt`는 Ctrl+C로 중단한 기록이다. [준비 과정과 시간 측정](output/docs/mujoco-learning.md#학습-시작-전-대기와-ctrlc)
 
@@ -320,7 +327,7 @@ bash src/robot1/scripts/prepare_mujoco.sh live \
 
 3클래스·독립 test 분할·완료 best 보존·JSON 금지에 필요한 계약값은 같은 블록에 고정 이유를 적었다. pose/classify/export 전용 옵션은 segmentation 학습 옵션에 섞지 않는다. 추가 증강·QAT는 해당 패키지가 설치되어 있어야 하며 자동 설치하지 않는다. 현재 학습 진입점은 단일 장치를 지원한다.
 
-아래 명시 shape 예시의 데이터는 **[output/datasets/current/segment/data.yaml](output/datasets/current/segment/data.yaml)**이며 아래 3개 클래스만 사용한다. 현재 기본 TRAIN_TARGET은 shape이며 label은 명시 --target handling과 handling_current/data.yaml의 N/H/F를 사용한다. 예전 13클래스 export는 과거 자산으로 보존되며 현재 학습에서는 거절된다.
+아래는 이전 장비의 명시 `--target shape` 예시이며 **[output/datasets/current/segment/data.yaml](output/datasets/current/segment/data.yaml)**의 B/C/H 3개 클래스만 사용한다. 현재 WSL clone의 기본 `TRAIN_TARGET`은 `handling`이다. 새 N/H/F 데이터셋은 `--data`로 지정한다. 예전 13클래스 export는 과거 자산으로 보존되며 현재 학습에서는 거절된다.
 
 ```yaml
 train: images/train
@@ -387,7 +394,7 @@ bash src/robot1/scripts/train.sh --target shape --prepare output/datasets/mujoco
 bash src/robot1/scripts/train.sh --target shape epochs=100 time=null batch=8 device=0
 ```
 
-학습 기본값은 **epochs=500, time=None, patience=30, seed=20261205**다. 500epoch 이내에서 검증 fitness가 30epoch 개선되지 않으면 종료한다. 현재 batch=8, device="cuda", workers=0, cache="ram", mask_ratio=1이며 설정 원본은 `learning.py` 최상단이다. 시간 기준 학습은 `time=12`처럼 명시하면 epoch 상한을 대신하므로 시작 요약에서 확인한다. `--dry-run`은 target·누적 데이터 규모·초기화 방식·종료 기준을 출력한다. `LEARN_PY` 기본은 `/usr/bin/python3`이며 ROS source/build는 필요 없다. 실제 학습은 사용자가 시작한다.
+이 WSL의 형상 학습 기본값은 **epochs=500, time=None, patience=100, seed=20261205**다. 500epoch 이내에서 검증 fitness가 100epoch 개선되지 않으면 종료한다. 현재 batch=-1, device="cuda", workers=0, cache="ram", mask_ratio=1이며 설정 원본은 `learning.py` 최상단이다. 시간 기준 학습은 `time=12`처럼 명시하면 epoch 상한을 대신하므로 시작 요약에서 확인한다. `--dry-run`은 target·누적 데이터 규모·초기화 방식·종료 기준을 출력한다. `LEARN_PY` 기본은 `/usr/bin/python3`이며 ROS source/build는 필요 없다. 실제 학습은 사용자가 시작한다.
 
 ```bash
 # 학습 없이 두 작업 설정 확인

@@ -3,7 +3,56 @@
 
 2026-12-06 최종 launch 점검에서 ROS용 사용자 site 차단 환경에 `python3-onnx`가 누락된 것을 확인했다. 기존 package.xml 선언에 맞춰 Ubuntu 패키지 `python3-onnx 1.7.0+dfsg-3ubuntu2`와 `python3-typing-extensions 3.10.0.2-1`만 추가했다(업그레이드·제거0). ROS는 시스템 ONNX로 실제 그래프 계약을 검사하며 학습용 사용자 ONNX1.20.1/ORT1.23.2는 그대로다. native 설치본 source_perception launch에서 기존 C++ YOLO의3개plugin 활성화를 확인했고, 실물 A/B 보정·depth 입력·장치 구동은 실행하지 않았다. [설치 로그](../runs/perception/revision/ros-onnx-install.log) · [모델 계약 검사](../runs/perception/revision/ros-model-contract.log) · [launch 결과](../runs/perception/revision/source-launch.yaml)
 
-## 현재 native 장비
+## 현재 WSL clone의 Python과 ROS 준비
+
+이 clone의 Ubuntu는 22.04(Jammy) x86-64이고 `/usr/bin/python3 -V`는 **3.10.12**다. N/H/F 학습에는 이 Python의 사용자 site와 [config/requirements/learning.txt](../../config/requirements/learning.txt)의 지정 버전을 사용한다. ROS는 같은 시스템 인터프리터를 쓰되 `PYTHONNOUSERSITE=1`을 유지한다. `train.sh`는 학습 자식에서만 ROS의 Python 경로와 사용자 site 차단을 해제한다. VS Code F5는 ROS를 source하지 않은 WSL 창에서 인터프리터를 `/usr/bin/python3`로 선택한다. Python 기본 경로나 전역 셸 설정은 바꾸지 않는다.
+
+### ROS Humble 설치 마무리
+
+아래 명령은 **이 WSL의 일반 터미널을 프로젝트 루트에서 열어** 실행한다. 이 작업 세션에는 sudo 암호를 입력할 수 없어 공식 Jammy APT 등록 패키지까지만 준비했다. 캐시에 파일이 있으면 그대로 쓰며, 없으면 공식 릴리스에서 다시 받는다. [공식 Humble Ubuntu 설치 원문](https://github.com/ros2/ros2_documentation/blob/humble/source/Installation/Ubuntu-Install-Debs.rst) · [ros-apt-source 1.3.0 릴리스](https://github.com/ros-infrastructure/ros-apt-source/releases/tag/1.3.0)
+
+```bash
+ros_apt_deb="$PWD/.cache/downloads/ros-humble/ros2-apt-source_1.3.0.jammy_all.deb"
+mkdir -p "$(dirname "$ros_apt_deb")"
+if ! test -s "$ros_apt_deb"; then
+  curl -fL --retry 2 -o "$ros_apt_deb" \
+    https://github.com/ros-infrastructure/ros-apt-source/releases/download/1.3.0/ros2-apt-source_1.3.0.jammy_all.deb
+fi
+sudo apt update
+sudo apt install "$ros_apt_deb"
+sudo apt update
+sudo apt install ros-humble-ros-base python3-colcon-common-extensions python3-rosdep \
+  build-essential cmake python3-dev python3-pip python3-numpy python3-opencv \
+  python3-scipy python3-yaml python3-setuptools python3-packaging python3-onnx
+```
+
+다운로드 오류가 나면 [공식 릴리스](https://github.com/ros-infrastructure/ros-apt-source/releases/tag/1.3.0)에서 같은 `jammy_all.deb`를 브라우저로 받아 위 캐시 경로에 두고 `sudo apt install "$ros_apt_deb"`부터 이어간다. ROS 저장소 등록 후에는 APT가 나머지 패키지를 받는다.
+
+```bash
+unset PYTHONHOME PYTHONPATH
+export PYTHONNOUSERSITE=1
+source /opt/ros/humble/setup.bash
+/usr/bin/python3 -c 'import sys, rclpy; print(sys.version.split()[0], rclpy.__file__)'
+ros2 pkg prefix rclpy
+```
+
+프로젝트 전체 ROS 빌드에는 추가로 `yolo_ros`, `yolo_msgs`, `yolo_onnxruntime_vendor` 설치본이 필요하다. 기존 설치본이 있으면 재사용하고, 없다면 [외부 YOLO와 colcon 절차](#4-ros-2-humble과-외부-yolo-설치)를 한 번 진행한다. 이 단계는 N/H/F 학습이나 이미지 주석의 선행 조건이 아니다.
+
+### 학습 Python을 다시 설치해야 할 때
+
+이 WSL에서 지정 버전을 재설치할 때는 [학습 라이브러리 다운로드와 설치](#2-학습-라이브러리-다운로드와-설치)의 3.10 wheel 절차를 사용한다. `No module named pip`이면 위 APT 목록의 `python3-pip`를 설치하거나, ROS 설치 전에 아래처럼 [PyPA pip zipapp](https://pip.pypa.io/en/stable/installation/#standalone-zip-application)으로 사용자 site에 설치한다.
+
+```bash
+mkdir -p .cache/downloads/learning-cp310
+curl -fL --retry 2 -o .cache/downloads/learning-cp310/pip.pyz https://bootstrap.pypa.io/pip/pip.pyz
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 .cache/downloads/learning-cp310/pip.pyz install --user \
+  --index-url https://pypi.org/simple --only-binary=:all: -r config/requirements/learning.txt
+```
+
+새 데이터가 아직 없다면 `bash src/robot1/scripts/train.sh --help`로 진입점을 확인한다. 새 `data.yaml`이 생긴 뒤 `--dry-run --data 경로`로 입력을 확인한다.
+
+## 이전 native 장비
 
 2026-12-05 `/home/polar/nero_detect_robot`에서 처음 준비했고 12/09 현재 루트는 `/home/polar/nero_system/nero_detect_robot`다. 이후 절의 WSL 실행 결과와 구분한다.
 
@@ -68,7 +117,7 @@ sudo apt install -y git build-essential cmake python3-dev python3-pip python3-ve
 
 ### 2. 학습 라이브러리 다운로드와 설치
 
-목록 원본은 [config/requirements/learning.txt](../../config/requirements/learning.txt)다. NumPy, OpenCV, SciPy, Ultralytics, PyTorch/torchvision, ONNX/ONNX Runtime, PyYAML, Pillow, matplotlib, NVIDIA ML Python, setuptools의 직접 의존성 버전을 고정한다. 전이 의존성까지 고정한 lockfile이나 현재 PC의 `pip freeze`는 아니다. YOLO 라이브러리 버전과 학습 모델 세대는 별개이며 현재 모델 계열은 YOLO11 segmentation이다.
+목록 원본은 [config/requirements/learning.txt](../../config/requirements/learning.txt)다. NumPy, OpenCV, SciPy, Ultralytics, PyTorch/torchvision, ONNX/ONNX Runtime, PyYAML, Pillow, matplotlib, NVIDIA ML Python, setuptools의 직접 의존성 버전을 고정한다. 전이 의존성까지 고정한 lockfile이나 현재 PC의 `pip freeze`는 아니다. 라이브러리 버전과 모델 계열은 별개이며 N/H/F 모델은 YOLO11n detection이다.
 
 ```bash
 # 프로젝트 루트. 다운로드만 수행하며 설치하지 않는다.

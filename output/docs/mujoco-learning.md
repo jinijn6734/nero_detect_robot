@@ -4,6 +4,19 @@
 
 ## 랩미팅 연구보고
 
+### WSL 형상 추가 학습 평가
+
+12월 11일 WSL에서 수행한 두 YOLO26n-seg 학습을 비교했다. 짧은 실행 이후 추가로 학습한 모델이 같은 합성 장면 분포의 미사용 물체를 얼마나 찾는지, 저장된 실물 RGB에서도 출력이 나오는지를 따로 확인했다. 두 실행은 같은 사전학습 가중치에서 각각 시작했다. `yolo26n-shape-1epoch-2`의 [학습 기록](../runs/shape-training/yolo26n-shape-1epoch-2/results.csv)에는 301 epoch가 있다. 상한은 500 epoch, 조기 종료 대기는 100 epoch였다. 첫 실행의 batch는 4, 두 번째는 자동 선택이어서 차이를 학습 길이만의 효과로 해석하지 않았다.
+
+합성 100장 중 train 80장과 val 10장을 제외하고 남긴 test 10장에 두 실행의 완료된 `best.pt`를 적용했다. 두 평가의 test SHA가 같고, 각 학습·검증 입력과 겹치는 RGB는 0장이었다. test는 5개 장면 그룹에서 나온 B 20개, C 16개, H 18개다. CPU에서 입력 크기 640으로 AP를 계산할 때는 conf 하한 0.001을 썼다. 실제 미리보기 문턱인 conf 0.7에서는 같은 클래스끼리 마스크 IoU 0.5 이상을 일대일로 대응시켰다.
+
+| 실행 | 박스 mAP50–95 | 마스크 mAP50–95 | TP / FP / FN (conf 0.7) |
+|---|---:|---:|---:|
+| [1 epoch](../runs/shape-training/yolo26n-shape-1epoch/evaluation.yaml) | 0.0505 | 0.1167 | 0 / 0 / 54 |
+| [301 epoch](../runs/shape-training/yolo26n-shape-1epoch-2/evaluation.yaml) | 0.9125 | 0.8325 | 52 / 1 / 2 |
+
+추가 학습 모델의 정밀도는 52/53(98.11%), 재현율은 52/54(96.30%)였다. 빈 장면은 없어 빈 작업대의 오검출률은 측정하지 못했다. [기존 실물 비교 입력](../runs/perception/model-comparison-20261212/comparison.yaml) 14장 중 원본 SHA와 일치하는 11장에 같은 conf 0.7을 적용했다. [프레임별 출력](../runs/shape-training/yolo26n-shape-1epoch-2/real-frames.yaml)은 6장에 총 11개였고 5장에서는 검출이 없었다. 이 표본은 측면과 카메라 이동 장면도 포함한다. 독립 실물 정답이 없어 배포 모델은 유지했다. 다음 비교에서는 공급 상부의 별도 세션에서 빈 장면과 검정 물체를 포함해 같은 문턱의 누락과 오검출을 센다.
+
 ### 연구 목적과 현재 판단
 
 본 연구는 시뮬레이션에서 생성한 RGB 영상과 정답을 이용해 물체 인식 모델을 학습하고, 이를 실제 Intel RealSense D435 계열 카메라 영상에 적용하는 것을 목적으로 한다. 인식 대상은 공급 영역의 직육면체 B, 원기둥 C, 육각기둥 H이며, 각 물체의 클래스와 영상 내 가시 영역을 개별적으로 추정한다. 인식 결과를 확보한 뒤 깊이와 보정 정보를 결합하고, NERO 제어는 후속 단계에서 다룬다.
@@ -372,9 +385,7 @@ D435 RGB → shape: B/C/H 검출·분할 → 원본 RGB 물체 crop
 수정 후에는 먼저 아래 dry-run으로 **실제로 적용된 options, target, data, 초기 모델**을 확인한다. 설정 편집만으로 학습이 시작되지는 않는다. 별도 YAML 기본값 사본을 만들지 않고 이 Python 파일을 원본으로 유지한다.
 
 ```bash
-cd /home/polar/nero_system/nero_detect_robot
-bash src/robot1/scripts/train.sh --dry-run
-# 현재 TRAIN_TARGET=shape이며, label은 --target handling으로 선택한다.
+# 이전 native 장비의 형상 입력 예시. 현재 WSL의 기본 대상은 handling이다.
 bash src/robot1/scripts/train.sh --target shape --dry-run
 ```
 
@@ -431,7 +442,7 @@ nvidia-smi && bash src/robot1/scripts/train.sh --target handling
 
 #### 공통 실행 환경과 경로 지정
 
-아래 명령은 현재 native Ubuntu 작업 경로 기준이다. 학습과 파일 추론은 ROS 없이 사용할 수 있고, D435 미리보기에는 기존 ROS 카메라 드라이버가 필요하다. 기본 Python은 `/usr/bin/python3`이며 형상 설정은 `learning.py`, 라벨 설정은 별도 `learning_label.py`의 `TRAIN_PARAMS`다. 현재 기본은 `epochs=500`, `time=null`, `patience=30`, `batch=-1`, `imgsz=640`, `device=cuda`다. 학습 호스트의 CUDA 환경은 시작 전에 확인한다.
+아래 명령은 현재 native Ubuntu 작업 경로 기준이다. 학습과 파일 추론은 ROS 없이 사용할 수 있고, D435 미리보기에는 기존 ROS 카메라 드라이버가 필요하다. 기본 Python은 `/usr/bin/python3`이며 형상 설정은 `learning.py`, 라벨 설정은 별도 `learning_label.py`의 `TRAIN_PARAMS`다. 이전 native 장비의 형상·N/H/F 기본값은 `epochs=500`, `time=null`, `patience=30`, `batch=-1`, `imgsz=640`, `device=cuda`다. 이 WSL의 형상·N/H/F는 `patience=100`, Label15는 `patience=30`이다. 학습 호스트의 CUDA 환경은 시작 전에 확인한다.
 
 아래 shape/label의 상세 비교 예시는 현재 준비된 두 데이터 링크를 절대 경로로 해석하여 **동일한 불변 snapshot을 학습과 평가에 사용**한다. `--data`를 지정하면 등록된 수집본의 자동 누적 선택을 건너뛰고 그 snapshot을 사용한다. 새 자료를 계속 반영할 일반 실행에는 바로 위의 `--data` 없는 명령을 사용하고, 아래 고정 경로 예시는 비교 실험을 재현할 때 사용한다.
 
@@ -482,6 +493,21 @@ env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
 
 label의 실행 target은 `handling`이다. 형상 클래스 H와 취급 라벨 H는 서로 다른 정답 체계에 속한다. 학습 입력은 스티커만 잘라낸 그림이 아니라 **물체 전체를 포함한 RGB crop**이며, crop 안의 스티커 위치와 N/H/F를 학습한다. 스티커가 없는 물체는 빈 정답 파일을 가진 음성 자료다. `UNKNOWN`을 네 번째 클래스로 추가하거나 N으로 바꾸지 않는다.
 
+##### 새 N/H/F 학습 데이터 형식
+
+현재 WSL clone의 새 데이터는 사용자가 준비한다. 로컬 `output/datasets/` 아래 원하는 폴더에 `images/{train,val,test}`와 `labels/{train,val,test}`를 같은 이름으로 배치한다. 각 이미지에 같은 stem의 TXT가 필요하다. 정답 한 줄은 `class_id x_center y_center width height`이고 좌표·크기는 **crop 너비와 높이 기준으로 0~1 정규화**한다. 클래스 ID는 `0=N, 1=H, 2=F`다. 스티커가 확실히 없는 crop은 빈 TXT를 쓰고, 판독 불확실한 crop은 음성으로 넣지 않는다. 같은 물체 배치나 촬영 세션의 연속 프레임은 같은 split에 둔다.
+
+데이터셋 루트의 `data.yaml`은 아래처럼 작성한다. `path`를 생략하면 YAML 파일의 폴더를 기준으로 읽어 다른 PC의 절대 경로에 묶이지 않는다.
+
+```yaml
+train: images/train
+val: images/val
+test: images/test
+names: [N, H, F]
+```
+
+`bash src/robot1/scripts/train.sh --data "$NERO_LABEL_DATA" --dry-run`에서 `NERO_LABEL_DATA`에 실제 YAML 경로를 넣는다. 명시 입력은 이전 장비의 누적 registry를 사용하지 않는다. 이전 완료 best가 복원돼 있으면 그 모델에서 새 학습을 시작한다. 독립 평가에는 별도 촬영 세션의 test를 사용하며 일반 YOLO 폴더만 제공하면 장면 분리의 출처는 별도로 관리한다.
+
 2026-12-10 label 선행 준비에서는 `accumulated-handling-5428dd7c4217eb802f25`를 명시한 dry-run이 6.48초, 종료 코드 0으로 통과했다. Train은 12,651 crop/3,898 스티커(N 1,289, H 1,255, F 1,354), val은 1,494 crop/439 스티커, test는 1,343 crop/344 스티커다. 전체 15,488 crop 중 양성 4,681개, 무스티커 음성 10,807개이며 모든 분할에 N/H/F가 존재한다. 첫 초기화는 기존 로컬 `train_16e640/weights/best.pt`의 호환 가중치를 새 `yolo11n.yaml` detect 구조로 옮기는 경로로 확인하였다. 기록은 로컬 `output/runs/migration/label-first-dry-run.log`에 남겼다. `live_bw`와 빈 보드 수집본에는 handling export가 없다는 안내가 있으나, 선택한 라벨 snapshot의 입력 검사는 통과했다. 이 결과는 GPU 학습이나 모델 정확도 확인을 포함하지 않는다. 현재 도구 환경의 `nvidia-smi`는 드라이버와 통신하지 못했으므로 실제 학습 터미널에서 GPU 상태를 확인한다.
 
 1. 별도의 라벨 데이터와 초기화를 확인한다.
@@ -500,7 +526,7 @@ bash src/robot1/scripts/train.sh --target handling \
   --data "$NERO_LABEL_DATA"
 ```
 
-3. `output/runs/handling/` 아래 새 run의 완료 기록과 `weights/best.pt`를 확인한 뒤 경로를 지정한다. 현재 완료 N/H/F 모델은 아직 확보하지 않았으므로 이 변수는 실제 학습 이후 지정한다.
+3. `output/runs/handling/` 아래 평가할 완료 run의 기록과 `weights/best.pt`를 확인한 뒤 경로를 지정한다. 이 clone에서는 이전 완료 모델을 먼저 쓸 수 있고, 새 학습을 마치면 새 run을 명시할 수 있다.
 
 ```bash
 # 실제 완료 run의 가중치 경로로 교체

@@ -1,0 +1,169 @@
+weights: output/runs/shape-training/yolo26n-shape-1epoch-2/weights/best.pt
+sha256: 1d9660e69c88d81693e3af850658450c13c19edca3a41942ab03c51292041e74
+device: cpu
+imgsz: 640
+confidence: 0.7
+scope: Real RGB files matched by input SHA-256 from model-comparison-20261212. Output
+  counts only. No independent ground truth or live camera.
+excluded_without_source_sha_match:
+- real-followup-023152-first
+- real-followup-025213-first
+- real-followup-031611-last
+images: 11
+positive_images: 6
+detections: 11
+frames:
+- key: real-previous-failure
+  source: output/runs/perception/model-comparison-20261212/inputs/previous-failure-rgb.png
+  sha256: e5e971562332bc88d9b6f9d55bfc78e43d035ef880e160cbdd18cb1b3eab87f6
+  session: null
+  detections:
+  - detection_index: 0
+    class_id: 0
+    class_name: B
+    confidence: 0.7870200276374817
+    bbox_xyxy:
+    - 7.223907470703125
+    - 382.92047119140625
+    - 77.05171203613281
+    - 442.09967041015625
+- key: real-training-reference
+  source: output/runs/perception/model-comparison-20261212/yolo11-baseline/frames/real-training-reference.png
+  sha256: 99d29ae01576353bb5fbad4989f6cca86b933a3565d662fa157c6f296ac8c8ba
+  session: null
+  detections:
+  - detection_index: 0
+    class_id: 0
+    class_name: B
+    confidence: 0.7820071578025818
+    bbox_xyxy:
+    - 4.7310638427734375
+    - 381.460205078125
+    - 78.6258544921875
+    - 442.6546630859375
+  - detection_index: 1
+    class_id: 1
+    class_name: C
+    confidence: 0.7390731573104858
+    bbox_xyxy:
+    - 403.4140625
+    - 221.25473022460938
+    - 466.0992431640625
+    - 283.0381774902344
+  - detection_index: 2
+    class_id: 1
+    class_name: C
+    confidence: 0.7282304763793945
+    bbox_xyxy:
+    - 323.69403076171875
+    - 308.4525451660156
+    - 383.67510986328125
+    - 370.9513244628906
+- key: real-followup-023152-middle
+  source: output/runs/perception/model-comparison-20261212/yolo26-mixed/frames/real-followup-023152-middle.png
+  sha256: 37c575cdfe82bdb4e59ee6fe3512a95fa442646d43b98195f00712d40073f7a1
+  session: capture-20261212-023152-525430
+  detections: []
+- key: real-followup-023152-last
+  source: output/runs/perception/model-comparison-20261212/yolo26-mixed/frames/real-followup-023152-last.png
+  sha256: f5487391fd7ec67b91f6a8cf376b828635f5c352920066f3ff8722adb6285c2e
+  session: capture-20261212-023152-525430
+  detections: []
+- key: real-followup-024859-first
+  source: output/runs/perception/model-comparison-20261212/yolo26-repeat/frames/real-followup-024859-first.png
+  sha256: 3e0daafa73446a656e65a0e625528fbf9a6ee8ff302b493cf68e0591dde5582f
+  session: capture-20261212-024859-421304
+  detections: []
+- key: real-followup-024859-middle
+  source: output/runs/perception/model-comparison-20261212/yolo26-repeat/frames/real-followup-024859-middle.png
+  sha256: 1598e59a8ed33c1a12584622e43f4e5a3c145c32c6bf616001dec955d21ec994
+  session: capture-20261212-024859-421304
+  detections:
+  - detection_index: 0
+    class_id: 2
+    class_name: H
+    confidence: 0.7962047457695007
+    bbox_xyxy:
+    - 253.91940307617188
+    - 358.64984130859375
+    - 321.3804016113281
+    - 422.57196044921875
+- key: real-followup-024859-last
+  source: output/runs/perception/model-comparison-20261212/yolo26-mixed/frames/real-followup-024859-last.png
+  sha256: 3ef5c68c92b49085a55ef87351c556bbce87fc2775965d25538077eec6bbe7f0
+  session: capture-20261212-024859-421304
+  detections:
+  - detection_index: 0
+    class_id: 2
+    class_name: H
+    confidence: 0.8484449982643127
+    bbox_xyxy:
+    - 510.5036315917969
+    - 321.93072509765625
+    - 568.074462890625
+    - 374.77557373046875
+  - detection_index: 1
+    class_id: 2
+    class_name: H
+    confidence: 0.7350074052810669
+    bbox_xyxy:
+    - 242.4315185546875
+    - 339.41729736328125
+    - 313.135009765625
+    - 407.11810302734375
+- key: real-followup-025213-middle
+  source: output/runs/perception/model-comparison-20261212/yolo11-baseline/frames/real-followup-025213-middle.png
+  sha256: 24666aee2c5e8a76a7a6b0dead0336afbf5ab0e49317eff0f7cb88ab192b751c
+  session: capture-20261212-025213-795692
+  detections:
+  - detection_index: 0
+    class_id: 2
+    class_name: H
+    confidence: 0.8692051768302917
+    bbox_xyxy:
+    - 141.58056640625
+    - 200.79730224609375
+    - 184.71612548828125
+    - 242.4359130859375
+  - detection_index: 1
+    class_id: 2
+    class_name: H
+    confidence: 0.864625096321106
+    bbox_xyxy:
+    - 246.3006591796875
+    - 346.9736328125
+    - 305.4833984375
+    - 409.483154296875
+- key: real-followup-025213-last
+  source: output/runs/perception/model-comparison-20261212/yolo11-baseline/frames/real-followup-025213-last.png
+  sha256: dabcbc65305d57ec9318ee36d8ff4e82beb364e4c4ac065d55193cf15751cf4c
+  session: capture-20261212-025213-795692
+  detections: []
+- key: real-followup-031611-first
+  source: output/runs/perception/model-comparison-20261212/yolo11-baseline/frames/real-followup-031611-first.png
+  sha256: e3e6d363199479b30bba7f6781e6ef410db8f1742714e86cc073883ba4db85a2
+  session: capture-20261212-031611-647553
+  detections: []
+- key: real-followup-031611-middle
+  source: output/runs/perception/model-comparison-20261212/yolo26-mixed/frames/real-followup-031611-middle.png
+  sha256: f57c65c36922f1d227bb79b3ddc7cfe02f51ebf9d96bf4c9c5d2b9e33ba4cc26
+  session: capture-20261212-031611-647553
+  detections:
+  - detection_index: 0
+    class_id: 2
+    class_name: H
+    confidence: 0.8807612657546997
+    bbox_xyxy:
+    - 504.8873291015625
+    - 347.84405517578125
+    - 568.6324462890625
+    - 413.1072998046875
+  - detection_index: 1
+    class_id: 2
+    class_name: H
+    confidence: 0.8648895621299744
+    bbox_xyxy:
+    - 245.58053588867188
+    - 335.82232666015625
+    - 307.4743347167969
+    - 398.65899658203125

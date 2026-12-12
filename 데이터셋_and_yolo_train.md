@@ -76,7 +76,7 @@ env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
 env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
-  /usr/bin/python3 -B src/robot1/robot1/learning.py --dry-run
+  /usr/bin/python3 -B src/robot1/robot1/learning.py --target shape --dry-run
 ```
 
 검사 통과 후 실제 형상 학습을 시작한다.
@@ -84,7 +84,7 @@ env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
 env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
-  /usr/bin/python3 -B src/robot1/robot1/learning.py
+  /usr/bin/python3 -B src/robot1/robot1/learning.py --target shape
 ```
 
 ## 2. 라벨 파트: N/H/F
@@ -228,7 +228,7 @@ env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
 
 | 항목 | 형상 | 라벨 |
 |---|---|---|
-| 실행 파일 | `src/robot1/robot1/learning.py` | `src/robot1/robot1/learning_label.py --target handling` |
+| 실행 파일 | `src/robot1/robot1/learning.py --target shape` | `src/robot1/robot1/learning_label.py --target handling` |
 | 수정할 설정 | `TRAIN_PARAMS`, `SHAPE_TRAIN_PARAMS` | 별도 파일의 `TRAIN_PARAMS` |
 | 기본 모델 구조 | YOLO26n-seg, B/C/H | YOLO11n detect, N/H/F |
 | 기본 입력 | `current/segment/data.yaml` | `handling_current/data.yaml` |
@@ -238,7 +238,7 @@ env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
 
 두 파일의 라벨/형상 기본값은 독립적이다. 공통 실행 엔진은 데이터 검증·초기 가중치 선택·실패 보존·정상 완료 확인을 재사용한다. 예전 `train.sh --target handling` 명령도 라벨 전용 설정을 사용한다. 형상 파일의 batch를 바꿔도 라벨 기본 batch가 바뀌지 않는다.
 
-각 기본값은 최대500epoch·patience30·imgsz640·batch=-1·device=cuda이며 CLI로 바꿀 수 있다. 예를 들어 라벨만100epoch·batch4로 검사하려면 다음을 실행한다.
+형상과 N/H/F의 기본값은 최대 500 epoch, patience 100, imgsz 640, batch=-1, device=cuda이며 CLI로 바꿀 수 있다. 이 WSL에서 `learning.py`와 `train.sh`는 인자 없이 실행하면 N/H/F를, `learning_label.py`는 Label15를 선택한다. 예를 들어 N/H/F만 100 epoch, batch 4로 검사하려면 다음을 실행한다.
 
 ```bash
 cd /home/polar/nero_system/nero_detect_robot

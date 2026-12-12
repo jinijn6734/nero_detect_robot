@@ -1,0 +1,22 @@
+Creating new Ultralytics Settings v0.0.8 file ✅
+View Ultralytics Settings with 'yolo settings' or at '/home/jelly/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/jelly/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/jelly/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/jelly/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/jelly/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+/home/jelly/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+Ultralytics 8.4.216 🚀 Python-3.10.12 torch-2.14.1+cu130 CPU (AMD Ryzen 9 9900X 12-Core Processor)
+YOLO26n-seg summary (fused): 137 layers, 2,704,269 parameters, 0 gradients, 9.1 GFLOPs
+Could not save font_manager cache JSON writes are disabled; use YAML: /home/jelly/nero_detect_robot/output/runs/mujoco/learning_mpl/fontlist-v390.json
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 7951.9±1829.4 MB/s, size: 190.2 KB)
+[K[34m[1mval: [0mScanning /home/jelly/nero_detect_robot/output/datasets/prepared/shape-collection-c604ce99ae63e2b74829-wsl/segment/labels/test... 10 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 10/10 211.4it/s 0.0s
+[34m[1mval: [0mNew cache created: /home/jelly/nero_detect_robot/output/datasets/prepared/shape-collection-c604ce99ae63e2b74829-wsl/segment/labels/test.cache
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 2/10 5.4it/s 0.1s<1.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 5/10 11.7it/s 0.2s<0.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 8/10 16.2it/s 0.3s<0.1s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 10/10 24.2it/s 0.4s
+                   all         10         54      0.983      0.964      0.995      0.912      0.983      0.964      0.995      0.833
+                     B         10         20      0.997          1      0.995       0.91      0.997          1      0.995      0.851
+                     C         10         16          1      0.892      0.995       0.91          1      0.892      0.995      0.827
+                     H         10         18      0.953          1      0.995      0.918      0.953          1      0.995       0.82
+Speed: 0.7ms preprocess, 27.8ms inference, 0.0ms loss, 2.0ms postprocess per image
+/home/jelly/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+output/runs/shape-training/yolo26n-shape-1epoch-2/evaluation.yaml

@@ -2,7 +2,7 @@
 
 # ==================== 사용자 학습 설정: 이 블록만 수정 ====================
 # F5 / 이 파일 직접 실행 / train.sh의 기본 학습 대상. --target 인자가 우선한다.
-TRAIN_TARGET = "shape"  # 현재 우선: 실물 B/C/H 물체 마스크. N/H/F는 --target handling
+TRAIN_TARGET = "handling"  # 현재 학습 대상: 물체 RGB crop의 N/H/F 라벨 검출
 AUTO_UPDATE_BEST = True    # 정상 완료 뒤 해당 task의 best.pt 링크 갱신; 이전 run은 보존
 
 # TRAIN_PARAMS와 SHAPE_TRAIN_PARAMS는 형상 학습 설정이다.
@@ -24,7 +24,7 @@ TRAIN_PARAMS = {
     # 학습 길이·입력·장치
     "epochs": 500,                   # 시간 모드가 아닐 때의 최대 epoch
     "time": None,                 # None=epochs 상한. 시간(h)을 지정하면 epochs보다 우선
-    "patience": 30,               # 검증 fitness가 30 epoch 개선되지 않으면 종료; 0=비활성
+    "patience": 100,              # 검증 fitness가 100 epoch 개선되지 않으면 종료; 0=비활성
     "batch": -1,                    # 양의 정수; -1=자동, 0~1 실수=GPU 메모리 비율
     "imgsz": 640,                   # 학습은 정수 정사각 입력; ONNX 배포 경로는 640
     "device": 'cuda',                 # 자동 / 0 / "cpu" / "mps"; 현재 진입점은 단일 장치

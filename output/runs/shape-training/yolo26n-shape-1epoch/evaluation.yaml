@@ -1,0 +1,154 @@
+schema: robot1-model-evaluation-v1
+target: shape
+task: segment
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+evaluation_inputs:
+  schema: robot1-evaluation-inputs-v1
+  split: test
+  sample_range:
+  - 0
+  - 10
+  test_sha256: 73679432c4b5962f7ca428f922e15c413b47384a2fd5ed5d1ea1a542e46cbb19
+  data_yaml_sha256: 1054327de601b66b187931fb0bc6ddc9055674b0673852eb0cbb9e6a5e80b107
+  images: 10
+  first_image: 000000000.png
+  last_image: 000000083.png
+  domain: unspecified
+  annotation_status: unspecified
+  split_unit: unspecified
+  declaration_source: data.yaml evaluation mapping; supplied by dataset author
+  independence:
+    confirmed: true
+    training_data: /home/jelly/nero_detect_robot/output/datasets/prepared/shape-collection-c604ce99ae63e2b74829-wsl/segment/data.yaml
+    scope: exact decoded RGB excluded from recorded model train/val; scene/session
+      separation is declared by dataset author
+    overlapping_rgb: 0
+    training_inputs_sha256: 2406d1517be5a172a02a02dc61009e54dfef9973baef75548c82c07d85eca1ab
+data: /home/jelly/nero_detect_robot/output/datasets/prepared/shape-collection-c604ce99ae63e2b74829-wsl/segment/data.yaml
+input_counts:
+  test:
+    images: 10
+    instances: 54
+    instances_by_class:
+      B: 20
+      C: 16
+      H: 18
+scene_coverage:
+  status: available
+  identity: master seed + scene_id; conservative across renderer revisions
+  independent_physical_scenes_verified: false
+  total_groups: 5
+  groups_by_class:
+    B: 5
+    C: 5
+    H: 5
+  by_split:
+    test:
+      groups: 5
+      groups_by_class:
+        B: 5
+        C: 5
+        H: 5
+  collection_sources:
+  - /home/jelly/workspace/robot/output/datasets/mujoco/collection
+  real_training_sources: []
+ultralytics_version: 8.4.216
+split: test
+input_size: 640
+device: cpu
+threads: 4
+ap_confidence_floor: 0.001
+nms_iou: 0.7
+weights: /home/jelly/nero_detect_robot/output/runs/shape-training/yolo26n-shape-1epoch/weights/best.pt
+weights_sha256: 1c6ead3f260d76a6a5fd26cc4632c7d55857fa215b3849b76497b67b56589c03
+checkpoint_finalized: true
+completion:
+  confirmed: true
+  reason: Completed checkpoint contract verified
+diagnostic_only: false
+metric_scope: B/C/H boxes and masks on the selected test split
+precision_recall_basis: Ultralytics maximum mean-F1 confidence curve point; not a
+  fixed deployment threshold
+speed_ms_per_image:
+  preprocess: 0.3809222000199952
+  inference: 23.118228499993165
+  loss: 0.0017526999727124348
+  postprocess: 17.97780189997411
+latency_scope: Ultralytics validation stage means; excludes loading, warmup, image
+  reading and the two-stage RGB pipeline
+instances: 54
+handling_decisions: null
+shape_decisions:
+  scope: class-correct one-to-one mask IoU>=0.5 on all test instances; empty frames
+    have no GT polygons
+  confidence_threshold: 0.7
+  nms_iou: 0.45
+  counts:
+    instances: 54
+    matched_instances: 0
+    predictions: 0
+    empty_frames: 0
+    empty_frames_with_false_positive: 0
+  rates:
+    detection_coverage: 0.0
+    empty_frame_false_positive_rate: null
+metrics:
+  metrics/precision(B): 0.06691592972744803
+  metrics/recall(B): 0.8324074074074074
+  metrics/mAP50(B): 0.1940798404856707
+  metrics/mAP50-95(B): 0.05045806995647492
+  metrics/precision(M): 0.0727328138284709
+  metrics/recall(M): 0.9259259259259259
+  metrics/mAP50(M): 0.26601392264425905
+  metrics/mAP50-95(M): 0.11668283822251008
+  fitness: 0.167140908178985
+per_class:
+- Class: B
+  Images: 10
+  Instances: 20
+  Box-P: 0.00752
+  Box-R: 0.9
+  Box-F1: 0.01491
+  mAP50: 0.17263
+  mAP75: 0.0001
+  mAP50-95: 0.03437
+  Mask-P: 0.00835
+  Mask-R: 1.0
+  Mask-F1: 0.01656
+  Mask-mAP50: 0.26232
+  Mask-mAP75: 0.05234
+  Mask-mAP50-95: 0.09728
+- Class: C
+  Images: 10
+  Instances: 16
+  Box-P: 0.02657
+  Box-R: 0.875
+  Box-F1: 0.05157
+  mAP50: 0.1589
+  mAP75: 0.00142
+  mAP50-95: 0.03116
+  Mask-P: 0.03036
+  Mask-R: 1.0
+  Mask-F1: 0.05893
+  Mask-mAP50: 0.19027
+  Mask-mAP75: 0.00591
+  Mask-mAP50-95: 0.06482
+- Class: H
+  Images: 10
+  Instances: 18
+  Box-P: 0.16667
+  Box-R: 0.72222
+  Box-F1: 0.27083
+  mAP50: 0.25072
+  mAP75: 0.0
+  mAP50-95: 0.08585
+  Mask-P: 0.17949
+  Mask-R: 0.77778
+  Mask-F1: 0.29167
+  Mask-mAP50: 0.34546
+  Mask-mAP75: 0.21982
+  Mask-mAP50-95: 0.18795

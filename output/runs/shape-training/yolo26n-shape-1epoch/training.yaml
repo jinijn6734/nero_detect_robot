@@ -1,0 +1,130 @@
+status: completed
+started_at_utc: '2026-12-11T13:43:56.889696+00:00'
+target: shape
+class_schema: robot1-shape-v1
+classes:
+- B
+- C
+- H
+auto_update_best: false
+initialization_only: true
+initialization: yolo26n_seg_pretrained_initializer
+model_family: yolo26n-seg
+photometric:
+  mode: oneof
+  p: 0.7
+  gamma:
+  - 0.7
+  - 1.4
+  contrast:
+  - 0.8
+  - 1.2
+  shadow_transmission:
+  - 0.55
+  - 0.85
+  shadow_sigma:
+  - 0.2
+  - 0.5
+  noise_std:
+  - 1.0
+  - 5.0
+  weights:
+    gamma: 1.0
+    contrast: 1.0
+    shadow: 1.0
+    noise: 0.0
+photometric_implementation_sha256: b18ce2779fb3dc4d3382df36803f4ab7489a1265dd906f9fbd7f0be811b9486d
+initial_architecture: yolo26n-seg.yaml
+data: /home/jelly/nero_detect_robot/output/datasets/prepared/shape-collection-c604ce99ae63e2b74829-wsl/segment/data.yaml
+initial_weights: /home/jelly/nero_detect_robot/output/runs/mujoco/yolo26n-seg.pt
+initial_weights_sha256: 361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f
+options:
+  model: /home/jelly/nero_detect_robot/output/runs/mujoco/yolo26n-seg.pt
+  data: /home/jelly/nero_detect_robot/output/datasets/prepared/shape-collection-c604ce99ae63e2b74829-wsl/segment/data.yaml
+  project: /home/jelly/nero_detect_robot/output/runs/shape-training
+  name: yolo26n-shape-1epoch
+  epochs: 1
+  time: null
+  patience: 100
+  batch: 4
+  imgsz: 640
+  device: 0
+  workers: 0
+  cache: ram
+  fraction: 1.0
+  seed: 20261205
+  deterministic: true
+  verbose: true
+  pretrained: true
+  cls_remap: true
+  freeze: null
+  amp: false
+  compile: false
+  channels_last: null
+  multi_scale: 0.0
+  profile: false
+  quantize: null
+  distill_model: null
+  dis: 6.0
+  optimizer: auto
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  cos_lr: false
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  nbs: 64
+  overlap_mask: true
+  mask_ratio: 1
+  box: 7.5
+  cls: 0.5
+  cls_pw: 0.0
+  dfl: 0.0
+  hsv_h: 0.005
+  hsv_s: 0.2
+  hsv_v: 0.25
+  degrees: 10.0
+  translate: 0.05
+  scale: 0.2
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.0
+  bgr: 0.0
+  mosaic: 0.0
+  close_mosaic: 10
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  copy_paste_mode: flip
+  augmentations: []
+  rect: false
+  conf: null
+  iou: null
+  max_det: 300
+  nms: null
+  tile: false
+  agnostic_nms: false
+  augment: false
+  plots: true
+  visualize: true
+  show_labels: true
+  show_conf: true
+  save_txt: false
+  save_conf: false
+  save_period: -1
+  task: segment
+  mode: train
+  single_cls: false
+  classes: null
+  split: val
+  resume: false
+  exist_ok: false
+  save: true
+  val: true
+  save_json: false
+completed_at_utc: '2026-12-11T13:44:14.945953+00:00'
+best: /home/jelly/nero_detect_robot/output/runs/shape-training/yolo26n-shape-1epoch/weights/best.pt
+best_sha256: 1c6ead3f260d76a6a5fd26cc4632c7d55857fa215b3849b76497b67b56589c03

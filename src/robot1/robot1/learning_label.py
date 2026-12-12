@@ -24,7 +24,7 @@ TRAIN_PARAMS = {
     'name': 'train',
     'epochs': 500,
     'time': None,
-    'patience': 30,
+    'patience': 100,
     'batch': -1,
     'imgsz': 640,
     'device': 'cuda',
@@ -116,7 +116,7 @@ LABEL_TRAIN_PARAMS = deepcopy(TRAIN_PARAMS)
 LABEL_TRAIN_PARAMS.update(model="yolo26n.yaml", initialization_mode="scratch", pretrained=False,
     initial_model=None, initial_architecture="yolo26n.yaml",
     model_family="yolo26n", dfl=0.0, data="output/datasets/label_current/data.yaml",
-    project="output/runs/label", epochs=100, cache=False, visualize=False)
+    project="output/runs/label", epochs=100, patience=30, cache=False, visualize=False)
 
 if not __package__:
     # Direct file execution/F5 works without a ROS overlay or a sys.path change.
