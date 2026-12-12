@@ -9,3 +9,11 @@
 *.npz filter=lfs diff=lfs merge=lfs -text
 *.db3 filter=lfs diff=lfs merge=lfs -text
 *.mcap filter=lfs diff=lfs merge=lfs -text
+
+# Immutable Label15 metadata and annotations retain their recorded bytes.
+output/datasets/label/** -text
+output/datasets/real/handling/** -text
+output/datasets/mujoco/label15-*/** -text
+output/datasets/prepared/label15-*/** -text
+# Generated CSV uses CRLF; preserve it and recognize CR at the line ending.
+output/datasets/prepared/label15-*/class-balance.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

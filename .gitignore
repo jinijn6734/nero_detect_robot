@@ -1,7 +1,19 @@
 # Install dependencies from config/requirements and output/docs/dependencies.md.
 # Keep source, reference assets, weights and calibration eligible.
-# Collected/generated datasets stay local and are transferred separately.
-/output/datasets/
+# Keep the Label15 sources, annotations, exports and current link in Git.
+# Other untracked datasets stay local; existing tracked history is preserved.
+/output/datasets/*
+!/output/datasets/label/
+!/output/datasets/label_current
+!/output/datasets/real/
+/output/datasets/real/*
+!/output/datasets/real/handling/
+!/output/datasets/mujoco/
+/output/datasets/mujoco/*
+!/output/datasets/mujoco/label15-*/
+!/output/datasets/prepared/
+/output/datasets/prepared/*
+!/output/datasets/prepared/label15-*/
 
 # Python environments and downloaded/installed libraries.
 .venv*/
@@ -43,6 +55,7 @@ __pycache__/
 /output/runs/mujoco/learning_settings/
 /output/runs/mujoco/learning_mpl/
 /output/datasets/**/*.cache
+/output/datasets/**/*.lock
 .writer.lock
 .prepare.lock
 .training.lock

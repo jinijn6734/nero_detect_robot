@@ -1,0 +1,450 @@
+schema: robot1-real-rgb-capture-v1
+session_id: capture-20261212-024859-421304
+preview_session_id: capture-20261212-024859-421304
+preview_directory: /home/polar/nero_system/nero_detect_robot/output/runs/perception/capture-20261212-024859-421304
+started_at_utc: '2026-12-11T17:48:59.421546+00:00'
+topic: /camera_label_data/camera/color/image_raw
+split: train
+split_policy: one split for the complete capture session
+target: handling
+class_schema: robot1-handling-v1
+classes:
+- N
+- H
+- F
+annotation_status: unlabelled
+capture_mode: automatic_original_rgb
+status: stopped
+settings:
+  interval_seconds: 2.0
+  max_images: 300
+  min_change_mae: 2.0
+  comparison_grid:
+  - 160
+  - 120
+  comparison_reference: last_successfully_saved_frame
+  seconds: 0.0
+  wait_seconds: 30.0
+  headless: false
+current_scene_id: 0
+images_saved: 23
+duplicate_captures: 0
+similar_frames_skipped: 66
+frames_considered: 89
+records:
+- image: images/capture-20261212-024859-421304-frame-000001.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 1
+  ros_stamp:
+    sec: 1797011341
+    nanosec: 968252197
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:49:02.033922+00:00'
+  rgb_age_ms: 9.363553999719443
+  decoded_rgb_sha256: 966538a08cbd7990e4a0752cc69a54ec45b235637f64b38f07e840099a84e487
+  png_sha256: 3e0daafa73446a656e65a0e625528fbf9a6ee8ff302b493cf68e0591dde5582f
+- image: images/capture-20261212-024859-421304-frame-000002.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 59
+  ros_stamp:
+    sec: 1797011343
+    nanosec: 969622314
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:49:04.031980+00:00'
+  rgb_age_ms: 13.880170998163521
+  decoded_rgb_sha256: b9280f934c4005768612e0861a91e049d6bc9bdd528869ba15ba034c59b2803d
+  png_sha256: 0769a1ef159dcbe119cdddc4b683562fce72e93b31e5b00408d6d5f01b5321b1
+- image: images/capture-20261212-024859-421304-frame-000003.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 320
+  ros_stamp:
+    sec: 1797011354
+    nanosec: 143279297
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:49:14.194605+00:00'
+  rgb_age_ms: 3.5293910004838835
+  decoded_rgb_sha256: 14c038d42bbc12404a1c46e8d82f10abdee1c97dae6e6228e17fb1b6702b511b
+  png_sha256: cdd05a7f7ad943888c086aae7954c64269317434ace546630a59dd241dbb28a8
+- image: images/capture-20261212-024859-421304-frame-000004.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 376
+  ros_stamp:
+    sec: 1797011356
+    nanosec: 144665039
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:49:16.207541+00:00'
+  rgb_age_ms: 12.600714999280171
+  decoded_rgb_sha256: b8567005bb0f73d9fc7a23d1f7ec5756a15e39cf450acdff719c2d4836364c51
+  png_sha256: a919b2760c171908370d6ae6a8378ba9f6e5f1f3dbdacef120e03ddac7b8fb01
+- image: images/capture-20261212-024859-421304-frame-000005.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 931
+  ros_stamp:
+    sec: 1797011376
+    nanosec: 225917969
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:49:36.297383+00:00'
+  rgb_age_ms: 23.321111002587713
+  decoded_rgb_sha256: 68aefde0147f548de6e6e94a1d6cb1311b834eb392ebe9f0b1c90b9b3a1385fd
+  png_sha256: a55ab716c53e4b884678a16cd3038dd35c991661b3d4708c6cf20367ef3081a6
+- image: images/capture-20261212-024859-421304-frame-000006.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 987
+  ros_stamp:
+    sec: 1797011378
+    nanosec: 260702637
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:49:38.319611+00:00'
+  rgb_age_ms: 9.72918700063019
+  decoded_rgb_sha256: 140c9422cbe2fb8eca391073a29331f37870c71a6d6514f78cb66511cb868f7e
+  png_sha256: 365bb1f37777091421721a6e11da111852a76778a7dc8d8ed90f07c640cb68c5
+- image: images/capture-20261212-024859-421304-frame-000007.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 1041
+  ros_stamp:
+    sec: 1797011380
+    nanosec: 295506836
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:49:40.365787+00:00'
+  rgb_age_ms: 19.67015199988964
+  decoded_rgb_sha256: cf6fb08f4c9488e7efc6a8545fe583f321b9e05546b4e19105cd297972ba106b
+  png_sha256: 608bb668de92bdd59caa73dd86c8682777fb4d986c0f7c6a7e3e08ce34a7cf46
+- image: images/capture-20261212-024859-421304-frame-000008.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 1091
+  ros_stamp:
+    sec: 1797011382
+    nanosec: 330366699
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:49:42.403773+00:00'
+  rgb_age_ms: 24.08980400286964
+  decoded_rgb_sha256: 77ec1f06841ab8d2ddd9745d9b03d028f377ee07c70d880d0fc9abf93b155cb3
+  png_sha256: f1789e781693bc20058a904cbe9f76d208507e6547f3f63907d8fb49b83a30ae
+- image: images/capture-20261212-024859-421304-frame-000009.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 1144
+  ros_stamp:
+    sec: 1797011384
+    nanosec: 365124512
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:49:44.419021+00:00'
+  rgb_age_ms: 4.859197997575393
+  decoded_rgb_sha256: 91dabac4326661ce4b928ce7dfb0a775a7fe998a52d1499d292669a7eff254d1
+  png_sha256: 8147d482df64b67d23731c2f763d988f0731992713c1a0fed3b388c402218e03
+- image: images/capture-20261212-024859-421304-frame-000010.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4033
+  ros_stamp:
+    sec: 1797011491
+    nanosec: 676112793
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:31.734431+00:00'
+  rgb_age_ms: 9.337933002825594
+  decoded_rgb_sha256: 5397d2488c8fb163ded94ab7522b3806d9fb4cf3421fec7a9225ded65438ab88
+  png_sha256: 79aca4eeb1955c9f67e8ab27e65bac45613830b5280555ea41dcf98f6d6bf0ee
+- image: images/capture-20261212-024859-421304-frame-000011.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4146
+  ros_stamp:
+    sec: 1797011495
+    nanosec: 679003906
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:35.741571+00:00'
+  rgb_age_ms: 14.337411001179134
+  decoded_rgb_sha256: da861d7807715b461d174d5db5f2e369bcf2378b1c32321cfbb0d6e264fe43c6
+  png_sha256: 49724ef6ff2fb2d13530a5dd70f92afdda161897933f457fb9e936194c2fab9b
+- image: images/capture-20261212-024859-421304-frame-000012.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4203
+  ros_stamp:
+    sec: 1797011497
+    nanosec: 713830811
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:37.779930+00:00'
+  rgb_age_ms: 16.38229099989985
+  decoded_rgb_sha256: e92207851be32863c1551fd8fa93ac027563ee28aafb14af16cc05636e958467
+  png_sha256: 1598e59a8ed33c1a12584622e43f4e5a3c145c32c6bf616001dec955d21ec994
+- image: images/capture-20261212-024859-421304-frame-000013.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4261
+  ros_stamp:
+    sec: 1797011499
+    nanosec: 715291992
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:39.782588+00:00'
+  rgb_age_ms: 19.114700000500306
+  decoded_rgb_sha256: dbbc984a80cdefa78267bf2d10b6f2af8feadf618eb12914d9207d58c4aaff24
+  png_sha256: 770bf3b635c11e7651d90dc96eeec1a72d65c95217dd9bac64755255eca160b8
+- image: images/capture-20261212-024859-421304-frame-000014.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4316
+  ros_stamp:
+    sec: 1797011501
+    nanosec: 716731201
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:41.786360+00:00'
+  rgb_age_ms: 20.471125997573836
+  decoded_rgb_sha256: 7261526f21c132b08dae3f0cf95530e4c47195711e4ad3318369a8fa614112ab
+  png_sha256: c58bbf4abefecb0a6a5a331a4bba188540bab1344949af6e3d58f21525d42c19
+- image: images/capture-20261212-024859-421304-frame-000015.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4373
+  ros_stamp:
+    sec: 1797011503
+    nanosec: 751568115
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:43.807164+00:00'
+  rgb_age_ms: 7.419000001391396
+  decoded_rgb_sha256: b0457c55fee2a045de3c706cef6f36399031dc8fa5696596b742f1a146ac5e16
+  png_sha256: 8d1d0a7d3bad41587c27973b9102cf6b2003dea790ffef071eceef3ac750206c
+- image: images/capture-20261212-024859-421304-frame-000016.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4429
+  ros_stamp:
+    sec: 1797011505
+    nanosec: 786341553
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:45.844905+00:00'
+  rgb_age_ms: 10.260635001031915
+  decoded_rgb_sha256: 017776c051d47ff298956121bb13befb856b0dc38eb9cca086aa1e7d5b837156
+  png_sha256: 1af57d136fbc54d8b28510323559cb7bf226a5d6b3475b83d4bed46a14127504
+- image: images/capture-20261212-024859-421304-frame-000017.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4486
+  ros_stamp:
+    sec: 1797011507
+    nanosec: 821065186
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:47.886137+00:00'
+  rgb_age_ms: 16.33061200118391
+  decoded_rgb_sha256: b8180ed9436f34eeb7e1de1f958831ec055d4505e13cc7db2938941ac18d15e8
+  png_sha256: 362342032799108ef13adbcaccf2aa3635bece8817c17e47931c30363d9f907c
+- image: images/capture-20261212-024859-421304-frame-000018.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4545
+  ros_stamp:
+    sec: 1797011509
+    nanosec: 855981445
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:49.923639+00:00'
+  rgb_age_ms: 19.34030299889855
+  decoded_rgb_sha256: 35e56c93ffe05a0ed653806fd4b5965a74afd372c976a2dbad02803d8550e106
+  png_sha256: 6752d60752d221eec3a8e78f8787a3a75025d5b49e34c9c93296ee6a88ae97e6
+- image: images/capture-20261212-024859-421304-frame-000019.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4581
+  ros_stamp:
+    sec: 1797011511
+    nanosec: 56910645
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:51.119714+00:00'
+  rgb_age_ms: 14.17528499951004
+  decoded_rgb_sha256: ab13cf0cb644b9fb14bbc22e77712386b57aea78ca62c79a0febab2c61add55f
+  png_sha256: abb7ff90ec585e53efe98fdda0479b267ee1a7e4c13bfb189a027c795f39ac3b
+- image: images/capture-20261212-024859-421304-frame-000020.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4640
+  ros_stamp:
+    sec: 1797011513
+    nanosec: 58435303
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:53.119745+00:00'
+  rgb_age_ms: 13.511889999790583
+  decoded_rgb_sha256: b51f217bed292247b52e7e253e27d43d75fecbafa2edc4afc064f34dd5c22516
+  png_sha256: 5fc67c725e36f0dff4e349f4d99f3ce26847fcabc8de3fa3874159d33ba6b151
+- image: images/capture-20261212-024859-421304-frame-000021.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4697
+  ros_stamp:
+    sec: 1797011515
+    nanosec: 59906250
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:55.120331+00:00'
+  rgb_age_ms: 10.548225000093225
+  decoded_rgb_sha256: a9b48486ad901d5913eafea17308565f9759b442c3cb52421f9aa475d740bb68
+  png_sha256: a28656255d2b2da40dcabb3209ced99511f0302f49cce5dc0b17d4266fbc1a93
+- image: images/capture-20261212-024859-421304-frame-000022.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4757
+  ros_stamp:
+    sec: 1797011517
+    nanosec: 127973633
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:57.185753+00:00'
+  rgb_age_ms: 9.02282999959425
+  decoded_rgb_sha256: bed22e2c9a6d97d2b9c5b0ba3a0dea14c43e1c04f34c48f15379e8fbefac0c05
+  png_sha256: 96600c633afc5b34f98271bcf28fcefcd16dfb8c801ad9d63a03b01c9d1a633c
+- image: images/capture-20261212-024859-421304-frame-000023.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-024859-421304
+  preview_session_id: capture-20261212-024859-421304
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 4811
+  ros_stamp:
+    sec: 1797011519
+    nanosec: 129508789
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:51:59.188359+00:00'
+  rgb_age_ms: 10.111274998052977
+  decoded_rgb_sha256: f675779b4681b8e9e8ce6927c6039029424b2b24131118174012e50ff5abbcbb
+  png_sha256: 3ef5c68c92b49085a55ef87351c556bbce87fc2775965d25538077eec6bbe7f0
+stop_reason: operator
+ended_at_utc: '2026-12-11T17:52:00.973289+00:00'

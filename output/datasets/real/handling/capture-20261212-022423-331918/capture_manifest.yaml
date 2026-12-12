@@ -1,0 +1,72 @@
+schema: robot1-real-rgb-capture-v1
+session_id: capture-20261212-022423-331918
+preview_session_id: capture-20261212-022423-331918
+preview_directory: /home/polar/nero_system/nero_detect_robot/output/runs/perception/capture-20261212-022423-331918
+started_at_utc: '2026-12-11T17:24:23.332170+00:00'
+topic: /camera_label_data/camera/color/image_raw
+split: train
+split_policy: one split for the complete capture session
+target: handling
+class_schema: robot1-handling-v1
+classes:
+- N
+- H
+- F
+annotation_status: unlabelled
+capture_mode: automatic_original_rgb
+status: stopped
+settings:
+  interval_seconds: 2.0
+  max_images: 300
+  min_change_mae: 2.0
+  comparison_grid:
+  - 160
+  - 120
+  comparison_reference: last_successfully_saved_frame
+  seconds: 0.0
+  wait_seconds: 30.0
+  headless: false
+current_scene_id: 0
+images_saved: 2
+duplicate_captures: 0
+similar_frames_skipped: 0
+frames_considered: 2
+records:
+- image: images/capture-20261212-022423-331918-frame-000001.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-022423-331918
+  preview_session_id: capture-20261212-022423-331918
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 1
+  ros_stamp:
+    sec: 1797009865
+    nanosec: 914807129
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:24:25.972292+00:00'
+  rgb_age_ms: 7.142513997678179
+  decoded_rgb_sha256: 7d36bbf3714e96019dd6fa00848a1741b4cd1e587033acf2241abdb7e8a40752
+  png_sha256: 5fd124d68044d9237585c1aa9300801f07d0e7b54c72d25a330d600ae509684d
+- image: images/capture-20261212-022423-331918-frame-000002.png
+  annotation_status: unlabelled
+  session_id: capture-20261212-022423-331918
+  preview_session_id: capture-20261212-022423-331918
+  scene_id: 0
+  split: train
+  topic: /camera_label_data/camera/color/image_raw
+  source_sequence: 57
+  ros_stamp:
+    sec: 1797009867
+    nanosec: 915970947
+  frame_id: camera_color_optical_frame
+  image_width: 640
+  image_height: 480
+  saved_at_utc: '2026-12-11T17:24:27.986424+00:00'
+  rgb_age_ms: 19.53459899959853
+  decoded_rgb_sha256: 4ea273e311ccccb5db34682509b68a272bb40cb6ed788cca5f55e0dc0cf11bd3
+  png_sha256: a503d9775ccf7443dc827faeca9b6b5061e1ed5374c820635befdaeab7653277
+stop_reason: operator
+ended_at_utc: '2026-12-11T17:24:28.577879+00:00'
