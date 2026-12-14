@@ -5,10 +5,9 @@
 TRAIN_TARGET = "handling"  # 현재 학습 대상: 물체 RGB crop의 N/H/F 라벨 검출
 AUTO_UPDATE_BEST = True    # 정상 완료 뒤 해당 task의 best.pt 링크 갱신; 이전 run은 보존
 
-# TRAIN_PARAMS와 SHAPE_TRAIN_PARAMS는 형상 학습 설정이다.
-# N/H/F 라벨 설정과 직접 실행은 learning_label.py가 소유한다.
-# 우선순위: TRAIN_PARAMS < task별 설정 < --config YAML < key=value.
-# 설치된 YOLO11 detect/segment 학습 옵션을 모았다. 고정 계약값은 마지막 구역에 있다.
+# Shape와 Label15는 TRAIN_PARAMS + SHAPE_TRAIN_PARAMS의 공통 학습 조건을 사용한다.
+# learning_label.py의 LABEL_TRAIN_PARAMS는 Label15 전용 설정, TRAIN_PARAMS는 독립 N/H/F 설정이다.
+# 우선순위: 공통값 < 대상별 설정 < --config YAML < key=value.
 # 첫 학습은 initial_model로 출력층을 재구성한다. 이후 최신 완료 후보로 새 학습을 시작한다.
 # 자동 best 갱신은 최신 완료 모델 선택이다. 실물 성능 검증은 evaluate/select-model로 별도 기록한다.
 # B1..H3은 크기별 STL 자산이며 학습 클래스가 아니다. N/H/F는 별도 detect task다.
@@ -69,7 +68,7 @@ TRAIN_PARAMS = {
     "box": 7.5,                      # bbox 회귀 loss 가중치
     "cls": 0.5,                      # 선택한 task의 클래스 loss 가중치
     "cls_pw": 0.0,                  # 클래스 불균형 가중치 지수; 0=미사용
-    "dfl": 1.5,                      # YOLO11 분포 회귀 loss; YOLO26 shape는 아래에서0
+    "dfl": 1.5,                      # 거리 손실 가중치. reg_max>1이면 DFL, YOLO26 reg_max=1이면 L1
 
     # 공통 증강. 현재 shape 설정은 아래 SHAPE_TRAIN_PARAMS가 우선한다.
     "hsv_h": 0.015,                  # 색상 변동 범위; 스티커 색에도 적용
@@ -128,7 +127,7 @@ SHAPE_TRAIN_PARAMS = {
     "model_family": "yolo26n-seg", # 완료 후보도 실제26n-seg 구조를 확인해 선택
     "initial_model": "output/runs/mujoco/yolo26n-seg.pt", # 공식 COCO 사전학습 가중치, 최초 초기화용
     "initial_architecture": "yolo26n-seg.yaml",
-    "dfl": 0.0,          # YOLO26 reg_max=1: DFL을 사용하지 않음
+    "dfl": 0.0,          # 기존 Shape 실험 유지. 거리 L1은 끄고 CIoU 박스 손실은 유지
     "hsv_h": 0.005,       # 작은 색상 변화: 흑백 물체와 공급판의 원래 색 관계 유지
     "hsv_s": 0.20,        # 채도 변화
     "hsv_v": 0.25,        # 밝기 변화
@@ -225,15 +224,13 @@ def training_defaults(target):
     if target == "handling":
         from .learning_label import TRAIN_PARAMS as label_params
         return deepcopy(label_params)
-    if target == "label":
-        from .learning_label import LABEL_TRAIN_PARAMS
-        from .paths import resource_path
-        options = deepcopy(LABEL_TRAIN_PARAMS)
-        options.setdefault("photometric", deepcopy(SHAPE_TRAIN_PARAMS["photometric"]))
-        options.update(read_yaml(resource_path("config/label_dataset.yaml"))["augmentation"])
-        return options
     options = deepcopy(TRAIN_PARAMS)
     options.update(deepcopy(SHAPE_TRAIN_PARAMS))
+    if target == "label":
+        from .learning_label import LABEL_TRAIN_PARAMS
+        options.pop("overlap_mask", None)
+        options.pop("mask_ratio", None)
+        options.update(deepcopy(LABEL_TRAIN_PARAMS))
     return options
 
 
@@ -964,6 +961,8 @@ def configured_train(args):
                                              patience_epochs=options["patience"],
                                              metric="validation fitness reported by the installed Ultralytics trainer")
         notices = []
+        if model_family in ("yolo26n", "yolo26n-seg") and options["dfl"] == 0:
+            notices.append("YOLO26 reg_max=1: dfl=0 disables distance L1 loss. The box gain controls CIoU separately.")
         if counts["train"]["images"] < 1000:
             notices.append("Small training set: inspect unique scenes and validation performance before increasing epochs")
         if options.get("time"):
@@ -1011,6 +1010,8 @@ def configured_train(args):
                                                        for name in contract["classes"]}),
                        ultralytics_version=__import__("ultralytics").__version__,
                        model_family=model_family, photometric=photometric, options=options)
+        if target == "label":
+            summary["shared_settings_source"] = str(Path(__file__).resolve())
         import yaml
         print(f"[학습 준비] 준비 완료 ({perf_counter() - preparation_started:.1f}초)",
               file=sys.stderr, flush=True)

@@ -1,0 +1,18 @@
+[학습 준비] label: 설정과 입력 경로 확인
+[학습 준비] train/val/test 라벨과 클래스 확인
+Traceback (most recent call last):
+  File "/home/jelly/nero_detect_robot/src/robot1/robot1/learning_label.py", line 184, in <module>
+    main()
+  File "/home/jelly/nero_detect_robot/src/robot1/robot1/learning_label.py", line 180, in main
+    configured_train(args)
+  File "/home/jelly/nero_detect_robot/src/robot1/robot1/learning.py", line 846, in configured_train
+    counts = validate_training_data(Path(options["data"]), splits=("train", "val", "test"),
+  File "/home/jelly/nero_detect_robot/src/robot1/robot1/learning.py", line 384, in validate_training_data
+    data = Path(data).resolve(strict=True)
+  File "/usr/lib/python3.10/pathlib.py", line 1077, in resolve
+    s = self._accessor.realpath(self, strict=strict)
+  File "/usr/lib/python3.10/posixpath.py", line 393, in realpath
+    path, ok = _joinrealpath(filename[:0], filename, strict, {})
+  File "/usr/lib/python3.10/posixpath.py", line 428, in _joinrealpath
+    st = os.lstat(newpath)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jelly/nero_detect_robot/output/datasets/label_current'

@@ -1,0 +1,10 @@
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/val/sim-000000010.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/val/sim-000000011.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/val/sim-000000022.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/val/sim-000000023.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/val/sim-000000040.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/val/sim-000000041.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/val/sim-000000096.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/val/sim-000000097.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/val/sim-000000098.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/val/sim-000000099.png

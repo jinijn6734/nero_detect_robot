@@ -287,7 +287,7 @@ Precision은 검출 중 올바른 검출의 비율, Recall은 정답 중 검출�
 | 박스 거리 분포 손실 | Distribution Focal Loss, DFL | 박스 경계까지의 거리 분포 예측 오류 |
 | 인스턴스 마스크 손실 | 픽셀 단위 Binary Cross-Entropy | 물체와 배경 픽셀의 구분 오류 |
 
-다음 가중합은 기존 YOLO11 baseline의 손실을 설명한 것이다. 새 YOLO26n-seg는 reg_max=1로 DFL을 사용하지 않아 SHAPE_TRAIN_PARAMS에서 dfl=0으로 두며, 실제 head와 학습 기록에 맞춰 해석한다.
+다음 가중합은 기존 YOLO11 baseline의 손실을 설명한다. YOLO26에서 거리 손실을 처리하는 방식은 아래에 별도로 정리했다.
 
 $$
 L = \lambda_{\mathrm{cls}}L_{\mathrm{cls}} + \lambda_{\mathrm{box}}L_{\mathrm{CIoU}} + \lambda_{\mathrm{dfl}}L_{\mathrm{DFL}} + \lambda_{\mathrm{mask}}L_{\mathrm{mask}}.
@@ -298,6 +298,16 @@ $$
 MuJoCo는 물체의 안정 자세와 합성 영상을 생성하는 데 사용한다. 물리 엔진의 상태로부터 정답을 얻지만, YOLO 학습이 물리 엔진을 통과해 역전파하거나 동작 보상을 최적화하는 구조는 아니다. 이 방법의 범위는 물리 기반 합성 자료를 이용한 시각 지도학습이다.
 
 합성 장면은 실제 D435 사진을 참고해 작업대 배경과 구도를 조정하고, 조명·노출·물체 외관·카메라 조건·영상 노이즈를 변화시킨다. 전자는 실제 환경과 합성 환경의 외관 차이를 줄이기 위한 조정이며, 후자는 특정 합성 조건에 대한 의존을 줄이기 위한 domain randomization에 해당한다. 현재 카메라 구도에는 예제 내부 파라미터와 명목 치수를 사용하므로 사진 기반 조정을 실측 보정 완료로 해석하지 않는다.
+
+#### YOLO26의 박스 거리 손실과 Label15 실험 조건
+
+공급판에서 스티커 종류를 읽은 뒤에는 그 스티커가 붙은 물체를 찾아야 한다. WSL 확대본의 실물 학습 286장은 모두 한 장에 정답 라벨이 3~5개이고, 234장에는 서로 다른 취급 유형이 한 화면에 있다. [물체별 라벨 연결](../../src/robot1/robot1/recognition.py)은 박스 중심이 해당 물체에만 속하고 박스 안의 전체 물체 마스크 픽셀 중 이 물체에만 속하는 비율이 80% 이상인지 확인한다. 박스 위치와 범위가 판정에 관여한다. 640px 입력으로 환산한 학습 정답 1,620개 중 400개의 짧은 변은 32px 이하다. 따라서 경계 거리 오차를 직접 학습하는 항을 유지하고 설치 버전의 기본 가중치 1.5부터 사용한다. 향후 독립 실물 평가에서는 물체별 라벨 정답률과 다른 물체에 연결된 비율도 비교한다.
+
+WSL의 [Shape 301 epoch 기록](../runs/shape-training/yolo26n-shape-1epoch-2/results.csv)과 Label15의 첫 두 epoch에서 학습·검증 `l1_loss`가 모두 0이었다. 설치된 Ultralytics 8.4.216의 `utils/loss.py`를 확인했다. `BboxLoss.forward`는 `reg_max=1`이면 박스 네 경계까지의 예측 거리와 정답 거리를 영상 크기로 정규화해 L1을 계산한다. `v8DetectionLoss.get_assigned_targets_and_loss`는 이 항에 `dfl`을 곱한다. 기존 설정은 이 가중치를 0으로 두어 L1의 기여를 없앴다. CIoU는 별도의 `box=7.5`로 계속 학습됐다.
+
+중단된 `train-wsl-label15/weights/last.pt`의 두 번째 epoch 가중치와 합성 검증 분할에서 파일명 순으로 고른 양성 4장(정답 9개)을 사용했다. 같은 예측을 고정하고 `dfl`만 0, 1, 1.5로 바꾸자 표시되는 L1은 각각 0, 0.009046, 0.013569였다. 박스 손실 3.07113과 분류 손실 10.40616은 그대로였다. 이 비교는 가중치가 손실에 반영되는지 확인하는 실험이다. 모델 가중치는 갱신하지 않았다.
+
+Shape는 기존 기준인 `dfl=0`을 유지하고 Label15는 `dfl=1.5`로 새로 학습한다. 두 대상의 입력 해상도, 학습 길이, 자동 배치, 최적화 정책과 증강은 같은 설정에서 가져온다. 모델과 데이터에 따라 실제 자동 배치·학습률은 달라질 수 있다. 다음 학습에서는 같은 합성 검증 53장·96개에서 새 결과의 L1과 mAP를 확인한다. 중단된 두 epoch의 수치만으로 L1 변경의 성능 효과를 분리할 수 없으므로, 효과를 따로 측정하려면 나머지 조건과 학습 길이를 고정해 `dfl=0`과 비교한다.
 
 ### 데이터 구성과 학습 조건
 
@@ -367,7 +377,7 @@ D435 RGB → shape: B/C/H 검출·분할 → 원본 RGB 물체 crop
 
 각 파일의 `AUTO_UPDATE_BEST=True`는 정상 학습 완료 후 해당 작업의 기본 가중치 링크를 자동 갱신한다. 실행 제어용 Python 설정이며 Ultralytics 학습 인자로 전달하지 않는다.
 
-두 파일의 `TRAIN_PARAMS`는 독립적이다. 라벨의 batch를4로 줄이려면 `learning_label.py`의 `"batch": 4`를 수정한다. 형상용 설정은 그 변경의 영향을 받지 않는다. 데이터·모델 검사와 학습 완료 처리는 기존 공통 엔진을 재사용한다. 분할·클래스·완료 기록을 보호하는 계약값은 일반 튜닝 항목과 구분한다. [터미널 복사 실행 안내](../../데이터셋_and_yolo_train.md)에 합성·실물 생성부터 학습까지 연결했다.
+`learning.py`의 `TRAIN_PARAMS`와 `SHAPE_TRAIN_PARAMS`를 합친 학습 조건을 Shape와 Label15가 공유한다. `learning_label.py`의 `LABEL_TRAIN_PARAMS`에서 Label15의 검출 모델·초기화·경로·L1 가중치를 지정한다. 마스크 옵션은 Shape에만 적용한다. 별도 `learning_label.py`의 `TRAIN_PARAMS`는 기존 N/H/F crop 전용이다. 명시한 학습 YAML, CLI 순으로 기본값을 덮어쓰며 `--experimental`은 자동 best 게시를 끈다. [터미널 복사 실행 안내](../../데이터셋_and_yolo_train.md)에 합성·실물 생성부터 학습까지 연결했다.
 
 | 설정 영역 | 상단에서 조정하는 항목 | 효과와 확인 사항 |
 | --- | --- | --- |
@@ -1231,7 +1241,7 @@ QA는 같은 원본 해상도에서 이미지별 RGB/HSV histogram, grayscale �
 
 합성 train에는 짧은 변6px의 작은 스티커도 있다. 읽을 수 있는15종 패턴의 최소 크기를 실물로 확인한 뒤 현재5px 하한을 다시 정해야 한다. source별 RGB/HSV·밝기 histogram L1도 남겼다(밝기0.89968, 범위0~2). 통계상 차이가 남아 있어 대량 생성을 진행하지 않았다. 다음 비교는 같은 검사대 시야·가시 물체 배치·camera K를 맞춘 뒤 노출과 optical blur를 조절하는 것이다. 일반 작업대 시야와 작은 회전 검사대 시야의 차이가 밝기·edge 통계에도 섞여 있으므로 train 증강만 강하게 해서 해결됐다고 주장하지 않는다.
 
-train 전용 초기 기하/색 증강은 설정 한 원본 `config/label_dataset.yaml`에 모았다. 회전±15도·이동±5%·scale±20%·perspective0.0002·HSV(.005/.15/.20)를 보수적인 비교 시작값으로 두며 최적값으로 검증하지 않았다. horizontal/vertical flip, mosaic, mixup, cutmix, copy-paste는0이고 optional Albumentations가 설치돼도 추가 필터가 생기지 않게 []를 명시한다. 합성의 조명·센서 noise·Gaussian blur는 렌더링 조건이며 train augmentation과 구분한다. 추가 motion blur·강한 WB/노이즈는 아직 켜지 않았다. 실제 영상 분포와 클래스 가독성을 확인한 뒤 범위를 결정한다.
+초기 실험에서는 `config/label_dataset.yaml`에 회전 ±15도·이동 ±5%·scale ±20%·perspective 0.0002·HSV(.005/.15/.20)를 지정했다. 현재는 `learning.py`의 Shape 설정을 공유해 회전 ±10도·이동 ±5%·scale ±20%·perspective 0·HSV(.005/.20/.25)를 사용한다. horizontal/vertical flip, mosaic, mixup, cutmix, copy-paste는0이고 optional Albumentations가 설치돼도 추가 필터가 생기지 않게 []를 명시한다. 합성의 조명·센서 noise·Gaussian blur는 렌더링 조건이며 train augmentation과 구분한다. 추가 motion blur·강한 WB/노이즈는 아직 켜지 않았다. 실제 영상 분포와 클래스 가독성을 확인한 뒤 범위를 결정한다.
 
 ### 구현·검증 범위와 다음 단계
 

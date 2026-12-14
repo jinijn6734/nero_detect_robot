@@ -20,6 +20,8 @@
 
 이 WSL에서 [learning.py](src/robot1/robot1/learning.py)를 직접 실행하거나 F5로 시작할 때와 인자 없는 `train.sh`의 기본 대상은 **N/H/F 3종 물체 crop 검출(`handling`)**이다. 형상 학습은 `--target shape`로 선택한다. [learning_label.py](src/robot1/robot1/learning_label.py)를 직접 실행하거나 F5로 시작하면 원본 RGB의 **Label15(`label`)**를 선택한다. 이 파일의 `TRAIN_PARAMS`는 N/H/F용이고 `LABEL_TRAIN_PARAMS`는 Label15용이다.
 
+**[WSL Label15 학습 시작](데이터셋_and_yolo_train.md#4-4-coco-없는-프로젝트-공동-사전학습)**에서 이 장비에 맞춘 706장 학습·53장 검증 입력을 지정한다. Label15는 Shape의 학습 일정·배치·캐시·최적화·증강을 공유한다. YOLO26의 박스 거리 L1 가중치는 Label15에서 `dfl=1.5`, 기존 Shape에서 `dfl=0`이다. [손실 확인 결과](output/docs/mujoco-learning.md#yolo26의-박스-거리-손실과-label15-실험-조건)에서 두 설정의 차이를 확인할 수 있다.
+
 학습은 ROS 없이 `/usr/bin/python3` 3.10.12에서 실행한다. ROS Humble은 [현재 WSL clone의 Python과 ROS 준비](output/docs/dependencies.md#현재-wsl-clone의-python과-ros-준비)를 따른다. 이전 N/H/F 선행 학습은 완료됐으며 기존 YOLO11n 가중치를 재사용할 수 있다. 이 WSL에서 새로 준비할 [N/H/F 학습 데이터](output/docs/mujoco-learning.md#새-nhf-학습-데이터-형식)는 과거 장비의 누적 경로 대신 아래처럼 지정한다.
 
 ```bash

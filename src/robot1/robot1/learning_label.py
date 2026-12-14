@@ -8,14 +8,29 @@ Label15: YOLO26n 구조 무작위 초기화 → 프로젝트 Sim+Real 공동 사
 """
 
 # ==================== 사용자 라벨 학습 설정 ====================
-# 현재15종 기본값은 아래 LABEL_TRAIN_PARAMS다. TRAIN_PARAMS는 과거3종 호환용이다.
+AUTO_UPDATE_BEST = True
+
+# Label15 전용 항목. 학습 길이, 배치, 캐시, 최적화와 증강은 Shape 설정을 따른다.
+LABEL_TRAIN_PARAMS = {
+    "task": "detect",
+    "model": "yolo26n.yaml",
+    "model_family": "yolo26n",
+    "initialization_mode": "scratch",
+    "pretrained": False,
+    "initial_model": None,
+    "initial_architecture": "yolo26n.yaml",
+    "distill_model": None,
+    "dfl": 1.5,  # YOLO26 reg_max=1에서 박스 경계 거리 L1에 곱하는 가중치
+    "data": "output/datasets/label_current/data.yaml",
+    "project": "output/runs/label",
+}
+
 # 형상 learning.py의 TRAIN_PARAMS/SHAPE_TRAIN_PARAMS와 독립된 N/H/F 기본값.
 # epochs/batch/imgsz/device/optimizer/lr0/증강 등을 아래에서 변경한다.
 # CLI key=value, --data 및 --config YAML이 이 기본값을 덮어쓴다.
 # task=detect, classes=N/H/F. UNKNOWN은 학습 클래스가 아니다.
 # 자동 모델 선택: 정상 완료 N/H/F → 없으면 initial_model 호환 가중치 초기화.
 # train/val 분리·실패 run 보존·JSON 금지·완료 best 검사 엔진은 공유한다.
-AUTO_UPDATE_BEST = True
 TRAIN_PARAMS = {
     'model': 'output/runs/handling/best.pt',
     'initial_model': 'output/runs/mujoco/train_16e640/weights/best.pt',
@@ -109,14 +124,6 @@ TRAIN_PARAMS = {
 import argparse
 from pathlib import Path
 import sys
-from copy import deepcopy
-
-# Current project pretraining: random YOLO26n, no COCO/Shape .pt initialization.
-LABEL_TRAIN_PARAMS = deepcopy(TRAIN_PARAMS)
-LABEL_TRAIN_PARAMS.update(model="yolo26n.yaml", initialization_mode="scratch", pretrained=False,
-    initial_model=None, initial_architecture="yolo26n.yaml",
-    model_family="yolo26n", dfl=0.0, data="output/datasets/label_current/data.yaml",
-    project="output/runs/label", epochs=100, patience=30, cache=False, visualize=False)
 
 if not __package__:
     # Direct file execution/F5 works without a ROS overlay or a sys.path change.

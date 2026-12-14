@@ -682,7 +682,7 @@ def qa(args):
         training_ready=False, bulk_ready=False,
         pending=["review original PDF textures and all prototype contact sheets", "measured D435/D435i intrinsics",
                  "independent real validation/test coverage of 15 classes", "review Sim/Real distribution differences and near duplicates"],
-        augmentation_scope="train_only; no flips; config/label_dataset.yaml; not applied to raw/split QA")
+        augmentation_scope="train_only; shared Shape defaults in learning.py; not applied to raw/split QA")
     result["figures"] = _write_figures(output, stats, counts)
     atomic_yaml(output / "quality.yaml", result)
     return result

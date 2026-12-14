@@ -34,23 +34,7 @@ mixing:
   # No fixed Sim:Real ratio; retain all available verified data by default.
   train_real_fraction: null
   seed: 20261212
-augmentation:
-  degrees: 10.0
-  translate: 0.05
-  scale: 0.20
-  perspective: 0.0
-  hsv_h: 0.005
-  hsv_s: 0.20
-  hsv_v: 0.25
-  fliplr: 0.0
-  flipud: 0.0
-  mosaic: 0.0
-  mixup: 0.0
-  cutmix: 0.0
-  copy_paste: 0.0
-  augmentations: []
-  # Blur/noise/exposure are rendered and measured first; no uncalibrated
-  # extra training filter is silently enabled by an optional dependency.
+# Training augmentation is shared with Shape in learning.py (SHAPE_TRAIN_PARAMS).
 quality:
   bulk_generation_approved: false
   reviewed_prototype: null

@@ -417,6 +417,26 @@ env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
 
 ### 4-4. COCO 없는 프로젝트 공동 사전학습
 
+**현재 WSL에서 Label15 학습 시작**
+
+아래 명령은 이 WSL에 준비한 `label15-wsl-60dc31cb`를 사용한다. Git 원본의 절대 경로를 보존하고 이 장비용 메타데이터와 QA를 따로 준비했다. 학습 706장(합성 420장·실물 286장), 검증 53장(합성)이며 독립 실물 평가 자료는 없다. 이 경로가 있는 WSL에서 실행한다.
+
+```bash
+cd /home/jelly/nero_detect_robot
+env -u PYTHONHOME -u PYTHONNOUSERSITE -u PYTHONPATH \
+  /usr/bin/python3 -u -B src/robot1/robot1/learning_label.py \
+  --experimental --data output/datasets/prepared/label15-wsl-60dc31cb/data.yaml \
+  name=train-wsl-label15-l1
+```
+
+이 명령은 중단된 `train-wsl-label15`를 보존하고 새 YOLO26n을 무작위 초기화한다. 첫 실행 결과는 `output/runs/label/train-wsl-label15-l1/`에 저장하며 같은 이름이 있으면 새 번호가 붙는다. 실험 결과는 해당 폴더의 `weights/best.pt`로 확인한다. 배포용 링크는 자동 갱신하지 않는다. 검사만 하려면 `--experimental` 앞에 `--dry-run`을 넣는다.
+
+Shape와 같은 최대 500 epoch, patience 100, 640px, CUDA, 자동 배치(`batch=-1`), `workers=0`, `cache=ram`, `optimizer=auto`를 사용한다. 실제 배치 크기와 optimizer·시작 학습률은 실행 시 확인한다. 이전 명령의 `batch=16 workers=4 epochs=100 patience=30`을 붙이면 공통 기본값을 덮어쓴다.
+
+Label15의 거리 손실 가중치는 `dfl=1.5`다. 설치된 YOLO26의 `reg_max=1` 헤드에서 이 값이 `l1_loss`에 곱해진다. Shape는 기존 실험 조건대로 `dfl=0`을 유지한다. 학습 시작 요약의 `options`와 첫 epoch 이후 `results.csv`의 `train/l1_loss`를 확인한다.
+
+**기존 수집과 사전학습 절차**
+
 최근 Shape train10/11/12는 공식 COCO `yolo26n-seg.pt`에서 시작했다. 현재 Label은 `LABEL_TRAIN_PARAMS`의 `initialization_mode=scratch`, `model_family=yolo26n`, `pretrained=False`, `initial_model=null`, `distill_model=null`을 사용한다. 설치된 YOLO26 YAML 구조에서 무작위로 시작해 통합 Sim+Real로 프로젝트 가중치를 만든다. Shape의 train 전용 Photometric(확률0.7, gamma0.7–1.4·대비0.8–1.2·완만한 암부)을 같은 구현으로 적용하고 HSV(.005/.20/.25), 회전±10도·이동±5%·scale±20%를 사용한다. 문자를 뒤집는 flip은0이다.
 
 추가 수집은 새 seed를 지정한다. 같은 출력·seed·설정으로 재실행하면 committed shard 이후부터 재개한다. 새 디렉터리만 만들고 같은 seed를 반복하면 새 scene으로 간주하지 않는다.

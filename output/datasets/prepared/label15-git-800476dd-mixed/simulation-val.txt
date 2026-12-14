@@ -1,0 +1,10 @@
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-mixed/images/val/simulation-89b454f222b43678a84cdf65.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-mixed/images/val/simulation-0ee101108b594e9bdfd09069.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-mixed/images/val/simulation-f81d7fd6d4e6963c2b804924.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-mixed/images/val/simulation-033af2d413a51095f789f93f.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-mixed/images/val/simulation-a8f4c8379ec744bfef57bd26.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-mixed/images/val/simulation-b2324060772fdf9be402b5f4.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-mixed/images/val/simulation-13c66ec572e3e24e8d810608.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-mixed/images/val/simulation-eed0eb742ef093816836bc29.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-mixed/images/val/simulation-45a83c59c758c78c472b5990.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-mixed/images/val/simulation-d2cb8c1b2d9e81cb0a668e1f.png

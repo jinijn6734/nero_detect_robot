@@ -1,0 +1,3 @@
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/train/real-followup-025213-last.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/train/real-followup-031611-first.png
+/home/jelly/nero_detect_robot/output/datasets/prepared/label15-git-800476dd-sources/images/train/real-followup-031611-middle.png
