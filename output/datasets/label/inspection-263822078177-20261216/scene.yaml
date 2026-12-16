@@ -1,0 +1,41 @@
+serial: '263822078177'
+device:
+  device_name: realsense_d435i
+  firmware_version: 5.15.1.55
+  physical_port: /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4
+  publisher_gid: 010f2430dfc12f9e00000000000014030000000000000000
+  serial_number: '263822078177'
+  service: /camera/camera/device_info
+  topic: /camera/camera/color/image_raw
+session: output/runs/perception/monitor-20261216-225526-312266
+stamp_ns: 1797429797078666992
+acquisition_group: station-263822078177-20261216
+source_rgb: output/datasets/label/inspection-263822078177-20261216/raw.png
+secondary_rgb: output/runs/perception/monitor-frame-20261216-225634-166930/rgb.png
+secondary_stamp:
+  camera:
+    device_name: realsense_d435i
+    firmware_version: 5.15.1.55
+    physical_port: /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4
+    publisher_gid: 010f2430dfc12f9e00000000000014030000000000000000
+    serial_number: '263822078177'
+    service: /camera/camera/device_info
+    topic: /camera/camera/color/image_raw
+  frame: 680
+  frame_id: camera_color_optical_frame
+  sec: 1797429393
+  nanosec: 951236084
+profile: output/datasets/label/inspection-263822078177-20261216/camera.yaml
+background: output/datasets/label/inspection-263822078177-20261216/background.png
+preparation: Keep current RGB. Replace foreground [0:449,177:377] and platform [0:138,:]
+  in x,y with the earlier open-platform frame. Backfill distant label and moving region
+  in second image [208:409,304:381] with current [208:409,377:403], [405:453,304:381]
+  with current [405:453,365:397], [209:280,304:381] with second [209:280,246:282].
+  Use linear resize and Gaussian 19x19 sigma3 edge feather. No real depth or measured
+  extrinsics. Checked for residual visible stickers.
+inputs_sha256:
+  output/runs/perception/monitor-frame-20261216-225634-166930/rgb.png: e401bd54025fad786c38ef0bc18af9aa81b0fcfd2377636bb378a38c7b12f170
+  output/datasets/label/inspection-263822078177-20261216/raw.png: a9857f99da39003cf598572d1824cbb76580fdd87e460002eb80fd9cf08a504f
+  output/datasets/label/inspection-263822078177-20261216/background.png: 6f1135b1f439c1bb661bedb14c7c3f1809c453a7c8e954ca977b6adc9b83e799
+  output/datasets/label/inspection-263822078177-20261216/camera_info.yaml: 597dab16c1ce70d8e17d853e8d1dd17ba9c1c3b4e8f87497d7b28d5cc4d68a18
+  output/datasets/label/inspection-263822078177-20261216/camera.yaml: c183ad93247ee31ef8fbc110ae328e2904f5ef04924461dbc059b5044b73b19d

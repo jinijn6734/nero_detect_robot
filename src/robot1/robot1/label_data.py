@@ -130,6 +130,12 @@ def generate(args):
     for key, value in config["scene_overrides"].items():
         scene[key] = {**scene[key], **deepcopy(value)} if isinstance(value, dict) and isinstance(scene.get(key), dict) else deepcopy(value)
     scene["label_dataset"] = {**deepcopy(config["label_dataset"]), "texture_dir": str(texture_dir)}
+    variants = config["variants"]
+    if getattr(args, "view_role", None) == "inspection_side":
+        scene["label_dataset"].update(config["inspection_side"], view_role="inspection_side")
+        scene.update(min_objects=0, max_objects=1, object_center_roi_size_m=[.03, .03],
+                     mount_status="synthetic_inspection_side_unmeasured")
+        variants = 1  # One independent placement per side view.
     scene["label_dataset"]["generation_scope"] = "experimental" if experimental else "prototype_or_reviewed_bulk"
     # A temporary effective scene is an argument to the established generator;
     # the immutable manifest stores its full values, not this temporary path.
@@ -138,7 +144,7 @@ def generate(args):
         atomic_yaml(effective, scene)
         command = ["--camera", str(args.camera.resolve()), "--scene", str(effective),
                    "--out", str(args.out), "--count", str(args.count), "--workers", "1",
-                   "--seed", str(args.seed if getattr(args, "seed", None) is not None else config["seed"]), "--variants", str(config["variants"]),
+                   "--seed", str(args.seed if getattr(args, "seed", None) is not None else config["seed"]), "--variants", str(variants),
                    "--shard-size", "20", "--verify-existing"]
         if args.allow_example:
             command.append("--allow-example")
@@ -154,10 +160,14 @@ def export_simulation(args):
     if not shards:
         raise ValueError("No committed simulation samples; finish or resume generation before export")
     out = _new_output(args.out)
-    records, held = [], []
+    records, held, excluded = [], [], []
     for rgb, depth, mask, meta in iter_samples(data, records=shards, manifest=manifest):
         if meta.get("label_schema") != LABEL_SCHEMA:
             raise ValueError("Wrong sample label schema")
+        if getattr(args, "train_only", False) and meta["split"] != "train":
+            excluded.append(dict(sample_id=meta["sample_id"], split=meta["split"],
+                                 reason="preserved_in_source_for_separate_evaluation"))
+            continue
         labels = [obj["label_sticker"] for obj in meta["objects"] if obj.get("label_sticker")]
         if meta.get("label_frame_complete") is not True:
             held.append(dict(sample_id=meta["sample_id"], reason="incomplete_visible_sticker_annotations"))
@@ -180,7 +190,7 @@ def export_simulation(args):
         records.append(_store(out, name, cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), instances, record))
     result = _finish(out, records, kind="simulation", original_collection=str(data),
         manifest_sha256=manifest_id(manifest), source_shards={str(p): file_hash(p) for _, _, p in shards},
-        held_frames=held, camera_measured=manifest["camera"].get("source") == "device",
+        held_frames=held, excluded=excluded, camera_measured=manifest["camera"].get("source") == "device",
         training_ready=False, status="prototype_awaiting_real_data_and_review")
     return result
 
@@ -299,17 +309,33 @@ def export_real(args):
                    held_frames=held, status="reviewed_real_source", training_ready=False)
 
 
-def verify_dataset(data, *, require_training=False):
+def verify_dataset(data, *, require_training=False, relocated_datasets=None):
     """Verify all bytes, exact class/bbox labels, full-frame/group/session integrity."""
+    from .learning import read_yaml
+
+    def recorded_path(value):
+        path = Path(value)
+        if relocated_datasets is None:
+            return path
+        # Read archived donor metadata in place. Only the old dataset root may change.
+        old_root, local_root = relocated_datasets
+        relative = path.relative_to(old_root)
+        if require_training or ".." in relative.parts:
+            raise ValueError("Dataset relocation is restricted to archived training evidence")
+        local = (local_root / relative).resolve(strict=True)
+        if not local.is_relative_to(local_root):
+            raise ValueError("Archived dataset path escapes the local dataset root")
+        return local
+
     base = Path(data).resolve(strict=True).parent
     definition = read_metadata(base / "data.yaml")
-    report = read_metadata(base / "export.yaml")
+    report = read_yaml(base / "export.yaml")
     names = definition["names"]
     if isinstance(names, dict):
         names = [names[i] for i in range(len(names))]
     if report.get("schema") != LABEL_SCHEMA or names != list(LABEL_CLASSES) or definition.get("nc") != 15:
         raise ValueError("Expected exactly label_N1..N5/H1..H5/F1..F5")
-    if Path(definition["path"]).resolve() != base:
+    if recorded_path(definition["path"]).resolve() != base:
         raise ValueError("Dataset path differs from immutable export")
     groups, sessions, pixels, files = {}, {}, {}, set()
     counts = {source: {split: Counter() for split in SPLITS} for source in ("Simulation", "Real")}
@@ -345,18 +371,22 @@ def verify_dataset(data, *, require_training=False):
         counts[source][split].update(images=1, instances=len(r["instances"]), negatives=int(not r["instances"]))
         for obj in r["instances"]:
             counts[source][split][obj["class_name"]] += 1
-        if source == "Real" and file_hash(Path(r["original_image"])) != r["original_sha256"]:
+        if source == "Real" and file_hash(recorded_path(r["original_image"])) != r["original_sha256"]:
             raise ValueError("Original real source changed")
     actual = {p.relative_to(base).as_posix() for folder in ("images", "labels") for p in (base / folder).rglob("*") if p.is_file()}
     if actual != files:
         raise ValueError("Untracked image/label or missing file in immutable dataset")
     for path, digest in report.get("annotation_files_sha256", {}).items():
-        if file_hash(Path(path)) != digest:
+        if file_hash(recorded_path(path)) != digest:
             raise ValueError("Source annotation revision changed; build a new snapshot")
+    for path, digest in report.get("render_inputs_sha256", {}).items():
+        if file_hash(recorded_path(path)) != digest:
+            raise ValueError("Camera background, profile or render asset changed")
     for path, digest in report.get("source_exports_sha256", {}).items():
-        if file_hash(Path(path)) != digest:
+        export = recorded_path(path)
+        if file_hash(export) != digest:
             raise ValueError("A source export changed since dataset integration")
-        verify_dataset(Path(path).parent / "data.yaml")
+        verify_dataset(export.parent / "data.yaml", relocated_datasets=relocated_datasets)
     counts = {source: {split: dict(c) for split, c in domains.items()} for source, domains in counts.items()}
     if require_training:
         approval = read_metadata(base / "quality.yaml")
@@ -625,8 +655,9 @@ def qa(args):
                         near.append(dict(left=name, right=other, dhash_hamming=distance))
     loader = dict(executed=False)
     if args.loader:
-        from .learning import configure_runtime_paths
+        from .learning import configure_runtime_paths, ultralytics_runtime
         configure_runtime_paths(resource_root())
+        ultralytics_runtime()
         from ultralytics.cfg import get_cfg
         from ultralytics.data.dataset import YOLODataset
         loader = dict(executed=True, splits={}, training_started=False, model_loaded=False)
@@ -696,9 +727,19 @@ def main(argv=None):
     p = sub.add_parser("generate"); p.add_argument("--camera", type=Path, required=True)
     p.add_argument("--allow-example", action="store_true"); p.add_argument("--count", type=int, default=120)
     p.add_argument("--seed", type=int, help="New scene seed; a new root alone does not create new scenes")
+    p.add_argument("--view-role", choices=("inspection_side",),
+                   help="Render an upright object or an empty inspection turntable from the side")
     p.add_argument("--experimental", action="store_true", help="Finite nominal-camera research collection; production quality remains pending")
     p.add_argument("--out", type=Path, required=True); p.set_defaults(function=generate)
+    from .inspection_render import export_camera_side
+    p = sub.add_parser("camera-side", help="Render the station STL assets on a verified RGB background")
+    p.add_argument("--scene", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--seed", type=int, default=20261216)
+    p.add_argument("--experimental", action="store_true", required=True)
+    p.set_defaults(function=export_camera_side)
     p = sub.add_parser("export-sim"); p.add_argument("--data", type=Path, required=True)
+    p.add_argument("--train-only", action="store_true", help="Keep validation and test groups in the raw collection")
     p.add_argument("--out", type=Path, required=True); p.set_defaults(function=export_simulation)
     p = sub.add_parser("init-real"); p.add_argument("--capture", type=Path, required=True)
     p.add_argument("--split", choices=SPLITS); p.add_argument("--group")

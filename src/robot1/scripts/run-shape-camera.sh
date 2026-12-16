@@ -2,13 +2,19 @@
 # source src/robot1/scripts/run-shape-camera.sh
 # --check validates files/configuration without connecting to ROS or starting a camera.
 # Keep the caller's directory, environment, shell options and traps unchanged.
+# The GUI executes this file directly. Let its foreground subshell finish the
+# driver cleanup trap before the outer Bash returns to the GUI.
+if [[ "$0" == "${BASH_SOURCE[0]}" && "${NERO_CAMERA_MODE:-}" == monitor ]]; then
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+fi
 (
 set -euo pipefail
 set +m
 nero_project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd -P)"
 
 # ==================== 사용자 카메라·형상 실행 설정 ====================
-NERO_CAMERA_MODE="${NERO_CAMERA_MODE:-shape}" # shape / label / capture(카메라 연결 후 자동 원본 수집)
+NERO_CAMERA_MODE="${NERO_CAMERA_MODE:-shape}" # shape / label15 / label / capture / monitor (GUI 전용)
 # 빈 수집 설정은 camera_preview.py 상단 CAPTURE_PARAMS 기본값을 사용한다.
 NERO_CAPTURE_DIR="${NERO_CAPTURE_DIR:-}"
 NERO_CAPTURE_TARGET="${NERO_CAPTURE_TARGET:-shape}" # shape / handling(기존 crop) / label(15종 full RGB)
@@ -21,8 +27,16 @@ NERO_CAPTURE_MAX_IMAGES="${NERO_CAPTURE_MAX_IMAGES:-}"
 NERO_CAPTURE_MIN_CHANGE="${NERO_CAPTURE_MIN_CHANGE:-}"
 NERO_CAPTURE_SECONDS="${NERO_CAPTURE_SECONDS:-}"
 NERO_CAPTURE_HEADLESS="${NERO_CAPTURE_HEADLESS:-0}" # 1: 화면 없이 수집, Ctrl+C 종료
-NERO_LABEL_MODEL="${NERO_LABEL_MODEL:-$nero_project_dir/output/runs/handling/best.pt}"
-NERO_LABEL_CONF="${NERO_LABEL_CONF:-0.7}"
+if [[ "$NERO_CAMERA_MODE" == label15 ]]; then
+    # A research checkpoint must be named explicitly. Never follow a production link.
+    NERO_LABEL_MODEL="${NERO_LABEL_MODEL:-}"
+else
+    NERO_LABEL_MODEL="${NERO_LABEL_MODEL:-$nero_project_dir/output/runs/handling/best.pt}"
+fi
+if [[ -n "$NERO_LABEL_MODEL" && "$NERO_LABEL_MODEL" != /* ]]; then
+    NERO_LABEL_MODEL="$nero_project_dir/$NERO_LABEL_MODEL"
+fi
+NERO_LABEL_CONF="${NERO_LABEL_CONF:-}" # 비워두면 Label15 0.6, 기존 N/H/F 0.7
 NERO_LABEL_IMGSZ="${NERO_LABEL_IMGSZ:-640}"
 NERO_SHAPE_ARCHIVE="${NERO_SHAPE_ARCHIVE:-$nero_project_dir/output/runs/perception/archive/shape-train5-2dab8e2e5b36}"
 NERO_SHAPE_MODEL="${NERO_SHAPE_MODEL:-}" # 빈 값: archive / 예: output/runs/mujoco/train-8/weights/best.pt
@@ -32,7 +46,7 @@ NERO_SHAPE_CONF="${NERO_SHAPE_CONF:-0.7}"
 NERO_SHAPE_IMGSZ="${NERO_SHAPE_IMGSZ:-640}"
 NERO_CAMERA_NAMESPACE="${NERO_CAMERA_NAMESPACE:-camera}"
 NERO_CAMERA_NAME="${NERO_CAMERA_NAME:-camera}" # 기존 dual launch는 d435로 지정
-NERO_CAMERA_DEVICE_TYPE="${NERO_CAMERA_DEVICE_TYPE:-d435i(?!i)}" # D435i는 d435i로 변경
+NERO_CAMERA_DEVICE_TYPE="${NERO_CAMERA_DEVICE_TYPE:-}" # 미지정 시 camera_preview.py의 CAMERA_MODELS에서 선택
 NERO_CAMERA_SERIAL="${NERO_CAMERA_SERIAL:-}" # RealSense SDK serial 사용. sysfs USB serial과 다를 수 있음
 NERO_CAMERA_WIDTH="${NERO_CAMERA_WIDTH:-640}"
 NERO_CAMERA_HEIGHT="${NERO_CAMERA_HEIGHT:-480}"
@@ -46,8 +60,8 @@ if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--check" ) ]]; then
     echo "사용법: source ${BASH_SOURCE[0]} [--check]" >&2
     exit 2
 fi
-if [[ "$NERO_CAMERA_MODE" != shape && "$NERO_CAMERA_MODE" != label && "$NERO_CAMERA_MODE" != capture ]]; then
-    echo "NERO_CAMERA_MODE은 shape, label 또는 capture이어야 합니다." >&2
+if [[ "$NERO_CAMERA_MODE" != shape && "$NERO_CAMERA_MODE" != label15 && "$NERO_CAMERA_MODE" != label && "$NERO_CAMERA_MODE" != capture && "$NERO_CAMERA_MODE" != monitor ]]; then
+    echo "NERO_CAMERA_MODE은 shape, label15, label 또는 capture이어야 합니다." >&2
     exit 2
 fi
 if [[ "$NERO_SHAPE_DIAGNOSTIC" != 0 && "$NERO_SHAPE_DIAGNOSTIC" != 1 ]]; then
@@ -58,8 +72,8 @@ if [[ "$NERO_SHAPE_DIAGNOSTIC" == 1 && ( "$NERO_CAMERA_MODE" != shape || -z "$NE
     echo "중단 모델 진단에는 shape 모드와 명시적인 NERO_SHAPE_MODEL이 필요합니다." >&2
     exit 2
 fi
-if [[ "$NERO_CAMERA_MODE" == label && ! -f "$NERO_LABEL_MODEL" ]]; then
-    echo "완료 라벨 가중치가 없습니다: $NERO_LABEL_MODEL" >&2
+if [[ ( "$NERO_CAMERA_MODE" == label || "$NERO_CAMERA_MODE" == label15 ) && ! -f "$NERO_LABEL_MODEL" ]]; then
+    echo "NERO_LABEL_MODEL에 완료된 라벨 가중치를 지정하세요: $NERO_LABEL_MODEL" >&2
     exit 1
 fi
 nero_topic="/${NERO_CAMERA_NAMESPACE#/}/${NERO_CAMERA_NAME#/}/color/image_raw"
@@ -70,13 +84,20 @@ nero_model="${NERO_SHAPE_MODEL:-$NERO_SHAPE_ARCHIVE/weights/best.pt}"
 
 unset PYTHONHOME PYTHONPATH PYTHONNOUSERSITE
 set +u # ROS setup files may read optional unset environment variables.
-source /opt/ros/humble/setup.bash
-source "$NERO_REALSENSE_WS/install/local_setup.bash"
+source /opt/ros/humble/setup.bash || exit $?
+source "$NERO_REALSENSE_WS/install/local_setup.bash" || exit $?
 set -u
 export ROS_DOMAIN_ID="$NERO_CAMERA_DOMAIN_ID"
 export PYTHONDONTWRITEBYTECODE=1
 
-if [[ "$NERO_CAMERA_MODE" == capture ]]; then
+if [[ "$NERO_CAMERA_MODE" == monitor ]]; then
+    # The monitor owns inference and supplies a local socket on stdin.
+    if [[ "${1:-}" != --check && ( ! -S /dev/stdin || ! -d "${NERO_MONITOR_SESSION:-}" ) ]]; then
+        echo "learning_label.py gui에서 카메라 연결을 선택하세요." >&2
+        exit 2
+    fi
+    /usr/bin/python3 -s -c 'import rclpy; from realsense2_camera_msgs.srv import DeviceInfo'
+elif [[ "$NERO_CAMERA_MODE" == capture ]]; then
     # No model checks. Reuse a publisher, or start an owned RGB driver below.
     nero_capture_args=(capture --project-root "$nero_project_dir" --topic "$nero_topic" --target "$NERO_CAPTURE_TARGET")
     [[ -z "$NERO_CAPTURE_CAMERA_PROFILE" ]] || nero_capture_args+=(--camera-profile "$NERO_CAPTURE_CAMERA_PROFILE")
@@ -99,24 +120,36 @@ if [[ "$NERO_CAMERA_MODE" == capture ]]; then
         exit $?
     fi
     # Reject invalid capture settings before starting a driver.
-    env -u PYTHONNOUSERSITE /usr/bin/python3 -B "$nero_learning" "${nero_capture_args[@]}" --check >/dev/null
+    env -u PYTHONNOUSERSITE /usr/bin/python3 -B "$nero_learning" "${nero_capture_args[@]}" --check >/dev/null || exit $?
 else
 
 # Check only the selected source; preview also validates the loaded model contract.
-env PYTHONNOUSERSITE=1 /usr/bin/python3 -s - "$NERO_SHAPE_ARCHIVE" "$nero_model" "$NERO_SHAPE_DIAGNOSTIC" "$NERO_SHAPE_CONF" "$NERO_LABEL_CONF" <<'PY'
+env PYTHONNOUSERSITE=1 PYTHONPATH="$nero_project_dir/src/robot1:${PYTHONPATH:-}" /usr/bin/python3 -s - \
+    "$NERO_SHAPE_ARCHIVE" "$nero_model" "$NERO_SHAPE_DIAGNOSTIC" "$NERO_SHAPE_CONF" "$NERO_LABEL_CONF" \
+    "$NERO_CAMERA_MODE" "$NERO_LABEL_MODEL" "$NERO_LABEL_IMGSZ" <<'PY' || exit $?
 from pathlib import Path
 import hashlib
 import sys
-import math
 import yaml
 import rclpy
 from ament_index_python.packages import get_package_share_directory
+from robot1.recognition import inference_confidence
 
 archive = Path(sys.argv[1]).resolve()
-for name, value in zip(("NERO_SHAPE_CONF", "NERO_LABEL_CONF"), sys.argv[4:6]):
-    if not math.isfinite(float(value)) or not .7 <= float(value) <= 1:
-        raise ValueError(name + " must be within [0.7, 1]")
+shape_conf = inference_confidence(sys.argv[4], "NERO_SHAPE_CONF")
+label_conf = inference_confidence(sys.argv[5] or None, "NERO_LABEL_CONF", label15=sys.argv[6] == "label15")
 get_package_share_directory("realsense2_camera")
+if sys.argv[6] == "label15":
+    from robot1.camera_preview import label15_preview_receipt
+    from realsense2_camera_msgs.srv import DeviceInfo
+    if int(sys.argv[8]) < 1:
+        raise ValueError("NERO_LABEL_IMGSZ must be positive")
+    weights = Path(sys.argv[7]).resolve(strict=True)
+    record = label15_preview_receipt(weights)
+    print("Label15 전체 RGB 미리보기:", weights)
+    print("Label15 검출 conf:", label_conf)
+    print("SHA-256:", record["best_sha256"])
+    sys.exit(0)
 weights = Path(sys.argv[2]).resolve(strict=True)
 diagnostic = sys.argv[3] == "1"
 if diagnostic:
@@ -139,6 +172,8 @@ else:
             or completion.get("best_sha256") != hashlib.sha256(weights.read_bytes()).hexdigest()):
         raise ValueError("Expected a completed, unchanged B/C/H shape checkpoint")
 print("선택 형상 모델:", weights)
+if sys.argv[6] == "shape":
+    print("Shape 검출 conf:", shape_conf)
 print("SHA-256:", hashlib.sha256(weights.read_bytes()).hexdigest())
 PY
 fi
@@ -162,8 +197,13 @@ if [[ "$NERO_CAMERA_MODE" != capture ]]; then
     fi
 fi
 nero_session_prefix=shape-camera
+[[ "$NERO_CAMERA_MODE" != label15 ]] || nero_session_prefix=label15-camera
 [[ "$NERO_CAMERA_MODE" != capture ]] || nero_session_prefix=capture-camera
-nero_session="$(mktemp -d "$nero_project_dir/output/runs/perception/$nero_session_prefix-$(date +%Y%m%d-%H%M%S)-XXXXXX")"
+if [[ "$NERO_CAMERA_MODE" == monitor ]]; then
+    nero_session="$NERO_MONITOR_SESSION"
+else
+    nero_session="$(mktemp -d "$nero_project_dir/output/runs/perception/$nero_session_prefix-$(date +%Y%m%d-%H%M%S)-XXXXXX")"
+fi
 export ROS_LOG_DIR="$nero_session/ros_log"
 nero_camera_pid=""
 nero_cleanup_camera() {
@@ -190,7 +230,7 @@ trap 'exit 143' TERM
 echo "RGB 토픽: $nero_topic | 실행 기록: $nero_session"
 
 # Query failure is not treated as an absent camera; never start a second driver then.
-if ! nero_publishers="$(timeout 8s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
+if ! nero_publishers="$(timeout --foreground 8s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
         --probe-rgb "$nero_topic" 2 publishers 2>"$nero_session/discovery.log")"; then
     cat "$nero_session/discovery.log" >&2
     echo "ROS 조회 실패로 카메라 시작을 중단했습니다." >&2
@@ -204,7 +244,7 @@ if [[ "$NERO_CAMERA_MODE" == capture && "$nero_publishers" == "0" ]]; then
         echo "다른 카메라 실행기가 시작 중이거나 종료 중입니다. 카메라가 준비된 뒤 다시 실행하세요." >&2
         exit 1
     fi
-    if ! nero_publishers="$(timeout 8s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
+    if ! nero_publishers="$(timeout --foreground 8s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
             --probe-rgb "$nero_topic" 2 publishers 2>"$nero_session/discovery-recheck.log")"; then
         cat "$nero_session/discovery-recheck.log" >&2
         echo "ROS 재조회 실패로 카메라 시작을 중단했습니다." >&2
@@ -216,6 +256,12 @@ if [[ "$NERO_CAMERA_MODE" == capture && "$nero_publishers" == "0" ]]; then
     fi
 fi
 if [[ "$nero_publishers" == "0" ]]; then
+    if [[ "$NERO_CAMERA_MODE" == label15 || "$NERO_CAMERA_MODE" == monitor || -z "$NERO_CAMERA_DEVICE_TYPE" ]]; then
+        nero_selected="$(env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
+            --select-camera "$NERO_CAMERA_DEVICE_TYPE" "${NERO_CAMERA_SERIAL#_}")" || exit $?
+        read -r NERO_CAMERA_SERIAL NERO_CAMERA_DEVICE_TYPE <<<"$nero_selected" || exit $?
+        echo "RealSense SDK serial: $NERO_CAMERA_SERIAL | device_type: $NERO_CAMERA_DEVICE_TYPE"
+    fi
     nero_camera_args=(camera_namespace:="$NERO_CAMERA_NAMESPACE" camera_name:="$NERO_CAMERA_NAME"
         device_type:="$NERO_CAMERA_DEVICE_TYPE"
         enable_color:=true enable_depth:=false align_depth.enable:=false
@@ -230,7 +276,7 @@ if [[ "$nero_publishers" == "0" ]]; then
     nero_camera_pid=$!
     echo "RGB 카메라 드라이버 시작: PID $nero_camera_pid"
 elif [[ "$nero_publishers" == "1" ]]; then
-    if [[ -n "$NERO_CAMERA_SERIAL" ]]; then
+    if [[ -n "$NERO_CAMERA_SERIAL" && "$NERO_CAMERA_MODE" != label15 && "$NERO_CAMERA_MODE" != monitor ]]; then
         echo "기존 RGB publisher의 시리얼을 확인할 수 없어 재사용하지 않습니다. 해당 카메라를 종료하거나 사용하지 않는 NERO_CAMERA_NAMESPACE를 지정하세요." >&2
         exit 1
     fi
@@ -240,15 +286,23 @@ else
     exit 1
 fi
 
-if ! timeout 65s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
-        --probe-rgb "$nero_topic" "$NERO_CAMERA_WAIT_SECONDS" frame \
+nero_verification=()
+if [[ "$NERO_CAMERA_MODE" == label15 || "$NERO_CAMERA_MODE" == monitor ]]; then
+    nero_verification=("$NERO_CAMERA_DEVICE_TYPE" "${NERO_CAMERA_SERIAL#_}" "$nero_session/camera.yaml")
+fi
+if ! timeout --foreground 70s env PYTHONNOUSERSITE=1 /usr/bin/python3 -s "$nero_preview" \
+        --probe-rgb "$nero_topic" "$NERO_CAMERA_WAIT_SECONDS" frame "${nero_verification[@]}" \
         >"$nero_session/rgb-ready.log" 2>&1; then
     cat "$nero_session/rgb-ready.log" >&2
     [[ ! -f "$nero_session/camera.log" ]] || tail -n 30 "$nero_session/camera.log" >&2
-    echo "새 RGB 프레임을 확인하지 못했습니다. 위 실행 기록을 확인하세요." >&2
+    echo "RGB 프레임 또는 카메라 정보를 확인하지 못했습니다. 위 실행 기록을 확인하세요." >&2
     exit 1
 fi
 
+if [[ "$NERO_CAMERA_MODE" == monitor ]]; then
+    /usr/bin/python3 -s "$nero_preview" --ros-reader 0 "$nero_topic" "$nero_session/camera.yaml"
+    exit $?
+fi
 if [[ "$NERO_CAMERA_MODE" == capture ]]; then
     env -u PYTHONNOUSERSITE /usr/bin/python3 -B "$nero_learning" "${nero_capture_args[@]}" \
         2>&1 | tee "$nero_session/capture.log"
@@ -260,7 +314,13 @@ if [[ "$NERO_SHAPE_DIAGNOSTIC" == 1 ]]; then
     nero_model_args+=(--diagnostic-checkpoint)
 fi
 if [[ "$NERO_CAMERA_MODE" == label ]]; then
-    nero_model_args=(--label-only --label-model "$NERO_LABEL_MODEL" --label-conf "$NERO_LABEL_CONF" --label-imgsz "$NERO_LABEL_IMGSZ")
+    nero_model_args=(--label-only --label-model "$NERO_LABEL_MODEL" --label-imgsz "$NERO_LABEL_IMGSZ")
+elif [[ "$NERO_CAMERA_MODE" == label15 ]]; then
+    cat "$nero_session/camera.yaml"
+    nero_model_args=(--label15-only --label-model "$NERO_LABEL_MODEL" --label-imgsz "$NERO_LABEL_IMGSZ")
+fi
+if [[ -n "$NERO_LABEL_CONF" && ( "$NERO_CAMERA_MODE" == label || "$NERO_CAMERA_MODE" == label15 ) ]]; then
+    nero_model_args+=(--label-conf "$NERO_LABEL_CONF")
 fi
 env -u PYTHONNOUSERSITE /usr/bin/python3 -B "$nero_learning" preview \
     --project-root "$nero_project_dir" --topic "$nero_topic" \

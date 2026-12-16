@@ -23,20 +23,20 @@ def decision_label(class_name, confidence, threshold=.7):
     return {"N": "Normal", "H": "Heavy", "F": "Fragile"}[class_name[6]] if confidence >= threshold else "UNKNOWN"
 
 
-def _plane_patch(mesh, rng):
+def _plane_patch(mesh, rng, *, side_only=False):
     """Choose only STL faces containing the complete rotated 35 mm square."""
     vertices = mesh.vertices.reshape(-1, 3).astype(float)
     normals = np.unique(np.round(mesh.normals, 5), axis=0)
     candidates = []
     for normal in normals:
-        if np.linalg.norm(normal) < .99:
+        if np.linalg.norm(normal) < .99 or (side_only and abs(normal[2]) > .01):
             continue
         normal /= np.linalg.norm(normal)
         distances = vertices @ normal
         face = vertices[distances > distances.max()-2e-6]
         if len(face) < 3:
             continue
-        axis = np.eye(3)[np.argmin(abs(normal))]
+        axis = np.array([0., 0., 1.]) if side_only else np.eye(3)[np.argmin(abs(normal))]
         u = np.cross(axis, normal); u /= np.linalg.norm(u)
         v = np.cross(normal, u)
         points = np.column_stack((face @ u, face @ v)).astype(np.float32)
@@ -45,10 +45,13 @@ def _plane_patch(mesh, rng):
             continue
         center = (points.min(0)+points.max(0))/2
         for attempt in range(24):
-            theta = rng.uniform(-np.pi, np.pi)
+            theta = rng.uniform(-.20, .20) if side_only else rng.uniform(-np.pi, np.pi)
+            if side_only and attempt == 23:
+                theta = 0.
             a, b = np.cos(theta)*u+np.sin(theta)*v, -np.sin(theta)*u+np.cos(theta)*v
             # The 50 mm C1 end face fits a 35 mm square only near its centre.
-            offset = center if attempt == 0 else center + rng.uniform(-.012, .012, 2)
+            centered = attempt == (23 if side_only else 0)
+            offset = center if centered else center + rng.uniform(-.012, .012, 2)
             origin = offset[0]*u+offset[1]*v+distances.max()*normal
             quad = origin + STICKER_SIDE_M/2 * np.array([-a+b, a+b, a-b, -a-b])
             if all(cv2.pointPolygonTest(hull, (float(p @ u), float(p @ v)), True) >= .0001 for p in quad):
@@ -60,8 +63,8 @@ def _plane_patch(mesh, rng):
     return candidates[int(rng.integers(len(candidates)))]
 
 
-def _cylinder_patch(mesh, rng):
-    """Wrap a 35 mm paper square along the real faceted STL perimeter."""
+def _perimeter_patch(mesh, rng, *, upright=False):
+    """Wrap a 35 mm paper square along a cylinder or narrow prism's STL perimeter."""
     vertices = mesh.vertices.reshape(-1, 3).astype(float)
     hull = cv2.convexHull(vertices[:, :2].astype(np.float32)).reshape(-1, 2).astype(float)
     lengths = np.linalg.norm(np.roll(hull, -1, axis=0)-hull, axis=1)
@@ -92,7 +95,7 @@ def _cylinder_patch(mesh, rng):
     faces = [face[::-1] for face in faces]
     u = (samples-start)/STICKER_SIDE_M
     uv = np.vstack((np.column_stack((u, np.ones(n))), np.column_stack((u, np.zeros(n)))))
-    for _ in range(int(rng.integers(4))):
+    for _ in range(0 if upright else int(rng.integers(4))):
         uv = np.column_stack((uv[:, 1], 1-uv[:, 0]))
     return dict(surface="wrapped_source_STL_cylinder_perimeter", face="original_side",
                 mesh_vertices_local_m=np.vstack((front, back)).tolist(), mesh_faces=faces,
@@ -102,25 +105,70 @@ def _cylinder_patch(mesh, rng):
                 surface_width_m=float(samples[-1]-samples[0]), surface_height_m=STICKER_SIDE_M)
 
 
+def _inspection_target(renderer, meta, rng, settings):
+    """Aim at a possible side decal even when generating a bare object."""
+    if not meta["objects"]:
+        return np.array([0., 0., .025]), rng.uniform(-np.pi, np.pi)
+    obj, = meta["objects"]
+    mesh = renderer.meshes[obj["asset_id"]]
+    # H1 has a 30 mm face, too narrow for a flat 35 mm sticker.
+    if obj["asset_id"].startswith("C") or obj["asset_id"] == "H1":
+        surface = _perimeter_patch(mesh, rng, upright=True)
+        if obj["asset_id"] == "H1":
+            surface["surface"] = "wrapped_source_STL_prism_perimeter"
+        quad = np.asarray(surface["quad_local_m"])
+        normal = quad.mean(0) - np.asarray(obj["center_source_m"])
+        normal[2] = 0.
+    else:
+        quad, normal, face, rotation = _plane_patch(mesh, rng, side_only=True)
+        surface = dict(quad_local_m=quad.tolist(), normal_local=normal.tolist(),
+                       face=face, rotation_rad=rotation, surface="planar_source_STL_face")
+    pose = np.asarray(obj["T_work_from_object"])
+    target = pose[:3, :3] @ quad.mean(0) + pose[:3, 3]
+    direction = pose[:3, :3] @ normal
+    if rng.random() < settings["sticker_probability"]:
+        index = int(rng.integers(len(LABEL_CLASSES)))
+        obj["label_sticker"] = dict(class_id=index, class_name=LABEL_CLASSES[index],
+            side_m=STICKER_SIDE_M, geom_name=f"label_sticker_{obj['instance_id']}", **surface)
+    return target, np.arctan2(direction[1], direction[0])
+
+
 def prepare_labels(renderer, prepared, seed):
     """Opt-in only: existing stable poses/materials/settling remain shared."""
     from .render import _camera_points, _project
     rng = np.random.default_rng(np.random.SeedSequence([int(seed), 1515]))
     meta = prepared["metadata"]
     settings = renderer.config["label_dataset"]
-    if rng.random() < settings["empty_scene_probability"]:
+    side = settings.get("view_role") == "inspection_side"
+    if not side and rng.random() < settings["empty_scene_probability"]:
         meta["objects"] = []
         prepared["object_colors"] = {}
     # A looking-down inspection view; bottom faces are seen after stable-pose
     # inversion of the object, rather than through an opaque worktable.
     tilt = np.deg2rad(rng.uniform(*settings["camera_tilt_deg"]))
-    azimuth = rng.uniform(-np.pi, np.pi)
-    distance = rng.uniform(*settings["camera_distance_m"])
-    target = np.array([0., 0., .045])
+    if side:
+        target, azimuth = _inspection_target(renderer, meta, rng, settings)
+        oblique = rng.uniform(*settings["oblique_deg"])
+        azimuth += np.deg2rad(oblique)
+        # Sample near and far sticker sizes on a logarithmic distance scale.
+        distance = np.exp(rng.uniform(*np.log(settings["camera_distance_m"])))
+        target += rng.uniform(-.18, .18)*distance*np.array([-np.sin(azimuth), np.cos(azimuth), 0.])
+        target[2] += max(-.012, rng.uniform(-.10, .10)*distance)
+        jitter = settings["roll_jitter_deg"]
+        roll = rng.uniform(-jitter, jitter)
+        if rng.random() < settings["quarter_turn_probability"]:
+            roll += 90.
+    else:
+        azimuth = rng.uniform(-np.pi, np.pi)
+        distance = rng.uniform(*settings["camera_distance_m"])
+        target = np.array([0., 0., .045])
     position = target + distance*np.array([np.sin(tilt)*np.cos(azimuth), np.sin(tilt)*np.sin(azimuth), np.cos(tilt)])
     z = (target-position)/distance
-    x = np.cross(z, [0., 1., 0.]); x /= np.linalg.norm(x)
+    x = np.cross(z, [0., 0., 1.] if side else [0., 1., 0.]); x /= np.linalg.norm(x)
     y = np.cross(z, x)
+    if side:
+        angle = np.deg2rad(roll)
+        x, y = np.cos(angle)*x-np.sin(angle)*y, np.sin(angle)*x+np.cos(angle)*y
     mount = np.eye(4); mount[:3, :3] = np.column_stack((x, y, z)); mount[:3, 3] = position
     view = np.linalg.inv(mount)
     meta.update(T_work_from_camera=mount.tolist(), T_camera_from_work=view.tolist(),
@@ -129,18 +177,25 @@ def prepare_labels(renderer, prepared, seed):
                                   azimuth_rad=float(azimuth)),
                 label_annotation_policy=settings["annotation"],
                 label_texture_source=str(Path(settings["texture_dir"]).resolve()))
+    if side:
+        backdrop = [18, 80, 90] if rng.random() < .6 else [180, 186, 190]
+        meta["label_camera"].update(view_role="inspection_side", target_m=target.tolist(),
+            position_m=position.tolist(), roll_deg=float(roll), oblique_deg=float(oblique),
+            backdrop_rgb=(np.array(backdrop)*rng.uniform(.65, 1.15)).tolist(),
+            rail_offsets_m=[float(rng.uniform(-.48, -.12)), float(rng.uniform(.12, .48))],
+            platform_rgb=meta["table_material_rgb"], platform=meta["inspection_platform"])
     # Do not inherit the legacy top-face assignment/composite.
     for obj in meta["objects"]:
         obj["label_design_id"] = None
         center = _camera_points(np.asarray(obj["center_world_m"]), view)
         obj.update(center_camera_m=center.tolist(), center_uv=_project(center, renderer.k).tolist())
-        if rng.random() >= settings["sticker_probability"]:
+        if side or rng.random() >= settings["sticker_probability"]:
             continue
         prefer_visible = rng.random() < settings.get("visible_surface_probability", 0.)
         pose = np.asarray(obj["T_work_from_object"])
         for attempt in range(24 if prefer_visible else 1):
             if obj["asset_id"].startswith("C") and rng.random() < .5:
-                surface = _cylinder_patch(renderer.meshes[obj["asset_id"]], rng)
+                surface = _perimeter_patch(renderer.meshes[obj["asset_id"]], rng)
                 front = np.asarray(surface["mesh_vertices_local_m"])
                 center = front[:len(front)//2].mean(0)
                 normal = np.r_[center[:2], 0.]; normal /= np.linalg.norm(normal)

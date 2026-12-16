@@ -1,0 +1,198 @@
+source: output/datasets/label/inspection-263822078177-20261216/scene.yaml
+scene_sha256: cdb1910e7ff2439b6eb2ee496519446702fc4c217e2cdd82112abe2f211d922c
+versions:
+  opencv: 4.11.0
+  numpy: 1.26.4
+renderer: src/robot1/robot1/inspection_render.py
+renderer_sha256: 95b4032c1ca50af2bf02c992bf2bdada7d11b49d5cb43ea642efd413c69371f3
+camera:
+  K_rect:
+  - 606.616455078125
+  - 0.0
+  - 330.5199890136719
+  - 0.0
+  - 606.4650268554688
+  - 261.83660888671875
+  - 0.0
+  - 0.0
+  - 1.0
+  acquisition_method: ros_camera_info
+  aligned_depth_unit_m: null
+  captured_utc: '2026-12-16T14:03:17.078667+00:00'
+  coeffs:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  cx: 330.5199890136719
+  cy: 261.83660888671875
+  depth_calibration_status: unknown_not_in_color_camera_info
+  depth_scale_m: null
+  depth_to_color_rotation: null
+  depth_to_color_translation_m: null
+  device_identity_evidence: operator supplied; not checked against hardware by this
+    importer
+  device_name: Intel RealSense D435i
+  distortion_convention: none
+  distortion_model: none
+  fx: 606.616455078125
+  fy: 606.4650268554688
+  height: 480
+  model: D435i
+  provenance:
+    imported_utc: '2026-12-16T14:05:06.299033+00:00'
+    measurement_note: ROS RGB and CameraInfo at the same timestamp. Verified DeviceInfo
+      serial, physical port and single RGB publisher graph. No measured camera-to-robot
+      transform or depth calibration.
+    source_format: ros_camera_info
+    source_mtime_utc: '2026-12-16T14:05:06.292378+00:00'
+    source_path: /home/polar/nero_system/nero_detect_robot/output/datasets/label/inspection-263822078177-20261216/camera_info.yaml
+    source_sha256: 597dab16c1ce70d8e17d853e8d1dd17ba9c1c3b4e8f87497d7b28d5cc4d68a18
+    source_topic: /camera/camera/color/camera_info
+  raw_color:
+    coeffs:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    cx: 330.5199890136719
+    cy: 261.83660888671875
+    distortion_model: none
+    fx: 606.616455078125
+    fy: 606.4650268554688
+    height: 480
+    width: 640
+  raw_depth: null
+  rectification_policy: native RGB size, supplied CameraInfo.P unchanged; identity
+    R
+  ros_camera_info:
+    binning_x: 0
+    binning_y: 0
+    d:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    distortion_model: plumb_bob
+    header:
+      frame_id: camera_color_optical_frame
+      stamp:
+        nanosec: 78666992
+        sec: 1797429797
+    height: 480
+    k:
+    - 606.616455078125
+    - 0.0
+    - 330.5199890136719
+    - 0.0
+    - 606.4650268554688
+    - 261.83660888671875
+    - 0.0
+    - 0.0
+    - 1.0
+    p:
+    - 606.616455078125
+    - 0.0
+    - 330.5199890136719
+    - 0.0
+    - 0.0
+    - 606.4650268554688
+    - 261.83660888671875
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+    r:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    roi:
+      do_rectify: false
+      height: 0
+      width: 0
+      x_offset: 0
+      y_offset: 0
+    width: 640
+  schema: 1
+  serial: '263822078177'
+  source: device
+  width: 640
+seed: 20261216
+surface_or_negative:
+  cylinder: 600
+  bare_body: 52
+  flat: 240
+  corner: 30
+  empty_station: 8
+per_class:
+  label_F2: 58
+  label_F5: 58
+  label_N4: 58
+  label_H2: 58
+  label_H3: 58
+  label_H4: 58
+  label_N5: 58
+  label_N2: 58
+  label_F1: 58
+  label_N3: 58
+  label_N1: 58
+  label_F3: 58
+  label_H1: 58
+  label_H5: 58
+  label_F4: 58
+train_only: true
+snapshot: output/datasets/prepared/label15-camera-side-20261216
+background: output/datasets/label/inspection-263822078177-20261216/background.png
+merged: output/datasets/prepared/label15-mixed-camera-side-20261216
+files:
+  output/datasets/prepared/label15-camera-side-20261216/export.yaml: d06203d07770bb005101f0689944a26a915e54dffa493b4d69333f5a27bbcd9d
+  output/datasets/prepared/label15-camera-side-20261216/quality.yaml: 13ce57f0f89dad79093fa66c6b08b94c60d5cc46c9238f741d73f3e0f9396a86
+  output/datasets/prepared/label15-camera-side-20261216/data.yaml: 975392e5dbd7df45df234fd1b70cd0cdf244c41d39206fa543c91ca8a3656ee9
+  output/datasets/prepared/label15-mixed-camera-side-20261216/export.yaml: ccf0e11ae132129a8c6d3e247a553ed91d7756b5d991f8dca5709be702db5f6f
+  output/datasets/prepared/label15-mixed-camera-side-20261216/quality.yaml: 51a791274f65b3c55f36868ddd4cfd490d8c03ec44bc4e809f3b4ec897080e7d
+  output/datasets/prepared/label15-mixed-camera-side-20261216/data.yaml: 046701bad6f70b8916f36d6f20edef18f81a01f6989ae37e1e33998568131411
+render_inputs:
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/B1.stl: 872103679a69f36f15a93d4c16bf4c83cddde306f3bc58cc8ae96f0a08ae656d
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/B2.stl: 01a727fe97e8c991974bfd20b71e1a4bfaab287b728489c0fc390d9c5d58a2b6
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/B3.stl: f405089a6bde58eb21ef18ecf06144288b2d90500876052321c583b652218889
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/B4.stl: 0010bf6de2133e962e0a0e7371eefb0cac4888777d79fffc89f9eac2e1bf0ac2
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/B5.stl: 8d23e74561d4bca22303024432873593fa0fa2f1742e2990ca24a5eba9ffdfa6
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/B6.stl: 995aa41cf41abe0679ed1fa29f7ff2393178dea8928716cfb359422979d1cd6b
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/C1.stl: c32664b4c5a79a467ac921e1ee54c0ac7bba103b2d567ae189f795c4270aaeec
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/C2.stl: 580ca0bc77647e8510e01e3748e73b393a59bf6bb63d3d0b7fa64705c5957749
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/C3.stl: b73e7e08b59d39abe5edaa72cb7973b670ff7a4a127900f55e704e6b141a72c4
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/C4.stl: 83bf9811fac41653f740b7ab799e5c084c72cb816930d446d2131e98b6f90aa8
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/H1.stl: 2c5fb102fc71a01458bfa0f6ae4a310a9eabe3cddf5134c5f6fdbc1f52e4c875
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/H2.stl: af113fab00d54d84052167d3e1d63d67e41f1fcf37ba77e9f2ffea44e78aec14
+  /home/polar/nero_system/nero_detect_robot/assets/reference/objects/H3.stl: 5dcd3d0dc521b88120f626f600cfc091f1e759262e050fbddfeff9a04d3e7316
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/F1.png: 71bc199af0f8e5aeeb47b04f6cc80f4c0a9a6afdc46612a1c4e9d453d606d86f
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/F2.png: c667d1f704b58bcd575774513036c85e861cd310d7993deb88e447bca0ebb4d4
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/F3.png: 1f7cebb4cde15d2302eb4b3763fffb5912deadc2b87a67840de35372e3594014
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/F4.png: be42083f5ac18f9a0533031eb2a28bf557a0f20825da54128bef982541480609
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/F5.png: 96316cbe58888e11a1955d4a6fffa90d666792129883a59a0ed9df5adf95381d
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/H1.png: 3786850b286e8bc840120f021171a9d07ff6da80307b83cb35c6c22463c668e6
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/H2.png: 31ae14ea0a54e9f3dd5092a4bd5b70a32190e724d4971756ed90305350aad149
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/H3.png: a5acebaf3a5a9b4eadf6aa99fc3386e690107ca5e0b39a0e7a6a2f8ac0686aaf
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/H4.png: 7806945d545ff207c93446d27386fca34172909eec7be7e0f25bd8716eb5818e
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/H5.png: 37ff8e62521f7da6df86a25f6221681939c2f5ad3ae4f6bc6e83df5cea9accb5
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/N1.png: 6803a12cc328f3f360ff0ba9569a12030530a0d122fa7981eeff41ddc76a9d3c
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/N2.png: ddb9ff9b8880ae1cd03bac54d24eed95fed0e0893aab7b2114ca5303a22fd435
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/N3.png: 6b2a0cc9e51f6ff0460c19b37bf7070de428233d2dafa3d3ef7cf1f87330fcbe
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/N4.png: 1e60f5e75ac2be3231988aa93389ef687bad2d33b4c836e22ca0ac999bb3b1e6
+  /home/polar/nero_system/nero_detect_robot/assets/stickers/N5.png: d796a2519a6a355d5b23ee5858fb8579e48c0157d909c10142d799d6dc18f6fd
+  /home/polar/nero_system/nero_detect_robot/output/datasets/label/inspection-263822078177-20261216/background.png: 6f1135b1f439c1bb661bedb14c7c3f1809c453a7c8e954ca977b6adc9b83e799
+  /home/polar/nero_system/nero_detect_robot/output/datasets/label/inspection-263822078177-20261216/camera.yaml: c183ad93247ee31ef8fbc110ae328e2904f5ef04924461dbc059b5044b73b19d
+  /home/polar/nero_system/nero_detect_robot/output/datasets/label/inspection-263822078177-20261216/camera_info.yaml: 597dab16c1ce70d8e17d853e8d1dd17ba9c1c3b4e8f87497d7b28d5cc4d68a18
+  /home/polar/nero_system/nero_detect_robot/output/datasets/label/inspection-263822078177-20261216/raw.png: a9857f99da39003cf598572d1824cbb76580fdd87e460002eb80fd9cf08a504f
+  /home/polar/nero_system/nero_detect_robot/output/datasets/label/inspection-263822078177-20261216/scene.yaml: cdb1910e7ff2439b6eb2ee496519446702fc4c217e2cdd82112abe2f211d922c
+  /home/polar/nero_system/nero_detect_robot/output/runs/perception/monitor-frame-20261216-225634-166930/rgb.png: e401bd54025fad786c38ef0bc18af9aa81b0fcfd2377636bb378a38c7b12f170

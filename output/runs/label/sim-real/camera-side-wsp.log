@@ -1,0 +1,9 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+WSP calibration 512px / 625 frames
+WSP calibration 640px / 625 frames
+WSP calibration 320px / 415 frames
+Diagnostic only: /home/polar/nero_system/nero_detect_robot/output/runs/label/wsp-camera-side-20261216/weights/candidate.pt

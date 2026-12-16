@@ -1,0 +1,51 @@
+[INFO] [launch]: All log files can be found below /home/polar/nero_system/nero_detect_robot/output/runs/perception/label15-camera-20261214-214220-4vvZal/ros_log/2026-12-14-21-42-23-508812-polar-ubuntu-24769
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: 🚀 Launching as Normal ROS Node
+[INFO] [realsense2_camera_node-1]: process started with pid [24795]
+[realsense2_camera_node-1] [0m[INFO] [1797252143.652455048] [camera.camera]: RealSense ROS v4.59.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.652532359] [camera.camera]: Built with LibRealSense v2.59.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.652541456] [camera.camera]: Running with LibRealSense v2.59.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.677997954] [camera.camera]: Device with serial number 013222070162 was found.
+[realsense2_camera_node-1] [0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678065838] [camera.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678075095] [camera.camera]: Device with name RealSense D435 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678253211] [camera.camera]: Device with port number 2-2 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678266475] [camera.camera]: Device USB type: 3.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678293093] [camera.camera]: Starting device RealSense D435 (Product ID: 0x0B07)[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678376516] [camera.camera]: getParameters...[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678721607] [camera.camera]: JSON file is not provided[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678791124] [camera.camera]: Device Name: RealSense D435[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678798348] [camera.camera]: Device Serial No: 013222070162[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678806232] [camera.camera]: Device physical port: /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678813205] [camera.camera]: Device FW version: 5.17.3.10[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678819687] [camera.camera]: Device Product ID: 0x0B07[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.678825608] [camera.camera]: Sync Mode: Off[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.763795694] [camera.camera]: Set ROS param depth_module.depth_profile to default: 848x480x30[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.763996181] [camera.camera]: Set ROS param depth_module.infra_profile to default: 848x480x30[0m
+[realsense2_camera_node-1] [33m[WARN] [1797252143.767627193] [camera.camera]: re-enable the stream for the change to take effect.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.769154608] [camera.camera]: Stopping Sensor: RGB Camera[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.788553334] [camera.camera]: Starting Sensor: RGB Camera[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.791155274] [camera.camera]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252143.796882370] [camera.camera]: RealSense Node Is Up![0m
+[realsense2_camera_node-1]  14/12 21:46:38,264 WARNING [128981846947392] (v4l-uvc-device.cpp:265) Device disconnected: DQBUF failed with ENODEV for fd 19
+[realsense2_camera_node-1]  14/12 21:46:38,364 WARNING [128981846947392] (v4l-uvc-device.cpp:265) Device disconnected: DQBUF failed with ENODEV for md fd 22
+[realsense2_camera_node-1]  14/12 21:46:38,364 WARNING [128981846947392] (v4l-uvc-device.cpp:265) Device disconnected: DQBUF failed with ENODEV for fd 19
+[realsense2_camera_node-1]  14/12 21:46:38,464 WARNING [128981846947392] (v4l-uvc-device.cpp:265) Device disconnected: DQBUF failed with ENODEV for md fd 22
+[realsense2_camera_node-1]  14/12 21:46:38,464 WARNING [128981846947392] (v4l-uvc-device.cpp:265) Device disconnected: DQBUF failed with ENODEV for fd 19
+[realsense2_camera_node-1] [31m[ERROR] [1797252398.494641458] [camera.camera]: The device has been disconnected![0m
+[realsense2_camera_node-1] [0m[INFO] [1797252398.494889050] [camera.camera]: Stop Sensor: RGB Camera[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252398.494934865] [camera.camera]: Close Sensor. [0m
+[realsense2_camera_node-1]  14/12 21:46:38,520 ERROR [128982251324992] (librealsense-exception.h:53) map_device_descriptor Cannot open '/dev/video4 Last Error: No such file or directory
+[realsense2_camera_node-1]  14/12 21:46:38,522 ERROR [128982251324992] (uvc-sensor.cpp:616) acquire_power failed: map_device_descriptor Cannot open '/dev/video4 Last Error: No such file or directory
+[realsense2_camera_node-1]  14/12 21:46:38,522 ERROR [128982251324992] (global_timestamp_reader.cpp:432) Error during time_diff_keeper polling: map_device_descriptor Cannot open '/dev/video4 Last Error: No such file or directory
+[realsense2_camera_node-1]  14/12 21:46:38,565 ERROR [128982259717696] (librealsense-exception.h:53) xioctl(VIDIOC_STREAMOFF) failed for buf_type=1 Last Error: No such device
+[realsense2_camera_node-1] [0m[INFO] [1797252399.524311929] [camera.camera]: Close Sensor - Done. [0m
+[realsense2_camera_node-1] [0m[INFO] [1797252428.893691078] [camera.camera]: Checking new devices...[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252428.897788690] [camera.camera]: Device with serial number 263722071793 was found.
+[realsense2_camera_node-1] [0m
+[realsense2_camera_node-1] [0m[INFO] [1797252428.897836159] [camera.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252428.897844574] [camera.camera]: Device with name RealSense D435I was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252428.897949200] [camera.camera]: Device with port number 2-2 was found.[0m
+[realsense2_camera_node-1] [31m[ERROR] [1797252428.897960631] [camera.camera]: The requested device with serial number 013222070162 and device name containing d435(?!i) is NOT found. Will Try again.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797252505.768324964] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[INFO] [realsense2_camera_node-1]: process has finished cleanly [pid 24795]

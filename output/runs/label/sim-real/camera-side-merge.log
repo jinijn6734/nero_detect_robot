@@ -1,0 +1,44 @@
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 3204.6±2603.5 MB/s, size: 398.7 KB)
+[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 72 images, 0 backgrounds, 0 corrupt: 4% ──────────── 72/1729 215.0it/s 0.1s<7.7s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 152 images, 0 backgrounds, 0 corrupt: 8% ━─────────── 152/1729 387.5it/s 0.2s<4.1s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 229 images, 0 backgrounds, 0 corrupt: 13% ━╸────────── 229/1729 500.8it/s 0.3s<3.0s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 310 images, 5 backgrounds, 0 corrupt: 17% ━━────────── 310/1729 588.9it/s 0.4s<2.4s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 397 images, 15 backgrounds, 0 corrupt: 22% ━━╸───────── 397/1729 667.5it/s 0.5s<2.0s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 485 images, 20 backgrounds, 0 corrupt: 28% ━━━───────── 485/1729 728.4it/s 0.6s<1.7s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 565 images, 25 backgrounds, 0 corrupt: 32% ━━━╸──────── 565/1729 749.1it/s 0.7s<1.6s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 640 images, 34 backgrounds, 0 corrupt: 37% ━━━━──────── 640/1729 748.6it/s 0.8s<1.5s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 725 images, 44 backgrounds, 0 corrupt: 41% ━━━━━─────── 725/1729 772.4it/s 0.9s<1.3s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 806 images, 48 backgrounds, 0 corrupt: 46% ━━━━━╸────── 806/1729 780.5it/s 1.0s<1.2s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 890 images, 57 backgrounds, 0 corrupt: 51% ━━━━━━────── 890/1729 795.1it/s 1.1s<1.1s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 972 images, 68 backgrounds, 0 corrupt: 56% ━━━━━━╸───── 972/1729 797.6it/s 1.2s<0.9s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 1060 images, 77 backgrounds, 0 corrupt: 61% ━━━━━━━───── 1060/1729 811.2it/s 1.3s<0.8s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 1149 images, 86 backgrounds, 0 corrupt: 66% ━━━━━━━╸──── 1149/1729 825.6it/s 1.4s<0.7s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 1233 images, 94 backgrounds, 0 corrupt: 71% ━━━━━━━━╸─── 1233/1729 829.9it/s 1.5s<0.6s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 1319 images, 99 backgrounds, 0 corrupt: 76% ━━━━━━━━━─── 1319/1729 837.2it/s 1.6s<0.5s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 1405 images, 106 backgrounds, 0 corrupt: 81% ━━━━━━━━━╸── 1405/1729 834.0it/s 1.7s<0.4s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 1491 images, 115 backgrounds, 0 corrupt: 86% ━━━━━━━━━━── 1491/1729 839.1it/s 1.8s<0.3s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 1575 images, 123 backgrounds, 0 corrupt: 91% ━━━━━━━━━━╸─ 1575/1729 835.2it/s 1.9s<0.2s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 1663 images, 135 backgrounds, 0 corrupt: 96% ━━━━━━━━━━━╸ 1663/1729 845.6it/s 2.0s<0.1s[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train... 1729 images, 146 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 1729/1729 820.8it/s 2.1s
+New cache created: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/train.cache
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 3056.0±889.7 MB/s, size: 346.1 KB)
+[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/val... 53 images, 7 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 53/53 929.6it/s 0.1s
+New cache created: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-camera-side-20261216/labels/val.cache
+Could not save font_manager cache JSON writes are disabled; use YAML: /tmp/nero-label-best.nHEWIab8/mpl/fontlist-v390.json
+/home/polar/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+bbox_policy: tight_visible_sticker_pixels_exclusive_xyxy
+classes:
+- label_N1
+- label_N2
+- label_N3
+- label_N4
+- label_N5
+- label_H1
+- label_H2
+- label_H3
+- label_H4
+- label_H5
+- label_F1
+- label_F2
+- label_F3
+- label_F4
+- label_F5
+created_at_utc: '2026-12-16T14:09:42.171406+00:00'
+duplicates_removed: []
+excluded: []
+final_test_policy: unseen_real_capture_groups_only
+input: original_full_RGB
+kind: combined
+mixing:
+  actual: 0.16541353383458646
+  requested: null
+  sampling: whole_groups_without_duplication
+  unit: train_images
+schema: robot1-label15-full-rgb-v1
+source_exports_sha256:
+  /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-camera-side-20261216/export.yaml: d06203d07770bb005101f0689944a26a915e54dffa493b4d69333f5a27bbcd9d
+  /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-side-20261216/export.yaml: 9853338216a37e227f5b8fe10957cc10a375466537d57af8fb374f295873be79
+status: awaiting_quality_review
+task: detect
+training_ready: false

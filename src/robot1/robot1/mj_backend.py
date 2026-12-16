@@ -288,6 +288,14 @@ class SceneBuilder(Renderer):
                     ambient=levels["ambient"], fill_diffuse=levels["fill_diffuse"],
                     rgb_supersample_axis=2, framebuffer_msaa_samples=0,
                     shadow_map_size=1536, attenuation="inverse_square_relative_to_reference_distance")
+        label = self.config.get("label_dataset", {})
+        if label.get("view_role") == "inspection_side":
+            radius = float(label["platform_radius_m"])
+            if not self.workshop or not np.isfinite(radius) or radius <= 0:
+                raise ValueError("Side views need a workshop scene and a positive platform radius")
+            metadata.update(inspection_platform=dict(radius_m=radius, measured=False),
+                            table_material_policy="synthetic_red_turntable",
+                            table_material_rgb=appearance.integers([165, 15, 18], [250, 60, 58]).tolist())
         return dict(metadata=metadata, object_colors=colors,
                     exposure_texture=appearance.normal(1, .025, (12, 16)).astype("float32"))
 
@@ -407,7 +415,11 @@ class SceneBuilder(Renderer):
 
     def _stable_layout(self, rng, view):
         """Place transformed footprints first; contact dynamics is evaluated by the engine."""
-        minimum = max(self.count_range[0], self.config.get("label_dataset", {}).get("layout_min_objects", 0))
+        label = self.config.get("label_dataset", {})
+        inspection_side = label.get("view_role") == "inspection_side"
+        if inspection_side and rng.random() < label["empty_scene_probability"]:
+            return []
+        minimum = max(self.count_range[0], label.get("layout_min_objects", 0))
         if not 0 <= minimum <= self.count_range[1]:
             raise ValueError("label layout_min_objects exceeds the scene count range")
         names = rng.choice(tuple(self.meshes), int(rng.integers(*[minimum, self.count_range[1]+1])),
@@ -419,7 +431,7 @@ class SceneBuilder(Renderer):
                 # Give upright, upside-down and side roles equal opportunity;
                 # many tessellated side faces must not dominate the dataset.
                 roles = sorted({c["role"] for c in candidates})
-                role = str(rng.choice(roles))
+                role = "upright" if inspection_side else str(rng.choice(roles))
                 choices = [c for c in candidates if c["role"] == role]
                 candidate = choices[int(rng.integers(len(choices)))]
                 vertices = self.meshes[name].vertices.reshape(-1, 3)
@@ -530,7 +542,12 @@ class SceneBuilder(Renderer):
                           castshadow="false", rgba=rgba(meta["floor_material_rgb"]))
         # Original assembled STL, including its frame, translated into the same
         # work-surface frame as the CPU backend. No source mesh is rewritten.
-        if self.workshop:
+        if "inspection_platform" in meta:
+            # The contact model and the rendered support share the z=0 top face.
+            ET.SubElement(world, "geom", name="worktable", type="cylinder",
+                          size=_numbers([meta["inspection_platform"]["radius_m"], .005]),
+                          pos="0 0 -0.005", rgba=rgba(meta["table_material_rgb"]))
+        elif self.workshop:
             thickness = meta["workshop"]["plate_thickness_m"]
             half_extension = meta["workshop"].get("mat_extension_towards_negative_y_m", 0.)/2
             ET.SubElement(world, "geom", name="worktable", type="box",
@@ -617,6 +634,26 @@ class SceneBuilder(Renderer):
 
         geom("floor", "plane", "floor_material", pos=[0, 0, settings["floor_height_m"]],
              size=[3, 3, .1], castshadow="false")
+        if "inspection_platform" in meta:
+            geom("pedestal", "cylinder", "slot_material", pos=[0, 0, -.045], size=[.035, .035])
+            geom("base", "cylinder", "fixture_material", pos=[0, 0, -.095], size=[.22, .015])
+            for i, angle in enumerate(np.arange(12) * np.pi / 6):
+                geom(f"bolt_{i}", "cylinder", "aluminium_material",
+                     pos=[.18*np.cos(angle), .18*np.sin(angle), -.078], size=[.008, .002])
+            if "label_camera" in meta:
+                # Vary the background independently of the sticker class.
+                camera = meta["label_camera"]
+                a = camera["azimuth_rad"]
+                axis = np.array([np.cos(a), np.sin(a), 0.])
+                right = np.array([-np.sin(a), np.cos(a), 0.])
+                origin = -.45*axis + [0., 0., .10]
+                yaw = _numbers([0., 0., a])
+                geom("backdrop", "box", "plate_material", pos=origin, size=[.005, 1., .65],
+                     euler=yaw, rgba=rgba(camera["backdrop_rgb"]))
+                for i, u in enumerate(camera["rail_offsets_m"]):
+                    geom(f"rail_{i}", "box", "aluminium_material", pos=origin+.02*axis+u*right,
+                         size=[.015, .018, .65], euler=yaw)
+            return
         half = np.asarray(settings["table_size_m"])/2
         thickness = settings["plate_thickness_m"]
         top = -thickness
@@ -886,6 +923,9 @@ class MuJoCoRenderer(SceneBuilder):
             work = vertices @ pose[:3, :3].T + pose[:3, 3]
             center = pose[:3, :3] @ np.asarray(obj["center_source_m"]) + pose[:3, 3]
             footprint = cv2.convexHull(work[:, :2].astype(np.float32)).reshape(-1, 2)
+            if ("inspection_platform" in meta and np.linalg.norm(footprint, axis=1).max()
+                    > meta["inspection_platform"]["radius_m"] - self.edge):
+                raise ValueError("Object footprint extends beyond the inspection platform")
             gap = min((footprint_gap(footprint, other) for other in footprints), default=None)
             if (np.any(abs(footprint) > self.supply_half-self.edge+settings["penetration_max_m"])
                     or np.any(abs(center[:2]) > self.center_half+settings["penetration_max_m"])

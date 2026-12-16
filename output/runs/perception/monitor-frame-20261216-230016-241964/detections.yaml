@@ -1,0 +1,549 @@
+source:
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-015541-312732/images/capture-20261212-015541-312732-frame-000001.png
+models:
+  label:
+    path: /home/polar/nero_system/nero_detect_robot/output/runs/label/finetune-label15-inspection-side/weights/best.pt
+    sha256: 429aa588739d33c8ae6392fefce148809334130cc1912cf77f22b2e9558ed9ea
+    diagnostic_only: true
+    training_status: interrupted
+    training_receipt_sha256: c558e5c4e82d3fd7acb4891eda64972eb10012fb90926009891303bacb154dd5
+    checkpoint_epoch_one_based: 145
+ownership: not_evaluated_in_monitor
+label_view: side
+side_preview:
+  candidates:
+  - class_name: label_F1
+    similarity: 0.9762972593307495
+    margin: 0.3840365409851074
+    bbox_source_xyxy:
+    - 349.868896484375
+    - 152.28689575195312
+    - 377.0902099609375
+    - 179.26229858398438
+    conflict: false
+  - class_name: label_F1
+    similarity: 0.9710251688957214
+    margin: 0.37949419021606445
+    bbox_source_xyxy:
+    - 347.6275939941406
+    - 124.44827270507812
+    - 374.7103576660156
+    - 151.60690307617188
+    conflict: false
+  - class_name: label_H3
+    similarity: 0.9687339067459106
+    margin: 0.4810381531715393
+    bbox_source_xyxy:
+    - 423.44830322265625
+    - 284.2896728515625
+    - 450.54486083984375
+    - 310.62762451171875
+    conflict: false
+  - class_name: label_H1
+    similarity: 0.9664908051490784
+    margin: 0.3799022436141968
+    bbox_source_xyxy:
+    - 349.8316650390625
+    - 234.8317108154297
+    - 377.13861083984375
+    - 261.87127685546875
+    conflict: false
+  - class_name: label_H4
+    similarity: 0.9654242992401123
+    margin: 0.45520055294036865
+    bbox_source_xyxy:
+    - 450.02972412109375
+    - 197.89108276367188
+    - 476.46533203125
+    - 224.05941772460938
+    conflict: false
+  - class_name: label_H5
+    similarity: 0.9627969264984131
+    margin: 0.33711719512939453
+    bbox_source_xyxy:
+    - 491.9010009765625
+    - 277.47528076171875
+    - 519.7525024414062
+    - 305.0594482421875
+    conflict: false
+  - class_name: label_H5
+    similarity: 0.9618129134178162
+    margin: 0.3346847891807556
+    bbox_source_xyxy:
+    - 489.3115234375
+    - 250.0902099609375
+    - 517.2459716796875
+    - 277.041015625
+    conflict: false
+  - class_name: label_H1
+    similarity: 0.9597604274749756
+    margin: 0.3352391719818115
+    bbox_source_xyxy:
+    - 352.6275939941406
+    - 262.44140625
+    - 379.7862243652344
+    - 289.524169921875
+    conflict: false
+  - class_name: label_F5
+    similarity: 0.9579058885574341
+    margin: 0.48636594414711
+    bbox_source_xyxy:
+    - 486.9517822265625
+    - 140.32412719726562
+    - 514.2069702148438
+    - 167.57931518554688
+    conflict: false
+  - class_name: label_H3
+    similarity: 0.9541887640953064
+    margin: 0.4920780658721924
+    bbox_source_xyxy:
+    - 420.6732482910156
+    - 256.2079162597656
+    - 448.3663024902344
+    - 283.1881408691406
+    conflict: false
+  - class_name: label_H2
+    similarity: 0.9533460140228271
+    margin: 0.4479483366012573
+    bbox_source_xyxy:
+    - 386.8771057128906
+    - 259.42626953125
+    - 413.5410461425781
+    - 286.17218017578125
+    conflict: false
+  - class_name: label_F5
+    similarity: 0.9516886472702026
+    margin: 0.48195406794548035
+    bbox_source_xyxy:
+    - 484.50823974609375
+    - 112.29508209228516
+    - 512.0328369140625
+    - 139.65573120117188
+    conflict: false
+  - class_name: label_F4
+    similarity: 0.9499294757843018
+    margin: 0.33536916971206665
+    bbox_source_xyxy:
+    - 452.24591064453125
+    - 143.41802978515625
+    - 479.67218017578125
+    - 170.68032836914062
+    conflict: false
+  - class_name: label_H4
+    similarity: 0.938374400138855
+    margin: 0.43878716230392456
+    bbox_source_xyxy:
+    - 452.8375549316406
+    - 226.0203094482422
+    - 478.4060974121094
+    - 251.39088439941406
+    conflict: false
+  - class_name: label_F1
+    similarity: 0.9345267415046692
+    margin: 0.3425770401954651
+    bbox_source_xyxy:
+    - 347.0
+    - 97.0
+    - 372.0
+    - 123.0
+    conflict: false
+  - class_name: label_F4
+    similarity: 0.9339743852615356
+    margin: 0.31103742122650146
+    bbox_source_xyxy:
+    - 448.05743408203125
+    - 87.32787322998047
+    - 475.68035888671875
+    - 114.7868881225586
+    conflict: false
+  - class_name: label_F3
+    similarity: 0.9289191365242004
+    margin: 0.10903394222259521
+    bbox_source_xyxy:
+    - 416.0
+    - 92.0
+    - 439.0
+    - 117.0
+    conflict: false
+  - class_name: label_H1
+    similarity: 0.9190019369125366
+    margin: 0.3339664340019226
+    bbox_source_xyxy:
+    - 357.0
+    - 292.0
+    - 381.0
+    - 316.0
+    conflict: false
+  - class_name: label_F3
+    similarity: 0.9152934551239014
+    margin: 0.10787713527679443
+    bbox_source_xyxy:
+    - 418.0
+    - 120.0
+    - 441.0
+    - 145.0
+    conflict: false
+  - class_name: label_H4
+    similarity: 0.9034769535064697
+    margin: 0.4136808514595032
+    bbox_source_xyxy:
+    - 455.2227783203125
+    - 253.06985473632812
+    - 481.6463623046875
+    - 279.9476013183594
+    conflict: false
+  - class_name: label_F4
+    similarity: 0.9030928015708923
+    margin: 0.3018689751625061
+    bbox_source_xyxy:
+    - 452.0
+    - 117.0
+    - 476.0
+    - 141.0
+    conflict: false
+  - class_name: label_F2
+    similarity: 0.885982096195221
+    margin: 0.15270072221755981
+    bbox_source_xyxy:
+    - 385.0
+    - 151.0
+    - 410.0
+    - 175.0
+    conflict: false
+  - class_name: label_H2
+    similarity: 0.8551878333091736
+    margin: 0.34056007862091064
+    bbox_source_xyxy:
+    - 391.0
+    - 288.0
+    - 415.0
+    - 313.0
+    conflict: false
+  - class_name: label_F2
+    similarity: 0.8490153551101685
+    margin: 0.1130484938621521
+    bbox_source_xyxy:
+    - 383.0
+    - 123.0
+    - 408.0
+    - 147.0
+    conflict: false
+  - class_name: label_H3
+    similarity: 0.8069113492965698
+    margin: 0.3152883052825928
+    bbox_source_xyxy:
+    - 420.0
+    - 230.0
+    - 445.0
+    - 254.0
+    conflict: false
+  - class_name: label_F3
+    similarity: 0.7745513916015625
+    margin: 0.10195904970169067
+    bbox_source_xyxy:
+    - 420.0
+    - 148.0
+    - 445.0
+    - 172.0
+    conflict: false
+  close_pass: false
+  diagnostic_only: true
+thresholds:
+  label: 0.6
+  shape: 0.7
+visible_classes:
+  label:
+  - N
+  - H
+  - F
+  shape:
+  - B
+  - C
+  - H
+detections:
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F1
+  description: 취급주의
+  bbox_xyxy:
+  - 349.868896484375
+  - 152.28689575195312
+  - 377.0902099609375
+  - 179.26229858398438
+  similarity: 0.9762972593307495
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F1
+  description: 취급주의
+  bbox_xyxy:
+  - 347.6275939941406
+  - 124.44827270507812
+  - 374.7103576660156
+  - 151.60690307617188
+  similarity: 0.9710251688957214
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H3
+  description: 중량물
+  bbox_xyxy:
+  - 423.44830322265625
+  - 284.2896728515625
+  - 450.54486083984375
+  - 310.62762451171875
+  similarity: 0.9687339067459106
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H1
+  description: 중량물
+  bbox_xyxy:
+  - 349.8316650390625
+  - 234.8317108154297
+  - 377.13861083984375
+  - 261.87127685546875
+  similarity: 0.9664908051490784
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H4
+  description: 중량물
+  bbox_xyxy:
+  - 450.02972412109375
+  - 197.89108276367188
+  - 476.46533203125
+  - 224.05941772460938
+  similarity: 0.9654242992401123
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H5
+  description: 중량물
+  bbox_xyxy:
+  - 491.9010009765625
+  - 277.47528076171875
+  - 519.7525024414062
+  - 305.0594482421875
+  similarity: 0.9627969264984131
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H5
+  description: 중량물
+  bbox_xyxy:
+  - 489.3115234375
+  - 250.0902099609375
+  - 517.2459716796875
+  - 277.041015625
+  similarity: 0.9618129134178162
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H1
+  description: 중량물
+  bbox_xyxy:
+  - 352.6275939941406
+  - 262.44140625
+  - 379.7862243652344
+  - 289.524169921875
+  similarity: 0.9597604274749756
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F5
+  description: 취급주의
+  bbox_xyxy:
+  - 486.9517822265625
+  - 140.32412719726562
+  - 514.2069702148438
+  - 167.57931518554688
+  similarity: 0.9579058885574341
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H3
+  description: 중량물
+  bbox_xyxy:
+  - 420.6732482910156
+  - 256.2079162597656
+  - 448.3663024902344
+  - 283.1881408691406
+  similarity: 0.9541887640953064
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H2
+  description: 중량물
+  bbox_xyxy:
+  - 386.8771057128906
+  - 259.42626953125
+  - 413.5410461425781
+  - 286.17218017578125
+  similarity: 0.9533460140228271
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F5
+  description: 취급주의
+  bbox_xyxy:
+  - 484.50823974609375
+  - 112.29508209228516
+  - 512.0328369140625
+  - 139.65573120117188
+  similarity: 0.9516886472702026
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F4
+  description: 취급주의
+  bbox_xyxy:
+  - 452.24591064453125
+  - 143.41802978515625
+  - 479.67218017578125
+  - 170.68032836914062
+  similarity: 0.9499294757843018
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H4
+  description: 중량물
+  bbox_xyxy:
+  - 452.8375549316406
+  - 226.0203094482422
+  - 478.4060974121094
+  - 251.39088439941406
+  similarity: 0.938374400138855
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F1
+  description: 취급주의
+  bbox_xyxy:
+  - 347.0
+  - 97.0
+  - 372.0
+  - 123.0
+  similarity: 0.9345267415046692
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F4
+  description: 취급주의
+  bbox_xyxy:
+  - 448.05743408203125
+  - 87.32787322998047
+  - 475.68035888671875
+  - 114.7868881225586
+  similarity: 0.9339743852615356
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F3
+  description: 취급주의
+  bbox_xyxy:
+  - 416.0
+  - 92.0
+  - 439.0
+  - 117.0
+  similarity: 0.9289191365242004
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H1
+  description: 중량물
+  bbox_xyxy:
+  - 357.0
+  - 292.0
+  - 381.0
+  - 316.0
+  similarity: 0.9190019369125366
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F3
+  description: 취급주의
+  bbox_xyxy:
+  - 418.0
+  - 120.0
+  - 441.0
+  - 145.0
+  similarity: 0.9152934551239014
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H4
+  description: 중량물
+  bbox_xyxy:
+  - 455.2227783203125
+  - 253.06985473632812
+  - 481.6463623046875
+  - 279.9476013183594
+  similarity: 0.9034769535064697
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F4
+  description: 취급주의
+  bbox_xyxy:
+  - 452.0
+  - 117.0
+  - 476.0
+  - 141.0
+  similarity: 0.9030928015708923
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F2
+  description: 취급주의
+  bbox_xyxy:
+  - 385.0
+  - 151.0
+  - 410.0
+  - 175.0
+  similarity: 0.885982096195221
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H2
+  description: 중량물
+  bbox_xyxy:
+  - 391.0
+  - 288.0
+  - 415.0
+  - 313.0
+  similarity: 0.8551878333091736
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F2
+  description: 취급주의
+  bbox_xyxy:
+  - 383.0
+  - 123.0
+  - 408.0
+  - 147.0
+  similarity: 0.8490153551101685
+- model: reference
+  source: reference
+  code: H
+  class_name: label_H3
+  description: 중량물
+  bbox_xyxy:
+  - 420.0
+  - 230.0
+  - 445.0
+  - 254.0
+  similarity: 0.8069113492965698
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F3
+  description: 취급주의
+  bbox_xyxy:
+  - 420.0
+  - 148.0
+  - 445.0
+  - 172.0
+  similarity: 0.7745513916015625

@@ -1,0 +1,47 @@
+source:
+  image: /home/polar/nero_system/nero_detect_robot/output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000148.png
+models:
+  label:
+    path: /home/polar/nero_system/nero_detect_robot/output/runs/label/finetune-label15-inspection-side/weights/best.pt
+    sha256: 429aa588739d33c8ae6392fefce148809334130cc1912cf77f22b2e9558ed9ea
+    diagnostic_only: true
+    training_status: interrupted
+    training_receipt_sha256: c558e5c4e82d3fd7acb4891eda64972eb10012fb90926009891303bacb154dd5
+    checkpoint_epoch_one_based: 145
+  shape:
+    path: /home/polar/nero_system/nero_detect_robot/output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+    sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+ownership: not_evaluated_in_monitor
+thresholds:
+  label: 0.6
+  shape: 0.7
+visible_classes:
+  label:
+  - N
+  - H
+  - F
+  shape:
+  - B
+  - C
+  - H
+detections:
+- model: label
+  code: F
+  class_name: label_F4
+  description: 취급주의
+  confidence: 0.8811070919036865
+  bbox_xyxy:
+  - 565.540283203125
+  - 399.8192138671875
+  - 616.421875
+  - 451.3240966796875
+- model: label
+  code: F
+  class_name: label_F5
+  description: 취급주의
+  confidence: 0.8351319432258606
+  bbox_xyxy:
+  - 272.36138916015625
+  - 277.3482360839844
+  - 335.98638916015625
+  - 344.6091613769531

@@ -1,0 +1,66 @@
+schema: robot1-camera-preview-v1
+status: stopped
+started_at_utc: '2026-12-14T12:49:52.510910+00:00'
+topic: /camera/camera/color/image_raw
+ros_domain_id: '0'
+shape_model: null
+label_model:
+  path: /home/polar/nero_system/nero_detect_robot/output/runs/label/train-wsl-label15-l1/weights/best.pt
+  sha256: 255d1e50770ff39bee831165337ac2094f5a5769bdccf2bd3006503c82bd92b7
+  training_completion_verified: true
+  deployment_selection:
+    status: explicit_candidate
+    reason: Model supplied by operator; independent evaluation not implied
+  operating_point_matches_evaluation: false
+  training_scope: experimental_simval_realtrain
+  production_approved: false
+  classes:
+  - label_N1
+  - label_N2
+  - label_N3
+  - label_N4
+  - label_N5
+  - label_H1
+  - label_H2
+  - label_H3
+  - label_H4
+  - label_H5
+  - label_F1
+  - label_F2
+  - label_F3
+  - label_F4
+  - label_F5
+  class_schema: robot1-label15-full-rgb-v1
+device: '0'
+recognition_mode: label15_full_rgb
+label_model_status: ready
+conf: 0.7
+label_conf: 0.7
+imgsz: 640
+letterbox: square
+nms_iou: 0.45
+shape_mask_overlay: false
+shape_roi_source_xyxy: null
+candidate_roi_source_xyxy: null
+label_imgsz: 640
+frames_processed: 20632
+rgb_status: stale
+diagnostic_only: true
+scope: Live RGB preview; pixel coordinates only; no depth or robot commands
+ownership_status: not_evaluated
+latest_label_detections: []
+fresh_frames: 20632
+frames_with_labels: 20428
+rgb_age_ms: 12031.748838999647
+latest_objects: []
+latest_fallback_candidates: []
+latest_label_diagnostics: []
+image_width: 640
+image_height: 480
+frame_id: camera_color_optical_frame
+ros_stamp:
+  sec: 1797253330
+  nanosec: 965934082
+display_fps: 26.29733371323951
+receive_to_display_ms: 15.035210999940318
+ended_at_utc: '2026-12-14T13:02:23.211690+00:00'

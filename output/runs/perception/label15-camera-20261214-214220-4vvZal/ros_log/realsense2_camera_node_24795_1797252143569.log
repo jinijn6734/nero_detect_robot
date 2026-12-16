@@ -1,0 +1,37 @@
+[INFO] [1797252143.652455048] [camera.camera]: RealSense ROS v4.59.2
+[INFO] [1797252143.652532359] [camera.camera]: Built with LibRealSense v2.59.2
+[INFO] [1797252143.652541456] [camera.camera]: Running with LibRealSense v2.59.2
+[INFO] [1797252143.677997954] [camera.camera]: Device with serial number 013222070162 was found.
+
+[INFO] [1797252143.678065838] [camera.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.
+[INFO] [1797252143.678075095] [camera.camera]: Device with name RealSense D435 was found.
+[INFO] [1797252143.678253211] [camera.camera]: Device with port number 2-2 was found.
+[INFO] [1797252143.678266475] [camera.camera]: Device USB type: 3.2
+[INFO] [1797252143.678293093] [camera.camera]: Starting device RealSense D435 (Product ID: 0x0B07)
+[INFO] [1797252143.678376516] [camera.camera]: getParameters...
+[INFO] [1797252143.678721607] [camera.camera]: JSON file is not provided
+[INFO] [1797252143.678791124] [camera.camera]: Device Name: RealSense D435
+[INFO] [1797252143.678798348] [camera.camera]: Device Serial No: 013222070162
+[INFO] [1797252143.678806232] [camera.camera]: Device physical port: /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4
+[INFO] [1797252143.678813205] [camera.camera]: Device FW version: 5.17.3.10
+[INFO] [1797252143.678819687] [camera.camera]: Device Product ID: 0x0B07
+[INFO] [1797252143.678825608] [camera.camera]: Sync Mode: Off
+[INFO] [1797252143.763795694] [camera.camera]: Set ROS param depth_module.depth_profile to default: 848x480x30
+[INFO] [1797252143.763996181] [camera.camera]: Set ROS param depth_module.infra_profile to default: 848x480x30
+[WARN] [1797252143.767627193] [camera.camera]: re-enable the stream for the change to take effect.
+[INFO] [1797252143.769154608] [camera.camera]: Stopping Sensor: RGB Camera
+[INFO] [1797252143.788553334] [camera.camera]: Starting Sensor: RGB Camera
+[INFO] [1797252143.791155274] [camera.camera]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30
+[INFO] [1797252143.796882370] [camera.camera]: RealSense Node Is Up!
+[ERROR] [1797252398.494641458] [camera.camera]: The device has been disconnected!
+[INFO] [1797252398.494889050] [camera.camera]: Stop Sensor: RGB Camera
+[INFO] [1797252398.494934865] [camera.camera]: Close Sensor. 
+[INFO] [1797252399.524311929] [camera.camera]: Close Sensor - Done. 
+[INFO] [1797252428.893691078] [camera.camera]: Checking new devices...
+[INFO] [1797252428.897788690] [camera.camera]: Device with serial number 263722071793 was found.
+
+[INFO] [1797252428.897836159] [camera.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.
+[INFO] [1797252428.897844574] [camera.camera]: Device with name RealSense D435I was found.
+[INFO] [1797252428.897949200] [camera.camera]: Device with port number 2-2 was found.
+[ERROR] [1797252428.897960631] [camera.camera]: The requested device with serial number 013222070162 and device name containing d435(?!i) is NOT found. Will Try again.
+[INFO] [1797252505.768324964] [rclcpp]: signal_handler(SIGINT/SIGTERM)

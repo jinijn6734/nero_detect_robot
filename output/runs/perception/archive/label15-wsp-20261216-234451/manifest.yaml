@@ -1,0 +1,54 @@
+created_at: '2026-12-16T23:44:51.767712+09:00'
+workspace: /home/polar/nero_system/nero_detect_robot
+scope: Local model archive. No promotion, source changes or training. GUI combines
+  diagnostic_best + weight_edit.
+label_conf: 0.6
+shape_conf: 0.7
+label_view: side
+verified_sha256: true
+files:
+  active_wsp:
+    source: output/runs/label/wsp-label15-side-balanced/weights/candidate.pt
+    copy: label/wsp-label15-side-balanced/weights/candidate.pt
+    bytes: 10450507
+    sha256: 81a34c30b57afdf5add05c31170a4fee7dd5945168b85028deadf9f95aa76249
+  weight_edit:
+    source: output/runs/label/wsp-label15-side-balanced/weight_edit.yaml
+    copy: label/wsp-label15-side-balanced/weight_edit.yaml
+    bytes: 100440
+    sha256: acc6d9e2fddefd550f976ecef3525416288e656b91f678b69ca5d888d8ac9c59
+  diagnostic_best:
+    source: output/runs/label/finetune-label15-inspection-side/weights/best.pt
+    copy: label/finetune-label15-inspection-side/weights/best.pt
+    bytes: 25834245
+    sha256: 429aa588739d33c8ae6392fefce148809334130cc1912cf77f22b2e9558ed9ea
+  last_training_checkpoint:
+    source: output/runs/label/finetune-label15-inspection-side/weights/last.pt
+    copy: label/finetune-label15-inspection-side/weights/last.pt
+    bytes: 25843589
+    sha256: a356cd2ce10472ae1fab48ead24ba222a5b3c1ea1b8a3073cfe240cf056ceeeb
+  training_receipt:
+    source: output/runs/label/finetune-label15-inspection-side/training.yaml
+    copy: label/finetune-label15-inspection-side/training.yaml
+    bytes: 4114
+    sha256: c558e5c4e82d3fd7acb4891eda64972eb10012fb90926009891303bacb154dd5
+  label_default:
+    source: output/runs/label/train-wsl-label15-l1/weights/best.pt
+    copy: label/train-wsl-label15-l1/weights/best.pt
+    bytes: 5416645
+    sha256: 255d1e50770ff39bee831165337ac2094f5a5769bdccf2bd3006503c82bd92b7
+  default_receipt:
+    source: output/runs/label/train-wsl-label15-l1/training.yaml
+    copy: label/train-wsl-label15-l1/training.yaml
+    bytes: 3312
+    sha256: 731baea794c666d3807d2fdc04695dfea8632bea2238b87f7254f88e0ea2fdb4
+  shape_default:
+    source: output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+    copy: perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+    bytes: 5984996
+    sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+  shape_receipt:
+    source: output/runs/perception/archive/shape-train5-2dab8e2e5b36/training.yaml
+    copy: perception/archive/shape-train5-2dab8e2e5b36/training.yaml
+    bytes: 2328
+    sha256: b3d37008636dbe073f6594fd26c7185659adad618955a6c316b83bd1c5cf7873

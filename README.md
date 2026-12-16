@@ -1,8 +1,16 @@
 # Robot 1 · 작업대 상부 RGB-D 인식
 
+**[비전 모니터 실행 방법 · 저장 사진으로 시작](#실물-사진으로-측면-wsp-확인)**에서 현재 사용한 **측면 보완 · YOLO 512 + 도안** 명령을 복사한다. 카메라 없이 검사대 사진을 열 수 있다. [기본 모델·USB 연결](#기본-실행과-카메라-연결)과 [표시·저장 방법](#화면의-분류와-점수-읽기)도 같은 안내에 있다.
+
+**[측면 미세조정 best 비교](output/docs/mujoco-learning.md#측면-미세조정-best-비교)**에서 Label 0.60으로 실물 사진 46장을 재생했다. 145번째 epoch의 모델은 기존과 같은 11/42개를 맞히고 오검출은 46건에서 22건으로 줄였다. [진단 화면](output/runs/perception/label15-side-best-monitor.png)을 열려면 아래의 [진단 실행 명령](#측면-best-진단)을 사용한다.
+
+**Shape 0.7 · Label15 0.6**이 현재 검출 기준이다. [D435·D435i 실행 방법](#label15-전체-화면-검출), [검사대 옆면 비교](output/docs/mujoco-learning.md#검사대-옆면의-label15-검출), [기존 카메라 관측 기록](output/docs/mujoco-learning.md#d435와-d435i의-label15-실시간-검출)을 참고한다. Label15 미리보기는 `train-wsl-label15-l1`의 가중치를 명시해 사용한다.
+
+**Label15 측면 카메라 미세조정**은 카메라에 사용한 `train-wsl-label15-l1/weights/best.pt`에서 시작한다. [물체 옆에서 수평에 가깝게 보는 합성 장면](output/datasets/prepared/label15-side-train-20261216/images/train/sim-13c3dfac028f-000000019.png) 93장을 기존 706장에 추가했다. [학습 799장·검증 53장](output/datasets/prepared/label15-mixed-side-20261216/data.yaml)과 [카메라 각도](output/docs/mujoco-learning.md#검사대-옆면-학습-데이터)를 확인할 수 있다. 기존 `label_current`는 유지하므로 [미세조정 명령](데이터셋_and_yolo_train.md#검사대-옆면을-포함한-label15-학습)에서 혼합본을 `--data`로 지정한다.
+
 **WSL 형상 추가 학습 결과** · [YOLO26n-seg 합성 test와 실물 파일 비교](output/docs/mujoco-learning.md#wsl-형상-추가-학습-평가)에서 301 epoch 실행의 best는 합성 5장면·10장·54개 중 52개를 맞혔다. 마스크 mAP50–95는 0.8325였다. 별도 실물 파일 11장 중 6장에서 검출이 나왔으며 배포 가중치는 유지했다.
 
-**현재 Label15는 실물 주석을3→286장으로 확대하고 COCO 없는 프로젝트 가중치로8epoch 추가 학습을 마쳤다.** [확대·학습 근거](output/docs/mujoco-learning.md#기존-실물929장의-재검토와286장-확대)와 [Simulation 자동 labeling 실행법](데이터셋_and_yolo_train.md#4-1-원본-texture와-simulation-자동-labeling)을 따른다. Train은 합성420장+실물286장=706장·1,620개 스티커, val은 합성53장·96개다. [후보 가중치](output/runs/label/pretrain-expanded-real/weights/best.pt)는 합성val mAP50–95 0.30764이며 conf0.7 Recall은9.38%로 미검출이 많이 남았다. 실물 원본929장·미편입643장을 보존하고 실물N1~N5·실측 K·독립 real val/test 미확보로 production 준비 상태false를 유지한다.
+**이전 Label15 실험**에서는 실물 주석을 3장에서 286장으로 확대하고 COCO를 쓰지 않은 프로젝트 가중치로 8 epoch를 추가 학습했다. [확대·학습 근거](output/docs/mujoco-learning.md#기존-실물929장의-재검토와286장-확대)와 [Simulation 자동 labeling 실행법](데이터셋_and_yolo_train.md#4-1-원본-texture와-simulation-자동-labeling)을 참고한다. 학습은 합성 420장과 실물 286장에 스티커 1,620개, 검증은 합성 53장에 96개다. 당시 [pretrain-expanded-real](output/runs/label/pretrain-expanded-real/weights/best.pt)의 합성 검증 mAP50–95는 0.30764, conf 0.7 재현율은 9.38%였다. 실물 원본 929장과 미편입 643장을 보존했다. 실물 N1~N5, 실측 K, 독립 실물 검증·평가 세트는 확보하지 못했다.
 
 **복사해서 실행하는 데이터 생성·학습 명령은 [데이터셋 만들기와 모델 학습 안내](데이터셋_and_yolo_train.md)에 모았다.** 형상 학습은 `learning.py`, Label 학습은 `learning_label.py`다. 아래 기존 `--target handling` 안내는 과거 N/H/F 물체 crop 모델의 재현 경로다. `learning_label.py`의 인자 없는 실행/F5는 새 15종 Label을 선택한다.
 
@@ -65,7 +73,9 @@ bash src/robot1/scripts/train.sh --target shape --dry-run
 
 다운로드가 안 되는 환경에서는 인터넷이 되는 다른 환경에서 [공식 PT](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt)를 받아 `output/runs/mujoco/yolo26n-seg.pt`로 복사하고 같은 명령을 실행하면 기존 파일을 검사한다. 초기 모델 경로를 바꿨으면 `fetch-model --out 경로.pt`를 사용한다. 학습과 dry-run은 자동 다운로드를 수행하지 않으며 YOLO11이나 랜덤 초기화로 대신 시작하지 않는다.
 
-`settings.json: JSON writes are disabled` 경고는 상류 라이브러리 최초 import의 설정 저장을 프로젝트 JSON 금지 정책이 차단한 것이다. 이후 설정은 `learning_settings/Ultralytics/settings.yaml`에 저장한다. 최초 준비 때의 `model/initial_model must be an existing local .pt checkpoint` 오류는 초기 파일 부재였으며 위 파일 확보로 해소했다.
+최초 준비 때의 `model/initial_model must be an existing local .pt checkpoint` 오류는 초기 파일 부재였으며 위 파일 확보로 해소했다.
+
+학습과 검출은 Ultralytics 설정을 `output/runs/mujoco/learning_settings/Ultralytics/settings.yaml`에 저장한다. 이전 실행에서는 Ultralytics가 설정을 비울 때와 기본값을 채울 때 각각 JSON 저장을 시도해 `settings.json: JSON writes are disabled`가 두 번 나왔다. 실행 폴더의 `results.csv`에 epoch가 추가되고 `weights/last.pt`가 갱신된다면 학습을 계속하면 된다. 현재 실행기는 해당 설정 파일의 생성 안내와 차단 메시지만 최초 import 동안 걸러낸다. YAML 읽기·저장 실패와 다른 오류는 그대로 표시한다.
 
 위 dry-run은 **합성 current(train8,625/val976/test1,028장)**를 점검한다. 이번 실물 라벨86장은 아직 포함되지 않았다. 합성 학습만 시작하려면 준비 검사 통과 후 `bash src/robot1/scripts/train.sh --target shape`를 실행한다. 실물 추가 학습은 [실물 주석·학습 연결 절차](output/docs/dataset.md#이번-수집본의-ai-주석과-증강)와 [랩미팅 기록](output/docs/mujoco-learning.md#실물-주석과-yolo26n-seg-전환)을 따른다.
 
@@ -471,14 +481,99 @@ YOLO26은 `-seg`, `-cls`, `-pose` 등 **작업별 모델**을 제공한다. 기�
 
 ## 기존 camera workspace와 실시간 인식 화면
 
+### Label·Shape 비전 모니터
+
+#### 실물 사진으로 측면 WSP 확인
+
+**지금 쓰던 화면으로 다시 시작하려면** Ubuntu 데스크톱에서 터미널을 열고 아래 블록 전체를 복사해 실행한다. 카메라 연결, ROS 실행, 재학습 없이 저장된 실물 사진 한 장을 연다. 현재 노트북에 설치된 시스템 Python 3, PyQt5와 YOLO 환경을 사용한다.
+
+```bash
+cd /home/polar/nero_system/nero_detect_robot
+/usr/bin/python3 -B src/robot1/robot1/learning_label.py gui --label-view side \
+  --diagnostic-label-model output/runs/label/finetune-label15-inspection-side/weights/best.pt \
+  --weight-edit output/runs/label/wsp-label15-side-balanced/weight_edit.yaml \
+  --image output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000148.png
+```
+
+1. **저장 이미지**가 표시되고 창 제목에 **측면 보완 · WSP 진단 145 epoch**가 나타날 때까지 기다린다. 처음에는 원본 모델과 학습 자료의 기록을 확인한다.
+2. 오른쪽 **모델 설정**에서 Label은 **WSP 진단 · 측면 보정**, 바로 아래 목록은 **측면 보완 · YOLO 512 + 도안**인지 확인한다. **Conf**는 Label **0.60**, Shape **0.70**이다.
+3. 왼쪽 [검사대 148번 사진](output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000148.png)에서 가운데 물체의 F5와 오른쪽 아래의 F4가 각각 **F**로 표시되는지 본다. 이 노트북의 최종 GPU 재생에서 두 YOLO 점수는 F5 70.2%, F4 88.2%였다.
+4. **이미지 열기**에서 다른 원본을 고른다. 화면에 상자가 이미 그려진 파일은 피한다. 같은 사진에서 보정 효과를 보려면 보기 방식과 Conf를 고정하고 **WSP 진단 · 측면 보정**과 **진단용 best · 중단된 학습**을 번갈아 선택한다.
+5. **화면 저장**을 누르면 아래 세 파일이 생긴다. 비교할 때는 모델을 바꿀 때마다 한 번씩 저장한다. 검토를 마치면 창의 **×**로 종료한다.
+
+| 다시 볼 사진 | 확인할 항목 |
+|---|---|
+| [근접 F4](output/runs/perception/monitor-20261216-223733-921494/side-source.png) | 화면에서 큰 라벨을 기본·근접·측면 보완으로 비교한다. |
+| [실물 H·F 인쇄 시트](output/datasets/real/handling/capture-20261212-015541-312732/images/capture-20261212-015541-312732-frame-000001.png) | 작은 인쇄물에서 **도안** 행과 YOLO 행을 구분한다. |
+| [상부 실물 세 개](output/datasets/real/handling/capture-20261212-024859-421304/images/capture-20261212-024859-421304-frame-000019.png) | H1 하나와 F1·F4 두 개가 H 한 건, F 두 건으로 묶인다. |
+| [무라벨 249번 사진](output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000249.png) | 스티커가 없는 장면에서 F4 오검출이 남았던 사례다. |
+
+[이전 측면 보완 화면 예시](output/runs/perception/monitor-20261216-225526-312266/side-monitor.png)에서 오른쪽 위는 모델 및 보기 설정, 아래는 **현재 탐지** 목록이다. 예시 화면은 원본 best를 썼다. 위 명령은 WSP를 먼저 선택한다.
+
+#### 화면의 분류와 점수 읽기
+
+| 보기 또는 출처 | 화면에서 확인할 내용 |
+|---|---|
+| 기본 · YOLO 640 | 전체 사진을 640 입력으로 처리한다. |
+| 근접 · YOLO 192 | 화면을 크게 차지하는 라벨을 192 입력으로 비교한다. |
+| 측면 보완 · YOLO 512 + 도안 | 전체 사진을 512로 읽고 도안과 대조한다. 큰 라벨은 필요한 경우 192로 다시 확인한다. |
+| Label · 근접 | 백분율은 YOLO 신뢰도다. 0.60 이상 0.70 미만은 **후보**로 표시한다. |
+| 도안 · REF | 주황색 상자의 소수는 스티커 도안과의 유사도다. **불일치**가 붙으면 같은 위치의 상자와 실제 인쇄물을 대조한다. |
+| Shape | B는 직육면체, C는 원기둥, H는 육각기둥이다. Label의 H는 중량물이다. |
+
+- Label의 **N 일반**, **H 중량물**, **F 취급주의**는 각각 N1~N5, H1~H5, F1~F5를 묶는다. 클래스 버튼과 **전체 전환**은 상자와 목록의 표시만 바꾼다. 행 위에 마우스를 두면 원본 RGB 좌표가 나온다.
+- Label만 보려면 Shape 목록을 **사용 안 함**으로 바꾼다. 두 목록 모두 끄면 원본만 표시한다. **새로고침**은 완료된 가중치 목록을 다시 읽는다.
+- **화면 저장**은 `output/runs/perception/monitor-frame-날짜-시간-번호/`에 원본 `rgb.png`, 표시 화면 `annotated.png`, 기록 `detections.yaml`을 남긴다. 기록의 `models`에서 원본 모델과 WSP 적용 여부를, `label_view`와 `thresholds`에서 보기와 하한을 확인한다. `detections`의 `code`는 F 같은 그룹, `class_name`은 `label_F4` 같은 세부 이름이다. 숨긴 클래스는 표시 목록에서 빠진다.
+
+#### 기본 실행과 카메라 연결
+
+기본 모델인 Label `train-wsl-label15-l1`과 보관한 Shape `train-5`만 열려면 다음을 실행한다. 이 명령에는 WSP 선택 항목이 없다.
+
+```bash
+cd /home/polar/nero_system/nero_detect_robot
+/usr/bin/python3 -B src/robot1/robot1/learning_label.py gui
+```
+
+현재 검토는 저장 사진 모드에서 진행한다. 나중에 카메라를 쓸 때는 RealSense SDK, ROS Humble과 `realsense_ws`가 필요하다. **카메라 연결**을 누르고 [USB 확인창](output/runs/perception/camera-serial-confirm.png)에서 기종과 SDK 시리얼을 확인한다. 여러 대면 한 대를 선택하고 **예, 연결**을 누른다. **아니요**나 창 닫기는 연결을 취소한다. 교체할 때는 **연결 해제** 후 다시 선택한다. **이미지 열기**는 카메라 연결을 해제한다. 저장 사진을 보고 있을 때는 USB 자동 검색이 멈춘다.
+
+#### 측면 best 진단
+
+WSP 없이 145번째 epoch의 원본 best만 비교하려면 첫 명령에서 `--weight-edit` 한 줄을 빼고 실행한다. 이 학습은 218번째 epoch까지 기록하고 중단돼 일반 목록에서 자동 선택되지 않는다. WSP는 원본 best의 SHA-256을 확인한 뒤 메모리에서만 분류층을 보정한다.
+
+| 증상 | 확인 방법 |
+|---|---|
+| WSP 항목이 없다 | 첫 명령의 `--diagnostic-label-model`과 `--weight-edit`가 모두 있는지 확인한다. `--weight-edit`에는 `weight_edit.yaml`을 지정한다. |
+| 파일 또는 체크포인트 확인 오류 | 프로젝트 루트와 원본 best, 같은 학습 폴더의 `training.yaml`, 해당 데이터셋 경로를 확인한다. 원본 best 자리에 후보 `candidate.pt`를 덮어쓰지 않는다. |
+| GPU가 사용 중이다 | 첫 명령의 `gui` 바로 뒤에 `--device cpu`를 추가한다. |
+| Wayland 경고가 뜬다 | 이 장비에서는 XCB로 창이 열렸다. 창이 종료되면 Ubuntu 데스크톱에서 위 명령의 `/usr/bin/python3`와 현재 소스를 사용하는지 확인한다. |
+| 사진이 열렸지만 목록이 비어 있다 | Label 모델, 표시 버튼, Conf를 확인하고 148번 사진으로 비교한다. Shape만 0건이면 Label 결과를 따로 확인한다. |
+
+[실물 사진 비교 결과](output/docs/mujoco-learning.md#측면-카메라와-원통-라벨의-가중치-보정) · [모드별 기록](output/runs/label/wsp-label15-side-balanced/comparison.yaml) · [가중치 백업](output/runs/perception/archive/label15-wsp-20261216-234451/manifest.yaml) · [데이터 생성·보정 명령](데이터셋_and_yolo_train.md#실제-검사대-배경으로-원통-라벨-생성과-wsp-보정)
+
+### Label15 전체 화면 검출
+
+프로젝트 루트에서 실행한다. D435와 D435i를 바꿀 때는 **Q로 종료하고 장치를 교체한 뒤 같은 명령을 다시 실행**한다. 실행 중 연결이 끊기면 화면에 `STALE`이 표시되고 직전 검출 목록은 비워진다.
+
+```bash
+ROS_LOCALHOST_ONLY=1 NERO_CAMERA_MODE=label15 \
+NERO_LABEL_MODEL=output/runs/label/train-wsl-label15-l1/weights/best.pt \
+source src/robot1/scripts/run-shape-camera.sh
+```
+
+기존 RGB 발행 노드가 없으면 실행기가 `rs-enumerate-devices -s`로 장치를 찾는다. [camera_preview.py의 CAMERA_MODELS](src/robot1/robot1/camera_preview.py)에는 D435 `013222070162`와 D435i 두 대 `263722071793`, `263822078177`이 등록돼 있다. 등록된 한 대가 연결되면 기종과 시리얼을 확인해 선택한다. 여러 대가 연결된 경우에는 위 명령의 첫 줄 앞에 `NERO_CAMERA_SERIAL=263822078177`처럼 사용할 SDK 시리얼을 지정한다. 예전 명령에서 기종과 시리얼을 고정했다면 자동 선택할 때 두 설정을 모두 뺀다. 이미 RGB가 발행 중이면 해당 노드의 `device_info`로 기종과 시리얼을 대조한다.
+
+실시간 창은 원본 RGB 전체에서 스티커 15종을 찾아 클래스, 신뢰도, 상자를 표시한다. 모델 입력은 640이고 Label15 검출 기본값과 하한은 **0.6**이다. 이전 조건과 비교할 때는 첫 줄에 `NERO_LABEL_CONF=0.7`을 추가한다. 이 모드는 형상 모델을 로드하지 않고 물체 소속이나 파지를 판단하지 않는다.
+
+Shape와 함께 실행하는 파일 추론에서는 `--conf 0.7 --label-conf 0.6`을 사용한다. 0.6 이상 0.7 미만인 스티커는 화면과 `label_detections`에 남는다. 물체에 연결할 때는 신뢰도 0.7 이상과 마스크 소속 조건을 함께 적용한다. [실물 옆면 한 장으로 실행하기](데이터셋_and_yolo_train.md#검사대-옆면-한-장으로-검출-확인)
+
+**S**로 표시 화면을 저장하고 **Q** 또는 **Esc**로 종료한다. `output/runs/perception/label15-camera-*/` 아래 `camera.yaml`에 장치 정보, `preview/session.yaml`에 모델 SHA-256과 최신 검출, `preview/first-frame.png`에 첫 화면을 남긴다. 명령 끝에 `--check`를 붙이면 장치를 열지 않고 실행 환경과 모델 파일을 점검한다.
+
 ### 2차 실검증: train-11 중간 학습 모델
 
-최신 12/12 12:34 실행 로그에서 발견된 장치는 **RealSense D435, SDK 시리얼 `013222070162`**, USB `2-2`다. 이전 D435i 시리얼 `263722071793`과 종류 필터 `d435i`를 그대로 사용해 장치 선택이 실패했다. 아래 명령은 현재 D435와 시리얼로 맞췄다. `243722072302`·`263822078177`·`263722071793`은 이전 장치 기록이다. 카메라 교체 시 SDK/드라이버의 발견 로그를 다시 확인하며 sysfs USB descriptor serial로 대신하지 않는다. 기존 터미널에서 복사한 명령의 시리얼도 새 번호로 바꾼다. `train-11`은 32 epoch 후 수동 중단됐으며, 아래 명령은 그 run의 `best.pt`를 **진단용으로만** 사용한다. `best.pt`의 저장 epoch는 마지막 학습 epoch와 다를 수 있으며 실제 값은 화면과 `preview/session.yaml`에 기록한다. 학습 완료·기본 모델 선택은 변경하지 않는다.
+12월 12일에는 D435로 바꾼 뒤에도 D435i 시리얼과 기종 필터가 남아 있어 장치 선택에 실패했다. 아래 명령은 등록한 카메라를 자동으로 선택한다. `train-11`은 32 epoch 후 수동 중단됐으며 해당 run의 `best.pt`를 **진단용으로만** 사용한다. 저장된 epoch는 화면과 `preview/session.yaml`에 기록한다. 학습 완료 상태와 기본 모델 선택은 유지한다.
 
 ```bash
 NERO_CAMERA_MODE=shape \
-NERO_CAMERA_DEVICE_TYPE='d435(?!i)' \
-NERO_CAMERA_SERIAL=013222070162 \
 NERO_CAMERA_NAMESPACE=camera_round2 \
 NERO_SHAPE_MODEL=output/runs/mujoco/train-11/weights/best.pt \
 NERO_SHAPE_DIAGNOSTIC=1 \
@@ -497,13 +592,13 @@ source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-ca
 
 고정본은 `output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt`다. 원본 best·완료 기록·학습 인자·결과를 독립 복사하고 해시를 확인했으며 보관 파일은 읽기 전용이다. 향후 학습이 task 기본 `best.pt` 링크를 갱신해도 이 실행기의 모델은 바뀌지 않는다. `--shape-only`로 handling 모델의 선택·로드·추론을 모두 생략하고 화면에는 B/C/H·신뢰도와 원본 RGB 격자의 예측 마스크·윤곽을 표시한다.
 
-설정은 [run-shape-camera.sh 상단](src/robot1/scripts/run-shape-camera.sh)에 모았다. 현재 사용자 설정의 새 카메라 기본값은 D435i 필터 `d435i(?!i)`, RGB 640×480@30, `/camera/camera/color/image_raw`, 모델 입력 640, confidence 0.7, device auto다. Shape·Label의 실제 추론 confidence는0.7 이상만 허용한다. **장치가 D435이면 `NERO_CAMERA_DEVICE_TYPE`을 `d435(?!i)`로 바꾼다.** 같은 종류의 카메라가 여러 대면 `NERO_CAMERA_SERIAL`을 지정한다. 기존 dual launch의 `/camera/d435/color/image_raw`를 쓰려면 `NERO_CAMERA_NAME`을 `d435`로 설정한다. CPU를 명시하려면 `NERO_SHAPE_DEVICE`를 `cpu`로 설정한다.
+설정은 [run-shape-camera.sh 상단](src/robot1/scripts/run-shape-camera.sh)에 모았다. 기본값은 등록 장치 자동 선택, RGB 640×480@30, `/camera/camera/color/image_raw`, 모델 입력 640, device auto다. Shape와 기존 N/H/F 수동 영역 모델의 검출 기본값과 하한은 **0.7**이다. 기존 dual launch의 `/camera/d435/color/image_raw`를 쓰려면 `NERO_CAMERA_NAME`을 `d435`로 설정한다. CPU를 명시하려면 `NERO_SHAPE_DEVICE`를 `cpu`로 설정한다.
 
 기존 RGB publisher가 있으면 해당 토픽을 재사용하며 그 장치의 serial·프로필·스트림 설정은 바꾸지 않는다. 없을 때만 RGB 전용 드라이버를 시작한다. 같은 ROS domain에서 새 RGB 프레임을 확인한 뒤 인식 창을 열며, 조회 실패·중복 publisher·프레임 timeout이면 종료한다. `Q`·`Esc`·창 닫기로 종료하면 실행기가 직접 시작한 드라이버만 정리하고 기존 드라이버는 유지한다. source 호출자의 환경과 작업 디렉터리도 유지한다.
 
 `S`는 현재 표시한 프레임을 저장한다. `output/runs/perception/shape-camera-<시각>-<식별자>/`에 camera/probe/preview 로그, `preview/session.yaml`과 첫 화면 PNG가 남는다. 실제 연결은 session의 archive 경로·SHA, `label_model: null`, `label_model_status: disabled`, `frames_processed > 0`, `rgb_status: ready`로 확인한다. 저장 PNG 상단에는 54픽셀 상태 영역이 추가된다. FPS는 화면 처리율이고 지연은 ROS 수신부터 표시 직전까지의 시간이다. RGB가 끊기면 `WAITING / STALE`로 표시한다. 이 단계는 RGB 인식이며 깊이·3D 중심·로봇 동작·인식 결과 ROS 발행을 포함하지 않는다.
 
-`source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh --check`는 archive 해시와 ROS 환경만 검사한다. 현재 도구 환경에서는 이 검사와 보관 모델의 파일 추론을 확인했지만 USB 미노출·ROS UDP 권한 거절로 실시간 카메라 프레임은 확인하지 못했다. 실제 연결은 사용자의 데스크톱 터미널에서 위 기본 명령으로 수행한다.
+`source src/robot1/scripts/run-shape-camera.sh --check`는 기본 형상 모델의 보관 파일 해시와 ROS 환경을 검사한다. USB 접근과 ROS 통신은 실제로 실행할 때 확인한다. 이전 도구 환경의 USB·UDP 제한과 이후 호스트에서 실행한 Label15 연결 결과는 [시행착오](시행착오.md)에 기록했다.
 
 실물 학습용 원본 수집은 아래처럼 켠다. `C`로 원본 PNG, `N`으로 재배치 후 새 scene을 기록한다. `S`의 주석 화면은 학습에 사용하지 않는다. 수집 session 전체의 예정 split을 하나로 고정하며 실제 정답은 이후 사람이 polygon으로 작성한다.
 
@@ -543,11 +638,10 @@ source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-ca
 
 ### N/H/F 스티커 실물 데이터 수집·정답 작성
 
-형상 B/C/H와 별도로 **N/H/F 취급 스티커 데이터**를 만들 수 있다. 기존 카메라 창은 Q로 종료하고 데스크톱 터미널에서 실행한다. 아래 명령은 최신 12/12 12:34 실행에서 발견한 D435의 SDK 시리얼 `013222070162`와 D435 종류 필터를 사용한다. 카메라 교체 시 발견 로그의 시리얼로 바꾼다. 모델·GPU 없이 원본 RGB를 저장하며, 기본 2초 간격·최대300장과 P/C/N/Q 조작은 형상 수집과 같다.
+형상 B/C/H와 별도로 **N/H/F 취급 스티커 데이터**를 만들 수 있다. 기존 카메라 창은 Q로 종료하고 데스크톱 터미널에서 실행한다. 등록된 카메라 한 대를 연결하면 모델·GPU 없이 원본 RGB를 저장한다. 기본 2초 간격·최대 300장과 P/C/N/Q 조작은 형상 수집과 같다.
 
 ```bash
 NERO_CAMERA_MODE=capture NERO_CAPTURE_TARGET=handling \
-NERO_CAMERA_DEVICE_TYPE='d435(?!i)' NERO_CAMERA_SERIAL=013222070162 \
 NERO_CAMERA_NAMESPACE=camera_label_data NERO_CAPTURE_SPLIT=train \
 source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-camera.sh
 ```
@@ -601,7 +695,7 @@ source /home/polar/nero_system/nero_detect_robot/src/robot1/scripts/run-shape-ca
 
 저장된 실물 두 장에서 10종의 best를 비교한 [수치와 전체 후보](output/runs/perception/remaining-shape-comparison/comparison.yaml)를 남겼다. 최신 두 물체 영상에서 train-5/8은 conf0.25와0.05 모두0개였다. train-3/4의 conf0.25 예측1개/4개는 작업대 주변 장치를 가리켰다. [train-4의 오탐 화면](output/runs/perception/remaining-shape-comparison/mujoco-train-4-current.png)과 [이전 실물 영상의 train-8 화면](output/runs/perception/remaining-shape-comparison/mujoco-train-8-previous.png)을 함께 확인한다. 정답 마스크가 없어 mAP·Recall로 보고하지 않았다.
 
-### 형상 검출 없이 라벨 단독 시험
+### 기존 N/H/F 3종 모델의 수동 영역 시험
 
 현재 카메라 창은 Q로 종료한 뒤 다음을 실행한다. 기존 실행기 상단 `NERO_CAMERA_MODE`, `NERO_LABEL_MODEL`, `NERO_LABEL_CONF`, `NERO_LABEL_IMGSZ`에서 설정할 수도 있다.
 

@@ -1,5 +1,7 @@
 # 데이터셋 생성과 YOLO 모델 학습: 파트별 실행 안내
 
+**[비전 모니터 GUI 실행 방법](README.md#실물-사진으로-측면-wsp-확인)**에서 카메라 없이 실물 사진을 열고 WSP와 원본 best를 비교할 수 있다.
+
 현재 Ubuntu 노트북의 프로젝트 경로는 `/home/polar/nero_system/nero_detect_robot`다. **형상 파트와 라벨 파트**를 각각 `데이터 생성 → 실제 이미지 데이터셋 생성 → YOLO 모델 학습` 순서로 정리했다. 필요한 파트의 코드 블록을 복사해 터미널에서 실행한다. 합성 데이터 생성의 GUI와 화면 없는 실행은 선택지다.
 
 | 파트 | 데이터 생성 | 실제 이미지 데이터셋 생성 | YOLO 모델 학습 |
@@ -44,12 +46,11 @@ MUJOCO_GL=egl bash src/robot1/scripts/prepare_mujoco.sh generate \
 
 ### 1-2. 형상 실제 이미지 데이터셋 생성
 
-다른 카메라 창을 Q로 종료하고 현재 D435를 연결한다. 최신 12/12 12:34 실행 로그에서 발견된 장치는 **RealSense D435, SDK 시리얼 `013222070162`**, USB `2-2`다. 종류 필터는 `d435(?!i)`로 맞춘다. `243722072302`·`263822078177`·`263722071793`은 이전 D435i 장치 기록이다. 카메라를 교체하면 로그의 `Device with serial number ... was found` 값을 `NERO_CAMERA_SERIAL`에 사용한다. sysfs USB descriptor 시리얼을 대신 쓰지 않는다. 기존 터미널에서 복사한 명령도 새 번호로 바꿔야 한다.
+다른 카메라 창을 Q로 종료하고 D435 또는 D435i 한 대를 연결한다. 새 드라이버를 시작할 때 [CAMERA_MODELS](src/robot1/robot1/camera_preview.py)의 SDK 시리얼과 기종을 대조한다. D435 `013222070162`와 D435i `263722071793`을 바꿔 쓸 때는 기존 창을 종료한 뒤 아래 명령을 다시 실행한다. 두 대가 연결돼 있으면 `NERO_CAMERA_SERIAL`에 사용할 장치의 SDK 시리얼을 지정한다. [Label15 실시간 미리보기](README.md#label15-전체-화면-검출)에서도 같은 방식으로 선택한다.
 
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
 NERO_CAMERA_MODE=capture NERO_CAPTURE_TARGET=shape \
-NERO_CAMERA_DEVICE_TYPE='d435(?!i)' NERO_CAMERA_SERIAL=013222070162 \
 NERO_CAMERA_NAMESPACE=camera_shape_data NERO_CAPTURE_SPLIT=train \
 source src/robot1/scripts/run-shape-camera.sh
 ```
@@ -123,7 +124,6 @@ MUJOCO_GL=egl bash src/robot1/scripts/prepare_mujoco.sh generate \
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
 NERO_CAMERA_MODE=capture NERO_CAPTURE_TARGET=handling \
-NERO_CAMERA_DEVICE_TYPE='d435(?!i)' NERO_CAMERA_SERIAL=013222070162 \
 NERO_CAMERA_NAMESPACE=camera_label_data NERO_CAPTURE_SPLIT=train \
 source src/robot1/scripts/run-shape-camera.sh
 ```
@@ -155,7 +155,6 @@ train 촬영과 라벨링 창을 종료하고 물체를 다시 배치한다. 같
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
 NERO_CAMERA_MODE=capture NERO_CAPTURE_TARGET=handling \
-NERO_CAMERA_DEVICE_TYPE='d435(?!i)' NERO_CAMERA_SERIAL=013222070162 \
 NERO_CAMERA_NAMESPACE=camera_label_data NERO_CAPTURE_SPLIT=val \
 source src/robot1/scripts/run-shape-camera.sh
 ```
@@ -335,12 +334,11 @@ prepared 폴더의 `contact-sheet-*.jpg`, `quality.yaml`, `class-balance.csv`를
 
 새 촬영은 같은 배치·환경을 유지한 여러 세션에 같은 `NERO_CAPTURE_GROUP`을 사용한다. 독립 val/test는 물체 배치·촬영 세션을 새로 구성하고 시작 전에 split을 지정한다. 상부/측면/원래 바닥면 관찰은 각각 view role을 기록한다. 바닥면은 물체를 뒤집어 관찰하며 불투명한 작업대를 통과해서 보이는 것으로 생성하지 않는다.
 
-이전 장치 로그에서 확인한 SDK serial은 D435 `013222070162`였다. 실제 연결 장치를 대조한 뒤 사용한다. 실측 RGB profile은 기존 `robot1.import_camera_info` 또는 `robot1.camera` 경로로 먼저 확보한다. CameraInfo만으로는 native depth 보정이 완료되지 않는다. 15종 RGB 데이터 수집에는 깊이 보정 완료를 요구하지 않는다. distortion convention은 SDK의 실제 프로필로 확인하며 임의로 정하지 않는다.
+장치를 바꾼 경우 새 수집 세션을 시작하고 해당 장치에서 측정한 RGB 프로필을 사용한다. 실측 RGB 프로필은 기존 `robot1.import_camera_info` 또는 `robot1.camera` 경로로 확보한다. CameraInfo만으로는 native depth 보정이 완료되지 않는다. 15종 RGB 데이터 수집에는 깊이 보정 완료를 요구하지 않는다. 왜곡 모델은 SDK의 실제 프로필로 확인한다.
 
 ```bash
 cd /home/polar/nero_system/nero_detect_robot
 NERO_CAMERA_MODE=capture NERO_CAPTURE_TARGET=label \
-NERO_CAMERA_DEVICE_TYPE='d435(?!i)' NERO_CAMERA_SERIAL=013222070162 \
 NERO_CAMERA_NAMESPACE=camera_label_data NERO_CAPTURE_SPLIT=train \
 NERO_CAPTURE_GROUP=label-acquisition-01 NERO_CAPTURE_VIEW_ROLE=top \
 source src/robot1/scripts/run-shape-camera.sh
@@ -417,6 +415,84 @@ env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
 
 ### 4-4. COCO 없는 프로젝트 공동 사전학습
 
+#### 실제 검사대 배경으로 원통 라벨 생성과 WSP 보정
+
+현재는 [저장된 실물 사진으로 측면 보완 확인](README.md#실물-사진으로-측면-wsp-확인)까지 마치고 일시 중단했다. [필요한 가중치와 적용 기록](output/runs/perception/archive/label15-wsp-20261216-234451/manifest.yaml)을 백업했다. 재개할 때는 기존 WSP 후보와 원본 best를 같은 사진에 적용한다. 아래는 이력을 재현할 때 쓰는 별도 명령이다. 사진을 보려면 GUI 명령만 사용한다.
+
+실험 당시 D435i `263822078177`의 [검사대 배경과 RGB 내부 파라미터](output/datasets/label/inspection-263822078177-20261216/scene.yaml), 원본 STL 13종, 스티커 15종으로 [측면 학습용 원본 930장](output/datasets/prepared/label15-camera-side-20261216/data.yaml)을 만들었다. [혼합본](output/datasets/prepared/label15-mixed-camera-side-20261216/data.yaml)은 학습 1,729장과 기존 검증 53장이다. 실물 원본만 쓴 [최종 비교 기록](output/runs/label/wsp-label15-side-balanced/comparison.yaml)은 별도다.
+
+같은 생성·검사 순서를 재현할 때는 새 출력 이름으로 실행한다. 시드와 입력이 같은 복제본을 기존 자료에 중복 편입하지 않는다.
+
+```bash
+entry=src/robot1/robot1/learning_label.py
+prepared=output/datasets/prepared
+station="$prepared/label15-camera-side-replay"
+mixed="$prepared/label15-mixed-camera-side-replay"
+best=output/runs/label/finetune-label15-inspection-side/weights/best.pt
+/usr/bin/python3 -B "$entry" dataset camera-side --experimental --seed 20261216 \
+  --scene output/datasets/label/inspection-263822078177-20261216/scene.yaml --out "$station"
+/usr/bin/python3 -B "$entry" dataset qa --data "$station/data.yaml" --out "$station" --loader
+/usr/bin/python3 -B "$entry" dataset merge \
+  --data "$prepared/label15-mixed-side-20261216/data.yaml" "$station/data.yaml" --out "$mixed"
+/usr/bin/python3 -B "$entry" --experimental --dry-run --data "$mixed/data.yaml" \
+  initialization_mode=warm_start model="$best" pretrained=True name=finetune-label15-camera-side
+```
+
+실제 미세조정은 시작하지 않았다. WSP는 [이미 생성한 측면 학습용 데이터](output/datasets/prepared/label15-camera-side-20261216/data.yaml)와 원본 best의 학습 자료 중 일부를 읽는다. 세 분류층의 1×1 가중치와 편향을 직접 계산한다. 새 `wsp-*` 이름을 지정하면 원본을 보존하고 별도 후보와 `weight_edit.yaml`을 저장한다. 실물 비교 결과는 이 계산의 입력으로 넣지 않는다.
+
+```bash
+/usr/bin/python3 -B src/robot1/robot1/learning_label.py wsp \
+  --model output/runs/label/finetune-label15-inspection-side/weights/best.pt \
+  --data output/datasets/prepared/label15-camera-side-20261216/data.yaml \
+  --name wsp-label15-side-replay
+```
+
+아래 절차는 그 전에 진행한 측면 학습 기록이다.
+
+#### 검사대 옆면을 포함한 Label15 학습
+
+[옆면 혼합본](output/datasets/prepared/label15-mixed-side-20261216/data.yaml)으로 기존 Label15를 미세조정한다. 새 합성 93장은 [카메라를 검사대 옆에 놓고 물체를 바라보는 구도](output/datasets/prepared/label15-side-train-20261216/images/train/sim-13c3dfac028f-000000019.png)다. 수평 기준 아래로 0.38~15.97도이며 기존 학습 706장과 합쳐 799장을 사용한다. 검증은 이전 합성 53장을 그대로 사용한다.
+
+**미세조정 시작**은 프로젝트 루트에서 아래 명령으로 한다. `label_current`가 이전 입력을 가리키므로 `--data`로 혼합본을 지정한다. 준비 상태만 확인하려면 `--experimental` 뒤에 `--dry-run`을 추가한다.
+
+```bash
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE \
+  /usr/bin/python3 -B -u src/robot1/robot1/learning_label.py \
+  --experimental --data output/datasets/prepared/label15-mixed-side-20261216/data.yaml
+```
+
+합성 학습 장면에 `conditions.camera.view_role=inspection_side`가 있으면 [learning_label.py](src/robot1/robot1/learning_label.py)의 `INSPECTION_SIDE_WEIGHTS`가 지정한 [완료 모델](output/runs/label/train-wsl-label15-l1/weights/best.pt)을 읽는다. [준비 검사 결과](output/runs/label/sim-real/inspection-side-finetune-dry-run.log)에서 `initialization_mode: warm_start`, `pretrained: true`, `resume: false`와 모델 경로를 확인한다. 가중치만 가져와 새 optimizer로 1 epoch부터 시작한다. 결과는 `output/runs/label/finetune-label15-inspection-side/`에 저장하며 이름이 겹치면 새 번호가 붙는다. 중단된 `train-label15-inspection-side`와 배포용 best 링크는 유지한다.
+
+YAML과 CLI로 명시한 설정이 기본값보다 우선하며 같은 항목은 CLI가 우선한다. 측면 데이터를 무작위 초기화 조건으로 비교할 때만 `initialization_mode=scratch`를 추가한다. [옆면 데이터 생성 결과](output/docs/mujoco-learning.md#검사대-옆면-학습-데이터)에 카메라 위치와 실물 비교 조건을 정리했다.
+
+**새 측면 수집을 만들 때만** 아래 절차를 사용한다. 현재 준비한 세트는 시드 `20261227`로 생성했다. 새 수집은 다른 시드와 비어 있는 새 경로가 필요하다. 같은 시드로 기존 수집을 재개할 때는 원래 생성 설정과 소스가 일치해야 한다.
+
+```bash
+ID=$(date +%Y%m%d-%H%M%S)
+SEED=$(date +%s)
+RAW="output/datasets/mujoco/label15-inspection-side-$ID"
+SIDE="output/datasets/prepared/label15-side-train-$ID"
+MIX="output/datasets/prepared/label15-mixed-side-$ID"
+
+env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE MUJOCO_GL=egl \
+  .venv-mujoco/bin/python -B -u src/robot1/robot1/learning_label.py dataset generate \
+  --view-role inspection_side --camera config/example_camera.yaml --allow-example \
+  --seed "$SEED" --count 120 --out "$RAW"
+
+LABEL=(env -u PYTHONHOME -u PYTHONPATH -u PYTHONNOUSERSITE /usr/bin/python3 -B -u src/robot1/robot1/learning_label.py)
+"${LABEL[@]}" dataset export-sim --train-only --data "$RAW" --out "$SIDE"
+"${LABEL[@]}" dataset qa --data "$SIDE/data.yaml" --out "$SIDE" --loader
+```
+
+`$SIDE/class-balance.csv`에서 15종별 수량을 확인하고 `contact-sheet-*.jpg`에서 문자 방향과 상자를 확인한다. 학습용 정답은 `$SIDE/labels/train`의 스티커 TXT다. 원본 수집 폴더의 `labels_bbox`는 물체 형상 상자다. `--train-only`는 새 시드의 val/test 장면을 원본에 남긴다. 아래 명령은 이미 준비한 혼합본을 유지하면서 새 학습분을 추가한다.
+
+```bash
+"${LABEL[@]}" dataset merge --data \
+  output/datasets/prepared/label15-mixed-side-20261216/data.yaml \
+  "$SIDE/data.yaml" --out "$MIX"
+"${LABEL[@]}" --experimental --dry-run --data "$MIX/data.yaml" name="train-label15-side-$ID"
+```
+
 **현재 WSL에서 Label15 학습 시작**
 
 아래 명령은 이 WSL에 준비한 `label15-wsl-60dc31cb`를 사용한다. Git 원본의 절대 경로를 보존하고 이 장비용 메타데이터와 QA를 따로 준비했다. 학습 706장(합성 420장·실물 286장), 검증 53장(합성)이며 독립 실물 평가 자료는 없다. 이 경로가 있는 WSL에서 실행한다.
@@ -437,7 +513,7 @@ Label15의 거리 손실 가중치는 `dfl=1.5`다. 설치된 YOLO26의 `reg_max
 
 **기존 수집과 사전학습 절차**
 
-최근 Shape train10/11/12는 공식 COCO `yolo26n-seg.pt`에서 시작했다. 현재 Label은 `LABEL_TRAIN_PARAMS`의 `initialization_mode=scratch`, `model_family=yolo26n`, `pretrained=False`, `initial_model=null`, `distill_model=null`을 사용한다. 설치된 YOLO26 YAML 구조에서 무작위로 시작해 통합 Sim+Real로 프로젝트 가중치를 만든다. Shape의 train 전용 Photometric(확률0.7, gamma0.7–1.4·대비0.8–1.2·완만한 암부)을 같은 구현으로 적용하고 HSV(.005/.20/.25), 회전±10도·이동±5%·scale±20%를 사용한다. 문자를 뒤집는 flip은0이다.
+최근 Shape train10/11/12는 공식 COCO `yolo26n-seg.pt`에서 시작했다. 측면 카메라 장면이 없는 기존 Label15 사전학습은 `LABEL_TRAIN_PARAMS`의 `initialization_mode=scratch`, `model_family=yolo26n`, `pretrained=False`, `initial_model=null`, `distill_model=null`을 사용한다. 설치된 YOLO26 YAML 구조에서 무작위로 시작해 통합 Sim+Real로 프로젝트 가중치를 만든다. Shape의 train 전용 Photometric(확률0.7, gamma0.7–1.4·대비0.8–1.2·완만한 암부)을 같은 구현으로 적용하고 HSV(.005/.20/.25), 회전±10도·이동±5%·scale±20%를 사용한다. 문자를 뒤집는 flip은0이다.
 
 추가 수집은 새 seed를 지정한다. 같은 출력·seed·설정으로 재실행하면 committed shard 이후부터 재개한다. 새 디렉터리만 만들고 같은 seed를 반복하면 새 scene으로 간주하지 않는다.
 
@@ -464,7 +540,7 @@ PYTHONPATH=src/robot1 /usr/bin/python3 -u -B \
   name=pretrain-sim-real
 ```
 
-실제 검출은 Shape·Label 모두 **conf≥0.7**이다. 파일/preview/ROI/replay와 고정 운영점 평가에서 이 하한을 검사한다. AP 곡선을 계산하는 평가용 `conf=.001`은 별도다. 낮은 confidence·미검출은 UNKNOWN으로 유지한다. 완성된 프로젝트 가중치의 다음 미세조정은 같은15종·YOLO26 detection의 완료 checkpoint를 명시하는 `initialization_mode=warm_start model=... pretrained=True`로 구분한다. 이때 `pretrained=True`는 명시한 프로젝트 checkpoint를 재사용하며, 새 COCO 파일을 선택하는 옵션이 아니다.
+파일 추론과 카메라 미리보기의 검출 기본값과 하한은 **Shape 0.7, Label15 0.6, 기존 N/H/F 0.7**이다. 신뢰도 0.7 미만인 Label15 후보는 물체의 라벨로 확정하지 않는다. AP 곡선을 계산하는 평가용 `conf=.001`은 별도다. 완성된 프로젝트 가중치의 다음 미세조정은 같은15종·YOLO26 detection의 완료 checkpoint를 명시하는 `initialization_mode=warm_start model=... pretrained=True`로 구분한다. 이때 `pretrained=True`는 명시한 프로젝트 checkpoint를 재사용하며, 새 COCO 파일을 선택하는 옵션이 아니다.
 
 이번 실물 확대본은 [data.yaml](output/datasets/prepared/label15-expanded-combined-20261212/data.yaml)에 train706장/1,620개(합성420장+실물286장),val53장/96개,test0으로 구성했다. 원본/주석 SHA,15종 합성 train·val,group/session/exact/near 중복0과 loader 수량을 확인했다.
 
@@ -485,20 +561,21 @@ PYTHONPATH=src/robot1 /usr/bin/python3 -u -B \
 
 이번8epoch는 [완료 기록](output/runs/label/pretrain-expanded-real/training.yaml)과 [best.pt](output/runs/label/pretrain-expanded-real/weights/best.pt)를 저장했다. 합성val mAP50–95는0.30764지만 conf0.7의 TP는9/96이어서 운영용으로 자동 선택하지 않았다. [실물 train3장의 전후 비교](output/runs/label/sim-real/label-comparison-real.jpg)와 [고정 운영점 결과](output/runs/label/sim-real/expanded-operating-point.yaml)를 확인한다.
 
-카메라 없이 저장 RGB 한 장에 두 모델을 실행하려면 다음을 사용한다. Shape와 Label15는 각각 원본 RGB를 입력받으며 Shape 미검출에도 Label 결과를 남긴다. 아래 영상은 학습에 사용한 실물 진단 사례다.
+#### 검사대 옆면 한 장으로 검출 확인
+
+프로젝트 루트에서 12월 12일에 저장한 검사대 옆면의 3번 프레임을 실행한다. Shape와 Label15는 각각 원본 RGB를 입력받으며 Shape가 물체를 놓쳐도 Label15 결과를 남긴다.
 
 ```bash
-cd /home/polar/nero_system/nero_detect_robot
 LABEL_PREDICTION_OUT="output/runs/label/predict-$(date +%Y%m%d-%H%M%S)"
 PYTHONPATH=src/robot1 /usr/bin/python3 -B src/robot1/robot1/learning.py predict \
   --project-root "$PWD" \
-  --image output/datasets/real/handling/capture-20261212-031611-647553/images/capture-20261212-031611-647553-frame-000001.png \
+  --image output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000003.png \
   --shape-model output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt \
-  --label-model output/runs/label/pretrain-expanded-real/weights/best.pt \
-  --conf 0.7 --label-conf 0.7 --imgsz 640 --label-imgsz 640 --device cpu \
+  --label-model output/runs/label/train-wsl-label15-l1/weights/best.pt \
+  --conf 0.7 --label-conf 0.6 --imgsz 640 --label-imgsz 640 --device cpu \
   --out "$LABEL_PREDICTION_OUT"
 ```
 
-`predictions.yaml`과 표시 PNG가 새 출력 폴더에 생성된다. 같은 입력의 실제 명령 실행은 [기록](output/runs/label/sim-real/expanded-file-inference.log)에 남겼다.
+`predictions.yaml`과 `annotated.png`가 새 출력 폴더에 생성된다. 이 프레임의 CPU 실행에서는 `label_F5`가 약 0.652로 표시됐다. `label_detections`에서 `association_status: low_confidence`와 비어 있는 `associated_shape_indices`를 확인한다. `--label-conf 0.7`로 다시 실행하면 이 후보는 표시되지 않는다. [46장 비교](output/docs/mujoco-learning.md#검사대-옆면의-label15-검출)와 [이전 모델의 학습 영상 실행 기록](output/runs/label/sim-real/expanded-file-inference.log)을 구분해 두었다.
 
 원본 PDF·STL·capture/shape/handling 원본·가중치를 보존했다. 2026-12-12 사용자 선택으로 이번 Label15 데이터 전체는 원본·주석·prepared·`label_current`를 Git에 포함하고 이미지·압축 파일은 Git LFS로 전송한다. clone 후 `git lfs pull`로 실제 파일을 받는다. 추가 추적 범위와 명령은 [README의 업로드 안내](README.md#label15-데이터셋-업로드-범위)를 따른다. 그 밖의 미추적 Shape/과거 데이터셋은 별도 이전한다.

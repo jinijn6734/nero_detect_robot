@@ -30,6 +30,18 @@ label_dataset:
     minimum_side_px: 8
     minimum_visible_fraction: 0.35
     incomplete_frame: hold_entire_frame
+# Optional inspection station, selected by generate --view-role inspection_side.
+# Dimensions and lighting are visual assumptions for synthesis only.
+inspection_side:
+  camera_tilt_deg: [74.0, 90.0]  # angle from vertical
+  camera_distance_m: [0.10, 0.82]  # distance to the target on the side
+  oblique_deg: [-48.0, 48.0]
+  roll_jitter_deg: 8.0
+  quarter_turn_probability: 0.20
+  platform_radius_m: 0.10
+  empty_scene_probability: 0.08
+  sticker_probability: 0.86
+  exposure_multiplier: [0.78, 1.15]
 mixing:
   # No fixed Sim:Real ratio; retain all available verified data by default.
   train_real_fraction: null

@@ -1,0 +1,120 @@
+width: 640
+height: 480
+fx: 606.616455078125
+fy: 606.4650268554688
+cx: 330.5199890136719
+cy: 261.83660888671875
+schema: 1
+model: D435i
+source: device
+acquisition_method: ros_camera_info
+device_name: Intel RealSense D435i
+serial: '263822078177'
+device_identity_evidence: operator supplied; not checked against hardware by this
+  importer
+captured_utc: '2026-12-16T14:03:17.078667+00:00'
+K_rect:
+- 606.616455078125
+- 0.0
+- 330.5199890136719
+- 0.0
+- 606.4650268554688
+- 261.83660888671875
+- 0.0
+- 0.0
+- 1.0
+distortion_model: none
+coeffs:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+raw_color:
+  width: 640
+  height: 480
+  fx: 606.616455078125
+  fy: 606.4650268554688
+  cx: 330.5199890136719
+  cy: 261.83660888671875
+  distortion_model: none
+  coeffs:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+ros_camera_info:
+  width: 640
+  height: 480
+  k:
+  - 606.616455078125
+  - 0.0
+  - 330.5199890136719
+  - 0.0
+  - 606.4650268554688
+  - 261.83660888671875
+  - 0.0
+  - 0.0
+  - 1.0
+  d:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  r:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  p:
+  - 606.616455078125
+  - 0.0
+  - 330.5199890136719
+  - 0.0
+  - 0.0
+  - 606.4650268554688
+  - 261.83660888671875
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  distortion_model: plumb_bob
+  binning_x: 0
+  binning_y: 0
+  roi:
+    do_rectify: false
+    height: 0
+    width: 0
+    x_offset: 0
+    y_offset: 0
+  header:
+    frame_id: camera_color_optical_frame
+    stamp:
+      nanosec: 78666992
+      sec: 1797429797
+distortion_convention: none
+rectification_policy: native RGB size, supplied CameraInfo.P unchanged; identity R
+raw_depth: null
+depth_scale_m: null
+depth_to_color_rotation: null
+depth_to_color_translation_m: null
+depth_calibration_status: unknown_not_in_color_camera_info
+aligned_depth_unit_m: null
+provenance:
+  source_path: /home/polar/nero_system/nero_detect_robot/output/datasets/label/inspection-263822078177-20261216/camera_info.yaml
+  source_sha256: 597dab16c1ce70d8e17d853e8d1dd17ba9c1c3b4e8f87497d7b28d5cc4d68a18
+  source_mtime_utc: '2026-12-16T14:05:06.292378+00:00'
+  imported_utc: '2026-12-16T14:05:06.299033+00:00'
+  source_format: ros_camera_info
+  source_topic: /camera/camera/color/camera_info
+  measurement_note: ROS RGB and CameraInfo at the same timestamp. Verified DeviceInfo
+    serial, physical port and single RGB publisher graph. No measured camera-to-robot
+    transform or depth calibration.

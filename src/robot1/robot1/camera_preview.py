@@ -13,8 +13,17 @@ CAPTURE_PARAMS = {
 # 비교 영상만 160×120으로 축소한다. 저장 PNG는 원본 해상도·픽셀이다.
 # ================================================================
 
+# RealSense SDK 시리얼 → 자주 쓰는 카메라 기종. 선행 0을 보존한다.
+CAMERA_MODELS = {
+    "013222070162": "D435",
+    "263722071793": "D435i",
+    "263822078177": "D435i",
+}
+
 import os
 from pathlib import Path
+import re
+import signal
 import socket
 import struct
 import subprocess
@@ -26,7 +35,82 @@ import time
 _HEADER = struct.Struct("<IIIIdqI")
 
 
-def _probe_rgb(topic, seconds, mode):
+def _camera_filter(name, serial, device_type, requested):
+    """Use the same serial/model pairing for SDK discovery and ROS DeviceInfo."""
+    name = name.replace("_", " ").strip()
+    if not serial or (requested and serial != requested):
+        return None
+    if device_type and not re.search(device_type, name, re.I):
+        return None
+    if serial in CAMERA_MODELS:
+        expected = CAMERA_MODELS[serial]
+        pattern = re.escape(expected.lower()) + "$"
+        if not re.search(pattern, name, re.I):
+            raise ValueError(f"SDK serial {serial} is registered as {expected}, got {name}")
+        return pattern
+    # Unlisted cameras remain available through an explicit SDK serial or type.
+    if device_type:
+        return device_type
+    if requested and re.search(r"d435i?$", name, re.I):
+        return r"d435i?$"
+    return None
+
+
+def connected_cameras():
+    """Return local RealSense SDK names, serial strings and firmware, including new devices."""
+    result = subprocess.run(["rs-enumerate-devices", "-s", "--no-eth"], timeout=10,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    listing = result.stdout
+    if result.returncode and "No device detected" not in listing:
+        raise RuntimeError(listing.strip() or "RealSense SDK lookup failed")
+    devices = []
+    for line in listing.splitlines():
+        fields = line.rsplit(None, 2)
+        if len(fields) != 3 or "realsense" not in fields[0].lower():
+            continue
+        name, serial, firmware = fields
+        if re.fullmatch(r"[0-9A-Za-z_-]+", serial) and re.match(r"\d+\.", firmware):
+            devices.append((name.strip(), serial, firmware))
+    return devices
+
+
+def _select_camera(device_type, requested):
+    """Never guess which of two matching cameras to open."""
+    matches = []
+    devices = connected_cameras()
+    for name, serial, _ in devices:
+        pattern = _camera_filter(name, serial, device_type, requested)
+        if pattern:
+            matches.append((serial, pattern))
+    if len(matches) != 1:
+        raise RuntimeError(f"Expected one matching RealSense, found {len(matches)}. "
+                           f"Check NERO_CAMERA_SERIAL against rs-enumerate-devices -s:\n{devices}")
+    return matches[0]
+
+
+def _verify_camera(node, publisher, topic, device_type, serial, destination):
+    """Check the identity of the node actually sending RGB, including reused drivers."""
+    import rclpy
+    import yaml
+    from realsense2_camera_msgs.srv import DeviceInfo
+
+    service = f"{publisher.node_namespace.rstrip('/')}/{publisher.node_name}/device_info"
+    client = node.create_client(DeviceInfo, service)
+    if not client.wait_for_service(timeout_sec=3.0):
+        raise RuntimeError(f"Cannot verify the RGB camera via {service}")
+    future = client.call_async(DeviceInfo.Request())
+    rclpy.spin_until_future_complete(node, future, timeout_sec=3.0)
+    info = future.result() if future.done() else None
+    if info is None or not _camera_filter(info.device_name, info.serial_number, device_type, serial):
+        raise RuntimeError(f"RGB device mismatch: expected {device_type} {serial}, received {info}")
+    with Path(destination).open("x") as stream:
+        yaml.safe_dump(dict(topic=topic, service=service, serial_number=info.serial_number,
+                            publisher_gid=bytes(publisher.endpoint_gid).hex(),
+                            device_name=info.device_name, physical_port=info.physical_port,
+                            firmware_version=info.firmware_version), stream)
+
+
+def _probe_rgb(topic, seconds, mode, *camera):
     """Launcher probe: distinguish absent publishers from ROS errors or stale RGB."""
     import rclpy
     from rclpy.qos import qos_profile_sensor_data
@@ -64,6 +148,8 @@ def _probe_rgb(topic, seconds, mode):
             if any(info.topic_type != "sensor_msgs/msg/Image" for info in publishers):
                 raise ValueError(f"Unexpected message type on {topic}")
             if mode == "frame" and received and publishers:
+                if camera:
+                    _verify_camera(node, publishers[0], topic, *camera)
                 print(1, flush=True)
                 return
         if mode == "publishers":
@@ -75,7 +161,7 @@ def _probe_rgb(topic, seconds, mode):
         rclpy.shutdown()
 
 
-def _ros_reader(fd, topic):
+def _ros_reader(fd, topic, verified_camera=None):
     """System Python ROS subscriber; no user-site ML imports or camera ownership."""
     import numpy as np
     import rclpy
@@ -84,6 +170,13 @@ def _ros_reader(fd, topic):
     from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
     from sensor_msgs.msg import Image
 
+    expected_gid = None
+    if verified_camera:
+        import yaml
+        info = yaml.safe_load(Path(verified_camera).read_text())
+        if info["topic"] != topic or not info["publisher_gid"]:
+            raise ValueError("Missing verified RGB publisher identity")
+        expected_gid = info["publisher_gid"]
     channel = socket.socket(fileno=fd)
     rclpy.init()
     node = rclpy.create_node(f"nero_rgb_preview_{os.getpid()}")
@@ -99,6 +192,12 @@ def _ros_reader(fd, topic):
         if (stamp <= last_stamp or not 0 <= msg.header.stamp.nanosec < 1_000_000_000
                 or not 0 <= age <= 2):
             return
+        if expected_gid:
+            publishers = node.get_publishers_info_by_topic(topic)
+            if not publishers:
+                return
+            if len(publishers) != 1 or bytes(publishers[0].endpoint_gid).hex() != expected_gid:
+                raise RuntimeError("RGB publisher changed. Reconnect and confirm the camera serial.")
         if msg.encoding not in ("rgb8", "bgr8"):
             raise ValueError(f"Expected rgb8/bgr8, received {msg.encoding}")
         if (msg.width <= 0 or msg.height <= 0 or not msg.header.frame_id
@@ -148,18 +247,32 @@ def _read_exact(channel, count):
 class RosRgbStream:
     """Share the existing system-Python ROS reader between preview and capture."""
 
-    def __init__(self, topic, log_directory, stderr=None):
+    def __init__(self, topic, log_directory, stderr=None, *, monitor=None, verified_camera=None):
         self.frame, self.error = None, None
         self.lock = threading.Lock()
         self.parent, child = socket.socketpair()
         environment = dict(os.environ, PYTHONNOUSERSITE="1", PYTHONUNBUFFERED="1",
                            ROS_LOG_DIR=str(log_directory))
         environment.pop("PYTHONHOME", None)
+        self.monitor = monitor is not None
         try:
-            self.process = subprocess.Popen(
-                ["/usr/bin/python3", "-s", str(Path(__file__).resolve()), "--ros-reader",
-                 str(child.fileno()), topic], env=environment, pass_fds=(child.fileno(),),
-                start_new_session=True, stderr=stderr)
+            if self.monitor:
+                monitor_launcher, serial, device_type = monitor
+                # The existing launcher owns discovery, DeviceInfo and driver cleanup.
+                # Use stdin for the reader socket so the launcher's flock fd stays independent.
+                environment.update(NERO_CAMERA_MODE="monitor", NERO_SHAPE_DIAGNOSTIC="0",
+                                   NERO_CAMERA_SERIAL=serial, NERO_CAMERA_DEVICE_TYPE=device_type,
+                                   NERO_MONITOR_SESSION=str(Path(log_directory).parent))
+                environment.setdefault("ROS_LOCALHOST_ONLY", "1")
+                self.process = subprocess.Popen(
+                    ["/bin/bash", str(monitor_launcher)], env=environment, stdin=child,
+                    stdout=stderr, stderr=stderr, start_new_session=True)
+            else:
+                camera_args = [str(verified_camera)] if verified_camera is not None else []
+                self.process = subprocess.Popen(
+                    ["/usr/bin/python3", "-s", str(Path(__file__).resolve()), "--ros-reader",
+                     str(child.fileno()), topic, *camera_args], env=environment, pass_fds=(child.fileno(),),
+                    start_new_session=True, stderr=stderr)
         except BaseException:
             self.parent.close()
             raise
@@ -193,12 +306,25 @@ class RosRgbStream:
 
     def close(self):
         if self.process.poll() is None:
-            self.process.terminate()
+            if self.monitor:
+                # Only this new session. The launcher's EXIT trap owns its separate driver.
+                try:
+                    os.killpg(self.process.pid, signal.SIGINT)
+                except ProcessLookupError:
+                    pass
+            else:
+                self.process.terminate()
             try:
-                self.process.wait(timeout=3)
+                self.process.wait(timeout=8 if self.monitor else 3)
             except subprocess.TimeoutExpired:
-                self.process.kill()
-                self.process.wait(timeout=3)
+                if self.monitor:
+                    try:
+                        os.killpg(self.process.pid, signal.SIGTERM)
+                    except ProcessLookupError:
+                        pass
+                else:
+                    self.process.kill()
+                self.process.wait(timeout=7 if self.monitor else 3)
         self.parent.close()
         self.reader.join(timeout=1)
 
@@ -474,12 +600,28 @@ def run_capture(args):
         print(f"Capture {manifest['status']}: {manifest['images_saved']} PNGs | {directory}", flush=True)
 
 
+def label15_preview_receipt(path):
+    """A named research candidate is usable for preview without publishing a best link."""
+    from .learning import read_yaml, sha256, training_contract
+
+    path = Path(path).resolve(strict=True)
+    record = read_yaml(path.parent.parent / "training.yaml")
+    contract = training_contract("label")
+    if (record.get("status") != "completed" or record.get("target") != "label"
+            or record.get("classes") != contract["classes"]
+            or record.get("class_schema") != contract["schema"]
+            or record.get("best_sha256") != sha256(path)):
+        raise ValueError(f"Expected a completed, unchanged Label15 best checkpoint: {path}")
+    return record
+
+
 def run(args):
     from datetime import datetime, timezone
     import numpy as np
     from .learning import (configure_runtime_paths, selected_checkpoint, completed_checkpoint,
                            load_yolo, class_names, sha256, write_yaml, read_yaml)
-    from .recognition import infer_frame, infer_label_roi, _model_record, inference_confidence, MIN_INFERENCE_CONF
+    from .recognition import (infer_frame, infer_label_roi, infer_label15_frame,
+                              _model_record, inference_confidence)
     from .taxonomy import CLASS_SCHEMA, SHAPE_CLASSES
     from .handling import HANDLING_CLASSES
     from .label_stickers import LABEL_CLASSES
@@ -498,8 +640,11 @@ def run(args):
         raise ValueError("Raw capture requires both --capture-dir and --capture-split")
     if args.capture_first and args.capture_dir is None:
         raise ValueError("--capture-first requires --capture-dir and --capture-split")
-    if args.label_only and (args.shape_only or args.shape_model or args.roi or args.candidate_roi):
-        raise ValueError("--label-only cannot be combined with shape-model/shape-only/roi/candidate-roi")
+    without_shape = args.label_only or args.label15_only
+    if without_shape and (args.shape_only or args.shape_model or args.roi or args.candidate_roi):
+        raise ValueError("Label-only preview cannot be combined with shape-model/shape-only/roi/candidate-roi")
+    if args.label15_only and (not args.label_model or args.capture_dir is not None):
+        raise ValueError("--label15-only requires --label-model and does not collect Shape training images")
     if args.label_roi is not None and not args.label_only:
         raise ValueError("--label-roi requires --label-only")
     diagnostic = args.diagnostic_checkpoint
@@ -508,7 +653,9 @@ def run(args):
     models, records = [], []
     label_target = "handling" if args.label_only else "label"
     label_names = HANDLING_CLASSES if args.label_only else LABEL_CLASSES
-    if args.label_model and not args.label_only and not args.shape_only:
+    if args.label15_only:
+        receipt = label15_preview_receipt(args.label_model.expanduser())
+    elif args.label_model and not args.label_only and not args.shape_only:
         receipt_path = args.label_model.expanduser().resolve(strict=True).parent.parent / "training.yaml"
         receipt = read_yaml(receipt_path) if receipt_path.is_file() else {"target": "handling"}
         if receipt.get("target") == "handling":
@@ -516,7 +663,7 @@ def run(args):
     for target, explicit, task, names in (
             ("shape", args.shape_model, "segment", SHAPE_CLASSES),
             (label_target, args.label_model, "detect", label_names)):
-        if (target in ("handling", "label") and args.shape_only) or (target == "shape" and args.label_only):
+        if (target in ("handling", "label") and args.shape_only) or (target == "shape" and without_shape):
             models.append(None)
             records.append(None)
             continue
@@ -526,7 +673,7 @@ def run(args):
         else:
             path, selection = selected_checkpoint(args.project_root, target=target)
         if path is None:
-            if target == "shape" or args.label_only:
+            if target == "shape" or without_shape:
                 raise ValueError(f"No completed {target} model; specify a completed checkpoint for this task")
             models.append(None)
             records.append(None)
@@ -560,12 +707,14 @@ def run(args):
 
     # Default operating points follow the evaluation used to select each model.
     # Explicit model/options still support candidate inspection before promotion.
-    for index, confidence_name, size_name, fallback in ((0, "conf", "imgsz", .7),
-                                                       (1, "label_conf", "label_imgsz", .7)):
+    for index, confidence_name, size_name in ((0, "conf", "imgsz"), (1, "label_conf", "label_imgsz")):
         settings = records[index]["deployment_selection"].get("settings", {}) if records[index] else {}
-        if getattr(args, confidence_name) is None:
-            setattr(args, confidence_name, max(MIN_INFERENCE_CONF, settings.get("decision_confidence", fallback)))
-        setattr(args, confidence_name, inference_confidence(getattr(args, confidence_name), confidence_name))
+        label15 = index == 1 and models[1] is not None and label_target == "label"
+        confidence = getattr(args, confidence_name)
+        if confidence is None and settings:
+            minimum = inference_confidence(None, label15=label15)
+            confidence = max(minimum, settings.get("decision_confidence", minimum))
+        setattr(args, confidence_name, inference_confidence(confidence, confidence_name, label15=label15))
         if getattr(args, size_name) is None:
             setattr(args, size_name, settings.get("input_size", 640))
         if records[index]:
@@ -584,7 +733,8 @@ def run(args):
                    started_at_utc=datetime.now(timezone.utc).isoformat(),
                    topic=args.topic, ros_domain_id=os.environ.get("ROS_DOMAIN_ID", "0"),
                    shape_model=records[0], label_model=records[1], device=device,
-                   recognition_mode=("label_roi_diagnostic" if args.label_only else
+                   recognition_mode=("label15_full_rgb" if args.label15_only else
+                                     "label_roi_diagnostic" if args.label_only else
                                      "shape_only" if args.shape_only else "shape_and_handling"),
                    label_model_status=("disabled" if args.shape_only else
                                        "ready" if models[1] else "model_not_ready"),
@@ -593,8 +743,14 @@ def run(args):
                    shape_mask_overlay=bool(args.shape_only),
                    shape_roi_source_xyxy=args.roi, candidate_roi_source_xyxy=args.candidate_roi,
                    label_imgsz=args.label_imgsz, frames_processed=0, rgb_status="waiting",
-                   diagnostic_only=diagnostic,
+                   diagnostic_only=diagnostic or args.label15_only,
                    scope="Live RGB preview; pixel coordinates only; no depth or robot commands")
+    if args.label15_only:
+        records[1].update(training_scope=receipt["training_scope"],
+                          production_approved=receipt.get("production_approved", False),
+                          classes=list(LABEL_CLASSES), class_schema=receipt["class_schema"])
+        summary.update(ownership_status="not_evaluated", latest_label_detections=[],
+                       fresh_frames=0, frames_with_labels=0)
     if args.label_only:
         summary.update(label_roi_source_xyxy=args.label_roi,
                        ownership_status="not_evaluated_manual_roi")
@@ -636,7 +792,7 @@ def run(args):
         write_yaml(output / "session.yaml", summary)
 
     stream = RosRgbStream(args.topic, output / "ros_log")
-    title = "NERO | D435 | B/C/H recognition"
+    title = "NERO | Label15 | Full RGB preview" if args.label15_only else "NERO | D435 | B/C/H recognition"
     if diagnostic:
         title += " | INTERRUPTED CHECKPOINT DIAGNOSTIC"
     started = last_report = rate_start = time.monotonic()
@@ -663,9 +819,13 @@ def run(args):
                 summary["latest_objects"] = []
                 summary["latest_fallback_candidates"] = []
                 summary["latest_label_diagnostics"] = []
+                summary["latest_label_detections"] = []
             if frame is not None and frame[0] != last_sequence and now - frame[2] <= 2:
                 last_sequence, bgr, arrival, sec, nsec, frame_id = frame
-                if args.label_only:
+                if args.label15_only:
+                    result = infer_label15_frame(bgr, models[1], device=device,
+                                                 confidence=args.label_conf, imgsz=args.label_imgsz)
+                elif args.label_only:
                     if label_roi is None:
                         print("Select one whole object, then Enter/Space; C cancels. R selects again.", flush=True)
                         x, y, w, h = cv2.selectROI(title, bgr, showCrosshair=True)
@@ -682,9 +842,10 @@ def run(args):
                                          label_conf=args.label_conf, imgsz=args.imgsz,
                                          label_imgsz=args.label_imgsz, roi=args.roi,
                                          candidate_roi=args.candidate_roi, shape_only=args.shape_only)
-                summary["latest_label_detections"] = result.get("label_detections", [])
                 if not args.label_only:
                     summary["recognition_mode"] = result["recognition_mode"]
+                if result["recognition_mode"] == "independent_full_RGB_shape_and_label15":
+                    summary["label_association_conf"] = result["label_association_conf"]
                 shown = cv2.copyMakeBorder(result["annotated_bgr"], 54, 0, 0, 0,
                                            cv2.BORDER_CONSTANT, value=(25, 25, 25))
                 rate_count += 1
@@ -694,12 +855,21 @@ def run(args):
                     rate_count, rate_start = 0, finished
                 delay_ms = (finished - arrival) * 1000
                 fresh = delay_ms <= 2000
+                summary["latest_label_detections"] = result.get("label_detections", []) if fresh else []
                 processed_frame = frame if fresh else None
-                mode_caption = "Shape only" if args.shape_only else f"Labels: {summary['label_model_status']}"
+                mode_caption = (f"Shape conf >= {args.conf:.2f}" if args.shape_only
+                                else f"Labels: {summary['label_model_status']}")
                 lines = [f"B/C/H | {device} | {fps:.1f} FPS | YOLO {len(result['objects'])} | HSV {len(result['fallback']['candidates'])} | Q: exit",
                          f"RGB receive-to-display {delay_ms:.0f} ms | {mode_caption}"]
                 if diagnostic:
                     lines[1] = f"DIAGNOSTIC | interrupted | epoch {records[0]['checkpoint_epoch'] + 1} | RGB {delay_ms:.0f} ms"
+                if args.label15_only:
+                    count = len(summary["latest_label_detections"])
+                    if fresh:
+                        summary["fresh_frames"] += 1
+                        summary["frames_with_labels"] += int(count > 0)
+                    lines = [f"Label15 | Full RGB | {count} stickers | conf >= {args.label_conf:.2f} | {fps:.1f} FPS",
+                             f"Research preview | RGB {delay_ms:.0f} ms | S: save | Q: exit"]
                 if args.label_only:
                     label = result["label_diagnostics"][0]["handling_label"]
                     lines = [f"N/H/F manual ROI | {label} | {fps:.1f} FPS | R: select | Q: exit",
@@ -735,7 +905,7 @@ def run(args):
                 write_yaml(output / "session.yaml", summary)
                 last_report = now
             key = cv2.waitKey(10) & 0xFF
-            if key in (27, ord("q")) or cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
+            if key in (27, ord("q"), ord("Q")) or cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
                 break
             if key == ord("r") and args.label_only:
                 label_roi = None
@@ -776,9 +946,11 @@ def run(args):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 4 and sys.argv[1] == "--ros-reader":
-        _ros_reader(int(sys.argv[2]), sys.argv[3])
-    elif len(sys.argv) == 5 and sys.argv[1] == "--probe-rgb":
-        _probe_rgb(sys.argv[2], float(sys.argv[3]), sys.argv[4])
+    if len(sys.argv) in (4, 5) and sys.argv[1] == "--ros-reader":
+        _ros_reader(int(sys.argv[2]), *sys.argv[3:])
+    elif len(sys.argv) == 4 and sys.argv[1] == "--select-camera":
+        print(*_select_camera(sys.argv[2], sys.argv[3]))
+    elif len(sys.argv) in (5, 8) and sys.argv[1] == "--probe-rgb":
+        _probe_rgb(sys.argv[2], float(sys.argv[3]), sys.argv[4], *sys.argv[5:])
     else:
         raise SystemExit("Use learning.py preview or the run-shape-camera.sh launcher")

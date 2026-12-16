@@ -1,0 +1,7227 @@
+selected_utc: '2026-12-16T11:21:50.382644+00:00'
+scope: Exploratory side-view replay only. No training or independent real benchmark.
+real_capture: output/datasets/real/handling/capture-20261212-023152-525430/capture_manifest.yaml
+manifest_sha256: 97fa9c0f4311a08dc3100ecb7ff04530961dcf1742c958c3193504284b3e6fe9
+scene_ids:
+- 0
+original_split: train
+driver_log_same_namespace_and_time: output/runs/perception/capture-camera-20261212-023146-ZR1Nbc/ros_log/realsense2_camera_node_170945_1797010311336.log
+rgb_grid_wh:
+- 640
+- 480
+selection: Before model inference, visually readable sides at several scales and roll,
+  plus blank white faces. Repeated views of the same objects. Camera movement, obscured
+  views and unrelated content excluded. F4 is peripheral, sometimes partly occluded.
+reference_method: AI visual review against F4/F5 textures and RGB contours, approximate
+  outer xyxy in original pixels, no human verification. No model outputs used for
+  selection or localization.
+human_verified: false
+model_dataset: output/datasets/prepared/label15-wsl-60dc31cb/export.yaml
+model_export_sha256: c3e028516c30e15b0f3707cabf1a9dcbcd8fdd990cba4be9968f97418f78c4ef
+selected_decoded_rgb_overlap_with_prepared: 0
+session_decoded_rgb_overlap_with_prepared: 0
+matching: per frame by descending confidence, same 15-way class, maximum available
+  IoU >= 0.5, one to one
+real_frames:
+- frame: 1
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000001.png
+  png_sha256: 6441628eb5df0643cad0d9f0964974b0ba308cf84dfd8c3ad1325c38ae900403
+  decoded_rgb_sha256: ff6d1b335f6791ae02c7d5fdcb13d48308a68ccebe019ca717be499bff89a85e
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 376
+    - 258
+    - 406
+    - 288
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.7412258982658386
+        bbox_xyxy:
+        - 372.71734619140625
+        - 256.47247314453125
+        - 413.65850830078125
+        - 298.14971923828125
+        match_index: 0
+        max_same_class_iou: 0.52745
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.7412258982658386
+        bbox_xyxy:
+        - 372.71734619140625
+        - 256.47247314453125
+        - 413.65850830078125
+        - 298.14971923828125
+        match_index: 0
+        max_same_class_iou: 0.52745
+      missed_indices: []
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.8673770427703857
+        bbox_xyxy:
+        - 372.9232482910156
+        - 255.95639038085938
+        - 410.9335021972656
+        - 298.9527893066406
+        match_index: 0
+        max_same_class_iou: 0.55069
+      - class_name: label_F4
+        confidence: 0.6133713722229004
+        bbox_xyxy:
+        - 288.4921875
+        - 303.86444091796875
+        - 323.1807556152344
+        - 322.2054443359375
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+- frame: 3
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000003.png
+  png_sha256: 01682fe9c6bd8b015dabd909c465e848f90cdcd646b2f32df62f723e9e701560
+  decoded_rgb_sha256: fe761074a4d9e0229acf458f6cebf387d47131c5fd9c9788fb7e96ffe80b3565
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 376
+    - 258
+    - 406
+    - 288
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.651602566242218
+        bbox_xyxy:
+        - 372.78912353515625
+        - 256.0418701171875
+        - 413.60821533203125
+        - 297.851806640625
+        match_index: 0
+        max_same_class_iou: 0.52735
+      missed_indices: []
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.8620985746383667
+        bbox_xyxy:
+        - 372.74737548828125
+        - 255.6218719482422
+        - 411.0067443847656
+        - 298.93145751953125
+        match_index: 0
+        max_same_class_iou: 0.54315
+      missed_indices: []
+- frame: 5
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000005.png
+  png_sha256: d82e903500ae615f23791d3a7dd6b374b3f8904a9902e85045e4a9e883f6f560
+  decoded_rgb_sha256: a9d53b9e52a88db0df3ddb29fa10e3bf11ad0f889dd983e8348950ee20c8b5c8
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 376
+    - 258
+    - 406
+    - 288
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.6547600030899048
+        bbox_xyxy:
+        - 372.32867431640625
+        - 256.08599853515625
+        - 413.45428466796875
+        - 298.1441650390625
+        match_index: 0
+        max_same_class_iou: 0.52033
+      missed_indices: []
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.8716204166412354
+        bbox_xyxy:
+        - 372.793212890625
+        - 256.0631408691406
+        - 410.84979248046875
+        - 299.122802734375
+        match_index: 0
+        max_same_class_iou: 0.54921
+      missed_indices: []
+- frame: 7
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000007.png
+  png_sha256: 36faaaf67728dd534968310edca662c3382478734ff4bcf9c514e059703fb70e
+  decoded_rgb_sha256: 7c3b4f751fae6aa129f05f28b87f95b80f3a6b5b5e42780b2728e661214e1d05
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 376
+    - 258
+    - 406
+    - 288
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.6439411044120789
+        bbox_xyxy:
+        - 372.5948486328125
+        - 255.95855712890625
+        - 413.35302734375
+        - 297.73626708984375
+        match_index: 0
+        max_same_class_iou: 0.52855
+      missed_indices: []
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.6413977742195129
+        bbox_xyxy:
+        - 133.35543823242188
+        - 359.0550842285156
+        - 218.42236328125
+        - 436.45855712890625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.8495357036590576
+        bbox_xyxy:
+        - 372.48455810546875
+        - 255.81051635742188
+        - 410.83575439453125
+        - 298.86944580078125
+        match_index: 0
+        max_same_class_iou: 0.545
+      missed_indices: []
+- frame: 9
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000009.png
+  png_sha256: c52cdb0cab9b596a45898198c8022198d90091314647ba04f1325111b0f56f77
+  decoded_rgb_sha256: 46b3f904a6b52c5b2af858812f654ac07f8b083cf8ab46a9ec100d67759c82ff
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 376
+    - 258
+    - 406
+    - 288
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.6403723359107971
+        bbox_xyxy:
+        - 372.3912658691406
+        - 255.97979736328125
+        - 413.3735046386719
+        - 297.97662353515625
+        match_index: 0
+        max_same_class_iou: 0.52291
+      missed_indices: []
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.8694140911102295
+        bbox_xyxy:
+        - 372.49139404296875
+        - 255.6811981201172
+        - 410.8492126464844
+        - 299.1022033691406
+        match_index: 0
+        max_same_class_iou: 0.54037
+      - class_name: label_F4
+        confidence: 0.6032507419586182
+        bbox_xyxy:
+        - 160.4685821533203
+        - 305.20172119140625
+        - 199.2213134765625
+        - 329.60101318359375
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+- frame: 13
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000013.png
+  png_sha256: 050cc1b8d24deb5302eaac6dae72e69ef6b454af6a2d8861fda2a7af8de46e5b
+  decoded_rgb_sha256: 17436b1d05ce32d0dcd4b5af51dde0edbe3ee8f744a6057fb54211d33d29a623
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 376
+    - 258
+    - 406
+    - 288
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.6040832996368408
+        bbox_xyxy:
+        - 132.35227966308594
+        - 355.51177978515625
+        - 220.3577880859375
+        - 438.1636962890625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.6995618343353271
+        bbox_xyxy:
+        - 373.10015869140625
+        - 256.04913330078125
+        - 410.09454345703125
+        - 298.2987060546875
+        match_index: 0
+        max_same_class_iou: 0.57582
+      - class_name: label_F4
+        confidence: 0.6134679317474365
+        bbox_xyxy:
+        - 291.1165466308594
+        - 303.95843505859375
+        - 323.879638671875
+        - 321.712890625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+- frame: 21
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000021.png
+  png_sha256: 84f190836b3ac55fa2a3cd74569862ce80c66031a2880e1045ec0b0e25b00c7f
+  decoded_rgb_sha256: a79c6b44508766e5ff3bf598ee87cbd6ffc16893cead4f9281510f7e4051e46f
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 377
+    - 258
+    - 407
+    - 288
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.8839622139930725
+        bbox_xyxy:
+        - 373.1689453125
+        - 255.4936065673828
+        - 411.1455993652344
+        - 297.6184997558594
+        match_index: 0
+        max_same_class_iou: 0.56258
+      missed_indices: []
+- frame: 131
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000131.png
+  png_sha256: 0199a62a4db88126c75f987c06416ad30821fe54592fa23d53b5ea3901292580
+  decoded_rgb_sha256: 2eb22619773b71d73fd59abc4659c70a57ab868e614afa26e11e9492ac9f5994
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 268
+    - 171
+    - 327
+    - 227
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.9634125232696533
+        bbox_xyxy:
+        - 370.04425048828125
+        - 330.9892578125
+        - 409.61358642578125
+        - 370.3101806640625
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.8729094862937927
+        bbox_xyxy:
+        - 210.47557067871094
+        - 334.0120849609375
+        - 253.1692352294922
+        - 377.3233642578125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.8171551823616028
+        bbox_xyxy:
+        - 444.94708251953125
+        - 335.4275817871094
+        - 486.96417236328125
+        - 378.5151062011719
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F5
+        confidence: 0.8093579411506653
+        bbox_xyxy:
+        - 281.6624755859375
+        - 265.4040222167969
+        - 334.94976806640625
+        - 309.2756652832031
+        match_index: null
+        max_same_class_iou: 0.0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.9634125232696533
+        bbox_xyxy:
+        - 370.04425048828125
+        - 330.9892578125
+        - 409.61358642578125
+        - 370.3101806640625
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.8729094862937927
+        bbox_xyxy:
+        - 210.47557067871094
+        - 334.0120849609375
+        - 253.1692352294922
+        - 377.3233642578125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.8171551823616028
+        bbox_xyxy:
+        - 444.94708251953125
+        - 335.4275817871094
+        - 486.96417236328125
+        - 378.5151062011719
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F5
+        confidence: 0.8093579411506653
+        bbox_xyxy:
+        - 281.6624755859375
+        - 265.4040222167969
+        - 334.94976806640625
+        - 309.2756652832031
+        match_index: null
+        max_same_class_iou: 0.0
+      - class_name: label_N2
+        confidence: 0.6414458155632019
+        bbox_xyxy:
+        - 133.80824279785156
+        - 342.87322998046875
+        - 175.66941833496094
+        - 387.35906982421875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.6681674122810364
+        bbox_xyxy:
+        - 259.7452087402344
+        - 163.92141723632812
+        - 336.0391540527344
+        - 241.60763549804688
+        match_index: 0
+        max_same_class_iou: 0.55745
+      missed_indices: []
+    imgsz_512:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.7656489610671997
+        bbox_xyxy:
+        - 259.8537292480469
+        - 168.36524963378906
+        - 334.62103271484375
+        - 245.13824462890625
+        match_index: 0
+        max_same_class_iou: 0.5756
+      - class_name: label_N2
+        confidence: 0.6786514520645142
+        bbox_xyxy:
+        - 207.5936737060547
+        - 332.33184814453125
+        - 254.27496337890625
+        - 380.0811767578125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F5
+        confidence: 0.6513882279396057
+        bbox_xyxy:
+        - 275.1284484863281
+        - 265.16583251953125
+        - 344.041748046875
+        - 312.7685241699219
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_800:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.6544175744056702
+        bbox_xyxy:
+        - 372.5506286621094
+        - 332.46240234375
+        - 410.540771484375
+        - 369.33135986328125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 134
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000134.png
+  png_sha256: 50dd9af2d9222b9e0657c467e8f7073f0ef4aa92de427b0a4062ebe277f0391e
+  decoded_rgb_sha256: d3485b04808b7bc81e741c3ef46401de20aaabfd630d3998214cdc95c11c07d0
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 304
+    - 162
+    - 365
+    - 223
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.9588019251823425
+        bbox_xyxy:
+        - 449.09130859375
+        - 343.94378662109375
+        - 493.8218994140625
+        - 388.09747314453125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.9393898844718933
+        bbox_xyxy:
+        - 263.9725341796875
+        - 347.45831298828125
+        - 306.46453857421875
+        - 391.0673828125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.8040183186531067
+        bbox_xyxy:
+        - 177.24606323242188
+        - 357.7942810058594
+        - 220.73855590820312
+        - 405.7609558105469
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.9588019251823425
+        bbox_xyxy:
+        - 449.09130859375
+        - 343.94378662109375
+        - 493.8218994140625
+        - 388.09747314453125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.9393898844718933
+        bbox_xyxy:
+        - 263.9725341796875
+        - 347.45831298828125
+        - 306.46453857421875
+        - 391.0673828125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.8040183186531067
+        bbox_xyxy:
+        - 177.24606323242188
+        - 357.7942810058594
+        - 220.73855590820312
+        - 405.7609558105469
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.6148949861526489
+        bbox_xyxy:
+        - 295.46685791015625
+        - 263.32672119140625
+        - 399.78863525390625
+        - 326.25994873046875
+        match_index: null
+        max_same_class_iou: 0.0
+      - class_name: label_F5
+        confidence: 0.6070095300674438
+        bbox_xyxy:
+        - 292.8531494140625
+        - 152.55628967285156
+        - 380.1790771484375
+        - 237.4512939453125
+        match_index: 0
+        max_same_class_iou: 0.50192
+      missed_indices: []
+    imgsz_416:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8305444717407227
+        bbox_xyxy:
+        - 292.9722900390625
+        - 156.379638671875
+        - 374.8674621582031
+        - 240.71060180664062
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8101241588592529
+        bbox_xyxy:
+        - 447.73504638671875
+        - 340.2812194824219
+        - 496.1942138671875
+        - 391.10595703125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.8070459365844727
+        bbox_xyxy:
+        - 257.46343994140625
+        - 344.2430114746094
+        - 309.9590148925781
+        - 394.2864990234375
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.6886674165725708
+        bbox_xyxy:
+        - 293.50494384765625
+        - 156.75682067871094
+        - 375.7763671875
+        - 239.9181365966797
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F5
+        confidence: 0.673897922039032
+        bbox_xyxy:
+        - 321.9439392089844
+        - 265.4832458496094
+        - 390.24981689453125
+        - 316.1692810058594
+        match_index: null
+        max_same_class_iou: 0.0
+      - class_name: label_N2
+        confidence: 0.6408505439758301
+        bbox_xyxy:
+        - 172.77259826660156
+        - 354.04150390625
+        - 223.63002014160156
+        - 407.09417724609375
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.9083804488182068
+        bbox_xyxy:
+        - 265.6502990722656
+        - 349.82855224609375
+        - 304.1686096191406
+        - 388.41937255859375
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.8393468856811523
+        bbox_xyxy:
+        - 452.7818908691406
+        - 345.51593017578125
+        - 491.199462890625
+        - 387.61767578125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 137
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000137.png
+  png_sha256: e0e72e6176f2e32c9357747953457636e683808bd174de7da7ec057bc76b4d91
+  decoded_rgb_sha256: f58b227b4ada238b7bd553b9e12fbfcb1ff0a1415b5e7938ad28dd2334dc1f60
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 268
+    - 143
+    - 341
+    - 216
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6233876347541809
+        bbox_xyxy:
+        - 174.36993408203125
+        - 218.34112548828125
+        - 221.34255981445312
+        - 237.11602783203125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_H5
+        confidence: 0.8511942625045776
+        bbox_xyxy:
+        - 226.7945098876953
+        - 286.5294189453125
+        - 325.56988525390625
+        - 351.4803466796875
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7853529453277588
+        bbox_xyxy:
+        - 179.41964721679688
+        - 395.5657958984375
+        - 251.56100463867188
+        - 471.7203369140625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.7620315551757812
+        bbox_xyxy:
+        - 475.934326171875
+        - 392.29718017578125
+        - 539.491455078125
+        - 459.0482482910156
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.6885789036750793
+        bbox_xyxy:
+        - 257.0744934082031
+        - 136.8658905029297
+        - 354.45440673828125
+        - 235.93243408203125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.6744604110717773
+        bbox_xyxy:
+        - 184.00973510742188
+        - 400.98736572265625
+        - 247.85533142089844
+        - 468.7301940917969
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.656450092792511
+        bbox_xyxy:
+        - 175.35507202148438
+        - 221.02041625976562
+        - 216.2146453857422
+        - 234.5832061767578
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N4
+        confidence: 0.6558780074119568
+        bbox_xyxy:
+        - 90.23136901855469
+        - 317.63555908203125
+        - 133.6962127685547
+        - 350.40606689453125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6384739279747009
+        bbox_xyxy:
+        - 391.7173156738281
+        - 214.11929321289062
+        - 433.49444580078125
+        - 232.43399047851562
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 139
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000139.png
+  png_sha256: 7588761f5f253d1950e9aa79e9ef015b55c072bb4db9deada1ec3c6280b8a08f
+  decoded_rgb_sha256: 6903638e64d9a6574a1b60b9d8959417f66ddd02f0fdcb79d7341dec0662612c
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 267
+    - 151
+    - 335
+    - 219
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.9014438986778259
+        bbox_xyxy:
+        - 253.0757598876953
+        - 143.3515167236328
+        - 345.98065185546875
+        - 238.31182861328125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8719051480293274
+        bbox_xyxy:
+        - 436.33221435546875
+        - 366.31622314453125
+        - 499.2532653808594
+        - 428.5592956542969
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.803007185459137
+        bbox_xyxy:
+        - 194.09230041503906
+        - 374.84259033203125
+        - 254.21192932128906
+        - 439.2732849121094
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7951108813285828
+        bbox_xyxy:
+        - 253.7557830810547
+        - 139.89004516601562
+        - 349.7554016113281
+        - 235.73899841308594
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F5
+        confidence: 0.6082466244697571
+        bbox_xyxy:
+        - 278.9246520996094
+        - 267.0066223144531
+        - 364.98443603515625
+        - 332.1886291503906
+        match_index: null
+        max_same_class_iou: 0.0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.7632193565368652
+        bbox_xyxy:
+        - 440.26385498046875
+        - 371.4689636230469
+        - 495.2781982421875
+        - 427.7168273925781
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7562173008918762
+        bbox_xyxy:
+        - 197.85194396972656
+        - 377.62237548828125
+        - 251.99508666992188
+        - 435.1280212402344
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6633191108703613
+        bbox_xyxy:
+        - 179.84988403320312
+        - 223.27438354492188
+        - 221.58541870117188
+        - 237.8700408935547
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 141
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000141.png
+  png_sha256: 5548d690c027f5af0c5dd31c51433458336fb4b885d801c9522ebc6d2fcf5311
+  decoded_rgb_sha256: 82bf259f29290939d60eb8dd13997b221e791bdeb9d74ad377e2b662d004761d
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 351
+    - 238
+    - 408
+    - 294
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8308122158050537
+        bbox_xyxy:
+        - 342.50848388671875
+        - 236.0247802734375
+        - 415.15191650390625
+        - 309.632080078125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.7450710535049438
+        bbox_xyxy:
+        - 436.767333984375
+        - 293.455810546875
+        - 483.6651611328125
+        - 317.5159912109375
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.7148870229721069
+        bbox_xyxy:
+        - 276.485595703125
+        - 289.31390380859375
+        - 322.1341552734375
+        - 308.37530517578125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8308122158050537
+        bbox_xyxy:
+        - 342.50848388671875
+        - 236.0247802734375
+        - 415.15191650390625
+        - 309.632080078125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.7450710535049438
+        bbox_xyxy:
+        - 436.767333984375
+        - 293.455810546875
+        - 483.6651611328125
+        - 317.5159912109375
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.7148870229721069
+        bbox_xyxy:
+        - 276.485595703125
+        - 289.31390380859375
+        - 322.1341552734375
+        - 308.37530517578125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.6482449769973755
+        bbox_xyxy:
+        - 335.57794189453125
+        - 229.54537963867188
+        - 426.46307373046875
+        - 320.1655578613281
+        match_index: null
+        max_same_class_iou: 0.38757
+      - class_name: label_F4
+        confidence: 0.6350741386413574
+        bbox_xyxy:
+        - 0.0
+        - 298.2826232910156
+        - 89.71466827392578
+        - 392.5354309082031
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7107822299003601
+        bbox_xyxy:
+        - 0.0
+        - 302.35943603515625
+        - 83.24300384521484
+        - 388.2488708496094
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.6811104416847229
+        bbox_xyxy:
+        - 339.06353759765625
+        - 230.1729278564453
+        - 420.179931640625
+        - 315.4967956542969
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6548682451248169
+        bbox_xyxy:
+        - 429.8030090332031
+        - 293.8681335449219
+        - 480.72021484375
+        - 319.56707763671875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8032862544059753
+        bbox_xyxy:
+        - 443.1224670410156
+        - 295.2821960449219
+        - 481.21014404296875
+        - 317.5745849609375
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.766983151435852
+        bbox_xyxy:
+        - 278.0154724121094
+        - 291.057373046875
+        - 315.8855895996094
+        - 306.48883056640625
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.747019350528717
+        bbox_xyxy:
+        - 141.1984100341797
+        - 261.58355712890625
+        - 177.4185333251953
+        - 298.08013916015625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 143
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000143.png
+  png_sha256: 5035c27b8c7c859a314f06c1cb442c063ef7c12fd35bcc43ba9d155f74ca03b1
+  decoded_rgb_sha256: 3c9463ee2b9ee6ceca8e4eb5fa8e584e63ef49ccfef15fa4e97725f7ca0fc3c2
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 287
+    - 299
+    - 343
+    - 355
+    face: side
+  - class_name: label_F4
+    bbox_xyxy:
+    - 584
+    - 418
+    - 626
+    - 458
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9345391988754272
+        bbox_xyxy:
+        - 579.7960205078125
+        - 413.52294921875
+        - 629.8939208984375
+        - 462.54443359375
+        match_index: 1
+        max_same_class_iou: 0.68407
+      - class_name: label_F4
+        confidence: 0.8025346994400024
+        bbox_xyxy:
+        - 0.0
+        - 443.744140625
+        - 45.56654739379883
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9345391988754272
+        bbox_xyxy:
+        - 579.7960205078125
+        - 413.52294921875
+        - 629.8939208984375
+        - 462.54443359375
+        match_index: 1
+        max_same_class_iou: 0.68407
+      - class_name: label_F4
+        confidence: 0.8025346994400024
+        bbox_xyxy:
+        - 0.0
+        - 443.744140625
+        - 45.56654739379883
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+      - 1
+    imgsz_416:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.9082452058792114
+        bbox_xyxy:
+        - 278.3486328125
+        - 290.578369140625
+        - 354.1112060546875
+        - 374.12158203125
+        match_index: null
+        max_same_class_iou: 0.49546
+      - class_name: label_F4
+        confidence: 0.7842946648597717
+        bbox_xyxy:
+        - 562.9603881835938
+        - 410.616943359375
+        - 638.7760620117188
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0.31937
+      - class_name: label_N2
+        confidence: 0.6557865142822266
+        bbox_xyxy:
+        - 58.50290298461914
+        - 241.28836059570312
+        - 124.32442474365234
+        - 307.4800720214844
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+      - 1
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8919283747673035
+        bbox_xyxy:
+        - 579.333251953125
+        - 412.83721923828125
+        - 631.626220703125
+        - 466.73614501953125
+        match_index: 1
+        max_same_class_iou: 0.59605
+      - class_name: label_F5
+        confidence: 0.7613757848739624
+        bbox_xyxy:
+        - 279.4903564453125
+        - 292.777587890625
+        - 349.6818542480469
+        - 369.27447509765625
+        match_index: 0
+        max_same_class_iou: 0.58405
+      - class_name: label_F4
+        confidence: 0.6741296648979187
+        bbox_xyxy:
+        - 0.0
+        - 441.8977966308594
+        - 48.43507385253906
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_H2
+        confidence: 0.6340402960777283
+        bbox_xyxy:
+        - 285.6729736328125
+        - 423.2153015136719
+        - 358.6873474121094
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8550580739974976
+        bbox_xyxy:
+        - 0.0
+        - 446.732421875
+        - 44.7119140625
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0.0
+      - class_name: label_F4
+        confidence: 0.8028758764266968
+        bbox_xyxy:
+        - 579.3740234375
+        - 413.6255798339844
+        - 629.6158447265625
+        - 463.16815185546875
+        match_index: 1
+        max_same_class_iou: 0.67494
+      missed_indices:
+      - 0
+- frame: 144
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000144.png
+  png_sha256: 1f0e207ef5d1903399e9c8d4d47a905d6b88b181a2fabd102904f2e089fd1c9f
+  decoded_rgb_sha256: dfa5fedf88d5646dce3dc908331c88a703e1b4a7234debf6448447eae3d3131f
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 280
+    - 285
+    - 335
+    - 340
+    face: side
+  - class_name: label_F4
+    bbox_xyxy:
+    - 572
+    - 404
+    - 614
+    - 447
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9144850373268127
+        bbox_xyxy:
+        - 568.8831787109375
+        - 400.34857177734375
+        - 618.0538330078125
+        - 449.33087158203125
+        match_index: 1
+        max_same_class_iou: 0.74985
+      - class_name: label_F4
+        confidence: 0.8835994601249695
+        bbox_xyxy:
+        - 0.0
+        - 427.1386413574219
+        - 50.10643005371094
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9144850373268127
+        bbox_xyxy:
+        - 568.8831787109375
+        - 400.34857177734375
+        - 618.0538330078125
+        - 449.33087158203125
+        match_index: 1
+        max_same_class_iou: 0.74985
+      - class_name: label_F4
+        confidence: 0.8835994601249695
+        bbox_xyxy:
+        - 0.0
+        - 427.1386413574219
+        - 50.10643005371094
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.7076448798179626
+        bbox_xyxy:
+        - 265.28143310546875
+        - 275.834716796875
+        - 359.27532958984375
+        - 371.6611328125
+        match_index: null
+        max_same_class_iou: 0.33585
+      missed_indices:
+      - 0
+      - 1
+    imgsz_416:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.8392195105552673
+        bbox_xyxy:
+        - 267.3523864746094
+        - 278.3026123046875
+        - 350.1070556640625
+        - 363.5904846191406
+        match_index: null
+        max_same_class_iou: 0.42859
+      - class_name: label_F4
+        confidence: 0.7057363390922546
+        bbox_xyxy:
+        - 0.0
+        - 425.1773986816406
+        - 55.184391021728516
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0.0
+      - class_name: label_H2
+        confidence: 0.6961252093315125
+        bbox_xyxy:
+        - 273.0093994140625
+        - 403.9747314453125
+        - 350.44287109375
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6145918965339661
+        bbox_xyxy:
+        - 556.91015625
+        - 401.32843017578125
+        - 640.0
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0.27628
+      missed_indices:
+      - 0
+      - 1
+    imgsz_512:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.7982104420661926
+        bbox_xyxy:
+        - 269.8290100097656
+        - 277.77655029296875
+        - 344.209716796875
+        - 357.719482421875
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.7671737670898438
+        bbox_xyxy:
+        - 0.0
+        - 427.05572509765625
+        - 53.97522735595703
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0.0
+      - class_name: label_F4
+        confidence: 0.7356688976287842
+        bbox_xyxy:
+        - 568.4482421875
+        - 400.0326843261719
+        - 626.9876708984375
+        - 460.1416320800781
+        match_index: 1
+        max_same_class_iou: 0.51325
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8956433534622192
+        bbox_xyxy:
+        - 0.0
+        - 428.693359375
+        - 44.65833282470703
+        - 472.73260498046875
+        match_index: null
+        max_same_class_iou: 0.0
+      - class_name: label_F4
+        confidence: 0.8354148864746094
+        bbox_xyxy:
+        - 568.3893432617188
+        - 401.009765625
+        - 616.6653442382812
+        - 448.4854431152344
+        match_index: 1
+        max_same_class_iou: 0.78798
+      - class_name: label_F5
+        confidence: 0.6015649437904358
+        bbox_xyxy:
+        - 532.3331909179688
+        - 425.1259765625
+        - 564.4656372070312
+        - 464.5013732910156
+        match_index: null
+        max_same_class_iou: 0.0
+      missed_indices:
+      - 0
+- frame: 145
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000145.png
+  png_sha256: 76bc1697467e9c8bbf8a2bae7a2bb4e3bc3f5a98c6e9b847f49c1c9b572f3e8f
+  decoded_rgb_sha256: 3734d8ce92981a39b1be8ed08540c2874fd09053747f5298fa0eabd0eeb9a8e1
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 321
+    - 283
+    - 389
+    - 350
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.8981421589851379
+        bbox_xyxy:
+        - 307.4322509765625
+        - 271.0296630859375
+        - 409.38818359375
+        - 384.5255126953125
+        match_index: null
+        max_same_class_iou: 0.39372
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.6827146410942078
+        bbox_xyxy:
+        - 310.03399658203125
+        - 272.376220703125
+        - 400.408935546875
+        - 367.7479248046875
+        match_index: 0
+        max_same_class_iou: 0.52859
+      missed_indices: []
+    imgsz_512:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.7442265152931213
+        bbox_xyxy:
+        - 309.6935729980469
+        - 274.4798583984375
+        - 398.2842712402344
+        - 363.04547119140625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_N4
+        confidence: 0.6108157634735107
+        bbox_xyxy:
+        - 262.46844482421875
+        - 458.64306640625
+        - 296.885986328125
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 146
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000146.png
+  png_sha256: fa4f1480f2d121f8c44736a67b73eefafa70ce0e94e1819f7436c306de5bb52f
+  decoded_rgb_sha256: 7249e41ae4678eb445a1f85192d10c45a0d59f5338f3d0ce681508510fa9ef73
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 223
+    - 276
+    - 283
+    - 335
+    face: side
+  - class_name: label_F4
+    bbox_xyxy:
+    - 529
+    - 383
+    - 570
+    - 423
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9319444298744202
+        bbox_xyxy:
+        - 524.420654296875
+        - 379.617431640625
+        - 574.70458984375
+        - 428.625244140625
+        match_index: 1
+        max_same_class_iou: 0.6655
+      - class_name: label_F4
+        confidence: 0.7879805564880371
+        bbox_xyxy:
+        - 596.5855712890625
+        - 436.15362548828125
+        - 640.0
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9319444298744202
+        bbox_xyxy:
+        - 524.420654296875
+        - 379.617431640625
+        - 574.70458984375
+        - 428.625244140625
+        match_index: 1
+        max_same_class_iou: 0.6655
+      - class_name: label_F4
+        confidence: 0.7879805564880371
+        bbox_xyxy:
+        - 596.5855712890625
+        - 436.15362548828125
+        - 640.0
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.7751505374908447
+        bbox_xyxy:
+        - 195.94976806640625
+        - 264.79669189453125
+        - 308.4156188964844
+        - 372.38873291015625
+        match_index: null
+        max_same_class_iou: 0.29255
+      - class_name: label_H2
+        confidence: 0.6506446003913879
+        bbox_xyxy:
+        - 201.98883056640625
+        - 406.57354736328125
+        - 300.7916259765625
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+      - 1
+    imgsz_416:
+      predictions:
+      - class_name: label_H2
+        confidence: 0.7922663688659668
+        bbox_xyxy:
+        - 217.8875274658203
+        - 409.8392639160156
+        - 299.5033264160156
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6828193664550781
+        bbox_xyxy:
+        - 515.2228393554688
+        - 375.03521728515625
+        - 580.3580932617188
+        - 439.78826904296875
+        match_index: null
+        max_same_class_iou: 0.38884
+      missed_indices:
+      - 0
+      - 1
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9117209911346436
+        bbox_xyxy:
+        - 522.4398193359375
+        - 377.03955078125
+        - 577.0591430664062
+        - 430.3322448730469
+        match_index: 1
+        max_same_class_iou: 0.56342
+      - class_name: label_F5
+        confidence: 0.8282089829444885
+        bbox_xyxy:
+        - 215.60157775878906
+        - 267.48565673828125
+        - 289.1427917480469
+        - 348.6088562011719
+        match_index: 0
+        max_same_class_iou: 0.59337
+      - class_name: label_F4
+        confidence: 0.6026545763015747
+        bbox_xyxy:
+        - 591.0159912109375
+        - 434.6345520019531
+        - 640.0
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9497401118278503
+        bbox_xyxy:
+        - 524.7833862304688
+        - 379.8994140625
+        - 572.3727416992188
+        - 427.59161376953125
+        match_index: 1
+        max_same_class_iou: 0.72258
+      - class_name: label_F4
+        confidence: 0.8693695068359375
+        bbox_xyxy:
+        - 596.1300048828125
+        - 435.4335021972656
+        - 640.0
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 148
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000148.png
+  png_sha256: 9c8181192c3d8145bb638269bd5f88ba45d7ddce276035334f7139823fd0fc9a
+  decoded_rgb_sha256: 85985efcf4185cb3815f80972a113b75d6930397695de2f7fc00efc8c018dd2d
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 272
+    - 279
+    - 333
+    - 339
+    face: side
+  - class_name: label_F4
+    bbox_xyxy:
+    - 569
+    - 404
+    - 612
+    - 446
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8709800839424133
+        bbox_xyxy:
+        - 564.67236328125
+        - 399.378662109375
+        - 616.928466796875
+        - 451.759033203125
+        match_index: 1
+        max_same_class_iou: 0.6598
+      - class_name: label_F5
+        confidence: 0.7583086490631104
+        bbox_xyxy:
+        - 266.69903564453125
+        - 284.85504150390625
+        - 335.22821044921875
+        - 349.2918701171875
+        match_index: 0
+        max_same_class_iou: 0.69199
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8709800839424133
+        bbox_xyxy:
+        - 564.67236328125
+        - 399.378662109375
+        - 616.928466796875
+        - 451.759033203125
+        match_index: 1
+        max_same_class_iou: 0.6598
+      - class_name: label_F5
+        confidence: 0.7583086490631104
+        bbox_xyxy:
+        - 266.69903564453125
+        - 284.85504150390625
+        - 335.22821044921875
+        - 349.2918701171875
+        match_index: 0
+        max_same_class_iou: 0.69199
+      missed_indices: []
+    imgsz_320:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.7932167053222656
+        bbox_xyxy:
+        - 251.97085571289062
+        - 272.46063232421875
+        - 360.4990539550781
+        - 376.05657958984375
+        match_index: null
+        max_same_class_iou: 0.32553
+      missed_indices:
+      - 0
+      - 1
+    imgsz_416:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.8896045684814453
+        bbox_xyxy:
+        - 257.6896057128906
+        - 272.8357849121094
+        - 344.99041748046875
+        - 364.495849609375
+        match_index: null
+        max_same_class_iou: 0.45739
+      - class_name: label_F4
+        confidence: 0.7393167614936829
+        bbox_xyxy:
+        - 552.4636840820312
+        - 395.2443542480469
+        - 623.1996459960938
+        - 461.8193359375
+        match_index: null
+        max_same_class_iou: 0.3835
+      missed_indices:
+      - 0
+      - 1
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8871213793754578
+        bbox_xyxy:
+        - 562.900146484375
+        - 397.8209533691406
+        - 619.3426513671875
+        - 453.7632751464844
+        match_index: 1
+        max_same_class_iou: 0.57197
+      - class_name: label_F5
+        confidence: 0.8835528492927551
+        bbox_xyxy:
+        - 263.79461669921875
+        - 276.32598876953125
+        - 340.9831237792969
+        - 352.452392578125
+        match_index: 0
+        max_same_class_iou: 0.62286
+      missed_indices: []
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9295361042022705
+        bbox_xyxy:
+        - 566.1292724609375
+        - 400.99432373046875
+        - 615.7345581054688
+        - 450.59783935546875
+        match_index: 1
+        max_same_class_iou: 0.73397
+      - class_name: label_H5
+        confidence: 0.6199800968170166
+        bbox_xyxy:
+        - 174.5576629638672
+        - 465.62158203125
+        - 211.74826049804688
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 149
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000149.png
+  png_sha256: 204963e2087f30e5b32a677414fc9c667a60281a2b3af3c22db9dc5ced4e1ecc
+  decoded_rgb_sha256: 0ce4a0efa56ab38e413cf1da3380f249561872e2be5dd31e9b8190ea9c8ad86f
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 293
+    - 262
+    - 347
+    - 315
+    face: side
+  - class_name: label_F4
+    bbox_xyxy:
+    - 566
+    - 380
+    - 606
+    - 419
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9306758046150208
+        bbox_xyxy:
+        - 562.5416259765625
+        - 375.6409912109375
+        - 610.5716552734375
+        - 422.66876220703125
+        match_index: 1
+        max_same_class_iou: 0.69065
+      - class_name: label_F4
+        confidence: 0.8939918279647827
+        bbox_xyxy:
+        - 584.3236083984375
+        - 418.05096435546875
+        - 640.0
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9306758046150208
+        bbox_xyxy:
+        - 562.5416259765625
+        - 375.6409912109375
+        - 610.5716552734375
+        - 422.66876220703125
+        match_index: 1
+        max_same_class_iou: 0.69065
+      - class_name: label_F4
+        confidence: 0.8939918279647827
+        bbox_xyxy:
+        - 584.3236083984375
+        - 418.05096435546875
+        - 640.0
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+      - 1
+    imgsz_416:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.8143107891082764
+        bbox_xyxy:
+        - 277.14422607421875
+        - 254.66586303710938
+        - 359.626708984375
+        - 339.9118347167969
+        match_index: null
+        max_same_class_iou: 0.40704
+      - class_name: label_F4
+        confidence: 0.805690586566925
+        bbox_xyxy:
+        - 576.0225830078125
+        - 405.090576171875
+        - 640.0
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0.07025
+      missed_indices:
+      - 0
+      - 1
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9298623204231262
+        bbox_xyxy:
+        - 582.02001953125
+        - 416.4237060546875
+        - 640.0
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0.01192
+      - class_name: label_F5
+        confidence: 0.8107048869132996
+        bbox_xyxy:
+        - 284.459228515625
+        - 255.1988983154297
+        - 354.9089660644531
+        - 327.6962890625
+        match_index: 0
+        max_same_class_iou: 0.56036
+      - class_name: label_F4
+        confidence: 0.8039623498916626
+        bbox_xyxy:
+        - 561.7568969726562
+        - 375.2392883300781
+        - 613.5922241210938
+        - 424.4152526855469
+        match_index: 1
+        max_same_class_iou: 0.61199
+      missed_indices: []
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8964658975601196
+        bbox_xyxy:
+        - 563.0989990234375
+        - 376.8672790527344
+        - 609.4816284179688
+        - 422.6045837402344
+        match_index: 1
+        max_same_class_iou: 0.73536
+      - class_name: label_F4
+        confidence: 0.7290528416633606
+        bbox_xyxy:
+        - 0.0
+        - 385.13055419921875
+        - 43.671653747558594
+        - 430.4482421875
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F5
+        confidence: 0.6298477649688721
+        bbox_xyxy:
+        - 288.9437561035156
+        - 272.93536376953125
+        - 347.19281005859375
+        - 323.82733154296875
+        match_index: 0
+        max_same_class_iou: 0.63897
+      missed_indices: []
+- frame: 158
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000158.png
+  png_sha256: 011b6e5b2cdbb315fac9ad765da01ffc1d96ff83a1be741af752cb5e9f1da716
+  decoded_rgb_sha256: 45368b40bceaa40a807c928127c121e9575ca66052edbd8cc21b488af7cf3367
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 315
+    - 181
+    - 362
+    - 227
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7064858078956604
+        bbox_xyxy:
+        - 543.02001953125
+        - 203.98956298828125
+        - 586.7623291015625
+        - 222.90948486328125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7064858078956604
+        bbox_xyxy:
+        - 543.02001953125
+        - 203.98956298828125
+        - 586.7623291015625
+        - 222.90948486328125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.623191237449646
+        bbox_xyxy:
+        - 306.6962890625
+        - 172.4853515625
+        - 370.946044921875
+        - 241.38934326171875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6942206621170044
+        bbox_xyxy:
+        - 542.3682861328125
+        - 206.33920288085938
+        - 581.09423828125
+        - 223.448974609375
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6459768414497375
+        bbox_xyxy:
+        - 257.50628662109375
+        - 228.225341796875
+        - 295.87860107421875
+        - 240.7334442138672
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.6221787333488464
+        bbox_xyxy:
+        - 264.41839599609375
+        - 307.8985900878906
+        - 299.45806884765625
+        - 340.57427978515625
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.6047791838645935
+        bbox_xyxy:
+        - 436.21173095703125
+        - 308.34844970703125
+        - 467.8433532714844
+        - 340.995361328125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 159
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000159.png
+  png_sha256: 08c9858b6a7e22d581052fe34651cc981f25e8a7c4551ca6ecc7fca28a41108a
+  decoded_rgb_sha256: 5986e9d0f8f768019b4bf14e8abfe6966dfda10cd6f7310851a9490514fa9652
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 370
+    - 167
+    - 426
+    - 224
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.9033172726631165
+        bbox_xyxy:
+        - 522.092529296875
+        - 329.995849609375
+        - 564.1058349609375
+        - 371.9420166015625
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.8095964789390564
+        bbox_xyxy:
+        - 287.3375244140625
+        - 337.79150390625
+        - 329.1695556640625
+        - 380.819091796875
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7711141109466553
+        bbox_xyxy:
+        - 296.7499694824219
+        - 273.3310241699219
+        - 353.7167053222656
+        - 315.6492004394531
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7118109464645386
+        bbox_xyxy:
+        - 357.07000732421875
+        - 330.4835205078125
+        - 398.02947998046875
+        - 372.4261474609375
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.9033172726631165
+        bbox_xyxy:
+        - 522.092529296875
+        - 329.995849609375
+        - 564.1058349609375
+        - 371.9420166015625
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.8095964789390564
+        bbox_xyxy:
+        - 287.3375244140625
+        - 337.79150390625
+        - 329.1695556640625
+        - 380.819091796875
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7711141109466553
+        bbox_xyxy:
+        - 296.7499694824219
+        - 273.3310241699219
+        - 353.7167053222656
+        - 315.6492004394531
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7118109464645386
+        bbox_xyxy:
+        - 357.07000732421875
+        - 330.4835205078125
+        - 398.02947998046875
+        - 372.4261474609375
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.6420007944107056
+        bbox_xyxy:
+        - 360.28387451171875
+        - 157.79583740234375
+        - 443.25872802734375
+        - 238.90582275390625
+        match_index: null
+        max_same_class_iou: 0.47429
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.7554787993431091
+        bbox_xyxy:
+        - 358.7853088378906
+        - 159.9615020751953
+        - 435.6954345703125
+        - 239.9019775390625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.9394519329071045
+        bbox_xyxy:
+        - 360.10906982421875
+        - 160.8697509765625
+        - 434.545166015625
+        - 238.69456481933594
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8936454653739929
+        bbox_xyxy:
+        - 360.538818359375
+        - 333.48291015625
+        - 396.94549560546875
+        - 369.69580078125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F5
+        confidence: 0.7349504232406616
+        bbox_xyxy:
+        - 523.1431274414062
+        - 329.8560485839844
+        - 563.8233032226562
+        - 370.1678771972656
+        match_index: null
+        max_same_class_iou: 0.0
+      - class_name: label_N5
+        confidence: 0.6734263896942139
+        bbox_xyxy:
+        - 121.9876708984375
+        - 359.49774169921875
+        - 166.5804901123047
+        - 403.7748107910156
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6431765556335449
+        bbox_xyxy:
+        - 297.4190673828125
+        - 225.55908203125
+        - 337.8948059082031
+        - 240.0242156982422
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 162
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000162.png
+  png_sha256: c6fd3de2cb9b1b27f77ed99df24e2dedea7c652bf7abc99417cc7548d77b9808
+  decoded_rgb_sha256: 9f8c9300585675931cb3dcbbc9dfcf896108bf81f8aef40069e0a7fe525ef7a8
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 333
+    - 102
+    - 511
+    - 285
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.698803186416626
+        bbox_xyxy:
+        - 100.14826202392578
+        - 264.0482482910156
+        - 137.4115447998047
+        - 282.06805419921875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 163
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000163.png
+  png_sha256: 1efb45f32a82ed13727845bae4807b01e21ec9b904cd6116dd9ffec0f9ca8b1e
+  decoded_rgb_sha256: 1c95e47d21785072c390bc93c205a21768c377b6872b984e4f8e14d58cc093cd
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 232
+    - 127
+    - 382
+    - 279
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6989139914512634
+        bbox_xyxy:
+        - 175.90618896484375
+        - 277.56817626953125
+        - 232.99227905273438
+        - 325.15533447265625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6246898174285889
+        bbox_xyxy:
+        - 148.40858459472656
+        - 275.9336242675781
+        - 228.8089141845703
+        - 327.7428283691406
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6116570234298706
+        bbox_xyxy:
+        - 87.20161437988281
+        - 283.3507385253906
+        - 141.1770477294922
+        - 316.8543395996094
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6103421449661255
+        bbox_xyxy:
+        - 55.831260681152344
+        - 284.09271240234375
+        - 108.6543197631836
+        - 316.27191162109375
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6054362058639526
+        bbox_xyxy:
+        - 451.42755126953125
+        - 287.010986328125
+        - 503.90899658203125
+        - 324.16949462890625
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6011249423027039
+        bbox_xyxy:
+        - 126.77827453613281
+        - 279.20867919921875
+        - 177.12002563476562
+        - 318.9779357910156
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 164
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000164.png
+  png_sha256: 37d63fc57980266d7ad9dad607d0700192a27780975ab4c0cdb01bef63fc7ec4
+  decoded_rgb_sha256: 4fcc504418201fa45cbdd89d78546fb9167cfe3af56858f81a8c1484f280aea8
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 237
+    - 244
+    - 391
+    - 402
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7905431389808655
+        bbox_xyxy:
+        - 172.31564331054688
+        - 401.728271484375
+        - 230.14529418945312
+        - 444.2926025390625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7905431389808655
+        bbox_xyxy:
+        - 172.31564331054688
+        - 401.728271484375
+        - 230.14529418945312
+        - 444.2926025390625
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6609207987785339
+        bbox_xyxy:
+        - 108.7235107421875
+        - 403.98590087890625
+        - 175.14871215820312
+        - 447.427490234375
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6336443424224854
+        bbox_xyxy:
+        - 87.6995849609375
+        - 403.0556640625
+        - 151.91744995117188
+        - 441.9512939453125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6302065253257751
+        bbox_xyxy:
+        - 518.7052612304688
+        - 418.314453125
+        - 572.8978881835938
+        - 456.984619140625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6885060667991638
+        bbox_xyxy:
+        - 490.51446533203125
+        - 410.7238464355469
+        - 579.5859985351562
+        - 477.56396484375
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.695225715637207
+        bbox_xyxy:
+        - 510.7506103515625
+        - 413.82916259765625
+        - 578.1121826171875
+        - 467.87945556640625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6533219814300537
+        bbox_xyxy:
+        - 165.97056579589844
+        - 402.13446044921875
+        - 236.00001525878906
+        - 450.4998779296875
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6069537997245789
+        bbox_xyxy:
+        - 411.5439147949219
+        - 404.2572021484375
+        - 482.75799560546875
+        - 458.8871765136719
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7247026562690735
+        bbox_xyxy:
+        - 457.8301696777344
+        - 413.51226806640625
+        - 510.8858337402344
+        - 452.5564880371094
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6463562846183777
+        bbox_xyxy:
+        - 35.425113677978516
+        - 406.3392639160156
+        - 80.96595764160156
+        - 438.40478515625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 166
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000166.png
+  png_sha256: af0a277be33c31c996ff248ce9e6e91cb00c6c96fb6c6f6fafa1ed993989d7b5
+  decoded_rgb_sha256: 518f8f38af46e646a6c8e4ac271bce4c68b27c39d4eb2b649e23a418cae22cce
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 380
+    - 177
+    - 434
+    - 230
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_H5
+        confidence: 0.6310338377952576
+        bbox_xyxy:
+        - 180.470458984375
+        - 360.63482666015625
+        - 219.37908935546875
+        - 409.19769287109375
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.6164529323577881
+        bbox_xyxy:
+        - 403.7129821777344
+        - 271.8138122558594
+        - 469.84930419921875
+        - 316.0296630859375
+        match_index: null
+        max_same_class_iou: 0.0
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.7401767373085022
+        bbox_xyxy:
+        - 547.1865844726562
+        - 333.06005859375
+        - 586.890869140625
+        - 371.04034423828125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6280924677848816
+        bbox_xyxy:
+        - 306.70257568359375
+        - 233.00436401367188
+        - 344.27288818359375
+        - 247.0259552001953
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6142539381980896
+        bbox_xyxy:
+        - 473.2886657714844
+        - 227.2647247314453
+        - 508.10235595703125
+        - 245.6363983154297
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 169
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000169.png
+  png_sha256: f22892c144306b643e40346d54200553d2aa3bed45cac6182b310f92bb2fe74c
+  decoded_rgb_sha256: 6e11c904a2c637df68d4453134f5d5ea6c6bc686c0fece6181bf9a0d1c402d9b
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 388
+    - 170
+    - 443
+    - 223
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N4
+        confidence: 0.6825433373451233
+        bbox_xyxy:
+        - 528.4472045898438
+        - 0.0
+        - 562.3086547851562
+        - 19.787322998046875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.7799133658409119
+        bbox_xyxy:
+        - 373.9111328125
+        - 159.3455810546875
+        - 458.3817138671875
+        - 243.16351318359375
+        match_index: null
+        max_same_class_iou: 0.41171
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions:
+      - class_name: label_F2
+        confidence: 0.7935739159584045
+        bbox_xyxy:
+        - 375.2905578613281
+        - 168.5710906982422
+        - 450.5697937011719
+        - 243.92662048339844
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7342043519020081
+        bbox_xyxy:
+        - 193.17919921875
+        - 348.85565185546875
+        - 235.43910217285156
+        - 395.5885925292969
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.619873583316803
+        bbox_xyxy:
+        - 333.3792724609375
+        - 330.6207275390625
+        - 381.13348388671875
+        - 374.4831848144531
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6370241641998291
+        bbox_xyxy:
+        - 317.23895263671875
+        - 227.78125
+        - 355.4252014160156
+        - 238.79629516601562
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.614723801612854
+        bbox_xyxy:
+        - 479.630859375
+        - 222.1178741455078
+        - 515.1441650390625
+        - 237.7746124267578
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 171
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000171.png
+  png_sha256: 05b508649ff6d1fce5ca03ef536f6cce6cbc294d46ffe532486208339b5c1ee5
+  decoded_rgb_sha256: 501fb45dc23a8369117490d9a5e62f6001bde62ace624ffd75d445b424ac0915
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 365
+    - 155
+    - 419
+    - 210
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.613081157207489
+        bbox_xyxy:
+        - 373.4466552734375
+        - 312.0869445800781
+        - 412.6766357421875
+        - 352.3774719238281
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.6900750994682312
+        bbox_xyxy:
+        - 352.9701843261719
+        - 148.07479858398438
+        - 429.3963317871094
+        - 228.07972717285156
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.7056134939193726
+        bbox_xyxy:
+        - 354.9726867675781
+        - 148.8042755126953
+        - 428.863525390625
+        - 227.3308868408203
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.7359668016433716
+        bbox_xyxy:
+        - 531.9136352539062
+        - 310.4482727050781
+        - 572.181884765625
+        - 349.5947265625
+        match_index: null
+        max_same_class_iou: 0.0
+      - class_name: label_F4
+        confidence: 0.709634006023407
+        bbox_xyxy:
+        - 452.61358642578125
+        - 207.9080047607422
+        - 491.6590881347656
+        - 223.0158233642578
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 179
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000179.png
+  png_sha256: ddeadecfcfa8cab4d7508dcfef55322328672ca9a888a64d37c5b224cbfb9f23
+  decoded_rgb_sha256: 01e248870074571307f6c9776f8460dad01681faead4eb5d05dfaa4161cf4ef8
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 353
+    - 171
+    - 406
+    - 224
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.6914672255516052
+        bbox_xyxy:
+        - 288.54632568359375
+        - 328.2890930175781
+        - 329.91845703125
+        - 368.5960388183594
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.6173990964889526
+        bbox_xyxy:
+        - 342.4312744140625
+        - 164.87857055664062
+        - 416.455078125
+        - 240.68612670898438
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.6013720631599426
+        bbox_xyxy:
+        - 352.89923095703125
+        - 322.51885986328125
+        - 390.18389892578125
+        - 362.45159912109375
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8586576581001282
+        bbox_xyxy:
+        - 340.68951416015625
+        - 161.52499389648438
+        - 417.4379577636719
+        - 240.3035430908203
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8132430911064148
+        bbox_xyxy:
+        - 354.8117370605469
+        - 324.19195556640625
+        - 387.90692138671875
+        - 359.14312744140625
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7739049196243286
+        bbox_xyxy:
+        - 498.9888610839844
+        - 321.9501953125
+        - 536.77880859375
+        - 357.4078063964844
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N1
+        confidence: 0.7206694483757019
+        bbox_xyxy:
+        - 533.033935546875
+        - 272.4939880371094
+        - 578.285400390625
+        - 301.9599609375
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6156551241874695
+        bbox_xyxy:
+        - 283.60699462890625
+        - 227.14089965820312
+        - 323.1700439453125
+        - 239.33718872070312
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 180
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000180.png
+  png_sha256: bf97d56898fae8b6476cb8b14391d123cf384edb592303272dfb62d15af974ca
+  decoded_rgb_sha256: ad433ba5d51a1fb392712199a89f4889a39c10713219384f65334c0b03ff76ec
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 314
+    - 172
+    - 367
+    - 226
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.841873049736023
+        bbox_xyxy:
+        - 526.327880859375
+        - 326.71441650390625
+        - 565.96728515625
+        - 366.31378173828125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7644809484481812
+        bbox_xyxy:
+        - 305.2922058105469
+        - 170.91387939453125
+        - 376.1863708496094
+        - 241.8536376953125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.841873049736023
+        bbox_xyxy:
+        - 526.327880859375
+        - 326.71441650390625
+        - 565.96728515625
+        - 366.31378173828125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7644809484481812
+        bbox_xyxy:
+        - 305.2922058105469
+        - 170.91387939453125
+        - 376.1863708496094
+        - 241.8536376953125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.7648016810417175
+        bbox_xyxy:
+        - 304.8402404785156
+        - 167.12205505371094
+        - 376.4163513183594
+        - 240.52772521972656
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7511385083198547
+        bbox_xyxy:
+        - 91.76244354248047
+        - 255.17616271972656
+        - 169.1996307373047
+        - 315.7735595703125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8502517938613892
+        bbox_xyxy:
+        - 304.5989685058594
+        - 165.7781982421875
+        - 376.5964050292969
+        - 242.52200317382812
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.7792338728904724
+        bbox_xyxy:
+        - 99.89566802978516
+        - 257.0281066894531
+        - 168.4200897216797
+        - 311.8459167480469
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.6982249617576599
+        bbox_xyxy:
+        - 527.645263671875
+        - 328.59454345703125
+        - 563.967041015625
+        - 363.8374938964844
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.6807710528373718
+        bbox_xyxy:
+        - 305.61187744140625
+        - 327.357421875
+        - 341.35980224609375
+        - 362.93438720703125
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N2
+        confidence: 0.6148940920829773
+        bbox_xyxy:
+        - 242.85562133789062
+        - 334.1693420410156
+        - 276.116455078125
+        - 371.3799743652344
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_F4
+        confidence: 0.6134640574455261
+        bbox_xyxy:
+        - 243.95889282226562
+        - 227.34732055664062
+        - 284.52960205078125
+        - 241.00570678710938
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 217
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000217.png
+  png_sha256: 027960282d7a48b7ac5ed36925167ce94c20776864d6c60c94a370cf915646e9
+  decoded_rgb_sha256: c6d6c91ecc0673da7e7099f21d65f7d91e7681a11e39d641f02c8fc773670f39
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 134
+    - 177
+    - 439
+    - 479
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7610582709312439
+        bbox_xyxy:
+        - 0.0
+        - 400.45574951171875
+        - 109.26001739501953
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6804150938987732
+        bbox_xyxy:
+        - 0.0
+        - 408.8164978027344
+        - 84.10250091552734
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions: []
+      missed_indices:
+      - 0
+- frame: 218
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000218.png
+  png_sha256: 4d87cb8ddb2715e714c58a8b9e668416434d187e8d93a60e194b474be4136007
+  decoded_rgb_sha256: 1ee20128cf51788145179d39646bb6770a9d305e73fb9405616dd433c0b08522
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 189
+    - 162
+    - 483
+    - 455
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions: []
+      missed_indices:
+      - 0
+- frame: 219
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000219.png
+  png_sha256: 46832ac2a0140b050ea218aec5a3815e2ea16449fef2a2ac93e3d49f01af71df
+  decoded_rgb_sha256: 5ecf0ebb64c1e32c9fd597b0ce4a7d5d9e5ddbc0ba44e060489fd6552d7f70ec
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 193
+    - 40
+    - 428
+    - 271
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions: []
+      missed_indices:
+      - 0
+- frame: 220
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000220.png
+  png_sha256: fb48be8ce2f375cda7300f088f318798457515157146544c351b447d1587289e
+  decoded_rgb_sha256: d3406b7ca06c99de8bc4abb0d3efee2f736f590b5e10ea8a1d74ee07c8983b04
+  camera_roll_approx_deg: 0
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 204
+    - 213
+    - 393
+    - 401
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7074548006057739
+        bbox_xyxy:
+        - 0.0
+        - 410.73895263671875
+        - 69.35443878173828
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6326528191566467
+        bbox_xyxy:
+        - 0.0
+        - 413.887939453125
+        - 65.44915008544922
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6201407313346863
+        bbox_xyxy:
+        - 0.0
+        - 415.82073974609375
+        - 60.670108795166016
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions: []
+      missed_indices:
+      - 0
+- frame: 242
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000242.png
+  png_sha256: e43ad5ebe30fc0451e4d8e1ac18438476b93eff09ebe885a3feb6ceb0089ebd9
+  decoded_rgb_sha256: 5b09e467d50aba9ac0fd2f767e7745468e3fda20ff04b6ca25ec8b5079cb6cdf
+  camera_roll_approx_deg: 90
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 232
+    - 212
+    - 328
+    - 309
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N4
+        confidence: 0.6149372458457947
+        bbox_xyxy:
+        - 337.95025634765625
+        - 169.2465362548828
+        - 386.69683837890625
+        - 200.35858154296875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions: []
+      missed_indices:
+      - 0
+- frame: 243
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000243.png
+  png_sha256: f100fd43adbbe67a56fb8efb68ee57354e20219563d1a46c2dba769996f8e2cd
+  decoded_rgb_sha256: 12ceb25376123042a8f5523c529a2d850017ba75bc96fee6ad2fd719b5748d58
+  camera_roll_approx_deg: 90
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 239
+    - 195
+    - 341
+    - 299
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7003453373908997
+        bbox_xyxy:
+        - 233.8245086669922
+        - 143.41357421875
+        - 278.701904296875
+        - 189.0478057861328
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 244
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000244.png
+  png_sha256: 753492765dc29d761b13552076d89afc7f069225ea65369d4b424bb9bf3e0fe1
+  decoded_rgb_sha256: bf1b40f40f618b0c516b1660aef91f259974474ed71da073ab036ba77139f3c4
+  camera_roll_approx_deg: 90
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 286
+    - 201
+    - 385
+    - 300
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6442972421646118
+        bbox_xyxy:
+        - 271.056396484375
+        - 139.528076171875
+        - 321.024169921875
+        - 193.51171875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.6582424640655518
+        bbox_xyxy:
+        - 553.8302001953125
+        - 350.28326416015625
+        - 640.0
+        - 458.81890869140625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7714452147483826
+        bbox_xyxy:
+        - 272.716552734375
+        - 144.6580047607422
+        - 318.90972900390625
+        - 192.6461944580078
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N4
+        confidence: 0.6323850750923157
+        bbox_xyxy:
+        - 372.415283203125
+        - 155.20455932617188
+        - 413.57806396484375
+        - 181.5856170654297
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 245
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000245.png
+  png_sha256: 0893e426ca0eb3ecc7df3b03aad77e4d3bef878dc2ec4a13570ee2053c7c4da8
+  decoded_rgb_sha256: 42e58eb6d14403fe0de80cca2bde9bc15d9690a82a5f2eae908fffdb8c045217
+  camera_roll_approx_deg: 90
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 280
+    - 203
+    - 380
+    - 304
+    face: side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6951224207878113
+        bbox_xyxy:
+        - 267.51605224609375
+        - 141.8177490234375
+        - 316.48321533203125
+        - 195.46026611328125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.7815781831741333
+        bbox_xyxy:
+        - 553.9979248046875
+        - 363.76361083984375
+        - 640.0
+        - 471.19061279296875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7862147092819214
+        bbox_xyxy:
+        - 268.85516357421875
+        - 145.87002563476562
+        - 314.78399658203125
+        - 193.626953125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 246
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000246.png
+  png_sha256: 024f30e7275ac44724bec6e714a85114d5bb3c4eb7dce525860685d8a5e0b7e7
+  decoded_rgb_sha256: f75698a8a4166f5553a1ae5f965432ffc7520a242516007faa3cfa117fdcbb85
+  camera_roll_approx_deg: 90
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 286
+    - 198
+    - 392
+    - 305
+    face: side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7365029454231262
+        bbox_xyxy:
+        - 269.9501953125
+        - 139.90545654296875
+        - 321.1842041015625
+        - 193.6953125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7365029454231262
+        bbox_xyxy:
+        - 269.9501953125
+        - 139.90545654296875
+        - 321.1842041015625
+        - 193.6953125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_320:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.8441506028175354
+        bbox_xyxy:
+        - 556.031982421875
+        - 364.2012939453125
+        - 640.0
+        - 472.2215576171875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    imgsz_416:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_512:
+      predictions: []
+      missed_indices:
+      - 0
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7598463296890259
+        bbox_xyxy:
+        - 271.7622985839844
+        - 144.2314910888672
+        - 319.6460876464844
+        - 193.4971160888672
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- frame: 249
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000249.png
+  png_sha256: 358049b4823c68ddc3822535b91be45f82f02325c75f359793fb6dc95cf6655d
+  decoded_rgb_sha256: 2e8a396cac13a20a94d68845bd6a23fa89544f0cc3e8a299bb92fd420f6e0940
+  camera_roll_approx_deg: 90
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6211684346199036
+        bbox_xyxy:
+        - 270.25238037109375
+        - 79.28486633300781
+        - 323.6806640625
+        - 139.4959259033203
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_320:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6304914355278015
+        bbox_xyxy:
+        - 258.05426025390625
+        - 77.68572998046875
+        - 329.78387451171875
+        - 158.74127197265625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_416:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7598534822463989
+        bbox_xyxy:
+        - 263.2912902832031
+        - 82.3963851928711
+        - 328.2880859375
+        - 155.70022583007812
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8143922090530396
+        bbox_xyxy:
+        - 265.0028076171875
+        - 80.47826385498047
+        - 326.2035217285156
+        - 146.88436889648438
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_800:
+      predictions: []
+      missed_indices: []
+- frame: 250
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000250.png
+  png_sha256: 684a035ecbd2b54fe6e206196f0fd2575538dfdc44a0d12bcd5557ccb29b5c8c
+  decoded_rgb_sha256: 829c513999b2817596fd2568e9a1c63610d401f6d48ba6ebf4c7615bda545f0c
+  camera_roll_approx_deg: 90
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6455832719802856
+        bbox_xyxy:
+        - 269.1673583984375
+        - 66.24362182617188
+        - 328.439697265625
+        - 130.87008666992188
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_320:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8115358948707581
+        bbox_xyxy:
+        - 259.14508056640625
+        - 62.575714111328125
+        - 330.45074462890625
+        - 145.8809814453125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_416:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8027560710906982
+        bbox_xyxy:
+        - 261.56842041015625
+        - 67.40377807617188
+        - 330.4450988769531
+        - 138.8153839111328
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7894970178604126
+        bbox_xyxy:
+        - 265.5916442871094
+        - 67.01422882080078
+        - 328.7879943847656
+        - 134.39178466796875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_800:
+      predictions:
+      - class_name: label_N4
+        confidence: 0.6135868430137634
+        bbox_xyxy:
+        - 601.97216796875
+        - 158.4862823486328
+        - 640.0
+        - 204.2622528076172
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+- frame: 255
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000255.png
+  png_sha256: 2f9a52f2c453fcf1c89e7d847ada7d4d9737ae0f9adf7c7a57d29e8a082d94f5
+  decoded_rgb_sha256: 76f99846bed5490afd8c9bb033678c134028b724678331bb65f19182eb0eea01
+  camera_roll_approx_deg: 90
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions: []
+      missed_indices: []
+    imgsz_320:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7605013251304626
+        bbox_xyxy:
+        - 151.76345825195312
+        - 72.35968017578125
+        - 230.75222778320312
+        - 163.83163452148438
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_416:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6513231992721558
+        bbox_xyxy:
+        - 166.4451141357422
+        - 84.18504333496094
+        - 233.64649963378906
+        - 165.18710327148438
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_512:
+      predictions: []
+      missed_indices: []
+    imgsz_800:
+      predictions: []
+      missed_indices: []
+- frame: 259
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000259.png
+  png_sha256: 4d3310e9ab967bac3af2a93c6d5ae554d4f0e3d47cfc3e8b207a7b9d0e827f77
+  decoded_rgb_sha256: a22a7bb91748d0bd3f29ff020c3fbbf507ced1783e68f444050f01a8ea9034e5
+  camera_roll_approx_deg: 90
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.661796510219574
+        bbox_xyxy:
+        - 211.18301391601562
+        - 2.1585693359375
+        - 259.0596008300781
+        - 57.02105712890625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_320:
+      predictions: []
+      missed_indices: []
+    imgsz_416:
+      predictions: []
+      missed_indices: []
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7378954887390137
+        bbox_xyxy:
+        - 210.17127990722656
+        - 7.967185974121094
+        - 262.6078796386719
+        - 78.28479766845703
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6366898417472839
+        bbox_xyxy:
+        - 214.90097045898438
+        - 0.0
+        - 255.382080078125
+        - 45.62995529174805
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+- frame: 267
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000267.png
+  png_sha256: f98d87de9e6a3a4347d6f2e54ca3db6accd6d06463dd0072f92527b365c3bdf4
+  decoded_rgb_sha256: 7bd7a42056cad4c896ebd275f949659bfe8bba3882da58d04f523b7fbe624871
+  camera_roll_approx_deg: 90
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions: []
+      missed_indices: []
+    imgsz_320:
+      predictions: []
+      missed_indices: []
+    imgsz_416:
+      predictions: []
+      missed_indices: []
+    imgsz_512:
+      predictions: []
+      missed_indices: []
+    imgsz_800:
+      predictions: []
+      missed_indices: []
+- frame: 270
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000270.png
+  png_sha256: 53a9ecfad56746c748f08d918413f974e326aade9fabe80d66e641756e4338ee
+  decoded_rgb_sha256: c834c4d471778efa782d0ee33f8a73c30883eefc7a3c44e79c3c89ccd86291d8
+  camera_roll_approx_deg: 90
+  reference: []
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9036015868186951
+        bbox_xyxy:
+        - 433.45867919921875
+        - 415.00152587890625
+        - 493.00457763671875
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9036015868186951
+        bbox_xyxy:
+        - 433.45867919921875
+        - 415.00152587890625
+        - 493.00457763671875
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_320:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7389955520629883
+        bbox_xyxy:
+        - 430.67193603515625
+        - 399.86419677734375
+        - 499.73260498046875
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_416:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7949554324150085
+        bbox_xyxy:
+        - 426.2325439453125
+        - 402.04571533203125
+        - 498.4185485839844
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.735721230506897
+        bbox_xyxy:
+        - 431.33441162109375
+        - 411.3446044921875
+        - 495.1919250488281
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_800:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7796146273612976
+        bbox_xyxy:
+        - 435.18243408203125
+        - 428.6651306152344
+        - 489.20928955078125
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+- frame: 277
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000277.png
+  png_sha256: 17074462b83e0315398fc0943e4820a8259ef163587c4d799b13999e21ed7b4c
+  decoded_rgb_sha256: 21765312c0a4f3b7f50d7dbb9cfc83ae7a0c85eb83c3c4186be004922f91f4bf
+  camera_roll_approx_deg: 90
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6659473180770874
+        bbox_xyxy:
+        - 467.0198974609375
+        - 420.4862060546875
+        - 529.81005859375
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_320:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7299625277519226
+        bbox_xyxy:
+        - 462.5689697265625
+        - 391.7357177734375
+        - 537.2570190429688
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_416:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7769121527671814
+        bbox_xyxy:
+        - 466.62017822265625
+        - 392.99627685546875
+        - 531.993408203125
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6429795026779175
+        bbox_xyxy:
+        - 463.55224609375
+        - 397.48724365234375
+        - 530.4383544921875
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_800:
+      predictions: []
+      missed_indices: []
+- frame: 279
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000279.png
+  png_sha256: 8f52da6a247d667516a0316a3b8cf3f18f72cd50667b28fdb3c95a5db96afad6
+  decoded_rgb_sha256: 9e65b8e4e14f4cf546a3b1b70c06455805299213a562acae070a92fc33ba13b2
+  camera_roll_approx_deg: 90
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6447337865829468
+        bbox_xyxy:
+        - 500.14801025390625
+        - 419.2535705566406
+        - 562.2678833007812
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_320:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.6588392853736877
+        bbox_xyxy:
+        - 495.8705139160156
+        - 377.3717041015625
+        - 567.9400634765625
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_416:
+      predictions: []
+      missed_indices: []
+    imgsz_512:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.739337682723999
+        bbox_xyxy:
+        - 286.584228515625
+        - 0.0
+        - 340.9642028808594
+        - 38.71879577636719
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_800:
+      predictions: []
+      missed_indices: []
+- frame: 281
+  image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000281.png
+  png_sha256: 901bda58f97ea37227e39dc9a1cb734a08f0653464b8820977c8da73b7e53257
+  decoded_rgb_sha256: f8ecb0fd67867e9d65b615b2f966d383824693f5c0a4dd718d22c478b2cf013f
+  camera_roll_approx_deg: 90
+  reference: []
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8843656778335571
+        bbox_xyxy:
+        - 490.3896484375
+        - 416.7960205078125
+        - 556.5889892578125
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8843656778335571
+        bbox_xyxy:
+        - 490.3896484375
+        - 416.7960205078125
+        - 556.5889892578125
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_320:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8716675639152527
+        bbox_xyxy:
+        - 487.80810546875
+        - 414.31134033203125
+        - 562.500244140625
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N5
+        confidence: 0.6827086806297302
+        bbox_xyxy:
+        - 230.758544921875
+        - 0.0
+        - 311.06658935546875
+        - 59.57542419433594
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_416:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.944128692150116
+        bbox_xyxy:
+        - 488.1538391113281
+        - 415.51806640625
+        - 558.6663818359375
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N5
+        confidence: 0.6511460542678833
+        bbox_xyxy:
+        - 238.3096160888672
+        - 0.0
+        - 309.4756774902344
+        - 59.285587310791016
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_512:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9276716113090515
+        bbox_xyxy:
+        - 488.73809814453125
+        - 417.853759765625
+        - 558.86962890625
+        - 480.0
+        match_index: null
+        max_same_class_iou: 0
+      - class_name: label_N5
+        confidence: 0.7606435418128967
+        bbox_xyxy:
+        - 241.70968627929688
+        - 0.0
+        - 307.3778381347656
+        - 59.66552734375
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+    imgsz_800:
+      predictions: []
+      missed_indices: []
+model:
+  weights: output/runs/label/train-wsl-label15-l1/weights/best.pt
+  sha256: 255d1e50770ff39bee831165337ac2094f5a5769bdccf2bd3006503c82bd92b7
+  training_receipt_sha256: 731baea794c666d3807d2fdc04695dfea8632bea2238b87f7254f88e0ea2fdb4
+  device: cpu
+  torch: 2.14.1+cu130
+  ultralytics: 8.4.216
+  imgsz: 640
+  nms_iou: 0.45
+  rect: false
+  preprocessing: infer_label15_frame full BGR original; two separate calls at 0.7
+    and default 0.6
+  inference_code_sha256: 74ed2ddbca642f081b50935b3a01ca090483ed06b84bcc35fc4d067f332fda6f
+  all_values_reproduced_utc: '2026-12-16T11:28:04.218016+00:00'
+sim_val_frames:
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-a959f226aac406ff3eabe400.png
+  png_sha256: b0e9120a9869bb7f5e364e2a0b245516fd2c9ec1acef84fe018298c302ad115c
+  decoded_rgb_sha256: a959f226aac406ff3eabe4005979cd6e7dbf77d315ab366e418acaf4c6d33c22
+  group_id: sim:2026121201:20
+  reference:
+  - class_name: label_F3
+    bbox_xyxy:
+    - 380
+    - 256
+    - 414
+    - 277
+    face: original_side
+  - class_name: label_F2
+    bbox_xyxy:
+    - 289
+    - 196
+    - 321
+    - 228
+    face: original_side
+  - class_name: label_N4
+    bbox_xyxy:
+    - 192
+    - 181
+    - 234
+    - 219
+    face: original_bottom
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N4
+        confidence: 0.9495062828063965
+        bbox_xyxy:
+        - 192.52835083007812
+        - 180.67388916015625
+        - 233.89425659179688
+        - 219.748046875
+        match_index: 2
+        max_same_class_iou: 0.95823
+      - class_name: label_F2
+        confidence: 0.8708834648132324
+        bbox_xyxy:
+        - 286.58740234375
+        - 194.18890380859375
+        - 322.8731689453125
+        - 229.26507568359375
+        match_index: 1
+        max_same_class_iou: 0.80455
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N4
+        confidence: 0.9495062828063965
+        bbox_xyxy:
+        - 192.52835083007812
+        - 180.67388916015625
+        - 233.89425659179688
+        - 219.748046875
+        match_index: 2
+        max_same_class_iou: 0.95823
+      - class_name: label_F2
+        confidence: 0.8708834648132324
+        bbox_xyxy:
+        - 286.58740234375
+        - 194.18890380859375
+        - 322.8731689453125
+        - 229.26507568359375
+        match_index: 1
+        max_same_class_iou: 0.80455
+      missed_indices:
+      - 0
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-ac5c52a05b8a4c594e0066c4.png
+  png_sha256: 5ff1fb72de0c1215a9832acaee06992243450c6474eb7e3061cd872ef0eb67ff
+  decoded_rgb_sha256: ac5c52a05b8a4c594e0066c4c4357e940e2abd7809320117b2e808bffd4062f6
+  group_id: sim:2026121201:21
+  reference:
+  - class_name: label_F5
+    bbox_xyxy:
+    - 163
+    - 254
+    - 218
+    - 309
+    face: original_bottom
+  - class_name: label_N5
+    bbox_xyxy:
+    - 284
+    - 237
+    - 322
+    - 254
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.9225236177444458
+        bbox_xyxy:
+        - 163.18838500976562
+        - 254.0555419921875
+        - 217.03799438476562
+        - 308.30352783203125
+        match_index: 0
+        max_same_class_iou: 0.9657
+      missed_indices:
+      - 1
+    conf_0.6:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.9225236177444458
+        bbox_xyxy:
+        - 163.18838500976562
+        - 254.0555419921875
+        - 217.03799438476562
+        - 308.30352783203125
+        match_index: 0
+        max_same_class_iou: 0.9657
+      - class_name: label_N5
+        confidence: 0.6793357729911804
+        bbox_xyxy:
+        - 283.7047119140625
+        - 237.2828369140625
+        - 322.17724609375
+        - 253.9522705078125
+        match_index: 1
+        max_same_class_iou: 0.96874
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-a8086d84c6401256fb71cf32.png
+  png_sha256: c83ca5519988221d348c6bb9419d517e484740f477b8ac9c26130cbf314f398e
+  decoded_rgb_sha256: a8086d84c6401256fb71cf32824b9e9499098ab261e376309792d859369c12a0
+  group_id: sim:2026121201:21
+  reference:
+  - class_name: label_N2
+    bbox_xyxy:
+    - 162
+    - 240
+    - 209
+    - 286
+    face: original_bottom
+  - class_name: label_F5
+    bbox_xyxy:
+    - 296
+    - 252
+    - 337
+    - 293
+    face: original_top
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8632082939147949
+        bbox_xyxy:
+        - 164.72171020507812
+        - 241.96743774414062
+        - 207.7508544921875
+        - 285.5149230957031
+        match_index: 0
+        max_same_class_iou: 0.8667
+      - class_name: label_F5
+        confidence: 0.7961352467536926
+        bbox_xyxy:
+        - 294.98199462890625
+        - 250.47161865234375
+        - 337.895751953125
+        - 293.45758056640625
+        match_index: 1
+        max_same_class_iou: 0.91126
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8632082939147949
+        bbox_xyxy:
+        - 164.72171020507812
+        - 241.96743774414062
+        - 207.7508544921875
+        - 285.5149230957031
+        match_index: 0
+        max_same_class_iou: 0.8667
+      - class_name: label_F5
+        confidence: 0.7961352467536926
+        bbox_xyxy:
+        - 294.98199462890625
+        - 250.47161865234375
+        - 337.895751953125
+        - 293.45758056640625
+        match_index: 1
+        max_same_class_iou: 0.91126
+      - class_name: label_N2
+        confidence: 0.6417927742004395
+        bbox_xyxy:
+        - 295.04168701171875
+        - 250.697998046875
+        - 338.7093505859375
+        - 293.726806640625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-1f2e1d7c1ec9dcb50988caff.png
+  png_sha256: b34e9075cf0a63e5f1afbfa05a3ad95cd440e687cc3f4b71ccafb473fa491647
+  decoded_rgb_sha256: 1f2e1d7c1ec9dcb50988caff97997d1f76be51b3bd02d5eba8933b455bd34606
+  group_id: sim:2026121201:27
+  reference:
+  - class_name: label_N4
+    bbox_xyxy:
+    - 196
+    - 269
+    - 228
+    - 305
+    face: original_top
+  - class_name: label_F3
+    bbox_xyxy:
+    - 381
+    - 202
+    - 418
+    - 240
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N4
+        confidence: 0.896503746509552
+        bbox_xyxy:
+        - 196.240234375
+        - 268.03466796875
+        - 227.99862670898438
+        - 307.529052734375
+        match_index: 0
+        max_same_class_iou: 0.90524
+      missed_indices:
+      - 1
+    conf_0.6:
+      predictions:
+      - class_name: label_N4
+        confidence: 0.896503746509552
+        bbox_xyxy:
+        - 196.240234375
+        - 268.03466796875
+        - 227.99862670898438
+        - 307.529052734375
+        match_index: 0
+        max_same_class_iou: 0.90524
+      missed_indices:
+      - 1
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-4efb970fd030690e1a9a52b8.png
+  png_sha256: f499a5131e08b09819952d5f85aded19bbfa9bf74d9420b78b173bfcf30fa7fd
+  decoded_rgb_sha256: 4efb970fd030690e1a9a52b8df23a0829a59ec2016f1fb84706bb5165fd394a2
+  group_id: sim:2026121201:27
+  reference:
+  - class_name: label_F1
+    bbox_xyxy:
+    - 166
+    - 287
+    - 210
+    - 338
+    face: original_top
+  - class_name: label_F5
+    bbox_xyxy:
+    - 390
+    - 192
+    - 420
+    - 239
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F1
+        confidence: 0.8894098997116089
+        bbox_xyxy:
+        - 166.18795776367188
+        - 286.8039245605469
+        - 210.73898315429688
+        - 337.5290222167969
+        match_index: 0
+        max_same_class_iou: 0.96668
+      - class_name: label_F5
+        confidence: 0.8509259223937988
+        bbox_xyxy:
+        - 388.1946105957031
+        - 196.40716552734375
+        - 421.3665466308594
+        - 234.7109375
+        match_index: 1
+        max_same_class_iou: 0.75032
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F1
+        confidence: 0.8894098997116089
+        bbox_xyxy:
+        - 166.18795776367188
+        - 286.8039245605469
+        - 210.73898315429688
+        - 337.5290222167969
+        match_index: 0
+        max_same_class_iou: 0.96668
+      - class_name: label_F5
+        confidence: 0.8509259223937988
+        bbox_xyxy:
+        - 388.1946105957031
+        - 196.40716552734375
+        - 421.3665466308594
+        - 234.7109375
+        match_index: 1
+        max_same_class_iou: 0.75032
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-b85db42724ce6fdef3f5d4d6.png
+  png_sha256: 0c0bc6e4d411745bc0b16024b6989a1ec8a1755ceb3e82de266e429426e24d4a
+  decoded_rgb_sha256: b85db42724ce6fdef3f5d4d6b8d70b6e84c3adf5e1dfb13dd426914dcd34d401
+  group_id: sim:2026121201:30
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions: []
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-c56df2c25b6613d2f213cdcd.png
+  png_sha256: 8032bdabe4d1a16e502a605654259f8f935daef8f77bd8da3124d2548783782d
+  decoded_rgb_sha256: c56df2c25b6613d2f213cdcda0a763ba0cc56a049b0897b681690d0b822a3c6d
+  group_id: sim:2026121201:30
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions: []
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-bde43ce721a02eb1c5b938e5.png
+  png_sha256: 823dfadb5067f1a6c686af70844876bb2e0fa3ea6e970e9ca73fc29d9edd368d
+  decoded_rgb_sha256: bde43ce721a02eb1c5b938e57399891797178316dbf4568c50f9bfcd101a8bfc
+  group_id: sim:2026121201:31
+  reference:
+  - class_name: label_N5
+    bbox_xyxy:
+    - 344
+    - 222
+    - 374
+    - 248
+    face: original_top
+  - class_name: label_N1
+    bbox_xyxy:
+    - 309
+    - 224
+    - 350
+    - 264
+    face: original_top
+  - class_name: label_N5
+    bbox_xyxy:
+    - 240
+    - 240
+    - 264
+    - 266
+    face: original_side
+  - class_name: label_N2
+    bbox_xyxy:
+    - 278
+    - 205
+    - 306
+    - 231
+    face: original_bottom
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N1
+        confidence: 0.9036049246788025
+        bbox_xyxy:
+        - 311.2145690917969
+        - 223.23538208007812
+        - 357.5897521972656
+        - 263.3144836425781
+        match_index: 1
+        max_same_class_iou: 0.77252
+      missed_indices:
+      - 0
+      - 2
+      - 3
+    conf_0.6:
+      predictions:
+      - class_name: label_N1
+        confidence: 0.9036049246788025
+        bbox_xyxy:
+        - 311.2145690917969
+        - 223.23538208007812
+        - 357.5897521972656
+        - 263.3144836425781
+        match_index: 1
+        max_same_class_iou: 0.77252
+      missed_indices:
+      - 0
+      - 2
+      - 3
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-d71b9cf7f4dacc2dd8c10ec4.png
+  png_sha256: c142840e3859cf8fb954fd600931a044b863415a3c1408f1ad504e81dc01bbf4
+  decoded_rgb_sha256: d71b9cf7f4dacc2dd8c10ec4b3ead2d9206b395f4cb2a1f0599c4ef1b6443a0c
+  group_id: sim:2026121201:31
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions: []
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-8446934eb38e5a0bfdf351f2.png
+  png_sha256: e6cc1bfba3120f9451231d70d514b442d97e89b1aaa1eb21dc53cb321b82f70e
+  decoded_rgb_sha256: 8446934eb38e5a0bfdf351f284118d4d59bb0ae0ebc57d9e3f106856ab98d802
+  group_id: sim:2026121201:51
+  reference:
+  - class_name: label_N3
+    bbox_xyxy:
+    - 340
+    - 206
+    - 382
+    - 247
+    face: original_top
+  - class_name: label_N5
+    bbox_xyxy:
+    - 191
+    - 228
+    - 229
+    - 266
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9564788937568665
+        bbox_xyxy:
+        - 190.65573120117188
+        - 227.99285888671875
+        - 228.5601806640625
+        - 265.03948974609375
+        match_index: 1
+        max_same_class_iou: 0.95483
+      - class_name: label_N3
+        confidence: 0.9516652226448059
+        bbox_xyxy:
+        - 338.57177734375
+        - 205.86871337890625
+        - 381.6805419921875
+        - 249.13580322265625
+        match_index: 0
+        max_same_class_iou: 0.90982
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9564788937568665
+        bbox_xyxy:
+        - 190.65573120117188
+        - 227.99285888671875
+        - 228.5601806640625
+        - 265.03948974609375
+        match_index: 1
+        max_same_class_iou: 0.95483
+      - class_name: label_N3
+        confidence: 0.9516652226448059
+        bbox_xyxy:
+        - 338.57177734375
+        - 205.86871337890625
+        - 381.6805419921875
+        - 249.13580322265625
+        match_index: 0
+        max_same_class_iou: 0.90982
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-fcf811510a78987b24c69d04.png
+  png_sha256: abcb394c66d28fb863766ac52faa6c07f4e5181c0535379540566a29e5723124
+  decoded_rgb_sha256: fcf811510a78987b24c69d04f586d7f74829c16cca13b27ea9791fc016942dbe
+  group_id: sim:2026121201:51
+  reference:
+  - class_name: label_H5
+    bbox_xyxy:
+    - 177
+    - 250
+    - 222
+    - 280
+    face: original_bottom
+  - class_name: label_H1
+    bbox_xyxy:
+    - 441
+    - 244
+    - 490
+    - 287
+    face: original_bottom
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_H1
+        confidence: 0.9169820547103882
+        bbox_xyxy:
+        - 440.91741943359375
+        - 242.25137329101562
+        - 490.03948974609375
+        - 288.5480651855469
+        match_index: 1
+        max_same_class_iou: 0.92648
+      - class_name: label_H5
+        confidence: 0.7283384799957275
+        bbox_xyxy:
+        - 179.57106018066406
+        - 249.93157958984375
+        - 218.24351501464844
+        - 278.98138427734375
+        match_index: 0
+        max_same_class_iou: 0.82858
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_H1
+        confidence: 0.9169820547103882
+        bbox_xyxy:
+        - 440.91741943359375
+        - 242.25137329101562
+        - 490.03948974609375
+        - 288.5480651855469
+        match_index: 1
+        max_same_class_iou: 0.92648
+      - class_name: label_H5
+        confidence: 0.7283384799957275
+        bbox_xyxy:
+        - 179.57106018066406
+        - 249.93157958984375
+        - 218.24351501464844
+        - 278.98138427734375
+        match_index: 0
+        max_same_class_iou: 0.82858
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-59ca8d282b50393c0ef7e43e.png
+  png_sha256: 99d8071afdb9873420ec841640f01fff5b6a8e871f0180802bd254ad8066821a
+  decoded_rgb_sha256: 59ca8d282b50393c0ef7e43e11e50aed3da0fa8e959b1948529824cdc693457a
+  group_id: sim:2026121201:57
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions: []
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-8d14b4692540ce4b803f1e07.png
+  png_sha256: dc6c4c235281f3dc37e61d2d173317a7445b01bb172e5f90ce1320535ad8e4aa
+  decoded_rgb_sha256: 8d14b4692540ce4b803f1e07796e751bd19d37cbf6e210b2e0b1cb71ddc1f3f4
+  group_id: sim:2026121201:68
+  reference:
+  - class_name: label_N3
+    bbox_xyxy:
+    - 291
+    - 207
+    - 310
+    - 239
+    face: original_side
+  - class_name: label_H4
+    bbox_xyxy:
+    - 413
+    - 195
+    - 457
+    - 240
+    face: original_bottom
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_H4
+        confidence: 0.9511805772781372
+        bbox_xyxy:
+        - 412.0950622558594
+        - 194.85284423828125
+        - 457.3819885253906
+        - 239.0965576171875
+        match_index: 1
+        max_same_class_iou: 0.94951
+      - class_name: label_F5
+        confidence: 0.860076367855072
+        bbox_xyxy:
+        - 291.3001708984375
+        - 206.41546630859375
+        - 311.46826171875
+        - 240.32659912109375
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_H4
+        confidence: 0.9511805772781372
+        bbox_xyxy:
+        - 412.0950622558594
+        - 194.85284423828125
+        - 457.3819885253906
+        - 239.0965576171875
+        match_index: 1
+        max_same_class_iou: 0.94951
+      - class_name: label_F5
+        confidence: 0.860076367855072
+        bbox_xyxy:
+        - 291.3001708984375
+        - 206.41546630859375
+        - 311.46826171875
+        - 240.32659912109375
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-72181ec509f1c530d30de2df.png
+  png_sha256: 7032cdd4aeda14b91358253bde46f60da39d82759aa3a6cfc0ce97224e028af5
+  decoded_rgb_sha256: 72181ec509f1c530d30de2dff6047ca39af156403a5f3710dee98f4c9ae10d90
+  group_id: sim:2026121201:68
+  reference:
+  - class_name: label_H1
+    bbox_xyxy:
+    - 247
+    - 158
+    - 286
+    - 178
+    face: original_side
+  - class_name: label_F3
+    bbox_xyxy:
+    - 422
+    - 167
+    - 448
+    - 216
+    face: original_side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+      - 1
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+      - 1
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-a13bf56462e8069e1e5af36e.png
+  png_sha256: 4115b26c702e7b2528e455101029b7bfed3c408e3d0cbfa16eae19dd2a35fd10
+  decoded_rgb_sha256: a13bf56462e8069e1e5af36e8cb2a20bc58a7e7bffd898f9370380291e81d35f
+  group_id: sim:2026121201:76
+  reference:
+  - class_name: label_N5
+    bbox_xyxy:
+    - 292
+    - 232
+    - 356
+    - 296
+    face: original_bottom
+  - class_name: label_N3
+    bbox_xyxy:
+    - 414
+    - 195
+    - 469
+    - 250
+    face: original_top
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9752598404884338
+        bbox_xyxy:
+        - 292.03662109375
+        - 232.12979125976562
+        - 356.2354736328125
+        - 296.1370544433594
+        match_index: 0
+        max_same_class_iou: 0.99163
+      - class_name: label_N3
+        confidence: 0.8776255249977112
+        bbox_xyxy:
+        - 415.30517578125
+        - 197.76272583007812
+        - 468.57183837890625
+        - 250.57577514648438
+        match_index: 1
+        max_same_class_iou: 0.9106
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9752598404884338
+        bbox_xyxy:
+        - 292.03662109375
+        - 232.12979125976562
+        - 356.2354736328125
+        - 296.1370544433594
+        match_index: 0
+        max_same_class_iou: 0.99163
+      - class_name: label_N3
+        confidence: 0.8776255249977112
+        bbox_xyxy:
+        - 415.30517578125
+        - 197.76272583007812
+        - 468.57183837890625
+        - 250.57577514648438
+        match_index: 1
+        max_same_class_iou: 0.9106
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-ec83cb170f429ea045177bcb.png
+  png_sha256: 018df6fe6d4c73261626093f11977c210a9abf265c5d566b370adbf7f2f058da
+  decoded_rgb_sha256: ec83cb170f429ea045177bcb2ad37e49911fd6ef0db23e38ce8ac5a2fbe377eb
+  group_id: sim:2026121201:81
+  reference:
+  - class_name: label_F2
+    bbox_xyxy:
+    - 395
+    - 176
+    - 425
+    - 186
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F2
+        confidence: 0.9335930347442627
+        bbox_xyxy:
+        - 391.0850830078125
+        - 171.81118774414062
+        - 427.20166015625
+        - 188.29092407226562
+        match_index: 0
+        max_same_class_iou: 0.50404
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F2
+        confidence: 0.9335930347442627
+        bbox_xyxy:
+        - 391.0850830078125
+        - 171.81118774414062
+        - 427.20166015625
+        - 188.29092407226562
+        match_index: 0
+        max_same_class_iou: 0.50404
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-a7ec4d713af3349c528aa420.png
+  png_sha256: 4d753e155bb280c1a10bea8a52dba4ca66af4bbda0417a73572203ee4be223e8
+  decoded_rgb_sha256: a7ec4d713af3349c528aa4209a1b132724a60be3a2b7301635e56d32787d8eab
+  group_id: sim:2026121201:81
+  reference:
+  - class_name: label_N2
+    bbox_xyxy:
+    - 424
+    - 151
+    - 468
+    - 192
+    face: original_top
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.9694287776947021
+        bbox_xyxy:
+        - 421.4334716796875
+        - 147.59271240234375
+        - 469.7379150390625
+        - 195.368408203125
+        match_index: 0
+        max_same_class_iou: 0.7817
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.9694287776947021
+        bbox_xyxy:
+        - 421.4334716796875
+        - 147.59271240234375
+        - 469.7379150390625
+        - 195.368408203125
+        match_index: 0
+        max_same_class_iou: 0.7817
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-3a644aafbe6518284bbbc5f8.png
+  png_sha256: 4ff63c0c7cc45434e4fde9e2c70296985ad19095e2a96fe0fe1318bf36e0f51e
+  decoded_rgb_sha256: 3a644aafbe6518284bbbc5f8c567a12b7193c46f9f93044633cae1566c31551c
+  group_id: sim:2026121201:94
+  reference:
+  - class_name: label_F1
+    bbox_xyxy:
+    - 388
+    - 234
+    - 408
+    - 266
+    face: original_side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-2ff611b81f36ea3f782de730.png
+  png_sha256: 5b9c05086bd9910f7356d5fd7242f2f061eb77bb6eb2c1d8d5a7f2f45805aa5e
+  decoded_rgb_sha256: 2ff611b81f36ea3f782de730178439de527e81b84d0b3ebb0c0cf4ce802b03cf
+  group_id: sim:2026121201:94
+  reference:
+  - class_name: label_N5
+    bbox_xyxy:
+    - 383
+    - 206
+    - 430
+    - 252
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9789924025535583
+        bbox_xyxy:
+        - 382.44720458984375
+        - 205.06170654296875
+        - 430.654052734375
+        - 252.995849609375
+        match_index: 0
+        max_same_class_iou: 0.93563
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9789924025535583
+        bbox_xyxy:
+        - 382.44720458984375
+        - 205.06170654296875
+        - 430.654052734375
+        - 252.995849609375
+        match_index: 0
+        max_same_class_iou: 0.93563
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-30ec8b878e41948840354b08.png
+  png_sha256: 8bd310e1a5c701162f186f913ef3d5a79af5abf769652d309f1b77b3ab48f5f2
+  decoded_rgb_sha256: 30ec8b878e41948840354b086a95bbc8f7681ed30cca6a223050f8619a279cf5
+  group_id: sim:2026121201:100
+  reference:
+  - class_name: label_H2
+    bbox_xyxy:
+    - 434
+    - 244
+    - 475
+    - 258
+    face: original_side
+  - class_name: label_H4
+    bbox_xyxy:
+    - 214
+    - 163
+    - 240
+    - 206
+    face: original_side
+  - class_name: label_F2
+    bbox_xyxy:
+    - 428
+    - 147
+    - 484
+    - 203
+    face: original_top
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F2
+        confidence: 0.8865118026733398
+        bbox_xyxy:
+        - 429.97369384765625
+        - 148.95516967773438
+        - 483.5167236328125
+        - 202.53018188476562
+        match_index: 2
+        max_same_class_iou: 0.91472
+      - class_name: label_F2
+        confidence: 0.7631152272224426
+        bbox_xyxy:
+        - 431.373291015625
+        - 241.80108642578125
+        - 477.2711181640625
+        - 258.96197509765625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+      - 1
+    conf_0.6:
+      predictions:
+      - class_name: label_F2
+        confidence: 0.8865118026733398
+        bbox_xyxy:
+        - 429.97369384765625
+        - 148.95516967773438
+        - 483.5167236328125
+        - 202.53018188476562
+        match_index: 2
+        max_same_class_iou: 0.91472
+      - class_name: label_F2
+        confidence: 0.7631152272224426
+        bbox_xyxy:
+        - 431.373291015625
+        - 241.80108642578125
+        - 477.2711181640625
+        - 258.96197509765625
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+      - 1
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-9e00fcdece0e34c9d433cbff.png
+  png_sha256: f998ed6388c66b2a7009395d7a9a5c92bcbf0b23b715c25427ece94ec59ad745
+  decoded_rgb_sha256: 9e00fcdece0e34c9d433cbffe6c92642b9dff576d7efcfc7529f4064b9a23834
+  group_id: sim:2026121201:100
+  reference:
+  - class_name: label_F4
+    bbox_xyxy:
+    - 417
+    - 264
+    - 457
+    - 304
+    face: original_bottom
+  - class_name: label_H3
+    bbox_xyxy:
+    - 282
+    - 181
+    - 316
+    - 221
+    face: original_side
+  - class_name: label_F3
+    bbox_xyxy:
+    - 385
+    - 156
+    - 404
+    - 192
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9356188774108887
+        bbox_xyxy:
+        - 415.440185546875
+        - 265.306884765625
+        - 457.22705078125
+        - 303.0745849609375
+        match_index: 0
+        max_same_class_iou: 0.90598
+      - class_name: label_F3
+        confidence: 0.7835294604301453
+        bbox_xyxy:
+        - 281.8131408691406
+        - 181.42105102539062
+        - 315.7522277832031
+        - 220.53225708007812
+        match_index: null
+        max_same_class_iou: 0.0
+      missed_indices:
+      - 1
+      - 2
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9356188774108887
+        bbox_xyxy:
+        - 415.440185546875
+        - 265.306884765625
+        - 457.22705078125
+        - 303.0745849609375
+        match_index: 0
+        max_same_class_iou: 0.90598
+      - class_name: label_F3
+        confidence: 0.7835294604301453
+        bbox_xyxy:
+        - 281.8131408691406
+        - 181.42105102539062
+        - 315.7522277832031
+        - 220.53225708007812
+        match_index: null
+        max_same_class_iou: 0.0
+      missed_indices:
+      - 1
+      - 2
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-781d5fa61101ca918f2c1f14.png
+  png_sha256: 7b3f294f5d1d6ca8d8ced953dadca889ffd1a4487ea4f0b040163a1369a49633
+  decoded_rgb_sha256: 781d5fa61101ca918f2c1f148fc801d4235dd0077e69f24010633dad6e18e293
+  group_id: sim:2026121201:104
+  reference:
+  - class_name: label_H2
+    bbox_xyxy:
+    - 245
+    - 189
+    - 294
+    - 216
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.7593421936035156
+        bbox_xyxy:
+        - 248.29638671875
+        - 187.99017333984375
+        - 290.736572265625
+        - 219.55596923828125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F5
+        confidence: 0.7593421936035156
+        bbox_xyxy:
+        - 248.29638671875
+        - 187.99017333984375
+        - 290.736572265625
+        - 219.55596923828125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-f03c17226d0e8b5894e3f222.png
+  png_sha256: 62af24d8923fb21fbd11cd3557b321d596f286d0e8b42b7160a9d75424bdb1fc
+  decoded_rgb_sha256: f03c17226d0e8b5894e3f2229b3c2c058afd0859c4f62f7805faaaa5816f0589
+  group_id: sim:2026121201:104
+  reference:
+  - class_name: label_N5
+    bbox_xyxy:
+    - 268
+    - 214
+    - 301
+    - 265
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.8296694159507751
+        bbox_xyxy:
+        - 264.1002502441406
+        - 215.97750854492188
+        - 302.8832702636719
+        - 262.3637390136719
+        match_index: 0
+        max_same_class_iou: 0.78449
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.8296694159507751
+        bbox_xyxy:
+        - 264.1002502441406
+        - 215.97750854492188
+        - 302.8832702636719
+        - 262.3637390136719
+        match_index: 0
+        max_same_class_iou: 0.78449
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-fdee0f309d3c65ae4ab16102.png
+  png_sha256: 9ee17843713beb7aa5f4801097d2d1129d368dbe5db5372c848332bf5e7a8324
+  decoded_rgb_sha256: fdee0f309d3c65ae4ab161027ce4583cd2b8b4d3aeecbeca6de0fdf97fe72969
+  group_id: sim:2026121201:106
+  reference:
+  - class_name: label_N3
+    bbox_xyxy:
+    - 267
+    - 198
+    - 293
+    - 231
+    face: original_side
+  - class_name: label_N5
+    bbox_xyxy:
+    - 370
+    - 231
+    - 412
+    - 273
+    face: original_bottom
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9600895643234253
+        bbox_xyxy:
+        - 370.4261779785156
+        - 232.23495483398438
+        - 412.0245056152344
+        - 271.4866027832031
+        match_index: 1
+        max_same_class_iou: 0.92458
+      - class_name: label_N3
+        confidence: 0.8102006316184998
+        bbox_xyxy:
+        - 269.80926513671875
+        - 197.27493286132812
+        - 291.29107666015625
+        - 228.51333618164062
+        match_index: 0
+        max_same_class_iou: 0.75034
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9600895643234253
+        bbox_xyxy:
+        - 370.4261779785156
+        - 232.23495483398438
+        - 412.0245056152344
+        - 271.4866027832031
+        match_index: 1
+        max_same_class_iou: 0.92458
+      - class_name: label_N3
+        confidence: 0.8102006316184998
+        bbox_xyxy:
+        - 269.80926513671875
+        - 197.27493286132812
+        - 291.29107666015625
+        - 228.51333618164062
+        match_index: 0
+        max_same_class_iou: 0.75034
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-c056bc7567b23787025adc3b.png
+  png_sha256: f747b3af3e568b5f7d0e5d55b5c35f1b798ca8d863115f5257467f5d3095a72e
+  decoded_rgb_sha256: c056bc7567b23787025adc3b9d77610f2fde8626c80fb50760981b0f948efa45
+  group_id: sim:2026121201:107
+  reference:
+  - class_name: label_H5
+    bbox_xyxy:
+    - 200
+    - 226
+    - 234
+    - 260
+    face: original_bottom
+  - class_name: label_N5
+    bbox_xyxy:
+    - 302
+    - 223
+    - 330
+    - 243
+    face: original_side
+  - class_name: label_N1
+    bbox_xyxy:
+    - 395
+    - 260
+    - 432
+    - 298
+    face: original_top
+  - class_name: label_N5
+    bbox_xyxy:
+    - 420
+    - 166
+    - 448
+    - 195
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N1
+        confidence: 0.8559646606445312
+        bbox_xyxy:
+        - 395.6751708984375
+        - 261.3074951171875
+        - 431.5487060546875
+        - 297.653564453125
+        match_index: 2
+        max_same_class_iou: 0.92736
+      - class_name: label_H5
+        confidence: 0.8127643465995789
+        bbox_xyxy:
+        - 200.20599365234375
+        - 227.07196044921875
+        - 232.01638793945312
+        - 259.39862060546875
+        match_index: 0
+        max_same_class_iou: 0.88955
+      missed_indices:
+      - 1
+      - 3
+    conf_0.6:
+      predictions:
+      - class_name: label_N1
+        confidence: 0.8559646606445312
+        bbox_xyxy:
+        - 395.6751708984375
+        - 261.3074951171875
+        - 431.5487060546875
+        - 297.653564453125
+        match_index: 2
+        max_same_class_iou: 0.92736
+      - class_name: label_H5
+        confidence: 0.8127643465995789
+        bbox_xyxy:
+        - 200.20599365234375
+        - 227.07196044921875
+        - 232.01638793945312
+        - 259.39862060546875
+        match_index: 0
+        max_same_class_iou: 0.88955
+      missed_indices:
+      - 1
+      - 3
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-0f2d556fd12d80aa102d9f0e.png
+  png_sha256: 16ab71f5f575d7f93c38f5540f7b78315a9a86081c576da59954c961454b724d
+  decoded_rgb_sha256: 0f2d556fd12d80aa102d9f0eaf08e541e06e037f9219a9fcfc6a71914dfc19f1
+  group_id: sim:2026121201:107
+  reference:
+  - class_name: label_H2
+    bbox_xyxy:
+    - 142
+    - 232
+    - 187
+    - 274
+    face: original_bottom
+  - class_name: label_N3
+    bbox_xyxy:
+    - 279
+    - 160
+    - 303
+    - 203
+    face: original_bottom
+  - class_name: label_H4
+    bbox_xyxy:
+    - 426
+    - 264
+    - 473
+    - 308
+    face: original_top
+  - class_name: label_H5
+    bbox_xyxy:
+    - 416
+    - 133
+    - 460
+    - 171
+    face: original_top
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_H4
+        confidence: 0.9397096633911133
+        bbox_xyxy:
+        - 425.1104736328125
+        - 263.06658935546875
+        - 472.8509521484375
+        - 310.06048583984375
+        match_index: 2
+        max_same_class_iou: 0.91617
+      - class_name: label_H5
+        confidence: 0.8638159036636353
+        bbox_xyxy:
+        - 419.8873291015625
+        - 136.17153930664062
+        - 458.7772216796875
+        - 170.11978149414062
+        match_index: 3
+        max_same_class_iou: 0.78962
+      - class_name: label_H2
+        confidence: 0.7076192498207092
+        bbox_xyxy:
+        - 139.57322692871094
+        - 229.65316772460938
+        - 189.3805694580078
+        - 278.5966491699219
+        match_index: 0
+        max_same_class_iou: 0.77531
+      missed_indices:
+      - 1
+    conf_0.6:
+      predictions:
+      - class_name: label_H4
+        confidence: 0.9397096633911133
+        bbox_xyxy:
+        - 425.1104736328125
+        - 263.06658935546875
+        - 472.8509521484375
+        - 310.06048583984375
+        match_index: 2
+        max_same_class_iou: 0.91617
+      - class_name: label_H5
+        confidence: 0.8638159036636353
+        bbox_xyxy:
+        - 419.8873291015625
+        - 136.17153930664062
+        - 458.7772216796875
+        - 170.11978149414062
+        match_index: 3
+        max_same_class_iou: 0.78962
+      - class_name: label_H2
+        confidence: 0.7076192498207092
+        bbox_xyxy:
+        - 139.57322692871094
+        - 229.65316772460938
+        - 189.3805694580078
+        - 278.5966491699219
+        match_index: 0
+        max_same_class_iou: 0.77531
+      missed_indices:
+      - 1
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-f3382b54bc63c799504e2a6d.png
+  png_sha256: 03031f66f07657b83a54c604028a8a2455425a27e6116204fc7aeb2dce050350
+  decoded_rgb_sha256: f3382b54bc63c799504e2a6de2a477446a4b05847a6d2dbe7c1621eaf97d3f83
+  group_id: sim:2026121201:116
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions: []
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-df0c29af36a2808f46105b4b.png
+  png_sha256: aed9bd0e3c74d7a5b221a87c71e1837cffc37d64d73ff5ce210e5cc4fdcbf83d
+  decoded_rgb_sha256: df0c29af36a2808f46105b4b86ab20223faadec0f8ac1346716f499f966379d6
+  group_id: sim:2026121201:126
+  reference:
+  - class_name: label_H1
+    bbox_xyxy:
+    - 222
+    - 263
+    - 267
+    - 306
+    face: original_top
+  - class_name: label_F2
+    bbox_xyxy:
+    - 221
+    - 230
+    - 260
+    - 249
+    face: original_side
+  - class_name: label_N5
+    bbox_xyxy:
+    - 382
+    - 206
+    - 431
+    - 249
+    face: original_bottom
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9751474261283875
+        bbox_xyxy:
+        - 381.658935546875
+        - 203.86737060546875
+        - 431.23236083984375
+        - 251.64837646484375
+        match_index: 2
+        max_same_class_iou: 0.88953
+      - class_name: label_H1
+        confidence: 0.9487988948822021
+        bbox_xyxy:
+        - 221.77593994140625
+        - 263.74029541015625
+        - 266.27923583984375
+        - 305.39996337890625
+        match_index: 0
+        max_same_class_iou: 0.94874
+      missed_indices:
+      - 1
+    conf_0.6:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9751474261283875
+        bbox_xyxy:
+        - 381.658935546875
+        - 203.86737060546875
+        - 431.23236083984375
+        - 251.64837646484375
+        match_index: 2
+        max_same_class_iou: 0.88953
+      - class_name: label_H1
+        confidence: 0.9487988948822021
+        bbox_xyxy:
+        - 221.77593994140625
+        - 263.74029541015625
+        - 266.27923583984375
+        - 305.39996337890625
+        match_index: 0
+        max_same_class_iou: 0.94874
+      missed_indices:
+      - 1
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-ad32faa9d7382fc9511b2049.png
+  png_sha256: 82a925bd40de13dccca66b07170b174be26d2216dd263044fda469f015941e48
+  decoded_rgb_sha256: ad32faa9d7382fc9511b20494c72cf7b56e3580220e432b71ae2e473f364aed2
+  group_id: sim:2026121201:126
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions: []
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-47380a2445a180b5101c9527.png
+  png_sha256: 6bb10c1559b486acbfff0167bf87bfe1576b131f9c49ce7d00e2427c6a5f52b5
+  decoded_rgb_sha256: 47380a2445a180b5101c95275ee43990a3ad4c0b96dba2d81f811d6623a727a7
+  group_id: sim:2026121201:138
+  reference:
+  - class_name: label_F4
+    bbox_xyxy:
+    - 248
+    - 250
+    - 274
+    - 273
+    face: original_side
+  - class_name: label_F4
+    bbox_xyxy:
+    - 329
+    - 248
+    - 360
+    - 265
+    face: original_side
+  - class_name: label_F2
+    bbox_xyxy:
+    - 400
+    - 180
+    - 416
+    - 218
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7250231504440308
+        bbox_xyxy:
+        - 336.767822265625
+        - 249.02291870117188
+        - 359.82342529296875
+        - 267.2624816894531
+        match_index: 1
+        max_same_class_iou: 0.63602
+      missed_indices:
+      - 0
+      - 2
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.7250231504440308
+        bbox_xyxy:
+        - 336.767822265625
+        - 249.02291870117188
+        - 359.82342529296875
+        - 267.2624816894531
+        match_index: 1
+        max_same_class_iou: 0.63602
+      missed_indices:
+      - 0
+      - 2
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-9aa026c543fdbe4a159caee7.png
+  png_sha256: 46c817e97157aa37228f73761e1a748562f2f3e942eb71a7c2f9a7619f92c501
+  decoded_rgb_sha256: 9aa026c543fdbe4a159caee75b44fa0ecef72ddf374c418f8fa93679dfc644c7
+  group_id: sim:2026121201:138
+  reference:
+  - class_name: label_F3
+    bbox_xyxy:
+    - 168
+    - 277
+    - 211
+    - 327
+    face: original_top
+  - class_name: label_H1
+    bbox_xyxy:
+    - 362
+    - 282
+    - 379
+    - 327
+    face: original_side
+  - class_name: label_N4
+    bbox_xyxy:
+    - 395
+    - 221
+    - 447
+    - 245
+    face: original_bottom
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_H1
+        confidence: 0.8896724581718445
+        bbox_xyxy:
+        - 360.4937744140625
+        - 287.8109130859375
+        - 382.8104248046875
+        - 330.5213623046875
+        match_index: 1
+        max_same_class_iou: 0.63332
+      - class_name: label_F3
+        confidence: 0.8697594404220581
+        bbox_xyxy:
+        - 165.70521545410156
+        - 277.29998779296875
+        - 211.7427520751953
+        - 326.45025634765625
+        match_index: 0
+        max_same_class_iou: 0.91918
+      - class_name: label_N4
+        confidence: 0.717400074005127
+        bbox_xyxy:
+        - 399.1515808105469
+        - 222.12936401367188
+        - 443.2788391113281
+        - 246.45370483398438
+        match_index: 2
+        max_same_class_iou: 0.76913
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_H1
+        confidence: 0.8896724581718445
+        bbox_xyxy:
+        - 360.4937744140625
+        - 287.8109130859375
+        - 382.8104248046875
+        - 330.5213623046875
+        match_index: 1
+        max_same_class_iou: 0.63332
+      - class_name: label_F3
+        confidence: 0.8697594404220581
+        bbox_xyxy:
+        - 165.70521545410156
+        - 277.29998779296875
+        - 211.7427520751953
+        - 326.45025634765625
+        match_index: 0
+        max_same_class_iou: 0.91918
+      - class_name: label_N4
+        confidence: 0.717400074005127
+        bbox_xyxy:
+        - 399.1515808105469
+        - 222.12936401367188
+        - 443.2788391113281
+        - 246.45370483398438
+        match_index: 2
+        max_same_class_iou: 0.76913
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-cc5017534b34c3ffa83db47f.png
+  png_sha256: 3d682fb33a0ff9835faf5108e9ba786b8fadca174bbd2251c8af4cb77e4be8e6
+  decoded_rgb_sha256: cc5017534b34c3ffa83db47f0f58fb490fe71319d26bcc445502dca355a88305
+  group_id: sim:2026121201:148
+  reference:
+  - class_name: label_F2
+    bbox_xyxy:
+    - 232
+    - 262
+    - 275
+    - 284
+    face: original_side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F2
+        confidence: 0.6887949705123901
+        bbox_xyxy:
+        - 231.31460571289062
+        - 260.1187438964844
+        - 273.3789367675781
+        - 285.5536193847656
+        match_index: 0
+        max_same_class_iou: 0.82341
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-357673796fc44039e838f1bd.png
+  png_sha256: 13e5f87afe327ee692ba234395ed64fa52edd0569fbf58b59599b9fd36c971b1
+  decoded_rgb_sha256: 357673796fc44039e838f1bd94da1dfd0e7990ceec13536f53310500e978a878
+  group_id: sim:2026121201:148
+  reference:
+  - class_name: label_N2
+    bbox_xyxy:
+    - 219
+    - 231
+    - 250
+    - 264
+    face: original_top
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_H2
+        confidence: 0.7761163115501404
+        bbox_xyxy:
+        - 217.04498291015625
+        - 230.36175537109375
+        - 251.126953125
+        - 265.81768798828125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_H2
+        confidence: 0.7761163115501404
+        bbox_xyxy:
+        - 217.04498291015625
+        - 230.36175537109375
+        - 251.126953125
+        - 265.81768798828125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-b65ad09f8f8ca94fe462b275.png
+  png_sha256: 7692bf317e0867a4a0c98b0d24d55864b87a145254cf7c8fed182519e6747bc9
+  decoded_rgb_sha256: b65ad09f8f8ca94fe462b27574d7f9cf6858c9f55fb8b2cac7763d365bc8920b
+  group_id: sim:2026121201:161
+  reference:
+  - class_name: label_F3
+    bbox_xyxy:
+    - 417
+    - 204
+    - 476
+    - 260
+    face: original_side
+  - class_name: label_N3
+    bbox_xyxy:
+    - 355
+    - 150
+    - 415
+    - 208
+    face: original_side
+  - class_name: label_F2
+    bbox_xyxy:
+    - 286
+    - 217
+    - 305
+    - 251
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F3
+        confidence: 0.9191981554031372
+        bbox_xyxy:
+        - 417.7109375
+        - 203.39141845703125
+        - 475.26324462890625
+        - 260.79132080078125
+        match_index: 0
+        max_same_class_iou: 0.95224
+      - class_name: label_N3
+        confidence: 0.9056488871574402
+        bbox_xyxy:
+        - 355.7457275390625
+        - 151.4508514404297
+        - 415.305908203125
+        - 207.58587646484375
+        match_index: 1
+        max_same_class_iou: 0.95112
+      missed_indices:
+      - 2
+    conf_0.6:
+      predictions:
+      - class_name: label_F3
+        confidence: 0.9191981554031372
+        bbox_xyxy:
+        - 417.7109375
+        - 203.39141845703125
+        - 475.26324462890625
+        - 260.79132080078125
+        match_index: 0
+        max_same_class_iou: 0.95224
+      - class_name: label_N3
+        confidence: 0.9056488871574402
+        bbox_xyxy:
+        - 355.7457275390625
+        - 151.4508514404297
+        - 415.305908203125
+        - 207.58587646484375
+        match_index: 1
+        max_same_class_iou: 0.95112
+      missed_indices:
+      - 2
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-a8753905de8f1d2f6e39175a.png
+  png_sha256: 94dc2c4ab3173738d0af1a0031a506949d9d75e3ee373f4ba82375aadf63ffac
+  decoded_rgb_sha256: a8753905de8f1d2f6e39175a9fd6d6f09ad3639d771211d483c1a4c718492674
+  group_id: sim:2026121201:161
+  reference:
+  - class_name: label_H4
+    bbox_xyxy:
+    - 402
+    - 226
+    - 441
+    - 266
+    face: original_side
+  - class_name: label_F5
+    bbox_xyxy:
+    - 351
+    - 202
+    - 369
+    - 232
+    face: original_side
+  - class_name: label_H4
+    bbox_xyxy:
+    - 238
+    - 218
+    - 286
+    - 265
+    face: original_top
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_H4
+        confidence: 0.9413632154464722
+        bbox_xyxy:
+        - 237.64376831054688
+        - 217.59393310546875
+        - 286.2057800292969
+        - 265.47076416015625
+        match_index: 2
+        max_same_class_iou: 0.97032
+      - class_name: label_H4
+        confidence: 0.9254393577575684
+        bbox_xyxy:
+        - 401.56439208984375
+        - 225.85662841796875
+        - 441.66827392578125
+        - 266.53082275390625
+        match_index: 0
+        max_same_class_iou: 0.95636
+      missed_indices:
+      - 1
+    conf_0.6:
+      predictions:
+      - class_name: label_H4
+        confidence: 0.9413632154464722
+        bbox_xyxy:
+        - 237.64376831054688
+        - 217.59393310546875
+        - 286.2057800292969
+        - 265.47076416015625
+        match_index: 2
+        max_same_class_iou: 0.97032
+      - class_name: label_H4
+        confidence: 0.9254393577575684
+        bbox_xyxy:
+        - 401.56439208984375
+        - 225.85662841796875
+        - 441.66827392578125
+        - 266.53082275390625
+        match_index: 0
+        max_same_class_iou: 0.95636
+      missed_indices:
+      - 1
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-dc9e5449e77c1025d044c2f4.png
+  png_sha256: e5c17954a648c0c53d5b72a40d48d94276d2b5f9c71cbe42cf4a4a59e6a188e7
+  decoded_rgb_sha256: dc9e5449e77c1025d044c2f4231d3f8ddb2531bf1ba226966c15a949f480f5ee
+  group_id: sim:2026121201:173
+  reference:
+  - class_name: label_H3
+    bbox_xyxy:
+    - 400
+    - 275
+    - 420
+    - 303
+    face: original_side
+  - class_name: label_H2
+    bbox_xyxy:
+    - 320
+    - 179
+    - 345
+    - 200
+    face: original_side
+  - class_name: label_H1
+    bbox_xyxy:
+    - 278
+    - 262
+    - 312
+    - 301
+    face: original_bottom
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_H1
+        confidence: 0.9166861772537231
+        bbox_xyxy:
+        - 278.93756103515625
+        - 262.3121337890625
+        - 311.83331298828125
+        - 300.3892822265625
+        match_index: 2
+        max_same_class_iou: 0.94463
+      missed_indices:
+      - 0
+      - 1
+    conf_0.6:
+      predictions:
+      - class_name: label_H1
+        confidence: 0.9166861772537231
+        bbox_xyxy:
+        - 278.93756103515625
+        - 262.3121337890625
+        - 311.83331298828125
+        - 300.3892822265625
+        match_index: 2
+        max_same_class_iou: 0.94463
+      missed_indices:
+      - 0
+      - 1
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-225c88b7797739384ad9d312.png
+  png_sha256: 4568de9b466abc6dc9eb8b2f409cfb6e5b0ca87cef217860706a0e4ed1e452c9
+  decoded_rgb_sha256: 225c88b7797739384ad9d312c0a932e7b75b311157ed897c53583c9467ec425d
+  group_id: sim:2026121201:173
+  reference:
+  - class_name: label_H3
+    bbox_xyxy:
+    - 333
+    - 261
+    - 350
+    - 297
+    face: original_side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-08a29b0a1ce1f19eb4a36bef.png
+  png_sha256: 500d4e49a278e7475cf491515b36fc7e38412d338798df73960a699972f59a2d
+  decoded_rgb_sha256: 08a29b0a1ce1f19eb4a36befd33ed986f019a6380e8fb1ebec20928678a4b717
+  group_id: sim:2026121201:174
+  reference: []
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices: []
+    conf_0.6:
+      predictions: []
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-2e9e950c8e72c8e37abdd4b8.png
+  png_sha256: 8df7e29beba84f206ea727e9b20924834c2e43900b65638e5651d472a70ce843
+  decoded_rgb_sha256: 2e9e950c8e72c8e37abdd4b8d2d560306ea231124e9320e06eeacdddf76949b1
+  group_id: sim:2026121201:174
+  reference:
+  - class_name: label_N1
+    bbox_xyxy:
+    - 363
+    - 272
+    - 408
+    - 319
+    face: original_bottom
+  - class_name: label_N5
+    bbox_xyxy:
+    - 285
+    - 200
+    - 331
+    - 247
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9635236859321594
+        bbox_xyxy:
+        - 284.2940673828125
+        - 199.89401245117188
+        - 331.328857421875
+        - 246.14889526367188
+        match_index: 1
+        max_same_class_iou: 0.95851
+      - class_name: label_N1
+        confidence: 0.9264430999755859
+        bbox_xyxy:
+        - 363.96551513671875
+        - 273.26055908203125
+        - 407.15191650390625
+        - 317.50433349609375
+        match_index: 0
+        max_same_class_iou: 0.90342
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.9635236859321594
+        bbox_xyxy:
+        - 284.2940673828125
+        - 199.89401245117188
+        - 331.328857421875
+        - 246.14889526367188
+        match_index: 1
+        max_same_class_iou: 0.95851
+      - class_name: label_N1
+        confidence: 0.9264430999755859
+        bbox_xyxy:
+        - 363.96551513671875
+        - 273.26055908203125
+        - 407.15191650390625
+        - 317.50433349609375
+        match_index: 0
+        max_same_class_iou: 0.90342
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-ca59dd8fb359a1b197ff8df5.png
+  png_sha256: a3bbb493c18bef3740ab3ebfa1a2be687252fd93b6ad2252b81ae2940550d610
+  decoded_rgb_sha256: ca59dd8fb359a1b197ff8df5de9209bcd7d1d2c83ae2a80d48e9f38bbce0cb1a
+  group_id: sim:2026121201:228
+  reference:
+  - class_name: label_H3
+    bbox_xyxy:
+    - 165
+    - 194
+    - 207
+    - 237
+    face: original_side
+  - class_name: label_F1
+    bbox_xyxy:
+    - 293
+    - 203
+    - 328
+    - 229
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_H3
+        confidence: 0.921374499797821
+        bbox_xyxy:
+        - 165.57888793945312
+        - 194.46435546875
+        - 206.53726196289062
+        - 236.5390625
+        match_index: 0
+        max_same_class_iou: 0.95421
+      - class_name: label_F1
+        confidence: 0.7928042411804199
+        bbox_xyxy:
+        - 291.757080078125
+        - 204.2899169921875
+        - 331.1475830078125
+        - 229.401611328125
+        match_index: 1
+        max_same_class_iou: 0.83616
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_H3
+        confidence: 0.921374499797821
+        bbox_xyxy:
+        - 165.57888793945312
+        - 194.46435546875
+        - 206.53726196289062
+        - 236.5390625
+        match_index: 0
+        max_same_class_iou: 0.95421
+      - class_name: label_F1
+        confidence: 0.7928042411804199
+        bbox_xyxy:
+        - 291.757080078125
+        - 204.2899169921875
+        - 331.1475830078125
+        - 229.401611328125
+        match_index: 1
+        max_same_class_iou: 0.83616
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-7032773dd34e389d4c70f934.png
+  png_sha256: 33abda0149078a893e711c663f69220fb5295c258107dc2d1c5e50b96c57ab2d
+  decoded_rgb_sha256: 7032773dd34e389d4c70f93418e980ce243ef8088d9b5229d6e8a1536663bb50
+  group_id: sim:2026121201:228
+  reference:
+  - class_name: label_F4
+    bbox_xyxy:
+    - 202
+    - 206
+    - 232
+    - 232
+    face: original_side
+  - class_name: label_F1
+    bbox_xyxy:
+    - 313
+    - 232
+    - 332
+    - 265
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8905631303787231
+        bbox_xyxy:
+        - 201.42498779296875
+        - 204.29931640625
+        - 232.66229248046875
+        - 234.44146728515625
+        match_index: 0
+        max_same_class_iou: 0.82841
+      missed_indices:
+      - 1
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.8905631303787231
+        bbox_xyxy:
+        - 201.42498779296875
+        - 204.29931640625
+        - 232.66229248046875
+        - 234.44146728515625
+        match_index: 0
+        max_same_class_iou: 0.82841
+      missed_indices:
+      - 1
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-dda2322782633dfca7080203.png
+  png_sha256: 93ccd4e369ea80351370d84d3f363ef89ccab4dc2cdd50f6809002902af5d039
+  decoded_rgb_sha256: dda2322782633dfca7080203e6427599d8f0008a30be5f9643b5f2c7fba7717e
+  group_id: sim:2026121201:233
+  reference:
+  - class_name: label_F2
+    bbox_xyxy:
+    - 302
+    - 226
+    - 343
+    - 265
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F2
+        confidence: 0.9379956722259521
+        bbox_xyxy:
+        - 297.93658447265625
+        - 221.58697509765625
+        - 346.126220703125
+        - 268.02264404296875
+        match_index: 0
+        max_same_class_iou: 0.71457
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_F2
+        confidence: 0.9379956722259521
+        bbox_xyxy:
+        - 297.93658447265625
+        - 221.58697509765625
+        - 346.126220703125
+        - 268.02264404296875
+        match_index: 0
+        max_same_class_iou: 0.71457
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-752ad4b7dc868174dc4af916.png
+  png_sha256: a7a17a29cfee3b8f1cfc0039c1f482060f8992f8b1ff4e5e72e2838a27b77a84
+  decoded_rgb_sha256: 752ad4b7dc868174dc4af91642d9b6285f6b170c134cc0a64326cef2246f0827
+  group_id: sim:2026121201:233
+  reference:
+  - class_name: label_N3
+    bbox_xyxy:
+    - 408
+    - 213
+    - 439
+    - 253
+    face: original_bottom
+  - class_name: label_F1
+    bbox_xyxy:
+    - 299
+    - 298
+    - 336
+    - 306
+    face: original_bottom
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+      - 1
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+      - 1
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-71e008bbf5fad6e64daa17e1.png
+  png_sha256: 4bd0bfb0f42aa347359b4c17178ec6b47702ba1f6e635ee7636d4158e4db64f8
+  decoded_rgb_sha256: 71e008bbf5fad6e64daa17e15a88e706c098d32225977a4199494231bdc45412
+  group_id: sim:2026121201:239
+  reference:
+  - class_name: label_N2
+    bbox_xyxy:
+    - 308
+    - 272
+    - 355
+    - 325
+    face: original_bottom
+  - class_name: label_N2
+    bbox_xyxy:
+    - 357
+    - 223
+    - 381
+    - 265
+    face: original_side
+  - class_name: label_H2
+    bbox_xyxy:
+    - 154
+    - 129
+    - 214
+    - 184
+    face: original_bottom
+  - class_name: label_F1
+    bbox_xyxy:
+    - 252
+    - 215
+    - 303
+    - 270
+    face: original_top
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F1
+        confidence: 0.9306239485740662
+        bbox_xyxy:
+        - 252.0620574951172
+        - 216.50634765625
+        - 302.59112548828125
+        - 268.49951171875
+        match_index: 3
+        max_same_class_iou: 0.9366
+      - class_name: label_N2
+        confidence: 0.8970184326171875
+        bbox_xyxy:
+        - 355.3859558105469
+        - 224.4971923828125
+        - 383.5633850097656
+        - 263.83544921875
+        match_index: 1
+        max_same_class_iou: 0.80533
+      - class_name: label_N2
+        confidence: 0.7852144837379456
+        bbox_xyxy:
+        - 308.56512451171875
+        - 273.47967529296875
+        - 356.37896728515625
+        - 322.63482666015625
+        match_index: 0
+        max_same_class_iou: 0.89203
+      missed_indices:
+      - 2
+    conf_0.6:
+      predictions:
+      - class_name: label_F1
+        confidence: 0.9306239485740662
+        bbox_xyxy:
+        - 252.0620574951172
+        - 216.50634765625
+        - 302.59112548828125
+        - 268.49951171875
+        match_index: 3
+        max_same_class_iou: 0.9366
+      - class_name: label_N2
+        confidence: 0.8970184326171875
+        bbox_xyxy:
+        - 355.3859558105469
+        - 224.4971923828125
+        - 383.5633850097656
+        - 263.83544921875
+        match_index: 1
+        max_same_class_iou: 0.80533
+      - class_name: label_N2
+        confidence: 0.7852144837379456
+        bbox_xyxy:
+        - 308.56512451171875
+        - 273.47967529296875
+        - 356.37896728515625
+        - 322.63482666015625
+        match_index: 0
+        max_same_class_iou: 0.89203
+      missed_indices:
+      - 2
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-9c90fb1f65015a13b0096574.png
+  png_sha256: b28b65bf9767d9c7d1d41ae139b3155eaa67f991bc48e5e688e6fa3d5c4b2348
+  decoded_rgb_sha256: 9c90fb1f65015a13b0096574eb275b194a7209de7bd267f96d5ecca8df011beb
+  group_id: sim:2026121201:248
+  reference:
+  - class_name: label_H5
+    bbox_xyxy:
+    - 325
+    - 191
+    - 340
+    - 223
+    face: original_side
+  - class_name: label_N5
+    bbox_xyxy:
+    - 350
+    - 195
+    - 394
+    - 238
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.932432234287262
+        bbox_xyxy:
+        - 348.71728515625
+        - 194.40765380859375
+        - 394.4248046875
+        - 238.74658203125
+        match_index: 1
+        max_same_class_iou: 0.93357
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N5
+        confidence: 0.932432234287262
+        bbox_xyxy:
+        - 348.71728515625
+        - 194.40765380859375
+        - 394.4248046875
+        - 238.74658203125
+        match_index: 1
+        max_same_class_iou: 0.93357
+      missed_indices:
+      - 0
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-3e99aefd8d62704c4eb345bf.png
+  png_sha256: 295e49f72444ac413ceda8dd7ef2f8ab34beaa059239a4abd5672f6d37374261
+  decoded_rgb_sha256: 3e99aefd8d62704c4eb345bf40ab4a5b101341f82d2afeec2c1183a30ec63d85
+  group_id: sim:2026121201:248
+  reference:
+  - class_name: label_F4
+    bbox_xyxy:
+    - 188
+    - 233
+    - 236
+    - 282
+    face: original_bottom
+  - class_name: label_H1
+    bbox_xyxy:
+    - 325
+    - 180
+    - 345
+    - 224
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9342193603515625
+        bbox_xyxy:
+        - 187.8409423828125
+        - 233.0687255859375
+        - 235.9537353515625
+        - 282.01812744140625
+        match_index: 0
+        max_same_class_iou: 0.99398
+      missed_indices:
+      - 1
+    conf_0.6:
+      predictions:
+      - class_name: label_F4
+        confidence: 0.9342193603515625
+        bbox_xyxy:
+        - 187.8409423828125
+        - 233.0687255859375
+        - 235.9537353515625
+        - 282.01812744140625
+        match_index: 0
+        max_same_class_iou: 0.99398
+      - class_name: label_H1
+        confidence: 0.6305667161941528
+        bbox_xyxy:
+        - 325.5375061035156
+        - 181.4644775390625
+        - 345.8472595214844
+        - 220.111572265625
+        match_index: 1
+        max_same_class_iou: 0.82407
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-cffec11179f328bb6aae81b7.png
+  png_sha256: f9e7869ad389778bc18e57aee9c56a91d19655b1afb93b3b48d4bcdda72ef51d
+  decoded_rgb_sha256: cffec11179f328bb6aae81b76c675c633ce4578b078280a8bccd5ccfbe9be670
+  group_id: sim:2026121201:250
+  reference:
+  - class_name: label_H2
+    bbox_xyxy:
+    - 373
+    - 177
+    - 405
+    - 210
+    face: original_bottom
+  - class_name: label_H1
+    bbox_xyxy:
+    - 258
+    - 241
+    - 296
+    - 278
+    face: original_top
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_H1
+        confidence: 0.9250986576080322
+        bbox_xyxy:
+        - 259.5069274902344
+        - 240.88427734375
+        - 296.2776184082031
+        - 278.462158203125
+        match_index: 1
+        max_same_class_iou: 0.93929
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_H1
+        confidence: 0.9250986576080322
+        bbox_xyxy:
+        - 259.5069274902344
+        - 240.88427734375
+        - 296.2776184082031
+        - 278.462158203125
+        match_index: 1
+        max_same_class_iou: 0.93929
+      missed_indices:
+      - 0
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-9583b4dbdf4825601b789a12.png
+  png_sha256: bbb0630290e0cfff2e740bc78896b5ef24d10183092ea69dcc4895a31b735cdb
+  decoded_rgb_sha256: 9583b4dbdf4825601b789a12f9914345b518158876b3c637a6496a1b55950f44
+  group_id: sim:2026121201:250
+  reference:
+  - class_name: label_N2
+    bbox_xyxy:
+    - 377
+    - 181
+    - 410
+    - 213
+    face: original_bottom
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8842177391052246
+        bbox_xyxy:
+        - 374.42010498046875
+        - 178.64328002929688
+        - 410.55438232421875
+        - 215.08474731445312
+        match_index: 0
+        max_same_class_iou: 0.80195
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_N2
+        confidence: 0.8842177391052246
+        bbox_xyxy:
+        - 374.42010498046875
+        - 178.64328002929688
+        - 410.55438232421875
+        - 215.08474731445312
+        match_index: 0
+        max_same_class_iou: 0.80195
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-e459c08cb714335b8a56e4f4.png
+  png_sha256: 0078357d4457f344bdcc365a9a0f89e52b294ccc8fb7b071e029d9d1067c9eed
+  decoded_rgb_sha256: e459c08cb714335b8a56e4f44cb2b1fd772da36a593500436cdf5e7b5731b528
+  group_id: sim:2026121201:254
+  reference:
+  - class_name: label_N2
+    bbox_xyxy:
+    - 299
+    - 248
+    - 327
+    - 284
+    face: original_side
+  - class_name: label_F3
+    bbox_xyxy:
+    - 434
+    - 228
+    - 482
+    - 246
+    face: original_side
+  results:
+    conf_0.7:
+      predictions: []
+      missed_indices:
+      - 0
+      - 1
+    conf_0.6:
+      predictions: []
+      missed_indices:
+      - 0
+      - 1
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-2ea6fa4e446bf7db1a01f5a8.png
+  png_sha256: 354c7134122d7d62c7d4735637c566fdab781badfc325f937ea570d3a2e937d5
+  decoded_rgb_sha256: 2ea6fa4e446bf7db1a01f5a812556f8d658f19dc20e91116205f68a173ac7104
+  group_id: sim:2026121201:254
+  reference:
+  - class_name: label_H4
+    bbox_xyxy:
+    - 199
+    - 253
+    - 232
+    - 296
+    face: original_top
+  - class_name: label_F4
+    bbox_xyxy:
+    - 460
+    - 230
+    - 479
+    - 283
+    face: original_side
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_H4
+        confidence: 0.922206699848175
+        bbox_xyxy:
+        - 198.61537170410156
+        - 255.4534912109375
+        - 232.0635223388672
+        - 292.81201171875
+        match_index: 0
+        max_same_class_iou: 0.85867
+      missed_indices:
+      - 1
+    conf_0.6:
+      predictions:
+      - class_name: label_H4
+        confidence: 0.922206699848175
+        bbox_xyxy:
+        - 198.61537170410156
+        - 255.4534912109375
+        - 232.0635223388672
+        - 292.81201171875
+        match_index: 0
+        max_same_class_iou: 0.85867
+      missed_indices:
+      - 1
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-b0cae6bd045ad469bba58da6.png
+  png_sha256: 2904cae8337902fd3500edcf8c9851a28771dfb36755b3ebc96b381d286d89d8
+  decoded_rgb_sha256: b0cae6bd045ad469bba58da6a4ce9a1000b0c7c9dd8170bcbf03abb6018d91c7
+  group_id: sim:2026121201:260
+  reference:
+  - class_name: label_H2
+    bbox_xyxy:
+    - 318
+    - 246
+    - 355
+    - 284
+    face: original_top
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_N3
+        confidence: 0.8039511442184448
+        bbox_xyxy:
+        - 317.82177734375
+        - 246.62506103515625
+        - 354.99658203125
+        - 283.6766357421875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_N3
+        confidence: 0.8039511442184448
+        bbox_xyxy:
+        - 317.82177734375
+        - 246.62506103515625
+        - 354.99658203125
+        - 283.6766357421875
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-65356703d05e91582c1d70c4.png
+  png_sha256: 928a6b97e00b86ea474f3657b49e4d1191d3d69408b2fa6d759621857b7969bb
+  decoded_rgb_sha256: 65356703d05e91582c1d70c4c3c1aba0cb99667ecd2b282be3e733413548695e
+  group_id: sim:2026121201:260
+  reference:
+  - class_name: label_H5
+    bbox_xyxy:
+    - 313
+    - 250
+    - 367
+    - 304
+    face: original_top
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_H5
+        confidence: 0.7917355298995972
+        bbox_xyxy:
+        - 312.94293212890625
+        - 253.1455078125
+        - 364.28607177734375
+        - 303.0836181640625
+        match_index: 0
+        max_same_class_iou: 0.87744
+      missed_indices: []
+    conf_0.6:
+      predictions:
+      - class_name: label_H5
+        confidence: 0.7917355298995972
+        bbox_xyxy:
+        - 312.94293212890625
+        - 253.1455078125
+        - 364.28607177734375
+        - 303.0836181640625
+        match_index: 0
+        max_same_class_iou: 0.87744
+      missed_indices: []
+- image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-c58bd83ef9c34bd2e2a577c5.png
+  png_sha256: 0bbb07a73160a6249618dd6cc06050d5ed32ccb8c541deb79da81987a2fb2221
+  decoded_rgb_sha256: c58bd83ef9c34bd2e2a577c53f55acb2fcfac3f9df144a1d611d7305dd5c5219
+  group_id: sim:2026121201:270
+  reference:
+  - class_name: label_H2
+    bbox_xyxy:
+    - 393
+    - 172
+    - 431
+    - 210
+    face: original_top
+  - class_name: label_F3
+    bbox_xyxy:
+    - 185
+    - 251
+    - 220
+    - 285
+    face: original_bottom
+  results:
+    conf_0.7:
+      predictions:
+      - class_name: label_F3
+        confidence: 0.9218634366989136
+        bbox_xyxy:
+        - 185.07208251953125
+        - 249.345703125
+        - 222.36648559570312
+        - 286.9765625
+        match_index: 1
+        max_same_class_iou: 0.84471
+      - class_name: label_N2
+        confidence: 0.8966140151023865
+        bbox_xyxy:
+        - 391.6429443359375
+        - 170.7445526123047
+        - 432.2476806640625
+        - 212.56573486328125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+    conf_0.6:
+      predictions:
+      - class_name: label_F3
+        confidence: 0.9218634366989136
+        bbox_xyxy:
+        - 185.07208251953125
+        - 249.345703125
+        - 222.36648559570312
+        - 286.9765625
+        match_index: 1
+        max_same_class_iou: 0.84471
+      - class_name: label_N2
+        confidence: 0.8966140151023865
+        bbox_xyxy:
+        - 391.6429443359375
+        - 170.7445526123047
+        - 432.2476806640625
+        - 212.56573486328125
+        match_index: null
+        max_same_class_iou: 0
+      missed_indices:
+      - 0
+sim_val_group_count: 30
+summary:
+  real:
+    conf_0.7:
+      frames: 46
+      references: 42
+      tp: 7
+      fn: 35
+      fp: 25
+      side_n: 42
+      side_tp: 7
+      label_F5_n: 37
+      label_F5_tp: 2
+      roll_0_n: 37
+      roll_0_tp: 7
+      max_px_lt40_n: 7
+      max_px_lt40_tp: 1
+      max_px_40to79_n: 23
+      max_px_40to79_tp: 6
+      label_F4_n: 5
+      label_F4_tp: 5
+      max_px_160plus_n: 5
+      max_px_160plus_tp: 0
+      max_px_80to159_n: 7
+      max_px_80to159_tp: 0
+      roll_90_n: 5
+      roll_90_tp: 0
+      empty_frames: 9
+      empty_frames_with_predictions: 2
+      precision: 0.21875
+      recall: 0.16667
+    conf_0.6:
+      frames: 46
+      references: 42
+      tp: 11
+      fn: 31
+      fp: 46
+      side_n: 42
+      side_tp: 11
+      label_F5_n: 37
+      label_F5_tp: 6
+      roll_0_n: 37
+      roll_0_tp: 11
+      max_px_lt40_n: 7
+      max_px_lt40_tp: 5
+      max_px_40to79_n: 23
+      max_px_40to79_tp: 6
+      label_F4_n: 5
+      label_F4_tp: 5
+      max_px_160plus_n: 5
+      max_px_160plus_tp: 0
+      max_px_80to159_n: 7
+      max_px_80to159_tp: 0
+      roll_90_n: 5
+      roll_90_tp: 0
+      empty_frames: 9
+      empty_frames_with_predictions: 7
+      precision: 0.19298
+      recall: 0.2619
+  simulation_val:
+    conf_0.7:
+      frames: 53
+      references: 96
+      tp: 56
+      fn: 40
+      fp: 7
+      original_side_n: 49
+      original_side_tp: 19
+      label_F3_n: 8
+      label_F3_tp: 3
+      label_F2_n: 8
+      label_F2_tp: 4
+      original_bottom_n: 25
+      original_bottom_tp: 19
+      label_N4_n: 3
+      label_N4_tp: 3
+      label_F5_n: 4
+      label_F5_tp: 3
+      label_N5_n: 13
+      label_N5_tp: 8
+      label_N2_n: 8
+      label_N2_tp: 5
+      original_top_n: 22
+      original_top_tp: 18
+      label_F1_n: 6
+      label_F1_tp: 3
+      empty_frames: 7
+      empty_frames_with_predictions: 0
+      label_N1_n: 3
+      label_N1_tp: 3
+      label_N3_n: 7
+      label_N3_tp: 4
+      label_H5_n: 5
+      label_H5_tp: 4
+      label_H1_n: 7
+      label_H1_tp: 5
+      label_H4_n: 6
+      label_H4_tp: 5
+      label_H2_n: 8
+      label_H2_tp: 1
+      label_F4_n: 6
+      label_F4_tp: 4
+      label_H3_n: 4
+      label_H3_tp: 1
+      precision: 0.88889
+      recall: 0.58333
+    conf_0.6:
+      frames: 53
+      references: 96
+      tp: 59
+      fn: 37
+      fp: 8
+      original_side_n: 49
+      original_side_tp: 22
+      label_F3_n: 8
+      label_F3_tp: 3
+      label_F2_n: 8
+      label_F2_tp: 5
+      original_bottom_n: 25
+      original_bottom_tp: 19
+      label_N4_n: 3
+      label_N4_tp: 3
+      label_F5_n: 4
+      label_F5_tp: 3
+      label_N5_n: 13
+      label_N5_tp: 9
+      label_N2_n: 8
+      label_N2_tp: 5
+      original_top_n: 22
+      original_top_tp: 18
+      label_F1_n: 6
+      label_F1_tp: 3
+      empty_frames: 7
+      empty_frames_with_predictions: 0
+      label_N1_n: 3
+      label_N1_tp: 3
+      label_N3_n: 7
+      label_N3_tp: 4
+      label_H5_n: 5
+      label_H5_tp: 4
+      label_H1_n: 7
+      label_H1_tp: 6
+      label_H4_n: 6
+      label_H4_tp: 5
+      label_H2_n: 8
+      label_H2_tp: 1
+      label_F4_n: 6
+      label_F4_tp: 4
+      label_H3_n: 4
+      label_H3_tp: 1
+      precision: 0.8806
+      recall: 0.61458
+inferred_utc: '2026-12-16T11:24:37.529336+00:00'
+sensitivity:
+  scope: Post-hoc exploration on the same 46 real images, not independent selection
+    or validation. Full input, square letterbox, no ROI. Only imgsz varied at conf
+    0.6.
+  summary:
+    imgsz_320:
+      frames: 46
+      references: 42
+      tp: 1
+      fn: 41
+      fp: 27
+      side_n: 42
+      side_tp: 1
+      label_F5_n: 37
+      label_F5_tp: 1
+      roll_0_n: 37
+      roll_0_tp: 1
+      max_px_lt40_n: 7
+      max_px_lt40_tp: 0
+      max_px_40to79_n: 23
+      max_px_40to79_tp: 1
+      label_F4_n: 5
+      label_F4_tp: 0
+      max_px_160plus_n: 5
+      max_px_160plus_tp: 0
+      max_px_80to159_n: 7
+      max_px_80to159_tp: 0
+      roll_90_n: 5
+      roll_90_tp: 0
+      empty_frames: 9
+      empty_frames_with_predictions: 7
+      precision: 0.03571
+      recall: 0.02381
+    imgsz_416:
+      frames: 46
+      references: 42
+      tp: 2
+      fn: 40
+      fp: 41
+      side_n: 42
+      side_tp: 2
+      label_F5_n: 37
+      label_F5_tp: 2
+      roll_0_n: 37
+      roll_0_tp: 2
+      max_px_lt40_n: 7
+      max_px_lt40_tp: 0
+      max_px_40to79_n: 23
+      max_px_40to79_tp: 2
+      label_F4_n: 5
+      label_F4_tp: 0
+      max_px_160plus_n: 5
+      max_px_160plus_tp: 0
+      max_px_80to159_n: 7
+      max_px_80to159_tp: 0
+      roll_90_n: 5
+      roll_90_tp: 0
+      empty_frames: 9
+      empty_frames_with_predictions: 6
+      precision: 0.04651
+      recall: 0.04762
+    imgsz_512:
+      frames: 46
+      references: 42
+      tp: 10
+      fn: 32
+      fp: 36
+      side_n: 42
+      side_tp: 10
+      label_F5_n: 37
+      label_F5_tp: 5
+      roll_0_n: 37
+      roll_0_tp: 10
+      max_px_lt40_n: 7
+      max_px_lt40_tp: 0
+      max_px_40to79_n: 23
+      max_px_40to79_tp: 10
+      label_F4_n: 5
+      label_F4_tp: 5
+      max_px_160plus_n: 5
+      max_px_160plus_tp: 0
+      max_px_80to159_n: 7
+      max_px_80to159_tp: 0
+      roll_90_n: 5
+      roll_90_tp: 0
+      empty_frames: 9
+      empty_frames_with_predictions: 7
+      precision: 0.21739
+      recall: 0.2381
+    imgsz_640:
+      frames: 46
+      references: 42
+      tp: 11
+      fn: 31
+      fp: 46
+      side_n: 42
+      side_tp: 11
+      label_F5_n: 37
+      label_F5_tp: 6
+      roll_0_n: 37
+      roll_0_tp: 11
+      max_px_lt40_n: 7
+      max_px_lt40_tp: 5
+      max_px_40to79_n: 23
+      max_px_40to79_tp: 6
+      label_F4_n: 5
+      label_F4_tp: 5
+      max_px_160plus_n: 5
+      max_px_160plus_tp: 0
+      max_px_80to159_n: 7
+      max_px_80to159_tp: 0
+      roll_90_n: 5
+      roll_90_tp: 0
+      empty_frames: 9
+      empty_frames_with_predictions: 7
+      precision: 0.19298
+      recall: 0.2619
+    imgsz_800:
+      frames: 46
+      references: 42
+      tp: 13
+      fn: 29
+      fp: 58
+      side_n: 42
+      side_tp: 13
+      label_F5_n: 37
+      label_F5_tp: 8
+      roll_0_n: 37
+      roll_0_tp: 13
+      max_px_lt40_n: 7
+      max_px_lt40_tp: 7
+      max_px_40to79_n: 23
+      max_px_40to79_tp: 6
+      label_F4_n: 5
+      label_F4_tp: 5
+      max_px_160plus_n: 5
+      max_px_160plus_tp: 0
+      max_px_80to159_n: 7
+      max_px_80to159_tp: 0
+      roll_90_n: 5
+      roll_90_tp: 0
+      empty_frames: 9
+      empty_frames_with_predictions: 3
+      precision: 0.1831
+      recall: 0.30952
+  finished_utc: '2026-12-16T11:25:45.036737+00:00'
+combined_check:
+  verified_utc: '2026-12-16T11:28:04.214640+00:00'
+  shape_model: output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+  shape_sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+  shape_conf: 0.7
+  label15_conf: 0.6
+  label_association_conf: 0.7
+  same_as_label15_only: true
+  counts:
+    real_frames: 46
+    detections_at_least_0.7: 95
+    unique_at_least_0.7: 5
+    detections_0.6_to_below_0.7: 29
+    of_which_mask_owned: 0
+    sim_val_frames: 53
+  examples:
+  - frame: 3
+    shape_count: 1
+    label_detections:
+    - detection_index: 0
+      class_id: 14
+      class_name: label_F5
+      confidence: 0.651602566242218
+      bbox_xyxy:
+      - 372.78912353515625
+      - 256.0418701171875
+      - 413.60821533203125
+      - 297.851806640625
+      bbox_source_xyxy:
+      - 372.78912353515625
+      - 256.0418701171875
+      - 413.60821533203125
+      - 297.851806640625
+      associated_shape_indices: []
+      association_status: low_confidence
+  legacy_roi_conf: 0.7
+mask_association_example:
+  scope: software check only, extra Shape checkpoint; no deployment change
+  shape_model: output/runs/shape-training/yolo26n-shape-1epoch-2/weights/best.pt
+  shape_sha256: 1d9660e69c88d81693e3af850658450c13c19edca3a41942ab03c51292041e74
+  examples:
+  - image: output/datasets/prepared/label15-wsl-60dc31cb/images/val/simulation-a8086d84c6401256fb71cf32.png
+    detection:
+      detection_index: 2
+      class_id: 1
+      class_name: label_N2
+      confidence: 0.6417927742004395
+      bbox_xyxy:
+      - 295.04168701171875
+      - 250.697998046875
+      - 338.7093505859375
+      - 293.726806640625
+      bbox_source_xyxy:
+      - 295.04168701171875
+      - 250.697998046875
+      - 338.7093505859375
+      - 293.726806640625
+      associated_shape_indices: []
+      association_status: low_confidence
+    geometric_mask_owner: 0
+    label_status: recognized
+    handling_label: UNKNOWN
+  - image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000131.png
+    detection:
+      detection_index: 4
+      class_id: 1
+      class_name: label_N2
+      confidence: 0.6414458155632019
+      bbox_xyxy:
+      - 133.80824279785156
+      - 342.87322998046875
+      - 175.66941833496094
+      - 387.35906982421875
+      bbox_source_xyxy:
+      - 133.80824279785156
+      - 342.87322998046875
+      - 175.66941833496094
+      - 387.35906982421875
+      associated_shape_indices: []
+      association_status: low_confidence
+    geometric_mask_owner: 1
+    label_status: low_confidence
+    handling_label: UNKNOWN
+  - image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000158.png
+    detection:
+      detection_index: 1
+      class_id: 1
+      class_name: label_N2
+      confidence: 0.623191237449646
+      bbox_xyxy:
+      - 306.6962890625
+      - 172.4853515625
+      - 370.946044921875
+      - 241.38934326171875
+      bbox_source_xyxy:
+      - 306.6962890625
+      - 172.4853515625
+      - 370.946044921875
+      - 241.38934326171875
+      associated_shape_indices: []
+      association_status: low_confidence
+    geometric_mask_owner: 2
+    label_status: low_confidence
+    handling_label: UNKNOWN
+  - image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000166.png
+    detection:
+      detection_index: 0
+      class_id: 9
+      class_name: label_H5
+      confidence: 0.6310338377952576
+      bbox_xyxy:
+      - 180.470458984375
+      - 360.63482666015625
+      - 219.37908935546875
+      - 409.19769287109375
+      bbox_source_xyxy:
+      - 180.470458984375
+      - 360.63482666015625
+      - 219.37908935546875
+      - 409.19769287109375
+      associated_shape_indices: []
+      association_status: low_confidence
+    geometric_mask_owner: 0
+    label_status: low_confidence
+    handling_label: UNKNOWN
+  - image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000171.png
+    detection:
+      detection_index: 0
+      class_id: 1
+      class_name: label_N2
+      confidence: 0.613081157207489
+      bbox_xyxy:
+      - 373.4466552734375
+      - 312.0869445800781
+      - 412.6766357421875
+      - 352.3774719238281
+      bbox_source_xyxy:
+      - 373.4466552734375
+      - 312.0869445800781
+      - 412.6766357421875
+      - 352.3774719238281
+      associated_shape_indices: []
+      association_status: low_confidence
+    geometric_mask_owner: 5
+    label_status: low_confidence
+    handling_label: UNKNOWN
+  - image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000179.png
+    detection:
+      detection_index: 1
+      class_id: 1
+      class_name: label_N2
+      confidence: 0.6173990964889526
+      bbox_xyxy:
+      - 342.4312744140625
+      - 164.87857055664062
+      - 416.455078125
+      - 240.68612670898438
+      bbox_source_xyxy:
+      - 342.4312744140625
+      - 164.87857055664062
+      - 416.455078125
+      - 240.68612670898438
+      associated_shape_indices: []
+      association_status: low_confidence
+    geometric_mask_owner: 2
+    label_status: low_confidence
+    handling_label: UNKNOWN
+  - image: output/datasets/real/handling/capture-20261212-023152-525430/images/capture-20261212-023152-525430-frame-000179.png
+    detection:
+      detection_index: 0
+      class_id: 1
+      class_name: label_N2
+      confidence: 0.6914672255516052
+      bbox_xyxy:
+      - 288.54632568359375
+      - 328.2890930175781
+      - 329.91845703125
+      - 368.5960388183594
+      bbox_source_xyxy:
+      - 288.54632568359375
+      - 328.2890930175781
+      - 329.91845703125
+      - 368.5960388183594
+      associated_shape_indices: []
+      association_status: low_confidence
+    geometric_mask_owner: 3
+    label_status: low_confidence
+    handling_label: UNKNOWN

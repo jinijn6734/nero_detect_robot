@@ -1,0 +1,63 @@
+source:
+  camera:
+    device_name: realsense_d435i
+    firmware_version: 5.15.1.55
+    physical_port: /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4
+    publisher_gid: 010f2430dfc12f9e00000000000014030000000000000000
+    serial_number: '263822078177'
+    service: /camera/camera/device_info
+    topic: /camera/camera/color/image_raw
+  frame: 680
+  frame_id: camera_color_optical_frame
+  sec: 1797429393
+  nanosec: 951236084
+models:
+  label:
+    path: /home/polar/nero_system/nero_detect_robot/output/runs/label/finetune-label15-inspection-side/weights/best.pt
+    sha256: 429aa588739d33c8ae6392fefce148809334130cc1912cf77f22b2e9558ed9ea
+    diagnostic_only: true
+    training_status: interrupted
+    training_receipt_sha256: c558e5c4e82d3fd7acb4891eda64972eb10012fb90926009891303bacb154dd5
+    checkpoint_epoch_one_based: 145
+  shape:
+    path: /home/polar/nero_system/nero_detect_robot/output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+    sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+ownership: not_evaluated_in_monitor
+label_view: side
+side_preview:
+  candidates:
+  - class_name: label_F5
+    similarity: 0.961560845375061
+    margin: 0.4715002775192261
+    bbox_source_xyxy:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    conflict: false
+  close_pass: false
+  diagnostic_only: true
+thresholds:
+  label: 0.6
+  shape: 0.7
+visible_classes:
+  label:
+  - N
+  - H
+  - F
+  shape:
+  - B
+  - C
+  - H
+detections:
+- model: reference
+  source: reference
+  code: F
+  class_name: label_F5
+  description: 취급주의
+  bbox_xyxy:
+  - 252.0
+  - 320.0
+  - 277.0
+  - 345.0
+  similarity: 0.961560845375061

@@ -5,6 +5,7 @@ The shape mask assigns a label to its object; it does not replace crop pixels.
 """
 
 from datetime import datetime, timezone
+from functools import lru_cache
 import hashlib
 from pathlib import Path
 from time import perf_counter
@@ -15,12 +16,13 @@ from .handling import (HANDLING_CLASSES, HANDLING_SCHEMA, OBJECT_FACES, capture_
                        face_observation, merge_face_observation, object_crop_box, replay_face_observation)
 from .taxonomy import CLASS_SCHEMA, SHAPE_CLASSES
 from .label_stickers import LABEL_CLASSES, LABEL_SCHEMA
+from .paths import resource_path
 
 
 MIN_MASK_OVERLAP = 0.8
 LABEL_OWNERSHIP_POLICY = "exclusive_foreground_share_v2"
 MIN_INFERENCE_CONF = 0.7
-LABEL_CANDIDATE_CONF = MIN_INFERENCE_CONF
+MIN_LABEL15_CONF = 0.6
 
 
 def _probability(value, name):
@@ -30,11 +32,21 @@ def _probability(value, name):
     return number
 
 
-def inference_confidence(value, name="conf"):
+def inference_confidence(value, name="conf", *, label15=False):
+    """Use the model's detection floor when no operating point was requested."""
+    minimum = MIN_LABEL15_CONF if label15 else MIN_INFERENCE_CONF
+    if value is None:
+        return minimum
     number = _probability(value, name)
-    if number < MIN_INFERENCE_CONF:
-        raise ValueError(f"{name} must be at least {MIN_INFERENCE_CONF} for actual YOLO inference")
+    if number < minimum:
+        raise ValueError(f"{name} must be at least {minimum} for actual YOLO inference")
     return number
+
+
+def _is_label15(model):
+    from .learning import class_names
+    return (model is not None and model.task == "detect"
+            and class_names(model.names) == list(LABEL_CLASSES))
 
 
 def _box(value, image_shape):
@@ -192,7 +204,7 @@ def _array(tensor):
 
 def _prediction(model, bgr, *, device, confidence, imgsz, segment=False, timings=None):
     # Ultralytics treats NumPy inputs as BGR, unlike PIL RGB inputs.
-    confidence = inference_confidence(confidence)
+    confidence = inference_confidence(confidence, label15=not segment and _is_label15(model))
     started = perf_counter()
     results = model.predict(source=bgr, device=device, conf=confidence, imgsz=imgsz,
                             rect=False, iou=0.45, retina_masks=segment, save=False, save_txt=False,
@@ -450,14 +462,210 @@ def infer_label_roi(source_bgr, label_model, roi, *, device="cpu", confidence=.7
                 recognition_mode="label_roi_diagnostic")
 
 
-def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf=0.7,
-                label_conf=0.7, imgsz=640, label_imgsz=640, roi=None, candidate_roi=None,
-                shape_only=False):
+def _detect_label15(source_bgr, model, device, confidence, imgsz, timings):
+    timing = {"input": "original_full_RGB", "model_calls_per_frame": 1}
+    result = _prediction(model, source_bgr.copy(), device=device, confidence=confidence,
+                         imgsz=imgsz, timings=timing)
+    timings["full_RGB_label"] = timing
+    return _detections(result, LABEL_CLASSES)
+
+
+def _sticker_features(gray):
+    # Ignore the shared rounded border. Normalized correlation tolerates changes in exposure.
+    pixels = gray[4:-4, 4:-4].astype(np.float32)
+    pixels -= pixels.mean()
+    return pixels / max(float(np.linalg.norm(pixels)), 1.)
+
+
+def _cylinder_maps():
+    """Approximate a 35 mm print on a 64 mm diameter cylinder, in camera pixels."""
+    # Work in radii at a nominal six-radius viewing distance. This is a template
+    # for visual matching only, never an estimate of the observed object's size.
+    distance, half_arc = 6., .55
+    limit = np.arccos(1 / distance)
+    for angle in (-.80, -.44, 0., .44, .80):
+        phi = np.linspace(max(angle - half_arc, -limit), min(angle + half_arc, limit), 128)
+        x = np.sin(phi) / (distance - np.cos(phi))
+        theta = np.interp(np.linspace(x[0], x[-1], 40), x, phi)
+        u = 19.5 * ((theta - angle) / half_arc + 1)
+        scale = (distance - np.cos(theta)) / (distance - np.cos(theta).max())
+        v = 19.5 + (np.arange(40)[:, None] - 19.5) * scale
+        yield np.broadcast_to(u, v.shape).astype(np.float32), v.astype(np.float32)
+
+
+@lru_cache(maxsize=1)
+def _sticker_references():
+    import cv2
+
+    bank, inks = [], []
+    maps = list(_cylinder_maps())
+    for name in LABEL_CLASSES:
+        path = resource_path(f"assets/stickers/{name.removeprefix('label_')}.png")
+        gray = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
+        color = cv2.imread(str(path), cv2.IMREAD_COLOR)
+        if gray is None or color is None:
+            raise ValueError(f"Missing sticker reference: {path}")
+        hue, sat, val = cv2.split(cv2.cvtColor(color, cv2.COLOR_BGR2HSV))
+        ink = hue[(sat >= 80) & (val >= 70)]
+        inks.append((int(np.bincount(ink, minlength=180).argmax()), ink.size / hue.size))
+        tile = cv2.resize(gray, (40, 40), interpolation=cv2.INTER_AREA)
+        tile = cv2.GaussianBlur(tile, (5, 5), .85)
+        for turn in range(4):
+            flat = np.rot90(tile, turn)
+            bank.append(_sticker_features(flat))
+            for u, v in maps:
+                bent = cv2.remap(flat, u, v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                bank.extend((_sticker_features(bent), _sticker_features(np.rot90(bent))))
+    return np.asarray(bank), inks
+
+
+def _sticker_iou(a, b):
+    x, y, r, d = a
+    u, v, s, t = b
+    overlap = max(0., min(r, s) - max(x, u)) * max(0., min(d, t) - max(y, v))
+    return overlap / ((r-x)*(d-y) + (s-u)*(t-v) - overlap)
+
+
+def match_sticker_references(bgr):
+    """Find flat and curved prints for the monitor. Keep correlation separate from YOLO."""
+    import cv2
+
+    bank, inks = _sticker_references()
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    edges = cv2.Canny(cv2.GaussianBlur(gray, (3, 3), .7), 35, 95)
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    chroma = cv2.inRange(hsv, (0, 65, 58), (179, 255, 255))
+    paper = cv2.inRange(hsv, (0, 0, 113), (179, 110, 255))
+    light = cv2.threshold(gray, 75, 255, cv2.THRESH_BINARY)[1]
+    corners = np.float32([[0, 0], [39, 0], [39, 39], [0, 39]])
+    height, width = gray.shape
+    candidates = []
+    for mask in (edges, chroma, paper, light):
+        for contour in cv2.findContours(mask, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)[0]:
+            area = cv2.contourArea(contour)
+            if not 380 <= area <= .60 * height * width:
+                continue
+            rect = cv2.minAreaRect(contour)
+            short, long = sorted(rect[1])
+            if short < 18 or short / long < .32 or area < .63 * short * long:
+                continue
+            points = cv2.boxPoints(rect)
+            x, y = points.min(axis=0)
+            r, d = points.max(axis=0)
+            if x < 0 or y < 0 or r > width or d > height:
+                continue
+            transform = cv2.getPerspectiveTransform(points, corners)
+            patch = cv2.warpPerspective(gray, transform, (40, 40))
+            patch = cv2.GaussianBlur(patch, (5, 5), .7)
+            if patch[4:-4, 4:-4].std() < 12:
+                continue
+            # Keep confident flat reads. More warped templates can narrow the
+            # margin between classes even when the original design is clear.
+            corr = np.einsum("ijk,jk->i", bank, _sticker_features(patch)).reshape(len(LABEL_CLASSES), 4, -1)
+            scores = corr[:, :, 0].max(1)
+            runner_up, top = np.sort(scores)[-2:]
+            if top < .72 or top - runner_up < .10:
+                scores = corr.max(axis=(1, 2))
+            second, best = np.argsort(scores)[-2:]
+            margin = float(scores[best] - scores[second])
+            # Broad silhouettes on the mat can resemble a large icon. Require
+            # clearer separation and some of the design's ink, including hue wrap.
+            min_margin = .20 if short >= 48 and short / long >= .8 else .10
+            if scores[best] >= .72 and margin >= min_margin:
+                hue, fraction = inks[best]
+                if fraction >= .08:
+                    tile = cv2.warpPerspective(bgr, transform, (40, 40))
+                    h, s, v = cv2.split(cv2.cvtColor(tile, cv2.COLOR_BGR2HSV))
+                    distance = np.abs(h.astype(np.int16) - hue)
+                    ink = (np.minimum(distance, 180-distance) <= 18) & (s >= 40) & (v >= 45)
+                    if ink.mean() < .20 * fraction:
+                        continue
+                candidates.append(dict(class_name=LABEL_CLASSES[best], similarity=float(scores[best]),
+                                       margin=margin, bbox_source_xyxy=list(map(float, (x, y, r, d)))))
+    matches = []
+    for candidate in sorted(candidates, key=lambda item: -item["similarity"]):
+        if not any(_sticker_iou(candidate["bbox_source_xyxy"], other["bbox_source_xyxy"]) > .35
+                   for other in matches):
+            matches.append(candidate)
+    return matches
+
+
+def side_preview_candidates(bgr, model, primary, *, device, confidence):
+    """Supplement the GUI only. Never add these observations to object association."""
+    matches = match_sticker_references(bgr)
+    extra = []
+    close = None
+    for ref in matches:
+        box = ref["bbox_source_xyxy"]
+        overlaps = [p for p in primary if _sticker_iou(box, p["bbox_source_xyxy"]) >= .35]
+        if any(p["class_name"] == ref["class_name"] for p in overlaps):
+            continue
+        # Large prints occupy roughly a quarter of the short side of the current RGB frame.
+        if not overlaps and min(box[2]-box[0], box[3]-box[1]) >= min(bgr.shape[:2]) / 4:
+            if close is None:
+                close = _detect_label15(bgr, model, device, confidence, 192, {})
+            same = [p for p in close if p["class_name"] == ref["class_name"]
+                    and _sticker_iou(box, p["bbox_xyxy"]) >= .50]
+            if same:
+                prediction = max(same, key=lambda p: p["confidence"])
+                close.remove(prediction)
+                ref.update(confidence=prediction["confidence"], reference_bbox_xyxy=box,
+                           bbox_source_xyxy=prediction["bbox_xyxy"])
+        # The close-up prediction can cover a different area than its reference contour.
+        final_box = ref["bbox_source_xyxy"]
+        neighbors = [item for item in (*primary, *extra)
+                     if _sticker_iou(final_box, item["bbox_source_xyxy"]) >= .35]
+        if any(item["class_name"] == ref["class_name"] for item in neighbors):
+            continue
+        ref["conflict"] = bool(neighbors)
+        for item in extra:
+            if _sticker_iou(final_box, item["bbox_source_xyxy"]) >= .35:
+                item["conflict"] = True
+        extra.append(ref)
+    return dict(candidates=extra, close_pass=close is not None, diagnostic_only=True)
+
+
+def infer_label15_frame(source_bgr, model, *, device="cpu", confidence=MIN_LABEL15_CONF, imgsz=640):
+    """Display fine sticker classes on the full camera grid without inferring ownership."""
+    import cv2
+
+    if (not isinstance(source_bgr, np.ndarray) or source_bgr.dtype != np.uint8
+            or source_bgr.ndim != 3 or source_bgr.shape[2] != 3 or not all(source_bgr.shape[:2])):
+        raise ValueError("Expected a nonempty uint8 BGR image")
+    if not _is_label15(model) or type(imgsz) is not int or imgsz < 1:
+        raise ValueError("Full RGB preview requires a Label15 detector and positive imgsz")
+    threshold = inference_confidence(confidence, "label_conf", label15=True)
+    timings = {}
+    detections = _detect_label15(source_bgr, model, device, threshold, imgsz, timings)
+    annotated = source_bgr.copy()
+    occupied = []
+    color = (255, 220, 50)
+    for detection in detections:
+        detection.update(bbox_source_xyxy=detection["bbox_xyxy"], associated_shape_indices=[],
+                         association_status="not_evaluated")
+        box = tuple(map(int, detection["bbox_xyxy"]))
+        cv2.rectangle(annotated, box[:2], box[2:], color, 2)
+        text = f"{detection['class_name']} {detection['confidence']:.2f}"
+        (width, height), baseline = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, .5, 1)
+        caption = _caption_box(box, annotated.shape, (width + 8, height + baseline + 6), occupied)
+        occupied.append(caption)
+        cv2.rectangle(annotated, caption[:2], caption[2:], (22, 25, 30), -1)
+        cv2.putText(annotated, text, (caption[0] + 4, caption[1] + height + 3),
+                    cv2.FONT_HERSHEY_SIMPLEX, .5, color, 1, cv2.LINE_AA)
+    return dict(objects=[], label_detections=detections, annotated_bgr=annotated,
+                timings=timings, fallback=dict(enabled=False, candidates=[]),
+                recognition_mode="label15_full_rgb")
+
+
+def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf=MIN_INFERENCE_CONF,
+                label_conf=None, imgsz=640, label_imgsz=640, roi=None, candidate_roi=None,
+                shape_only=False, return_masks=False):
     """Infer and annotate one uint8 BGR frame without file or ledger writes.
 
     Callers own class-validated B/C/H and optional Label15 or legacy N/H/F models.
     Returns objects, annotated_bgr, timings and original-pixel ROI metadata.
     Input pixels stay unchanged; detection indices refer only to this frame.
+    return_masks exposes the aligned masks in memory for the interactive viewer.
     shape_only skips handling inference and shows shape class/confidence alone.
     """
     import cv2
@@ -467,7 +675,10 @@ def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf
             or not all(source_bgr.shape[:2])):
         raise ValueError("source_bgr must be a nonempty uint8 HxWx3 BGR image")
     confidence = inference_confidence(conf, "conf")
-    label_confidence = inference_confidence(label_conf, "label_conf")
+    full_label = not shape_only and _is_label15(label_model)
+    label_confidence = inference_confidence(label_conf, "label_conf", label15=full_label)
+    # Low-confidence stickers stay visible without promoting uncertain object labels.
+    association_confidence = max(MIN_INFERENCE_CONF, label_confidence)
     image_size, label_size = imgsz, label_imgsz
     if any(type(size) is not int or size < 1 for size in (image_size, label_size)):
         raise ValueError("imgsz and label_imgsz must be positive integers")
@@ -480,22 +691,15 @@ def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf
     roi = list(map(int, roi))
     rx0, ry0, rx1, ry1 = roi
     inference_bgr = source_bgr[ry0:ry1, rx0:rx1].copy()
-    candidate_floor = label_confidence
     timings = {"unit": "milliseconds", "shape": {}, "handling": [],
                "scope": "one in-memory frame; cold first calls include predictor setup; excludes acquisition, display and model loading",
                "ultralytics_speed_scope": "per-call model-reported preprocess/inference/postprocess; excluded Python crop/ownership/caption and model loading"}
     pipeline_started = perf_counter()
     # Independent full-frame input, even if shape prediction later returns zero.
     # Legacy 3-class crop checkpoints remain explicitly readable for old runs.
-    full_label = (label_model is not None and list(label_model.names.values() if isinstance(label_model.names, dict)
-                                                  else label_model.names) == list(LABEL_CLASSES))
     full_detections = []
-    if full_label and not shape_only:
-        label_timing = {"input": "original_full_RGB", "model_calls_per_frame": 1}
-        label_result = _prediction(label_model, source_bgr.copy(), device=device,
-                                   confidence=candidate_floor, imgsz=label_size, timings=label_timing)
-        full_detections = _detections(label_result, LABEL_CLASSES)
-        timings["full_RGB_label"] = label_timing
+    if full_label:
+        full_detections = _detect_label15(source_bgr, label_model, device, label_confidence, label_size, timings)
     shape_result = _prediction(shape_model, inference_bgr, device=device, confidence=confidence,
                                imgsz=image_size, segment=True, timings=timings["shape"])
     shape_post_started = perf_counter()
@@ -548,12 +752,12 @@ def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf
                     input="original_full_RGB")
                 candidates.append(assign_label_candidate(candidate, mask,
                     (other for j, other in enumerate(masks) if j != index), [0, 0, width, height], MIN_MASK_OVERLAP))
-            handling = resolve_label_observation(candidates, label_confidence)
+            handling = resolve_label_observation(candidates, association_confidence)
         else:
             crop_rgb = source_rgb[y0:y1, x0:x1].copy()
             label_timing["crop_preparation_ms"] = (perf_counter() - crop_started) * 1000
             label_result = _prediction(label_model, cv2.cvtColor(crop_rgb, cv2.COLOR_RGB2BGR),
-                                       device=device, confidence=candidate_floor, imgsz=label_size,
+                                       device=device, confidence=label_confidence, imgsz=label_size,
                                        timings=label_timing)
             post_started = perf_counter()
             for detection in _detections(label_result, HANDLING_CLASSES):
@@ -617,10 +821,14 @@ def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf
                     cv2.LINE_AA)
 
     for detection in full_detections:
-        associations = [r["detection_index"] for r in records if any(
-            c["detection_index"] == detection["detection_index"] and c["owned"] for c in r["label_candidates"])]
+        if detection["confidence"] < association_confidence:
+            associations, status = [], "low_confidence"
+        else:
+            associations = [r["detection_index"] for r in records if any(
+                c["detection_index"] == detection["detection_index"] and c["owned"] for c in r["label_candidates"])]
+            status = "unique" if len(associations) == 1 else "unassociated" if not associations else "ambiguous"
         detection.update(bbox_source_xyxy=detection["bbox_xyxy"], associated_shape_indices=associations,
-            association_status="unique" if len(associations) == 1 else "unassociated" if not associations else "ambiguous")
+                         association_status=status)
         if detection["confidence"] >= label_confidence:
             x0, y0, x1, y1 = map(int, detection["bbox_xyxy"])
             cv2.rectangle(annotated, (x0, y0), (x1, y1), (255, 210, 0), 1)
@@ -629,7 +837,8 @@ def infer_frame(source_bgr, shape_model, label_model=None, *, device="cpu", conf
 
     timings["frame_pipeline_wall_ms"] = (perf_counter() - pipeline_started) * 1000
     return {"objects": records, "annotated_bgr": annotated, "timings": timings, "fallback": fallback,
-            "label_detections": full_detections,
+            **({"shape_masks": masks} if return_masks else {}),
+            "label_detections": full_detections, "label_association_conf": association_confidence,
             "recognition_mode": "shape_only" if shape_only else "independent_full_RGB_shape_and_label15" if full_label else "legacy_shape_and_handling_crop",
             "shape_roi_source_xyxy": roi, "roi_used": requested_roi is not None}
 
@@ -638,7 +847,7 @@ def run(args):
     """Run actual local-file inference and write a new annotated/YAML result.
 
     Required args: image, shape_model, out. Optional args: label_model=None,
-    device='cpu', conf=.7, label_conf=.7, imgsz=640, label_imgsz=640.
+    device='cpu', conf=.7, label_conf=None (model default), imgsz=640, label_imgsz=640.
     A supplied label checkpoint must be detect with exact Label15 or legacy N/H/F class order.
     An omitted checkpoint produces UNKNOWN/model_not_ready for every object.
     """
@@ -658,14 +867,13 @@ def run(args):
     for path in (image_path, shape_path, label_path):
         if path is not None and not path.is_file():
             raise FileNotFoundError(path)
-    confidence = inference_confidence(getattr(args, "conf", .7), "conf")
-    label_confidence = inference_confidence(getattr(args, "label_conf", .7), "label_conf")
+    confidence = inference_confidence(getattr(args, "conf", None), "conf")
+    requested_label_conf = getattr(args, "label_conf", None)
     image_size = getattr(args, "imgsz", 640)
     label_size = getattr(args, "label_imgsz", 640)
     if any(type(size) is not int or size < 1 for size in (image_size, label_size)):
         raise ValueError("imgsz and label_imgsz must be positive integers")
     device = getattr(args, "device", "cpu")
-    candidate_floor = label_confidence
     timings = {"unit": "milliseconds", "shape": {}, "handling": [],
                "scope": "single offline frame; cold first calls include predictor setup; no warmup or camera/ROS latency",
                "ultralytics_speed_scope": "per-call model-reported preprocess/inference/postprocess; excluded Python crop/ownership/caption and model loading"}
@@ -693,15 +901,17 @@ def run(args):
     load_started = perf_counter()
     shape_sha = hashlib.sha256(shape_path.read_bytes()).hexdigest()
     label_sha = hashlib.sha256(label_path.read_bytes()).hexdigest() if label_path is not None else None
-    request = {"image_sha256": image_sha, "shape_model_sha256": shape_sha,
-               "label_model_sha256": label_sha, "shape_roi_source_xyxy": roi,
-               "object_detection_index": ledger_options["object_detection_index"] if ledger_options else None,
-               "conf": confidence, "label_conf": label_confidence, "label_candidate_conf": candidate_floor,
-               "min_label_mask_overlap": MIN_MASK_OVERLAP, "label_ownership_policy": LABEL_OWNERSHIP_POLICY,
-               "imgsz": image_size,
-               "label_imgsz": label_size, "device": str(device)}
-    request.update(letterbox="square", nms_iou=0.45,
-                   candidate_roi=getattr(args, "candidate_roi", None))
+    request = None
+    if ledger_options is not None:
+        # Only legacy N/H/F observations can use the face ledger, including replays.
+        legacy_conf = inference_confidence(requested_label_conf, "label_conf")
+        request = {"image_sha256": image_sha, "shape_model_sha256": shape_sha,
+                   "label_model_sha256": label_sha, "shape_roi_source_xyxy": roi,
+                   "object_detection_index": ledger_options["object_detection_index"],
+                   "conf": confidence, "label_conf": legacy_conf, "label_candidate_conf": legacy_conf,
+                   "min_label_mask_overlap": MIN_MASK_OVERLAP, "label_ownership_policy": LABEL_OWNERSHIP_POLICY,
+                   "imgsz": image_size, "label_imgsz": label_size, "device": str(device),
+                   "letterbox": "square", "nms_iou": 0.45, "candidate_roi": getattr(args, "candidate_roi", None)}
     if ledger_options is not None and ledger_options["path"].exists():
         from .learning import read_yaml
         # The writer replaces a whole YAML atomically; readers see one snapshot.
@@ -723,8 +933,10 @@ def run(args):
     if label_model is not None and (label_model.task != "detect"
             or class_names(label_model.names) not in (list(LABEL_CLASSES), list(HANDLING_CLASSES))):
         raise ValueError("label_model must detect label15, or an explicit legacy N/H/F checkpoint")
-    if label_model is not None and class_names(label_model.names) == list(LABEL_CLASSES) and ledger_options is not None:
+    full_label = _is_label15(label_model)
+    if full_label and ledger_options is not None:
         raise ValueError("label15 observations retain fine classes; legacy N/H/F face ledger requires the Robot Decision adapter")
+    label_confidence = inference_confidence(requested_label_conf, "label_conf", label15=full_label)
     timings["model_load_and_sha256_ms"] = (perf_counter() - load_started) * 1000
     frame = infer_frame(source_bgr, shape_model, label_model, device=device,
                         conf=confidence, label_conf=label_confidence,
@@ -754,7 +966,8 @@ def run(args):
         "label_model": _model_record(label_path, label_model, label_sha) if label_model is not None else None,
         "label_model_status": "supplied" if label_model is not None else "model_not_ready",
         "conf": confidence, "label_conf": label_confidence,
-        "label_candidate_conf": candidate_floor, "min_label_mask_overlap": MIN_MASK_OVERLAP,
+        "label_candidate_conf": label_confidence, "label_association_conf": frame["label_association_conf"],
+        "min_label_mask_overlap": MIN_MASK_OVERLAP,
         "label_ownership_policy": LABEL_OWNERSHIP_POLICY,
         "crop_padding_pixels": 8, "imgsz": image_size, "label_imgsz": label_size,
         "letterbox": "square", "nms_iou": 0.45,

@@ -1,0 +1,7 @@
+device_name: realsense_d435i
+firmware_version: 5.15.1.55
+physical_port: /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4
+publisher_gid: 010f2430ce9c07bc00000000000014030000000000000000
+serial_number: '263822078177'
+service: /camera/camera/device_info
+topic: /camera/camera/color/image_raw

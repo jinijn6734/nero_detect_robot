@@ -1,0 +1,4 @@
+RGB 토픽: /camera/camera/color/image_raw | 실행 기록: /home/polar/nero_system/nero_detect_robot/output/runs/perception/monitor-20261216-223650-419302
+RealSense SDK serial: 263822078177 | device_type: d435i$
+RGB 카메라 드라이버 시작: PID 105652
+ROS reader: /camera/camera/color/image_raw; user_site=False; numpy=/usr/lib/python3/dist-packages/numpy/__init__.py

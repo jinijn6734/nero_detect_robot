@@ -1,0 +1,344 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Fast image access ✅ (ping: 0.0±0.0 ms, read: 2603.9±937.5 MB/s, size: 161.8 KB)
+[KScanning /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-side-train-20261216/labels/train... 93 images, 17 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 93/93 1.4Kit/s 0.1s
+New cache created: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-side-train-20261216/labels/train.cache
+Could not save font_manager cache JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_mpl/fontlist-v390.json
+/home/polar/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+augmentation_scope: train_only; shared Shape defaults in learning.py; not applied
+  to raw/split QA
+balance:
+  Real:
+    by_class:
+      label_F1: 0
+      label_F2: 0
+      label_F3: 0
+      label_F4: 0
+      label_F5: 0
+      label_H1: 0
+      label_H2: 0
+      label_H3: 0
+      label_H4: 0
+      label_H5: 0
+      label_N1: 0
+      label_N2: 0
+      label_N3: 0
+      label_N4: 0
+      label_N5: 0
+    family_percent:
+      F: null
+      H: null
+      N: null
+    instance_percent:
+      label_F1: null
+      label_F2: null
+      label_F3: null
+      label_F4: null
+      label_F5: null
+      label_H1: null
+      label_H2: null
+      label_H3: null
+      label_H4: null
+      label_H5: null
+      label_N1: null
+      label_N2: null
+      label_N3: null
+      label_N4: null
+      label_N5: null
+    instances: 0
+  Simulation:
+    by_class:
+      label_F1: 3
+      label_F2: 4
+      label_F3: 5
+      label_F4: 5
+      label_F5: 7
+      label_H1: 9
+      label_H2: 3
+      label_H3: 6
+      label_H4: 4
+      label_H5: 6
+      label_N1: 3
+      label_N2: 4
+      label_N3: 5
+      label_N4: 3
+      label_N5: 9
+    family_percent:
+      F: 31.57894736842105
+      H: 36.8421052631579
+      N: 31.57894736842105
+    instance_percent:
+      label_F1: 3.9473684210526314
+      label_F2: 5.2631578947368425
+      label_F3: 6.578947368421052
+      label_F4: 6.578947368421052
+      label_F5: 9.210526315789474
+      label_H1: 11.842105263157896
+      label_H2: 3.9473684210526314
+      label_H3: 7.894736842105263
+      label_H4: 5.2631578947368425
+      label_H5: 7.894736842105263
+      label_N1: 3.9473684210526314
+      label_N2: 5.2631578947368425
+      label_N3: 6.578947368421052
+      label_N4: 3.9473684210526314
+      label_N5: 11.842105263157896
+    instances: 76
+bulk_ready: false
+contact_sheet_images:
+- images/train/sim-13c3dfac028f-000000002.png
+- images/train/sim-13c3dfac028f-000000003.png
+- images/train/sim-13c3dfac028f-000000004.png
+- images/train/sim-13c3dfac028f-000000005.png
+- images/train/sim-13c3dfac028f-000000006.png
+- images/train/sim-13c3dfac028f-000000007.png
+- images/train/sim-13c3dfac028f-000000008.png
+- images/train/sim-13c3dfac028f-000000009.png
+- images/train/sim-13c3dfac028f-000000010.png
+- images/train/sim-13c3dfac028f-000000011.png
+- images/train/sim-13c3dfac028f-000000013.png
+- images/train/sim-13c3dfac028f-000000015.png
+- images/train/sim-13c3dfac028f-000000016.png
+- images/train/sim-13c3dfac028f-000000017.png
+- images/train/sim-13c3dfac028f-000000019.png
+- images/train/sim-13c3dfac028f-000000020.png
+- images/train/sim-13c3dfac028f-000000022.png
+- images/train/sim-13c3dfac028f-000000023.png
+- images/train/sim-13c3dfac028f-000000025.png
+- images/train/sim-13c3dfac028f-000000026.png
+- images/train/sim-13c3dfac028f-000000028.png
+- images/train/sim-13c3dfac028f-000000029.png
+- images/train/sim-13c3dfac028f-000000030.png
+- images/train/sim-13c3dfac028f-000000031.png
+- images/train/sim-13c3dfac028f-000000034.png
+- images/train/sim-13c3dfac028f-000000035.png
+- images/train/sim-13c3dfac028f-000000036.png
+- images/train/sim-13c3dfac028f-000000037.png
+- images/train/sim-13c3dfac028f-000000038.png
+- images/train/sim-13c3dfac028f-000000039.png
+- images/train/sim-13c3dfac028f-000000041.png
+- images/train/sim-13c3dfac028f-000000042.png
+- images/train/sim-13c3dfac028f-000000043.png
+- images/train/sim-13c3dfac028f-000000044.png
+- images/train/sim-13c3dfac028f-000000045.png
+- images/train/sim-13c3dfac028f-000000046.png
+- images/train/sim-13c3dfac028f-000000047.png
+- images/train/sim-13c3dfac028f-000000048.png
+- images/train/sim-13c3dfac028f-000000049.png
+- images/train/sim-13c3dfac028f-000000051.png
+- images/train/sim-13c3dfac028f-000000053.png
+- images/train/sim-13c3dfac028f-000000054.png
+- images/train/sim-13c3dfac028f-000000055.png
+- images/train/sim-13c3dfac028f-000000056.png
+- images/train/sim-13c3dfac028f-000000057.png
+- images/train/sim-13c3dfac028f-000000058.png
+- images/train/sim-13c3dfac028f-000000059.png
+- images/train/sim-13c3dfac028f-000000060.png
+- images/train/sim-13c3dfac028f-000000064.png
+- images/train/sim-13c3dfac028f-000000065.png
+- images/train/sim-13c3dfac028f-000000066.png
+- images/train/sim-13c3dfac028f-000000067.png
+- images/train/sim-13c3dfac028f-000000069.png
+- images/train/sim-13c3dfac028f-000000070.png
+- images/train/sim-13c3dfac028f-000000072.png
+- images/train/sim-13c3dfac028f-000000073.png
+- images/train/sim-13c3dfac028f-000000074.png
+- images/train/sim-13c3dfac028f-000000075.png
+- images/train/sim-13c3dfac028f-000000077.png
+- images/train/sim-13c3dfac028f-000000078.png
+- images/train/sim-13c3dfac028f-000000080.png
+- images/train/sim-13c3dfac028f-000000081.png
+- images/train/sim-13c3dfac028f-000000082.png
+- images/train/sim-13c3dfac028f-000000083.png
+- images/train/sim-13c3dfac028f-000000084.png
+- images/train/sim-13c3dfac028f-000000085.png
+- images/train/sim-13c3dfac028f-000000087.png
+- images/train/sim-13c3dfac028f-000000089.png
+- images/train/sim-13c3dfac028f-000000090.png
+- images/train/sim-13c3dfac028f-000000091.png
+- images/train/sim-13c3dfac028f-000000092.png
+- images/train/sim-13c3dfac028f-000000093.png
+- images/train/sim-13c3dfac028f-000000094.png
+- images/train/sim-13c3dfac028f-000000095.png
+- images/train/sim-13c3dfac028f-000000097.png
+- images/train/sim-13c3dfac028f-000000098.png
+- images/train/sim-13c3dfac028f-000000100.png
+- images/train/sim-13c3dfac028f-000000101.png
+- images/train/sim-13c3dfac028f-000000102.png
+- images/train/sim-13c3dfac028f-000000103.png
+- images/train/sim-13c3dfac028f-000000104.png
+- images/train/sim-13c3dfac028f-000000105.png
+- images/train/sim-13c3dfac028f-000000107.png
+- images/train/sim-13c3dfac028f-000000108.png
+- images/train/sim-13c3dfac028f-000000110.png
+- images/train/sim-13c3dfac028f-000000111.png
+- images/train/sim-13c3dfac028f-000000112.png
+- images/train/sim-13c3dfac028f-000000113.png
+- images/train/sim-13c3dfac028f-000000114.png
+- images/train/sim-13c3dfac028f-000000115.png
+- images/train/sim-13c3dfac028f-000000116.png
+- images/train/sim-13c3dfac028f-000000118.png
+- images/train/sim-13c3dfac028f-000000119.png
+contact_sheets:
+- contact-sheet-01.jpg
+- contact-sheet-02.jpg
+- contact-sheet-03.jpg
+- contact-sheet-04.jpg
+- contact-sheet-05.jpg
+- contact-sheet-06.jpg
+- contact-sheet-07.jpg
+- contact-sheet-08.jpg
+counts:
+  Real:
+    test: {}
+    train: {}
+    val: {}
+  Simulation:
+    test: {}
+    train:
+      images: 93
+      instances: 76
+      label_F1: 3
+      label_F2: 4
+      label_F3: 5
+      label_F4: 5
+      label_F5: 7
+      label_H1: 9
+      label_H2: 3
+      label_H3: 6
+      label_H4: 4
+      label_H5: 6
+      label_N1: 3
+      label_N2: 4
+      label_N3: 5
+      label_N4: 3
+      label_N5: 9
+      negatives: 17
+    val: {}
+eligibility_failures:
+- 'Simulation/val: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- 'Real/train: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- 'Real/val: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- 'Real/test: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- actual camera intrinsics/identity not recorded for every source
+exact_RGB_duplicates: 0
+export_sha256: ee4af295829bcc6a622ce95c1d904ea10749761f6d4223bacf19292c9aee87df
+figures:
+- class-balance.png
+- domain-comparison.png
+- class-balance.csv
+group_split_overlap: 0
+loader:
+  executed: true
+  model_loaded: false
+  splits:
+    test:
+      images: 0
+      status: missing_not_fabricated
+    train:
+      images: 93
+      instances: 76
+      sample_tensor_shape:
+      - 3
+      - 640
+      - 640
+      status: loaded
+    val:
+      images: 0
+      status: missing_not_fabricated
+  training_started: false
+measured_simulation_camera: false
+missing_class_domain_splits:
+- Simulation/val/label_N1
+- Simulation/val/label_N2
+- Simulation/val/label_N3
+- Simulation/val/label_N4
+- Simulation/val/label_N5
+- Simulation/val/label_H1
+- Simulation/val/label_H2
+- Simulation/val/label_H3
+- Simulation/val/label_H4
+- Simulation/val/label_H5
+- Simulation/val/label_F1
+- Simulation/val/label_F2
+- Simulation/val/label_F3
+- Simulation/val/label_F4
+- Simulation/val/label_F5
+- Simulation/test/label_N1
+- Simulation/test/label_N2
+- Simulation/test/label_N3
+- Simulation/test/label_N4
+- Simulation/test/label_N5
+- Simulation/test/label_H1
+- Simulation/test/label_H2
+- Simulation/test/label_H3
+- Simulation/test/label_H4
+- Simulation/test/label_H5
+- Simulation/test/label_F1
+- Simulation/test/label_F2
+- Simulation/test/label_F3
+- Simulation/test/label_F4
+- Simulation/test/label_F5
+- Real/train/label_N1
+- Real/train/label_N2
+- Real/train/label_N3
+- Real/train/label_N4
+- Real/train/label_N5
+- Real/train/label_H1
+- Real/train/label_H2
+- Real/train/label_H3
+- Real/train/label_H4
+- Real/train/label_H5
+- Real/train/label_F1
+- Real/train/label_F2
+- Real/train/label_F3
+- Real/train/label_F4
+- Real/train/label_F5
+- Real/val/label_N1
+- Real/val/label_N2
+- Real/val/label_N3
+- Real/val/label_N4
+- Real/val/label_N5
+- Real/val/label_H1
+- Real/val/label_H2
+- Real/val/label_H3
+- Real/val/label_H4
+- Real/val/label_H5
+- Real/val/label_F1
+- Real/val/label_F2
+- Real/val/label_F3
+- Real/val/label_F4
+- Real/val/label_F5
+- Real/test/label_N1
+- Real/test/label_N2
+- Real/test/label_N3
+- Real/test/label_N4
+- Real/test/label_N5
+- Real/test/label_H1
+- Real/test/label_H2
+- Real/test/label_H3
+- Real/test/label_H4
+- Real/test/label_H5
+- Real/test/label_F1
+- Real/test/label_F2
+- Real/test/label_F3
+- Real/test/label_F4
+- Real/test/label_F5
+near_duplicate_candidates: []
+near_duplicate_policy: review_before_training; perceptual hashes alone do not prove
+  leakage
+pending:
+- review original PDF textures and all prototype contact sheets
+- measured D435/D435i intrinsics
+- independent real validation/test coverage of 15 classes
+- review Sim/Real distribution differences and near duplicates
+review_status: pending
+same_split_domain_histogram_L1: {}
+schema: robot1-label15-full-rgb-v1
+session_split_overlap: 0
+status: audited_not_training_approved
+training_ready: false

@@ -1,0 +1,83 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+Preview: /home/polar/nero_system/nero_detect_robot/output/runs/perception/label15-camera-20261214-214220-4vvZal/preview
+Shape: disabled
+Labels: ready | Device: 0
+Q / Escape / close: exit preview only. S: save current annotated frame.
+Labels selection: explicit_candidate
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+ROS reader: /camera/camera/color/image_raw; user_site=False; numpy=/usr/lib/python3/dist-packages/numpy/__init__.py
+frames=72 fps=29.8 topic=/camera/camera/color/image_raw
+frames=222 fps=30.0 topic=/camera/camera/color/image_raw
+frames=372 fps=29.9 topic=/camera/camera/color/image_raw
+frames=521 fps=30.1 topic=/camera/camera/color/image_raw
+frames=672 fps=30.0 topic=/camera/camera/color/image_raw
+frames=820 fps=30.2 topic=/camera/camera/color/image_raw
+frames=969 fps=30.0 topic=/camera/camera/color/image_raw
+frames=1119 fps=29.9 topic=/camera/camera/color/image_raw
+frames=1269 fps=29.9 topic=/camera/camera/color/image_raw
+frames=1418 fps=29.2 topic=/camera/camera/color/image_raw
+frames=1568 fps=29.9 topic=/camera/camera/color/image_raw
+frames=1718 fps=30.0 topic=/camera/camera/color/image_raw
+frames=1868 fps=30.0 topic=/camera/camera/color/image_raw
+frames=2017 fps=30.1 topic=/camera/camera/color/image_raw
+frames=2167 fps=29.9 topic=/camera/camera/color/image_raw
+frames=2317 fps=29.8 topic=/camera/camera/color/image_raw
+frames=2468 fps=30.2 topic=/camera/camera/color/image_raw
+frames=2617 fps=29.9 topic=/camera/camera/color/image_raw
+frames=2766 fps=29.7 topic=/camera/camera/color/image_raw
+frames=2916 fps=29.8 topic=/camera/camera/color/image_raw
+frames=3065 fps=29.9 topic=/camera/camera/color/image_raw
+frames=3215 fps=29.8 topic=/camera/camera/color/image_raw
+frames=3364 fps=30.2 topic=/camera/camera/color/image_raw
+frames=3514 fps=29.9 topic=/camera/camera/color/image_raw
+frames=3665 fps=29.8 topic=/camera/camera/color/image_raw
+frames=3814 fps=30.2 topic=/camera/camera/color/image_raw
+frames=3964 fps=29.9 topic=/camera/camera/color/image_raw
+frames=4115 fps=30.1 topic=/camera/camera/color/image_raw
+frames=4264 fps=29.8 topic=/camera/camera/color/image_raw
+frames=4414 fps=29.9 topic=/camera/camera/color/image_raw
+frames=4564 fps=30.3 topic=/camera/camera/color/image_raw
+frames=4714 fps=30.1 topic=/camera/camera/color/image_raw
+frames=4864 fps=30.1 topic=/camera/camera/color/image_raw
+frames=5014 fps=29.9 topic=/camera/camera/color/image_raw
+frames=5164 fps=30.1 topic=/camera/camera/color/image_raw
+frames=5313 fps=29.9 topic=/camera/camera/color/image_raw
+frames=5462 fps=30.2 topic=/camera/camera/color/image_raw
+frames=5611 fps=29.8 topic=/camera/camera/color/image_raw
+frames=5761 fps=29.9 topic=/camera/camera/color/image_raw
+frames=5910 fps=30.0 topic=/camera/camera/color/image_raw
+frames=6060 fps=30.2 topic=/camera/camera/color/image_raw
+frames=6210 fps=29.9 topic=/camera/camera/color/image_raw
+frames=6359 fps=30.3 topic=/camera/camera/color/image_raw
+frames=6509 fps=30.2 topic=/camera/camera/color/image_raw
+frames=6659 fps=29.7 topic=/camera/camera/color/image_raw
+frames=6810 fps=29.9 topic=/camera/camera/color/image_raw
+frames=6960 fps=29.9 topic=/camera/camera/color/image_raw
+frames=7110 fps=30.1 topic=/camera/camera/color/image_raw
+frames=7260 fps=30.2 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw
+frames=7383 fps=30.0 topic=/camera/camera/color/image_raw

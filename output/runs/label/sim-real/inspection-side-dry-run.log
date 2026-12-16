@@ -1,0 +1,318 @@
+[학습 준비] label: 설정과 입력 경로 확인
+[학습 준비] train/val/test 라벨과 클래스 확인
+[학습 준비] 수집 출처와 장면별 분할 집계
+[학습 준비] 완료 가중치 선택과 모델 설정 확인
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+ERROR ❌ Error writing to /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json: JSON writes are disabled; use YAML: /home/polar/nero_system/nero_detect_robot/output/runs/mujoco/learning_settings/Ultralytics/settings.json
+[학습 준비] 준비 완료 (43.0초)
+status: dry_run
+target: label
+data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-side-20261216/data.yaml
+training_scope: experimental_simval_realtrain
+production_approved: false
+initialization_transferred_tensors: 0
+initialization_mode: scratch
+coco_weights_loaded: false
+project_pretrain: null
+model: /home/polar/.local/lib/python3.10/site-packages/ultralytics/cfg/models/26/yolo26n.yaml
+class_schema: robot1-label15-full-rgb-v1
+classes:
+- label_N1
+- label_N2
+- label_N3
+- label_N4
+- label_N5
+- label_H1
+- label_H2
+- label_H3
+- label_H4
+- label_H5
+- label_F1
+- label_F2
+- label_F3
+- label_F4
+- label_F5
+architecture_task: detect
+architecture: /home/polar/.local/lib/python3.10/site-packages/ultralytics/cfg/models/26/yolo26n.yaml
+data_selection: explicit_data
+collection_sources: []
+scene_groups: 365
+scene_coverage:
+  total_groups: 365
+  domain_counts:
+    Simulation:
+      train:
+        images: 513
+        instances: 785
+        negatives: 86
+        label_F1: 42
+        label_F2: 55
+        label_F5: 63
+        label_F3: 49
+        label_N4: 56
+        label_N5: 48
+        label_F4: 54
+        label_N2: 60
+        label_N3: 56
+        label_H4: 57
+        label_N1: 48
+        label_H1: 44
+        label_H5: 59
+        label_H3: 61
+        label_H2: 33
+      val:
+        images: 53
+        instances: 96
+        negatives: 7
+        label_F3: 8
+        label_F2: 8
+        label_N4: 3
+        label_F5: 4
+        label_N5: 13
+        label_N2: 8
+        label_F1: 6
+        label_N1: 3
+        label_N3: 7
+        label_H5: 5
+        label_H1: 7
+        label_H4: 6
+        label_H2: 8
+        label_F4: 6
+        label_H3: 4
+      test: {}
+    Real:
+      train:
+        images: 286
+        instances: 911
+        negatives: 0
+        label_F4: 109
+        label_H1: 102
+        label_F1: 147
+        label_H4: 105
+        label_F5: 43
+        label_H2: 109
+        label_H3: 125
+        label_F2: 58
+        label_H5: 48
+        label_F3: 65
+      val: {}
+      test: {}
+  quality_status: awaiting_quality_review
+  training_ready: false
+  source: label15 full-frame acquisition groups; no crop preparation
+missing_label_sources: []
+settings_source: /home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning_label.py
+initialization_only: true
+initialization: random_from_local_YOLO26_architecture
+model_selection: random_architecture
+auto_update_best: false
+deployment_selection: unchanged; automatic best update disabled
+resume: false
+optimizer_state: fresh; selected weights initialize a new run
+initial_architecture: yolo26n.yaml
+handling_label_training: false
+stop_policy:
+  mode: epochs
+  maximum: 500
+  behavior: epoch limit or early stopping, whichever occurs first
+  early_stopping:
+    enabled: true
+    patience_epochs: 100
+    metric: validation fitness reported by the installed Ultralytics trainer
+early_stopping_patience: 100
+notices:
+- 'Small training set: inspect unique scenes and validation performance before increasing
+  epochs'
+center_estimation: RGB-D shape fitting with verified support plane
+counts:
+  train:
+    images: 799
+    instances: 1696
+    instances_by_class:
+      label_N1: 48
+      label_N2: 60
+      label_N3: 56
+      label_N4: 56
+      label_N5: 48
+      label_H1: 146
+      label_H2: 142
+      label_H3: 186
+      label_H4: 162
+      label_H5: 107
+      label_F1: 189
+      label_F2: 113
+      label_F3: 114
+      label_F4: 163
+      label_F5: 106
+  val:
+    images: 53
+    instances: 96
+    instances_by_class:
+      label_N1: 3
+      label_N2: 8
+      label_N3: 7
+      label_N4: 3
+      label_N5: 13
+      label_H1: 7
+      label_H2: 8
+      label_H3: 4
+      label_H4: 6
+      label_H5: 5
+      label_F1: 6
+      label_F2: 8
+      label_F3: 8
+      label_F4: 6
+      label_F5: 4
+  test:
+    images: 0
+    instances: 0
+    instances_by_class:
+      label_N1: 0
+      label_N2: 0
+      label_N3: 0
+      label_N4: 0
+      label_N5: 0
+      label_H1: 0
+      label_H2: 0
+      label_H3: 0
+      label_H4: 0
+      label_H5: 0
+      label_F1: 0
+      label_F2: 0
+      label_F3: 0
+      label_F4: 0
+      label_F5: 0
+counts_scope: complete selected export before any training fraction override
+totals:
+  images: 852
+  instances: 1792
+  instances_by_class:
+    label_N1: 51
+    label_N2: 68
+    label_N3: 63
+    label_N4: 59
+    label_N5: 61
+    label_H1: 153
+    label_H2: 150
+    label_H3: 190
+    label_H4: 168
+    label_H5: 112
+    label_F1: 195
+    label_F2: 121
+    label_F3: 122
+    label_F4: 169
+    label_F5: 110
+ultralytics_version: 8.4.216
+model_family: yolo26n
+photometric:
+  mode: oneof
+  p: 0.7
+  gamma:
+  - 0.7
+  - 1.4
+  contrast:
+  - 0.8
+  - 1.2
+  shadow_transmission:
+  - 0.55
+  - 0.85
+  shadow_sigma:
+  - 0.2
+  - 0.5
+  noise_std:
+  - 1.0
+  - 5.0
+  weights:
+    gamma: 1.0
+    contrast: 1.0
+    shadow: 1.0
+    noise: 0.0
+options:
+  model: /home/polar/.local/lib/python3.10/site-packages/ultralytics/cfg/models/26/yolo26n.yaml
+  data: /home/polar/nero_system/nero_detect_robot/output/datasets/prepared/label15-mixed-side-20261216/data.yaml
+  project: /home/polar/nero_system/nero_detect_robot/output/runs/label
+  name: train-label15-inspection-side
+  epochs: 500
+  time: null
+  patience: 100
+  batch: -1
+  imgsz: 640
+  device: cuda
+  workers: 0
+  cache: ram
+  fraction: 1.0
+  seed: 20261205
+  deterministic: true
+  verbose: true
+  pretrained: false
+  cls_remap: true
+  freeze: null
+  amp: false
+  compile: false
+  channels_last: null
+  multi_scale: 0.0
+  profile: false
+  quantize: null
+  distill_model: null
+  dis: 6.0
+  optimizer: auto
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  cos_lr: false
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  nbs: 64
+  box: 7.5
+  cls: 0.5
+  cls_pw: 0.0
+  dfl: 1.5
+  hsv_h: 0.005
+  hsv_s: 0.2
+  hsv_v: 0.25
+  degrees: 10.0
+  translate: 0.05
+  scale: 0.2
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.0
+  bgr: 0.0
+  mosaic: 0.0
+  close_mosaic: 10
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  copy_paste_mode: flip
+  augmentations: []
+  rect: false
+  conf: null
+  iou: null
+  max_det: 300
+  nms: null
+  tile: false
+  agnostic_nms: false
+  augment: false
+  plots: true
+  visualize: true
+  show_labels: true
+  show_conf: true
+  save_txt: false
+  save_conf: false
+  save_period: -1
+  task: detect
+  mode: train
+  single_cls: false
+  classes: null
+  split: val
+  resume: false
+  exist_ok: false
+  save: true
+  val: true
+  save_json: false
+shared_settings_source: /home/polar/nero_system/nero_detect_robot/src/robot1/robot1/learning.py

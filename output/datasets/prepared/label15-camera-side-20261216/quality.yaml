@@ -1,0 +1,710 @@
+augmentation_scope: train_only; shared Shape defaults in learning.py; not applied
+  to raw/split QA
+balance:
+  Real:
+    by_class:
+      label_F1: 0
+      label_F2: 0
+      label_F3: 0
+      label_F4: 0
+      label_F5: 0
+      label_H1: 0
+      label_H2: 0
+      label_H3: 0
+      label_H4: 0
+      label_H5: 0
+      label_N1: 0
+      label_N2: 0
+      label_N3: 0
+      label_N4: 0
+      label_N5: 0
+    family_percent:
+      F: null
+      H: null
+      N: null
+    instance_percent:
+      label_F1: null
+      label_F2: null
+      label_F3: null
+      label_F4: null
+      label_F5: null
+      label_H1: null
+      label_H2: null
+      label_H3: null
+      label_H4: null
+      label_H5: null
+      label_N1: null
+      label_N2: null
+      label_N3: null
+      label_N4: null
+      label_N5: null
+    instances: 0
+  Simulation:
+    by_class:
+      label_F1: 58
+      label_F2: 58
+      label_F3: 58
+      label_F4: 58
+      label_F5: 58
+      label_H1: 58
+      label_H2: 58
+      label_H3: 58
+      label_H4: 58
+      label_H5: 58
+      label_N1: 58
+      label_N2: 58
+      label_N3: 58
+      label_N4: 58
+      label_N5: 58
+    family_percent:
+      F: 33.333333333333336
+      H: 33.333333333333336
+      N: 33.333333333333336
+    instance_percent:
+      label_F1: 6.666666666666667
+      label_F2: 6.666666666666667
+      label_F3: 6.666666666666667
+      label_F4: 6.666666666666667
+      label_F5: 6.666666666666667
+      label_H1: 6.666666666666667
+      label_H2: 6.666666666666667
+      label_H3: 6.666666666666667
+      label_H4: 6.666666666666667
+      label_H5: 6.666666666666667
+      label_N1: 6.666666666666667
+      label_N2: 6.666666666666667
+      label_N3: 6.666666666666667
+      label_N4: 6.666666666666667
+      label_N5: 6.666666666666667
+    instances: 870
+bulk_ready: false
+contact_sheet_images:
+- images/train/station-20261216-0000.png
+- images/train/station-20261216-0007.png
+- images/train/station-20261216-0015.png
+- images/train/station-20261216-0023.png
+- images/train/station-20261216-0031.png
+- images/train/station-20261216-0039.png
+- images/train/station-20261216-0046.png
+- images/train/station-20261216-0054.png
+- images/train/station-20261216-0062.png
+- images/train/station-20261216-0070.png
+- images/train/station-20261216-0078.png
+- images/train/station-20261216-0085.png
+- images/train/station-20261216-0093.png
+- images/train/station-20261216-0101.png
+- images/train/station-20261216-0109.png
+- images/train/station-20261216-0117.png
+- images/train/station-20261216-0124.png
+- images/train/station-20261216-0132.png
+- images/train/station-20261216-0140.png
+- images/train/station-20261216-0148.png
+- images/train/station-20261216-0156.png
+- images/train/station-20261216-0163.png
+- images/train/station-20261216-0171.png
+- images/train/station-20261216-0179.png
+- images/train/station-20261216-0187.png
+- images/train/station-20261216-0195.png
+- images/train/station-20261216-0202.png
+- images/train/station-20261216-0210.png
+- images/train/station-20261216-0218.png
+- images/train/station-20261216-0226.png
+- images/train/station-20261216-0234.png
+- images/train/station-20261216-0242.png
+- images/train/station-20261216-0249.png
+- images/train/station-20261216-0257.png
+- images/train/station-20261216-0265.png
+- images/train/station-20261216-0273.png
+- images/train/station-20261216-0281.png
+- images/train/station-20261216-0288.png
+- images/train/station-20261216-0296.png
+- images/train/station-20261216-0304.png
+- images/train/station-20261216-0312.png
+- images/train/station-20261216-0320.png
+- images/train/station-20261216-0327.png
+- images/train/station-20261216-0335.png
+- images/train/station-20261216-0343.png
+- images/train/station-20261216-0351.png
+- images/train/station-20261216-0359.png
+- images/train/station-20261216-0366.png
+- images/train/station-20261216-0374.png
+- images/train/station-20261216-0382.png
+- images/train/station-20261216-0390.png
+- images/train/station-20261216-0398.png
+- images/train/station-20261216-0405.png
+- images/train/station-20261216-0413.png
+- images/train/station-20261216-0421.png
+- images/train/station-20261216-0429.png
+- images/train/station-20261216-0437.png
+- images/train/station-20261216-0444.png
+- images/train/station-20261216-0452.png
+- images/train/station-20261216-0460.png
+- images/train/station-20261216-0468.png
+- images/train/station-20261216-0476.png
+- images/train/station-20261216-0484.png
+- images/train/station-20261216-0491.png
+- images/train/station-20261216-0499.png
+- images/train/station-20261216-0507.png
+- images/train/station-20261216-0515.png
+- images/train/station-20261216-0523.png
+- images/train/station-20261216-0530.png
+- images/train/station-20261216-0538.png
+- images/train/station-20261216-0546.png
+- images/train/station-20261216-0554.png
+- images/train/station-20261216-0562.png
+- images/train/station-20261216-0569.png
+- images/train/station-20261216-0577.png
+- images/train/station-20261216-0585.png
+- images/train/station-20261216-0593.png
+- images/train/station-20261216-0601.png
+- images/train/station-20261216-0608.png
+- images/train/station-20261216-0616.png
+- images/train/station-20261216-0624.png
+- images/train/station-20261216-0632.png
+- images/train/station-20261216-0640.png
+- images/train/station-20261216-0647.png
+- images/train/station-20261216-0655.png
+- images/train/station-20261216-0663.png
+- images/train/station-20261216-0671.png
+- images/train/station-20261216-0679.png
+- images/train/station-20261216-0686.png
+- images/train/station-20261216-0694.png
+- images/train/station-20261216-0702.png
+- images/train/station-20261216-0710.png
+- images/train/station-20261216-0718.png
+- images/train/station-20261216-0726.png
+- images/train/station-20261216-0733.png
+- images/train/station-20261216-0741.png
+- images/train/station-20261216-0749.png
+- images/train/station-20261216-0757.png
+- images/train/station-20261216-0765.png
+- images/train/station-20261216-0772.png
+- images/train/station-20261216-0780.png
+- images/train/station-20261216-0788.png
+- images/train/station-20261216-0796.png
+- images/train/station-20261216-0804.png
+- images/train/station-20261216-0811.png
+- images/train/station-20261216-0819.png
+- images/train/station-20261216-0827.png
+- images/train/station-20261216-0835.png
+- images/train/station-20261216-0843.png
+- images/train/station-20261216-0850.png
+- images/train/station-20261216-0858.png
+- images/train/station-20261216-0866.png
+- images/train/station-20261216-0874.png
+- images/train/station-20261216-0882.png
+- images/train/station-20261216-0889.png
+- images/train/station-20261216-0897.png
+- images/train/station-20261216-0905.png
+- images/train/station-20261216-0913.png
+- images/train/station-20261216-0921.png
+- images/train/station-20261216-0929.png
+contact_sheets:
+- contact-sheet-01.jpg
+- contact-sheet-02.jpg
+- contact-sheet-03.jpg
+- contact-sheet-04.jpg
+- contact-sheet-05.jpg
+- contact-sheet-06.jpg
+- contact-sheet-07.jpg
+- contact-sheet-08.jpg
+- contact-sheet-09.jpg
+- contact-sheet-10.jpg
+counts:
+  Real:
+    test: {}
+    train: {}
+    val: {}
+  Simulation:
+    test: {}
+    train:
+      images: 930
+      instances: 870
+      label_F1: 58
+      label_F2: 58
+      label_F3: 58
+      label_F4: 58
+      label_F5: 58
+      label_H1: 58
+      label_H2: 58
+      label_H3: 58
+      label_H4: 58
+      label_H5: 58
+      label_N1: 58
+      label_N2: 58
+      label_N3: 58
+      label_N4: 58
+      label_N5: 58
+      negatives: 60
+    val: {}
+eligibility_failures:
+- 'Simulation/val: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- 'Real/train: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- 'Real/val: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- 'Real/test: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+exact_RGB_duplicates: 0
+export_sha256: d06203d07770bb005101f0689944a26a915e54dffa493b4d69333f5a27bbcd9d
+figures:
+- class-balance.png
+- domain-comparison.png
+- class-balance.csv
+group_split_overlap: 0
+loader:
+  executed: true
+  model_loaded: false
+  splits:
+    test:
+      images: 0
+      status: missing_not_fabricated
+    train:
+      images: 930
+      instances: 870
+      sample_tensor_shape:
+      - 3
+      - 640
+      - 640
+      status: loaded
+    val:
+      images: 0
+      status: missing_not_fabricated
+  training_started: false
+measured_simulation_camera: true
+missing_class_domain_splits:
+- Simulation/val/label_N1
+- Simulation/val/label_N2
+- Simulation/val/label_N3
+- Simulation/val/label_N4
+- Simulation/val/label_N5
+- Simulation/val/label_H1
+- Simulation/val/label_H2
+- Simulation/val/label_H3
+- Simulation/val/label_H4
+- Simulation/val/label_H5
+- Simulation/val/label_F1
+- Simulation/val/label_F2
+- Simulation/val/label_F3
+- Simulation/val/label_F4
+- Simulation/val/label_F5
+- Simulation/test/label_N1
+- Simulation/test/label_N2
+- Simulation/test/label_N3
+- Simulation/test/label_N4
+- Simulation/test/label_N5
+- Simulation/test/label_H1
+- Simulation/test/label_H2
+- Simulation/test/label_H3
+- Simulation/test/label_H4
+- Simulation/test/label_H5
+- Simulation/test/label_F1
+- Simulation/test/label_F2
+- Simulation/test/label_F3
+- Simulation/test/label_F4
+- Simulation/test/label_F5
+- Real/train/label_N1
+- Real/train/label_N2
+- Real/train/label_N3
+- Real/train/label_N4
+- Real/train/label_N5
+- Real/train/label_H1
+- Real/train/label_H2
+- Real/train/label_H3
+- Real/train/label_H4
+- Real/train/label_H5
+- Real/train/label_F1
+- Real/train/label_F2
+- Real/train/label_F3
+- Real/train/label_F4
+- Real/train/label_F5
+- Real/val/label_N1
+- Real/val/label_N2
+- Real/val/label_N3
+- Real/val/label_N4
+- Real/val/label_N5
+- Real/val/label_H1
+- Real/val/label_H2
+- Real/val/label_H3
+- Real/val/label_H4
+- Real/val/label_H5
+- Real/val/label_F1
+- Real/val/label_F2
+- Real/val/label_F3
+- Real/val/label_F4
+- Real/val/label_F5
+- Real/test/label_N1
+- Real/test/label_N2
+- Real/test/label_N3
+- Real/test/label_N4
+- Real/test/label_N5
+- Real/test/label_H1
+- Real/test/label_H2
+- Real/test/label_H3
+- Real/test/label_H4
+- Real/test/label_H5
+- Real/test/label_F1
+- Real/test/label_F2
+- Real/test/label_F3
+- Real/test/label_F4
+- Real/test/label_F5
+near_duplicate_candidates: []
+near_duplicate_policy: review_before_training; perceptual hashes alone do not prove
+  leakage
+pending:
+- review original PDF textures and all prototype contact sheets
+- measured D435/D435i intrinsics
+- independent real validation/test coverage of 15 classes
+- review Sim/Real distribution differences and near duplicates
+review_status: pending
+same_split_domain_histogram_L1: {}
+schema: robot1-label15-full-rgb-v1
+session_split_overlap: 0
+statistics:
+  Simulation/train:
+    images: 930
+    mean_normalized_histograms:
+      B:
+      - 0.025507546482974916
+      - 0.057482148857526845
+      - 0.11554140064964155
+      - 0.10781393509184592
+      - 0.08387812570004481
+      - 0.04824875392025091
+      - 0.03094011466733871
+      - 0.020594222530241926
+      - 0.015880085825492826
+      - 0.014115811911962388
+      - 0.013597729754704298
+      - 0.012634146085349459
+      - 0.013873526405689944
+      - 0.016037263384856622
+      - 0.01823732568884409
+      - 0.020494301635304676
+      - 0.02112750616039426
+      - 0.02168942512320786
+      - 0.024999446964605754
+      - 0.031112444696460618
+      - 0.0361041351646505
+      - 0.039829640596998235
+      - 0.039671167954749106
+      - 0.03933963723678319
+      - 0.03537914776545699
+      - 0.029128906249999996
+      - 0.022115857414874533
+      - 0.01621079399081541
+      - 0.010753059195788551
+      - 0.006770154289874551
+      - 0.004379179267473116
+      - 0.006513059335797494
+      G:
+      - 0.008916631664426525
+      - 0.02366498655913983
+      - 0.09153772191420238
+      - 0.10687121975806448
+      - 0.07512117425515237
+      - 0.07737346690188175
+      - 0.056070021981406815
+      - 0.031367565524193584
+      - 0.02167577774977598
+      - 0.016475190412186383
+      - 0.015362490199372763
+      - 0.01452099434363798
+      - 0.01572655549955197
+      - 0.016922820060483873
+      - 0.01912946628584227
+      - 0.022235113547267045
+      - 0.022945806031586004
+      - 0.025672249523969487
+      - 0.030775205113127223
+      - 0.03473082227262542
+      - 0.037228998655913975
+      - 0.040061666946684574
+      - 0.04031884590613796
+      - 0.03681180345542114
+      - 0.03126053917450715
+      - 0.02397310777889784
+      - 0.020270679323476717
+      - 0.01541972586245521
+      - 0.010280227934587828
+      - 0.006926596802195344
+      - 0.0032327718974014337
+      - 0.007119756664426516
+      H:
+      - 0.31217369861671146
+      - 0.017385406165994623
+      - 0.028139406922043
+      - 0.032791824176747315
+      - 0.023814082101254488
+      - 0.032242075492831555
+      - 0.027366861979166636
+      - 0.012693702396953404
+      - 0.026819202928987446
+      - 0.02769953026993726
+      - 0.02067539622535843
+      - 0.010003360215053762
+      - 0.015583350834453417
+      - 0.021755887376792134
+      - 0.042707083753360166
+      - 0.01802576864919355
+      - 0.07484647667450708
+      - 0.07283301481294813
+      - 0.024615580897177393
+      - 0.04105416596662184
+      - 0.02263656824036739
+      - 0.0349526629704301
+      - 0.004295058383736556
+      - 0.003038964493727597
+      - 0.005879431283602157
+      - 0.0019940986223118285
+      - 0.010429218469982059
+      - 0.0015930499551971358
+      - 0.005532069052419357
+      - 0.007701850918458774
+      - 0.009584943436379943
+      - 0.009136207717293907
+      R:
+      - 0.013661934363799278
+      - 0.03090765709005378
+      - 0.08296265260976701
+      - 0.06303845346102156
+      - 0.03227630418346775
+      - 0.020139858450940868
+      - 0.01645983492943551
+      - 0.015893813704077053
+      - 0.015223937331989257
+      - 0.014524043038754486
+      - 0.013074453265008957
+      - 0.0135016101030466
+      - 0.01761188816084228
+      - 0.02278938452060929
+      - 0.029178217405913986
+      - 0.03409709271393368
+      - 0.033643439180107475
+      - 0.035767368111559165
+      - 0.05150615339381729
+      - 0.06001591201836916
+      - 0.06045474910394269
+      - 0.06198330043122755
+      - 0.0653744364639337
+      - 0.06119612805219539
+      - 0.04348915980622761
+      - 0.02676718609991037
+      - 0.02114758344534053
+      - 0.01626909372199822
+      - 0.01062889224910395
+      - 0.006665665602598574
+      - 0.0034784491207437286
+      - 0.006271347866263438
+      S:
+      - 0.2073757735495069
+      - 0.18347639098902332
+      - 0.053054529989919295
+      - 0.04067694332437279
+      - 0.03203926551299279
+      - 0.022263178343414
+      - 0.021631923443100352
+      - 0.020722348230286753
+      - 0.03738019783266128
+      - 0.027526780213933736
+      - 0.025874037438396065
+      - 0.01300603788642472
+      - 0.00943398927531362
+      - 0.006658857666890682
+      - 0.006951738911290325
+      - 0.00655926929323476
+      - 0.010842972950268818
+      - 0.007969334537410383
+      - 0.0063294200828852894
+      - 0.009140667002688172
+      - 0.010937853522625442
+      - 0.012616816476254481
+      - 0.014090333781362006
+      - 0.017607022849462386
+      - 0.025847572244623668
+      - 0.04175515232974907
+      - 0.03256519867271507
+      - 0.025605521253360256
+      - 0.027212645609318985
+      - 0.025515912018369166
+      - 0.007311299423163088
+      - 0.010021015344982086
+      V:
+      - 0.008023801523297482
+      - 0.019774974098342297
+      - 0.06727763076836915
+      - 0.06784310945900537
+      - 0.037204857610887106
+      - 0.023316136732750875
+      - 0.017206569220430096
+      - 0.012732148857526894
+      - 0.011249922995071679
+      - 0.011619014616935494
+      - 0.012235439068100347
+      - 0.011756622423835131
+      - 0.012903393817204305
+      - 0.01547783308131717
+      - 0.019686260920698914
+      - 0.023661360327060944
+      - 0.025832787298387075
+      - 0.03089228060595876
+      - 0.05019257882504476
+      - 0.06565400285618284
+      - 0.06878909400201616
+      - 0.07137889224910404
+      - 0.07564209159386205
+      - 0.07292587575604838
+      - 0.05376993027553769
+      - 0.034548474602374604
+      - 0.02514833249327961
+      - 0.01945715725806453
+      - 0.013269758764560921
+      - 0.008090872815860227
+      - 0.0048901139672939105
+      - 0.007548681115591398
+      brightness:
+      - 0.010614079301075264
+      - 0.023711683047715027
+      - 0.07890741557459656
+      - 0.06544986629144273
+      - 0.03336141213037635
+      - 0.022592209901433697
+      - 0.01881805835573477
+      - 0.0318063676075269
+      - 0.05774890793010758
+      - 0.07490573196684597
+      - 0.06274809587813611
+      - 0.042807004648297474
+      - 0.024995064684139787
+      - 0.021864660338261663
+      - 0.02253113799283152
+      - 0.025065982722894266
+      - 0.028982183859767037
+      - 0.03137914776545702
+      - 0.03238345304099461
+      - 0.034109480006720413
+      - 0.03654381230398748
+      - 0.03860778939852146
+      - 0.03592849042338714
+      - 0.0321503661234319
+      - 0.027174517669130843
+      - 0.022822850162410428
+      - 0.019959033378136173
+      - 0.01533968974014335
+      - 0.010103375616039429
+      - 0.0065991928483423
+      - 0.003239772345430107
+      - 0.006749166946684587
+    per_image:
+      B:
+        count: 930
+        quantiles:
+          max: 157.64480143229167
+          median: 94.8635205078125
+          min: 47.95823567708333
+          p05: 68.81947298177083
+          p95: 123.37658007812499
+      G:
+        count: 930
+        quantiles:
+          max: 157.5415625
+          median: 98.04106770833334
+          min: 49.3080078125
+          p05: 72.10138736979167
+          p95: 125.69730924479167
+      H_opencv_0_179:
+        count: 930
+        quantiles:
+          max: 89.440380859375
+          median: 54.076669921874995
+          min: 30.457067057291667
+          p05: 45.05303499348958
+          p95: 65.49209244791666
+      R:
+        count: 930
+        quantiles:
+          max: 179.62805989583333
+          median: 122.14295572916666
+          min: 70.35695638020833
+          p05: 95.34619417317708
+          p95: 151.39037174479165
+      S:
+        count: 930
+        quantiles:
+          max: 92.19942057291667
+          median: 78.25105468749999
+          min: 55.297802734375
+          p05: 66.76622412109374
+          p95: 86.27534163411458
+      V:
+        count: 930
+        quantiles:
+          max: 186.05035481770832
+          median: 130.84006510416668
+          min: 74.10235677083334
+          p05: 100.74578271484376
+          p95: 159.99790299479167
+      brightness:
+        count: 930
+        quantiles:
+          max: 164.161826171875
+          median: 104.77168619791667
+          min: 55.383951822916664
+          p05: 78.48920393880209
+          p95: 132.60773209635417
+      contrast_gray_std:
+        count: 930
+        quantiles:
+          max: 81.74267579431233
+          median: 61.70912246593191
+          min: 49.582426344432456
+          p05: 53.092428612467074
+          p95: 70.10503402596223
+      edge_fraction:
+        count: 930
+        quantiles:
+          max: 0.06432291666666666
+          median: 0.0488720703125
+          min: 0.022392578125
+          p05: 0.03436686197916666
+          p95: 0.059093912760416666
+      sharpness_laplacian_variance:
+        count: 930
+        quantiles:
+          max: 372.4724608423869
+          median: 124.32323414355385
+          min: 70.60446597222221
+          p05: 83.25020825778061
+          p95: 251.07063866808784
+    sticker_sizes:
+      area_px:
+        count: 870
+        quantiles:
+          max: 32037.0
+          median: 12985.0
+          min: 5346.0
+          p05: 7082.25
+          p95: 24770.6
+      height_px:
+        count: 870
+        quantiles:
+          max: 177.0
+          median: 104.0
+          min: 53.0
+          p05: 64.0
+          p95: 149.0
+      short_side_at_imgsz640_px:
+        count: 870
+        quantiles:
+          max: 177.0
+          median: 104.0
+          min: 53.0
+          p05: 64.0
+          p95: 149.0
+      width_px:
+        count: 870
+        quantiles:
+          max: 186.0
+          median: 128.0
+          min: 96.0
+          p05: 103.0
+          p95: 169.0
+status: audited_not_training_approved
+training_ready: false

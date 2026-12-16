@@ -1,0 +1,1095 @@
+models:
+  label:
+    path: /home/polar/nero_system/nero_detect_robot/output/runs/label/finetune-label15-inspection-side/weights/best.pt
+    sha256: 429aa588739d33c8ae6392fefce148809334130cc1912cf77f22b2e9558ed9ea
+    diagnostic_only: true
+    training_status: interrupted
+    training_receipt_sha256: c558e5c4e82d3fd7acb4891eda64972eb10012fb90926009891303bacb154dd5
+    checkpoint_epoch_one_based: 145
+  shape:
+    path: /home/polar/nero_system/nero_detect_robot/output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+    sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+device: GPU 0
+view: side
+camera:
+  device_name: realsense_d435i
+  firmware_version: 5.15.1.55
+  physical_port: /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4
+  publisher_gid: 010f2430dfc12f9e00000000000014030000000000000000
+  serial_number: '263822078177'
+  service: /camera/camera/device_info
+  topic: /camera/camera/color/image_raw
+thresholds:
+  label: 0.6
+  shape: 0.7
+frame_path: output/runs/perception/monitor-frame-20261216-225634-166930
+frames:
+- seq: 554
+  arrived: 13224.822261854
+  sec: 1797429389
+  nanosec: 314476563
+  frame_id: camera_color_optical_frame
+  age_ms: 1818.8
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 430.47528076171875
+    - 203.01446533203125
+    - 478.588134765625
+    - 241.8341064453125
+    confidence: 0.7119269371032715
+  - source: label
+    code: F
+    raw: label_F4
+    box:
+    - 262.7035217285156
+    - 429.1871643066406
+    - 315.3351135253906
+    - 480.0
+    confidence: 0.7148693203926086
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 376.8242492675781
+    - 180.04014587402344
+    - 511.9929504394531
+    - 313.55078125
+    similarity: 0.9562608003616333
+- seq: 599
+  arrived: 13226.622498674
+  sec: 1797429391
+  nanosec: 115764648
+  frame_id: camera_color_optical_frame
+  age_ms: 56.2
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 377.12030029296875
+    - 180.2098388671875
+    - 511.83612060546875
+    - 313.39093017578125
+    similarity: 0.9533429145812988
+- seq: 602
+  arrived: 13226.755667146
+  sec: 1797429391
+  nanosec: 249193115
+  frame_id: camera_color_optical_frame
+  age_ms: 62.2
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 430.30572509765625
+    - 202.94769287109375
+    - 478.59307861328125
+    - 241.99237060546875
+    confidence: 0.7442000508308411
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 376.78131103515625
+    - 180.06187438964844
+    - 511.99005126953125
+    - 313.42132568359375
+    similarity: 0.9562137722969055
+- seq: 605
+  arrived: 13226.855745612
+  sec: 1797429391
+  nanosec: 349263916
+  frame_id: camera_color_optical_frame
+  age_ms: 81.4
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 430.9256591796875
+    - 203.151123046875
+    - 478.53399658203125
+    - 241.7628173828125
+    confidence: 0.7045218348503113
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 376.8493347167969
+    - 180.10272216796875
+    - 511.9524841308594
+    - 313.5823669433594
+    similarity: 0.9561225175857544
+- seq: 607
+  arrived: 13226.955865777
+  sec: 1797429391
+  nanosec: 449334473
+  frame_id: camera_color_optical_frame
+  age_ms: 78.1
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 574.3875732421875
+    - 199.36639404296875
+    - 601.7222900390625
+    - 235.56427001953125
+    confidence: 0.8352527022361755
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 430.2972412109375
+    - 203.04757690429688
+    - 478.5277099609375
+    - 241.97000122070312
+    confidence: 0.7460766434669495
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 377.0882263183594
+    - 180.1815185546875
+    - 511.8473205566406
+    - 313.40460205078125
+    similarity: 0.9543998837471008
+- seq: 610
+  arrived: 13227.055802154
+  sec: 1797429391
+  nanosec: 549405029
+  frame_id: camera_color_optical_frame
+  age_ms: 62.8
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 430.895751953125
+    - 203.005126953125
+    - 478.6182861328125
+    - 241.72314453125
+    confidence: 0.701934814453125
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 376.82806396484375
+    - 180.10272216796875
+    - 511.95159912109375
+    - 313.540283203125
+    similarity: 0.9565138220787048
+- seq: 613
+  arrived: 13227.155950783
+  sec: 1797429391
+  nanosec: 649475586
+  frame_id: camera_color_optical_frame
+  age_ms: 81.4
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 430.6419677734375
+    - 203.26632690429688
+    - 478.435546875
+    - 241.83078002929688
+    confidence: 0.7881172299385071
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 376.6900329589844
+    - 180.1080780029297
+    - 512.0494384765625
+    - 314.16436767578125
+    similarity: 0.9550037980079651
+- seq: 616
+  arrived: 13227.256301073
+  sec: 1797429391
+  nanosec: 749545898
+  frame_id: camera_color_optical_frame
+  age_ms: 59.4
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 430.9450988769531
+    - 203.05157470703125
+    - 478.7019348144531
+    - 241.91326904296875
+    confidence: 0.7601832747459412
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 378.17706298828125
+    - 179.79763793945312
+    - 512.8910522460938
+    - 314.2008361816406
+    similarity: 0.9613871574401855
+- seq: 619
+  arrived: 13227.356418713
+  sec: 1797429391
+  nanosec: 849616211
+  frame_id: camera_color_optical_frame
+  age_ms: 39.6
+  rows: []
+- seq: 621
+  arrived: 13227.456689682
+  sec: 1797429391
+  nanosec: 949686523
+  frame_id: camera_color_optical_frame
+  age_ms: 37.7
+  rows: []
+- seq: 624
+  arrived: 13227.556530606
+  sec: 1797429392
+  nanosec: 49756836
+  frame_id: camera_color_optical_frame
+  age_ms: 40.9
+  rows: []
+- seq: 627
+  arrived: 13227.656555638
+  sec: 1797429392
+  nanosec: 149826904
+  frame_id: camera_color_optical_frame
+  age_ms: 56.8
+  rows: []
+- seq: 630
+  arrived: 13227.757117193
+  sec: 1797429392
+  nanosec: 249896973
+  frame_id: camera_color_optical_frame
+  age_ms: 58.0
+  rows: []
+- seq: 633
+  arrived: 13227.856911017
+  sec: 1797429392
+  nanosec: 349974121
+  frame_id: camera_color_optical_frame
+  age_ms: 35.4
+  rows: []
+- seq: 636
+  arrived: 13227.956877979
+  sec: 1797429392
+  nanosec: 450051270
+  frame_id: camera_color_optical_frame
+  age_ms: 37.8
+  rows: []
+- seq: 639
+  arrived: 13228.056692102
+  sec: 1797429392
+  nanosec: 550128418
+  frame_id: camera_color_optical_frame
+  age_ms: 59.1
+  rows: []
+- seq: 642
+  arrived: 13228.157229652
+  sec: 1797429392
+  nanosec: 650205566
+  frame_id: camera_color_optical_frame
+  age_ms: 61.3
+  rows: []
+- seq: 645
+  arrived: 13228.257117093
+  sec: 1797429392
+  nanosec: 750282715
+  frame_id: camera_color_optical_frame
+  age_ms: 39.6
+  rows: []
+- seq: 648
+  arrived: 13228.357098321
+  sec: 1797429392
+  nanosec: 850359863
+  frame_id: camera_color_optical_frame
+  age_ms: 60.4
+  rows: []
+- seq: 651
+  arrived: 13228.457065804
+  sec: 1797429392
+  nanosec: 950437012
+  frame_id: camera_color_optical_frame
+  age_ms: 80.9
+  rows: []
+- seq: 654
+  arrived: 13228.557514854
+  sec: 1797429393
+  nanosec: 50514404
+  frame_id: camera_color_optical_frame
+  age_ms: 60.9
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 264.0
+    - 332.0
+    - 291.0
+    - 359.0
+    similarity: 0.8133833408355713
+- seq: 657
+  arrived: 13228.65729583
+  sec: 1797429393
+  nanosec: 150591553
+  frame_id: camera_color_optical_frame
+  age_ms: 40.6
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 324.0
+    - 276.0
+    - 350.0
+    similarity: 0.9306007623672485
+- seq: 660
+  arrived: 13228.757475931
+  sec: 1797429393
+  nanosec: 250668701
+  frame_id: camera_color_optical_frame
+  age_ms: 38.5
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9600332975387573
+- seq: 663
+  arrived: 13228.857571021
+  sec: 1797429393
+  nanosec: 350749512
+  frame_id: camera_color_optical_frame
+  age_ms: 61.1
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9614508748054504
+- seq: 666
+  arrived: 13228.95751734
+  sec: 1797429393
+  nanosec: 450830078
+  frame_id: camera_color_optical_frame
+  age_ms: 40.4
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9600273370742798
+- seq: 669
+  arrived: 13229.057708472
+  sec: 1797429393
+  nanosec: 550911133
+  frame_id: camera_color_optical_frame
+  age_ms: 38.5
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9598814845085144
+- seq: 671
+  arrived: 13229.157594607
+  sec: 1797429393
+  nanosec: 650992188
+  frame_id: camera_color_optical_frame
+  age_ms: 57.1
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9584617614746094
+- seq: 674
+  arrived: 13229.258170395
+  sec: 1797429393
+  nanosec: 751073242
+  frame_id: camera_color_optical_frame
+  age_ms: 78.8
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9612464904785156
+- seq: 677
+  arrived: 13229.358777864
+  sec: 1797429393
+  nanosec: 851154541
+  frame_id: camera_color_optical_frame
+  age_ms: 55.0
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9608078002929688
+- seq: 680
+  arrived: 13229.45807714
+  sec: 1797429393
+  nanosec: 951236084
+  frame_id: camera_color_optical_frame
+  age_ms: 59.9
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.961560845375061
+- seq: 684
+  arrived: 13229.657914747
+  sec: 1797429394
+  nanosec: 151399414
+  frame_id: camera_color_optical_frame
+  age_ms: 34.7
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9599730968475342
+- seq: 687
+  arrived: 13229.758665343
+  sec: 1797429394
+  nanosec: 251481201
+  frame_id: camera_color_optical_frame
+  age_ms: 36.4
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9623085260391235
+- seq: 690
+  arrived: 13229.858518472
+  sec: 1797429394
+  nanosec: 351553711
+  frame_id: camera_color_optical_frame
+  age_ms: 53.6
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9599511623382568
+- seq: 692
+  arrived: 13229.958485727
+  sec: 1797429394
+  nanosec: 451626465
+  frame_id: camera_color_optical_frame
+  age_ms: 34.8
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9582403898239136
+- seq: 695
+  arrived: 13230.058517543
+  sec: 1797429394
+  nanosec: 551698975
+  frame_id: camera_color_optical_frame
+  age_ms: 56.7
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9599617123603821
+- seq: 698
+  arrived: 13230.158532328
+  sec: 1797429394
+  nanosec: 651771484
+  frame_id: camera_color_optical_frame
+  age_ms: 36.1
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9615471959114075
+- seq: 701
+  arrived: 13230.258575817
+  sec: 1797429394
+  nanosec: 751843994
+  frame_id: camera_color_optical_frame
+  age_ms: 52.5
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.963642954826355
+- seq: 704
+  arrived: 13230.358584911
+  sec: 1797429394
+  nanosec: 851916504
+  frame_id: camera_color_optical_frame
+  age_ms: 38.2
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9635162353515625
+- seq: 707
+  arrived: 13230.458772302
+  sec: 1797429394
+  nanosec: 951988770
+  frame_id: camera_color_optical_frame
+  age_ms: 53.3
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9621873497962952
+- seq: 710
+  arrived: 13230.558645285
+  sec: 1797429395
+  nanosec: 52061279
+  frame_id: camera_color_optical_frame
+  age_ms: 56.7
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9641193151473999
+- seq: 713
+  arrived: 13230.658883549
+  sec: 1797429395
+  nanosec: 152133545
+  frame_id: camera_color_optical_frame
+  age_ms: 34.6
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9623036980628967
+- seq: 716
+  arrived: 13230.758936713
+  sec: 1797429395
+  nanosec: 252206055
+  frame_id: camera_color_optical_frame
+  age_ms: 37.7
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9623925089836121
+- seq: 719
+  arrived: 13230.859279493
+  sec: 1797429395
+  nanosec: 352279541
+  frame_id: camera_color_optical_frame
+  age_ms: 33.8
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9622424244880676
+- seq: 722
+  arrived: 13230.958925738
+  sec: 1797429395
+  nanosec: 452353271
+  frame_id: camera_color_optical_frame
+  age_ms: 38.1
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9624509811401367
+- seq: 725
+  arrived: 13231.059124908
+  sec: 1797429395
+  nanosec: 552427002
+  frame_id: camera_color_optical_frame
+  age_ms: 34.2
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9585435390472412
+- seq: 728
+  arrived: 13231.159217396
+  sec: 1797429395
+  nanosec: 652500488
+  frame_id: camera_color_optical_frame
+  age_ms: 38.9
+  rows:
+  - source: label
+    code: H
+    raw: label_H5
+    box:
+    - 417.46405029296875
+    - 327.4876403808594
+    - 627.405029296875
+    - 480.0
+    confidence: 0.775428831577301
+  - source: label
+    code: N
+    raw: label_N5
+    box:
+    - 472.4577331542969
+    - 367.4848937988281
+    - 601.4505004882812
+    - 480.0
+    confidence: 0.7677684426307678
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9590603113174438
+- seq: 731
+  arrived: 13231.292581027
+  sec: 1797429395
+  nanosec: 785931885
+  frame_id: camera_color_optical_frame
+  age_ms: 61.1
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9575216174125671
+- seq: 734
+  arrived: 13231.392546866
+  sec: 1797429395
+  nanosec: 886005615
+  frame_id: camera_color_optical_frame
+  age_ms: 60.5
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9582004547119141
+- seq: 736
+  arrived: 13231.492766854
+  sec: 1797429395
+  nanosec: 986079102
+  frame_id: camera_color_optical_frame
+  age_ms: 61.1
+  rows:
+  - source: reference
+    code: F
+    raw: label_F5
+    box:
+    - 252.0
+    - 320.0
+    - 277.0
+    - 345.0
+    similarity: 0.9605779647827148
+- seq: 739
+  arrived: 13231.592818902
+  sec: 1797429396
+  nanosec: 86152588
+  frame_id: camera_color_optical_frame
+  age_ms: 64.1
+  rows:
+  - source: near
+    code: F
+    raw: label_F4
+    box:
+    - 251.65989685058594
+    - 206.85047912597656
+    - 414.7566223144531
+    - 374.4237060546875
+    confidence: 0.87654048204422
+- seq: 742
+  arrived: 13231.692861943
+  sec: 1797429396
+  nanosec: 186226074
+  frame_id: camera_color_optical_frame
+  age_ms: 81.6
+  rows:
+  - source: near
+    code: F
+    raw: label_F4
+    box:
+    - 202.05128479003906
+    - 173.46435546875
+    - 375.1594543457031
+    - 350.1297912597656
+    confidence: 0.8030841946601868
+- seq: 745
+  arrived: 13231.792931554
+  sec: 1797429396
+  nanosec: 286300537
+  frame_id: camera_color_optical_frame
+  age_ms: 64.8
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 280.6282958984375
+    - 247.85321044921875
+    - 323.48974609375
+    - 287.91546630859375
+    confidence: 0.7563230991363525
+  - source: near
+    code: F
+    raw: label_F4
+    box:
+    - 186.61521911621094
+    - 160.946044921875
+    - 360.0671081542969
+    - 337.9432067871094
+    confidence: 0.8583155274391174
+- seq: 748
+  arrived: 13231.893509125
+  sec: 1797429396
+  nanosec: 386377197
+  frame_id: camera_color_optical_frame
+  age_ms: 79.3
+  rows:
+  - source: label
+    code: H
+    raw: label_H5
+    box:
+    - 307.0146484375
+    - 98.91426086425781
+    - 606.93359375
+    - 392.92938232421875
+    confidence: 0.6460258364677429
+  - source: near
+    code: F
+    raw: label_F4
+    box:
+    - 153.76072692871094
+    - 160.66075134277344
+    - 332.5184020996094
+    - 341.7536926269531
+    confidence: 0.8133108019828796
+- seq: 751
+  arrived: 13231.993254123
+  sec: 1797429396
+  nanosec: 486453613
+  frame_id: camera_color_optical_frame
+  age_ms: 64.5
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 250.7259521484375
+    - 201.99676513671875
+    - 284.94683837890625
+    - 237.20831298828125
+    confidence: 0.7029730677604675
+  - source: near
+    code: F
+    raw: label_F4
+    box:
+    - 147.33285522460938
+    - 155.30389404296875
+    - 325.43609619140625
+    - 333.2049865722656
+    confidence: 0.8374719619750977
+- seq: 754
+  arrived: 13232.093230017
+  sec: 1797429396
+  nanosec: 586530273
+  frame_id: camera_color_optical_frame
+  age_ms: 84.7
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 250.28436279296875
+    - 201.9052734375
+    - 284.72589111328125
+    - 237.1217041015625
+    confidence: 0.7944203019142151
+  - source: label
+    code: N
+    raw: label_N5
+    box:
+    - 340.324951171875
+    - 219.81727600097656
+    - 518.09375
+    - 414.62591552734375
+    confidence: 0.8218662738800049
+  - source: label
+    code: H
+    raw: label_H5
+    box:
+    - 283.93304443359375
+    - 114.94335174560547
+    - 600.5625
+    - 418.2522888183594
+    confidence: 0.7525748610496521
+  - source: near
+    code: F
+    raw: label_F4
+    box:
+    - 152.40774536132812
+    - 156.66238403320312
+    - 319.60101318359375
+    - 332.2577819824219
+    confidence: 0.7947747111320496
+- seq: 756
+  arrived: 13232.193208686
+  sec: 1797429396
+  nanosec: 686606934
+  frame_id: camera_color_optical_frame
+  age_ms: 64.1
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 250.1640167236328
+    - 202.0628662109375
+    - 284.69232177734375
+    - 236.92767333984375
+    confidence: 0.7923651337623596
+  - source: label
+    code: N
+    raw: label_N5
+    box:
+    - 347.8367614746094
+    - 181.58094787597656
+    - 559.3786010742188
+    - 412.1507263183594
+    confidence: 0.7668361663818359
+  - source: near
+    code: F
+    raw: label_F4
+    box:
+    - 152.09487915039062
+    - 154.91845703125
+    - 321.4868469238281
+    - 332.2125549316406
+    confidence: 0.7984960079193115
+- seq: 758
+  arrived: 13232.29334328
+  sec: 1797429396
+  nanosec: 786683594
+  frame_id: camera_color_optical_frame
+  age_ms: 60.0
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 250.69595336914062
+    - 201.87628173828125
+    - 284.8182678222656
+    - 236.892333984375
+    confidence: 0.7682712078094482
+  - source: near
+    code: F
+    raw: label_F4
+    box:
+    - 146.88511657714844
+    - 153.807373046875
+    - 328.11053466796875
+    - 334.73175048828125
+    confidence: 0.8369609117507935
+- seq: 762
+  arrived: 13232.426779083
+  sec: 1797429396
+  nanosec: 920119385
+  frame_id: camera_color_optical_frame
+  age_ms: 85.8
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 249.8365936279297
+    - 202.02450561523438
+    - 284.75164794921875
+    - 237.05612182617188
+    confidence: 0.7631486654281616
+  - source: label
+    code: H
+    raw: label_H5
+    box:
+    - 388.06396484375
+    - 305.8323669433594
+    - 640.0
+    - 480.0
+    confidence: 0.7237722277641296
+  - source: near
+    code: F
+    raw: label_F4
+    box:
+    - 146.46768188476562
+    - 152.9152374267578
+    - 328.65203857421875
+    - 334.8243713378906
+    confidence: 0.8593140244483948
+- seq: 765
+  arrived: 13232.593570163
+  sec: 1797429397
+  nanosec: 86914063
+  frame_id: camera_color_optical_frame
+  age_ms: 59.9
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 249.90591430664062
+    - 202.115966796875
+    - 284.6454162597656
+    - 236.9949951171875
+    confidence: 0.7872899770736694
+  - source: near
+    code: F
+    raw: label_F4
+    box:
+    - 147.3809051513672
+    - 155.6304931640625
+    - 327.88006591796875
+    - 334.60137939453125
+    confidence: 0.8501469492912292
+- seq: 768
+  arrived: 13232.69375569
+  sec: 1797429397
+  nanosec: 186990967
+  frame_id: camera_color_optical_frame
+  age_ms: 103.1
+  rows:
+  - source: shape
+    code: B
+    raw: B
+    box:
+    - 249.86019897460938
+    - 202.17520141601562
+    - 284.5705871582031
+    - 236.92709350585938
+    confidence: 0.7924839854240417
+  - source: near
+    code: F
+    raw: label_F4
+    box:
+    - 147.67578125
+    - 155.53787231445312
+    - 327.9693603515625
+    - 334.4550476074219
+    confidence: 0.8509458303451538
+scope: Read-only monitor, observation counts only. No ground truth.

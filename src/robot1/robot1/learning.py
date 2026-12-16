@@ -168,7 +168,9 @@ from copy import deepcopy
 import csv
 from datetime import datetime, timezone
 import fcntl
+from functools import cache
 import hashlib
+import logging
 import os
 from pathlib import Path
 import shlex
@@ -286,16 +288,35 @@ def enable_yaml_storage():
     _yaml_storage_enabled = True
 
 
-def load_yolo(weights):
-    """Load local weights with YAML persistence at Ultralytics' dictionary seam."""
+@cache
+def ultralytics_runtime():
+    """Initialize YAML-backed Ultralytics settings before loading a model or dataset."""
+    if not os.environ.get("YOLO_CONFIG_DIR"):
+        from .paths import resource_root
+        configure_runtime_paths(resource_root())
     enable_yaml_storage()
     os.environ.setdefault("YOLO_OFFLINE", "true")
     os.environ.setdefault("YOLO_AUTOINSTALL", "false")
-    from ultralytics import YOLO
-    from ultralytics.utils import JSONDict, SETTINGS, USER_CONFIG_DIR
 
-    # Initial dependency import may attempt settings.json; the audit hook rejects
-    # that write. Subsequent settings and cache writes use the existing seam.
+    # SettingsManager runs during import, before JSONDict can use YAML. The audit
+    # hook blocks its reset writes. Keep unrelated failures and fallback paths visible.
+    settings = Path(os.environ["YOLO_CONFIG_DIR"]).expanduser() / "Ultralytics/settings.json"
+
+    def keep_message(record):
+        message = record.getMessage()
+        if record.levelno == logging.INFO and record.funcName == "__init__":
+            return not (message.startswith("Creating new Ultralytics Settings v") and f"'{settings}'" in message)
+        return not (record.levelno == logging.ERROR and record.funcName == "_save" and
+                    message == f"Error writing to {settings}: JSON writes are disabled; use YAML: {settings}")
+
+    logger = logging.getLogger("ultralytics")
+    logger.addFilter(keep_message)
+    try:
+        import ultralytics
+        from ultralytics.utils import JSONDict, SETTINGS, USER_CONFIG_DIR
+    finally:
+        logger.removeFilter(keep_message)
+
     if not getattr(JSONDict, "_robot1_yaml", False):
         original_load = JSONDict._load
 
@@ -309,18 +330,19 @@ def load_yolo(weights):
             else:
                 original_load(self)  # Legacy JSON is read-only.
 
-        JSONDict._load = load_yaml_dictionary
-        JSONDict._save = lambda self: write_yaml(self.file_path.with_suffix(".yaml"), dict(self))
-        JSONDict._robot1_yaml = True
         settings_yaml = SETTINGS.file_path.with_suffix(".yaml")
         if settings_yaml.is_file():
             previous = read_yaml(settings_yaml)
-            if isinstance(previous, dict):
-                dict.update(SETTINGS, {k: v for k, v in previous.items()
-                                      if k in SETTINGS.defaults and isinstance(v, type(SETTINGS.defaults[k]))})
-    dict.update(SETTINGS, {key: False for key in (
-        "sync", "clearml", "comet", "dvc", "mlflow", "raytune", "tensorboard", "wandb")})
-    SETTINGS._save()
+            if not isinstance(previous, dict):
+                raise ValueError(f"Expected a YAML mapping: {settings_yaml}")
+            dict.update(SETTINGS, {k: v for k, v in previous.items()
+                                   if k in SETTINGS.defaults and isinstance(v, type(SETTINGS.defaults[k]))})
+        dict.update(SETTINGS, {key: False for key in (
+            "sync", "clearml", "comet", "dvc", "mlflow", "raytune", "tensorboard", "wandb")})
+        write_yaml(settings_yaml, dict(SETTINGS))
+        JSONDict._load = load_yaml_dictionary
+        JSONDict._save = lambda self: write_yaml(self.file_path.with_suffix(".yaml"), dict(self))
+        JSONDict._robot1_yaml = True
     fallback = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
     cached_font = USER_CONFIG_DIR / "Arial.ttf"
     if fallback.is_file() and not cached_font.exists():
@@ -328,7 +350,12 @@ def load_yolo(weights):
             cached_font.symlink_to(fallback)
         except FileExistsError:
             pass
-    return YOLO(str(weights))
+    return ultralytics
+
+
+def load_yolo(weights):
+    """Load local weights with the project's YAML settings."""
+    return ultralytics_runtime().YOLO(str(weights))
 
 
 @contextmanager
@@ -559,16 +586,37 @@ def project_label_pretrain(weights, project_root):
         raise ValueError("Project pretrain must contain the 15-class YOLO26n detection head")
     if source["status"] == "interrupted" and (model.ckpt.get("epoch", -1) < 0 or model.ckpt.get("optimizer") is None):
         raise ValueError("Interrupted project pretrain lacks its original training-state evidence")
-    source_data = Path(source["data"]).resolve(strict=True)
-    if Path(model.ckpt.get("train_args", {}).get("data", "")).resolve() != source_data:
+    recorded_data = Path(source["data"])
+    if Path(model.ckpt.get("train_args", {}).get("data", "")) != recorded_data:
         raise ValueError("Project pretrain checkpoint and receipt name different input snapshots")
-    verify_dataset(source_data)
+    relocated = None
+    source_data = recorded_data
+    if not recorded_data.is_file():
+        # The completed checkpoint and its original input tree moved together.
+        # Derive the old workspace from the receipt, never from a guessed user name.
+        original_best = Path(source.get("best", ""))
+        suffix = weights.relative_to(project_root)
+        if (source["status"] != "completed" or not original_best.is_absolute()
+                or original_best.parts[-len(suffix.parts):] != suffix.parts
+                or ".." in original_best.parts or ".." in recorded_data.parts):
+            raise ValueError("Cannot identify the archived Label15 project root from its completed best.pt")
+        old_root = original_best.parents[len(suffix.parts)-1] / "output/datasets"
+        local_root = (project_root / "output/datasets").resolve(strict=True)
+        relative = recorded_data.relative_to(old_root / "prepared")
+        source_data = (local_root / "prepared" / relative).resolve(strict=True)
+        if source_data.name != "data.yaml" or not source_data.is_relative_to(local_root / "prepared"):
+            raise ValueError("Archived pretrain inputs must be a local prepared dataset")
+        relocated = (old_root, local_root)
+        if read_yaml(source_data.parent / "quality.yaml").get("export_sha256") != sha256(source_data.parent / "export.yaml"):
+            raise ValueError("Archived pretrain export no longer matches its QA record")
+    source_data = source_data.resolve(strict=True)
+    verify_dataset(source_data, relocated_datasets=relocated)
     if sha256(weights) != digest:
         raise ValueError("Project pretrain changed while loading its weights")
     return model, dict(source_status=source["status"], weights=str(weights), weights_sha256=digest,
         checkpoint_epoch=int(model.ckpt["epoch"]),
         checkpoint_epoch_one_based=int(model.ckpt["epoch"])+1 if model.ckpt["epoch"] >= 0 else None,
-        source_receipt_sha256=sha256(receipt), data=str(source_data),
+        source_receipt_sha256=sha256(receipt), data=str(source_data), recorded_data=str(recorded_data),
         data_yaml_sha256=sha256(source_data), export_sha256=sha256(source_data.parent / "export.yaml"),
         coco_weights_loaded=False, optimizer_state_reused=False,
         scope="explicit project weights initialize a new research run; no completion or production approval inherited")
@@ -761,28 +809,28 @@ def configured_train(args):
             if not prepared["promoted"]:
                 raise ValueError(prepared["reason"])
         options = training_defaults(target)
-        data_explicit = model_explicit = False
+        explicit = set()
         if args.config is not None:
             config = args.config if args.config.is_absolute() else project_root / args.config
             custom = read_yaml(config)
             if not isinstance(custom, dict):
                 raise ValueError("--config must contain a YAML mapping of training overrides")
             options.update(custom)
-            data_explicit = "data" in custom
-            model_explicit = "model" in custom
+            explicit.update(custom)
         for override in args.overrides:
             key, separator, value = override.partition("=")
             if not separator or not key or key == "cfg":
                 raise ValueError(f"Expected key=value override (cfg is fixed): {override}")
             import yaml
             options[key] = yaml.safe_load(value)
-            data_explicit |= key == "data"
-            model_explicit |= key == "model"
+            explicit.add(key)
         if getattr(args, "data", None) is not None:
             if any(override.partition("=")[0] == "data" for override in args.overrides):
                 raise ValueError("Specify data once: use --data PATH or data=PATH")
             options["data"] = str(args.data)
-            data_explicit = True
+            explicit.add("data")
+        data_explicit = "data" in explicit
+        model_explicit = "model" in explicit
         initial_model = options.pop("initial_model", None)
         initial_architecture = options.pop("initial_architecture", None)
         initialization_mode = options.pop("initialization_mode", "warm_start")
@@ -847,6 +895,25 @@ def configured_train(args):
             from .label_data import verify_dataset, experimental_training_inputs
             label_export, domain_counts = (experimental_training_inputs(options["data"]) if experimental else
                 verify_dataset(options["data"], require_training=not args.dry_run))
+            # Inspect the actual camera role. An overhead view of a side sticker
+            # must not select the inspection-camera initializer.
+            if experimental and any(
+                r["split"] == "train" and r["source"] == "Simulation"
+                and ((r.get("conditions") or {}).get("camera") or {}).get("view_role") == "inspection_side"
+                for r in label_export["records"]
+            ):
+                from .learning_label import INSPECTION_SIDE_WEIGHTS
+                if "initialization_mode" not in explicit:
+                    initialization_mode = "warm_start"
+                if initialization_mode == "warm_start":
+                    if not model_explicit:
+                        options["model"] = str((project_root / INSPECTION_SIDE_WEIGHTS).resolve(strict=True))
+                        model_explicit = True
+                        automatic_model = False
+                    if "pretrained" not in explicit:
+                        options["pretrained"] = True
+                    if "name" not in explicit:
+                        options["name"] = "finetune-label15-inspection-side"
             coverage = dict(total_groups=len({r["group_id"] for r in label_export["records"]}),
                             domain_counts=domain_counts, quality_status=label_export["status"],
                             training_ready=label_export["training_ready"],
@@ -865,7 +932,7 @@ def configured_train(args):
             if (model_explicit or initial_model is not None or options.get("pretrained") is not False
                     or options.get("distill_model") is not None):
                 raise ValueError("Scratch mode requires pretrained=False, initial_model=null, distill_model=null and no model checkpoint override")
-            import ultralytics
+            ultralytics = ultralytics_runtime()
             model_dir = Path(ultralytics.__file__).parent / "cfg/models/26"
             architecture_source = model_dir / "yolo26.yaml"
             if not architecture_source.is_file():
@@ -914,7 +981,7 @@ def configured_train(args):
                     raise ValueError("handling initial_model must provide local detect/segment initialization weights")
                 if initial_architecture != "yolo11n.yaml":
                     raise ValueError("handling initialization currently requires initial_architecture=yolo11n.yaml")
-                import ultralytics
+                ultralytics = ultralytics_runtime()
                 model_dir = Path(ultralytics.__file__).parent / "cfg/models/11"
                 if not (model_dir / "yolo11.yaml").is_file():
                     raise ValueError("Installed Ultralytics is missing the local YOLO11 detection architecture")
@@ -1153,7 +1220,7 @@ def train(args):
 
 def export_and_compare(args):
     configure_runtime_paths(args.project_root.resolve(strict=True))
-    enable_yaml_storage()
+    ultralytics_runtime()
     from shutil import copyfile
     from tempfile import TemporaryDirectory
     import onnx
@@ -1634,7 +1701,7 @@ def preview_augmentation(args):
     keys = ("hsv_h", "hsv_s", "hsv_v", "degrees", "translate", "scale", "shear", "perspective")
     settings = {key: options[key] for key in keys}
     configure_runtime_paths(root)
-    import ultralytics
+    ultralytics = ultralytics_runtime()
     from ultralytics.data.augment import LetterBox, RandomHSV, RandomPerspective
 
     output = args.out or root / "output/runs/perception" / datetime.now().strftime("augmentation-%Y%m%d-%H%M%S-%f")
@@ -1855,7 +1922,7 @@ def parse_args(argv=None):
     selection.add_argument("--min-coverage", type=float, required=True, help="Minimum correct mask/crop coverage among GT instances")
     selection.add_argument("--max-negative-fp-rate", type=float, required=True, help="Maximum false-positive fraction among empty-board/no-label images")
     selection.set_defaults(run=select_model)
-    from .recognition import run as recognize, inference_confidence
+    from .recognition import run as recognize, inference_confidence, MIN_INFERENCE_CONF
     p = sub.add_parser("predict", help="Independent full-RGB Shape + Label15; legacy N/H/F crops remain supported")
     p.add_argument("--project-root", type=Path, required=True)
     p.add_argument("--image", type=Path, required=True)
@@ -1864,8 +1931,10 @@ def parse_args(argv=None):
     p.add_argument("--out", type=Path, required=True,
                    help="New output directory; capture replay returns only saved-observation predictions.yaml")
     p.add_argument("--device", default="cpu")
-    p.add_argument("--conf", type=inference_confidence, default=.7)
-    p.add_argument("--label-conf", type=inference_confidence, default=.7)
+    p.add_argument("--conf", type=inference_confidence, default=MIN_INFERENCE_CONF,
+                   help="Shape detection threshold (default and minimum 0.7)")
+    label_conf_help = "Detection threshold (default and minimum: Label15 0.6, legacy N/H/F 0.7)"
+    p.add_argument("--label-conf", type=float, help=label_conf_help)
     p.add_argument("--imgsz", type=int, default=640)
     p.add_argument("--label-imgsz", type=int, default=640)
     p.add_argument("--roi", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"),
@@ -1904,17 +1973,20 @@ def parse_args(argv=None):
     preview.add_argument("--diagnostic-checkpoint", action="store_true",
                          help="With explicit --shape-model and --shape-only: inspect an interrupted run without marking training complete")
     label_mode = preview.add_mutually_exclusive_group()
-    label_mode.add_argument("--label-model", type=Path, help="Explicit completed N/H/F checkpoint; otherwise use selected handling model")
+    label_mode.add_argument("--label-model", type=Path, help="Completed Label15 or legacy N/H/F checkpoint")
     label_mode.add_argument("--shape-only", action="store_true",
                             help="Run only B/C/H segmentation; do not select, load or infer a handling model")
-    preview.add_argument("--label-only", action="store_true",
-                         help="Inspect N/H/F on one manual object ROI without loading the shape model; R selects ROI")
+    label_preview = preview.add_mutually_exclusive_group()
+    label_preview.add_argument("--label-only", action="store_true",
+                               help="Inspect N/H/F on one manual object ROI without loading the shape model; R selects ROI")
+    label_preview.add_argument("--label15-only", action="store_true",
+                               help="Inspect an explicit Label15 --label-model on the full RGB frame without Shape or ROI")
     preview.add_argument("--label-roi", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"),
                          help="With --label-only: fixed original-pixel object box; otherwise select with the mouse")
     preview.add_argument("--out", type=Path, help="New session directory; default: output/runs/perception/d435-<time>")
     preview.add_argument("--device", default="auto", help="auto selects CUDA when available; cpu or 0 also supported")
     preview.add_argument("--conf", type=inference_confidence, help="Inference threshold >=0.7; default clamps prior selections to 0.7")
-    preview.add_argument("--label-conf", type=inference_confidence, help="Label inference threshold >=0.7")
+    preview.add_argument("--label-conf", type=float, help=label_conf_help)
     preview.add_argument("--imgsz", type=int, help="Default: selected evaluation input size, otherwise 640")
     preview.add_argument("--label-imgsz", type=int, help="Default: selected evaluation input size, otherwise 640")
     preview.add_argument("--seconds", type=float, default=0, help="Stop after this many seconds; 0 keeps window open")

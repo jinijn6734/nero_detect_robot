@@ -1,0 +1,682 @@
+augmentation_scope: train_only; shared Shape defaults in learning.py; not applied
+  to raw/split QA
+balance:
+  Real:
+    by_class:
+      label_F1: 0
+      label_F2: 0
+      label_F3: 0
+      label_F4: 0
+      label_F5: 0
+      label_H1: 0
+      label_H2: 0
+      label_H3: 0
+      label_H4: 0
+      label_H5: 0
+      label_N1: 0
+      label_N2: 0
+      label_N3: 0
+      label_N4: 0
+      label_N5: 0
+    family_percent:
+      F: null
+      H: null
+      N: null
+    instance_percent:
+      label_F1: null
+      label_F2: null
+      label_F3: null
+      label_F4: null
+      label_F5: null
+      label_H1: null
+      label_H2: null
+      label_H3: null
+      label_H4: null
+      label_H5: null
+      label_N1: null
+      label_N2: null
+      label_N3: null
+      label_N4: null
+      label_N5: null
+    instances: 0
+  Simulation:
+    by_class:
+      label_F1: 3
+      label_F2: 4
+      label_F3: 5
+      label_F4: 5
+      label_F5: 7
+      label_H1: 9
+      label_H2: 3
+      label_H3: 6
+      label_H4: 4
+      label_H5: 6
+      label_N1: 3
+      label_N2: 4
+      label_N3: 5
+      label_N4: 3
+      label_N5: 9
+    family_percent:
+      F: 31.57894736842105
+      H: 36.8421052631579
+      N: 31.57894736842105
+    instance_percent:
+      label_F1: 3.9473684210526314
+      label_F2: 5.2631578947368425
+      label_F3: 6.578947368421052
+      label_F4: 6.578947368421052
+      label_F5: 9.210526315789474
+      label_H1: 11.842105263157896
+      label_H2: 3.9473684210526314
+      label_H3: 7.894736842105263
+      label_H4: 5.2631578947368425
+      label_H5: 7.894736842105263
+      label_N1: 3.9473684210526314
+      label_N2: 5.2631578947368425
+      label_N3: 6.578947368421052
+      label_N4: 3.9473684210526314
+      label_N5: 11.842105263157896
+    instances: 76
+bulk_ready: false
+contact_sheet_images:
+- images/train/sim-13c3dfac028f-000000002.png
+- images/train/sim-13c3dfac028f-000000003.png
+- images/train/sim-13c3dfac028f-000000004.png
+- images/train/sim-13c3dfac028f-000000005.png
+- images/train/sim-13c3dfac028f-000000006.png
+- images/train/sim-13c3dfac028f-000000007.png
+- images/train/sim-13c3dfac028f-000000008.png
+- images/train/sim-13c3dfac028f-000000009.png
+- images/train/sim-13c3dfac028f-000000010.png
+- images/train/sim-13c3dfac028f-000000011.png
+- images/train/sim-13c3dfac028f-000000013.png
+- images/train/sim-13c3dfac028f-000000015.png
+- images/train/sim-13c3dfac028f-000000016.png
+- images/train/sim-13c3dfac028f-000000017.png
+- images/train/sim-13c3dfac028f-000000019.png
+- images/train/sim-13c3dfac028f-000000020.png
+- images/train/sim-13c3dfac028f-000000022.png
+- images/train/sim-13c3dfac028f-000000023.png
+- images/train/sim-13c3dfac028f-000000025.png
+- images/train/sim-13c3dfac028f-000000026.png
+- images/train/sim-13c3dfac028f-000000028.png
+- images/train/sim-13c3dfac028f-000000029.png
+- images/train/sim-13c3dfac028f-000000030.png
+- images/train/sim-13c3dfac028f-000000031.png
+- images/train/sim-13c3dfac028f-000000034.png
+- images/train/sim-13c3dfac028f-000000035.png
+- images/train/sim-13c3dfac028f-000000036.png
+- images/train/sim-13c3dfac028f-000000037.png
+- images/train/sim-13c3dfac028f-000000038.png
+- images/train/sim-13c3dfac028f-000000039.png
+- images/train/sim-13c3dfac028f-000000041.png
+- images/train/sim-13c3dfac028f-000000042.png
+- images/train/sim-13c3dfac028f-000000043.png
+- images/train/sim-13c3dfac028f-000000044.png
+- images/train/sim-13c3dfac028f-000000045.png
+- images/train/sim-13c3dfac028f-000000046.png
+- images/train/sim-13c3dfac028f-000000047.png
+- images/train/sim-13c3dfac028f-000000048.png
+- images/train/sim-13c3dfac028f-000000049.png
+- images/train/sim-13c3dfac028f-000000051.png
+- images/train/sim-13c3dfac028f-000000053.png
+- images/train/sim-13c3dfac028f-000000054.png
+- images/train/sim-13c3dfac028f-000000055.png
+- images/train/sim-13c3dfac028f-000000056.png
+- images/train/sim-13c3dfac028f-000000057.png
+- images/train/sim-13c3dfac028f-000000058.png
+- images/train/sim-13c3dfac028f-000000059.png
+- images/train/sim-13c3dfac028f-000000060.png
+- images/train/sim-13c3dfac028f-000000064.png
+- images/train/sim-13c3dfac028f-000000065.png
+- images/train/sim-13c3dfac028f-000000066.png
+- images/train/sim-13c3dfac028f-000000067.png
+- images/train/sim-13c3dfac028f-000000069.png
+- images/train/sim-13c3dfac028f-000000070.png
+- images/train/sim-13c3dfac028f-000000072.png
+- images/train/sim-13c3dfac028f-000000073.png
+- images/train/sim-13c3dfac028f-000000074.png
+- images/train/sim-13c3dfac028f-000000075.png
+- images/train/sim-13c3dfac028f-000000077.png
+- images/train/sim-13c3dfac028f-000000078.png
+- images/train/sim-13c3dfac028f-000000080.png
+- images/train/sim-13c3dfac028f-000000081.png
+- images/train/sim-13c3dfac028f-000000082.png
+- images/train/sim-13c3dfac028f-000000083.png
+- images/train/sim-13c3dfac028f-000000084.png
+- images/train/sim-13c3dfac028f-000000085.png
+- images/train/sim-13c3dfac028f-000000087.png
+- images/train/sim-13c3dfac028f-000000089.png
+- images/train/sim-13c3dfac028f-000000090.png
+- images/train/sim-13c3dfac028f-000000091.png
+- images/train/sim-13c3dfac028f-000000092.png
+- images/train/sim-13c3dfac028f-000000093.png
+- images/train/sim-13c3dfac028f-000000094.png
+- images/train/sim-13c3dfac028f-000000095.png
+- images/train/sim-13c3dfac028f-000000097.png
+- images/train/sim-13c3dfac028f-000000098.png
+- images/train/sim-13c3dfac028f-000000100.png
+- images/train/sim-13c3dfac028f-000000101.png
+- images/train/sim-13c3dfac028f-000000102.png
+- images/train/sim-13c3dfac028f-000000103.png
+- images/train/sim-13c3dfac028f-000000104.png
+- images/train/sim-13c3dfac028f-000000105.png
+- images/train/sim-13c3dfac028f-000000107.png
+- images/train/sim-13c3dfac028f-000000108.png
+- images/train/sim-13c3dfac028f-000000110.png
+- images/train/sim-13c3dfac028f-000000111.png
+- images/train/sim-13c3dfac028f-000000112.png
+- images/train/sim-13c3dfac028f-000000113.png
+- images/train/sim-13c3dfac028f-000000114.png
+- images/train/sim-13c3dfac028f-000000115.png
+- images/train/sim-13c3dfac028f-000000116.png
+- images/train/sim-13c3dfac028f-000000118.png
+- images/train/sim-13c3dfac028f-000000119.png
+contact_sheets:
+- contact-sheet-01.jpg
+- contact-sheet-02.jpg
+- contact-sheet-03.jpg
+- contact-sheet-04.jpg
+- contact-sheet-05.jpg
+- contact-sheet-06.jpg
+- contact-sheet-07.jpg
+- contact-sheet-08.jpg
+counts:
+  Real:
+    test: {}
+    train: {}
+    val: {}
+  Simulation:
+    test: {}
+    train:
+      images: 93
+      instances: 76
+      label_F1: 3
+      label_F2: 4
+      label_F3: 5
+      label_F4: 5
+      label_F5: 7
+      label_H1: 9
+      label_H2: 3
+      label_H3: 6
+      label_H4: 4
+      label_H5: 6
+      label_N1: 3
+      label_N2: 4
+      label_N3: 5
+      label_N4: 3
+      label_N5: 9
+      negatives: 17
+    val: {}
+eligibility_failures:
+- 'Simulation/val: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- 'Real/train: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- 'Real/val: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- 'Real/test: missing label_N1,label_N2,label_N3,label_N4,label_N5,label_H1,label_H2,label_H3,label_H4,label_H5,label_F1,label_F2,label_F3,label_F4,label_F5'
+- actual camera intrinsics/identity not recorded for every source
+exact_RGB_duplicates: 0
+export_sha256: ee4af295829bcc6a622ce95c1d904ea10749761f6d4223bacf19292c9aee87df
+figures:
+- class-balance.png
+- domain-comparison.png
+- class-balance.csv
+group_split_overlap: 0
+loader:
+  executed: true
+  model_loaded: false
+  splits:
+    test:
+      images: 0
+      status: missing_not_fabricated
+    train:
+      images: 93
+      instances: 76
+      sample_tensor_shape:
+      - 3
+      - 640
+      - 640
+      status: loaded
+    val:
+      images: 0
+      status: missing_not_fabricated
+  training_started: false
+measured_simulation_camera: false
+missing_class_domain_splits:
+- Simulation/val/label_N1
+- Simulation/val/label_N2
+- Simulation/val/label_N3
+- Simulation/val/label_N4
+- Simulation/val/label_N5
+- Simulation/val/label_H1
+- Simulation/val/label_H2
+- Simulation/val/label_H3
+- Simulation/val/label_H4
+- Simulation/val/label_H5
+- Simulation/val/label_F1
+- Simulation/val/label_F2
+- Simulation/val/label_F3
+- Simulation/val/label_F4
+- Simulation/val/label_F5
+- Simulation/test/label_N1
+- Simulation/test/label_N2
+- Simulation/test/label_N3
+- Simulation/test/label_N4
+- Simulation/test/label_N5
+- Simulation/test/label_H1
+- Simulation/test/label_H2
+- Simulation/test/label_H3
+- Simulation/test/label_H4
+- Simulation/test/label_H5
+- Simulation/test/label_F1
+- Simulation/test/label_F2
+- Simulation/test/label_F3
+- Simulation/test/label_F4
+- Simulation/test/label_F5
+- Real/train/label_N1
+- Real/train/label_N2
+- Real/train/label_N3
+- Real/train/label_N4
+- Real/train/label_N5
+- Real/train/label_H1
+- Real/train/label_H2
+- Real/train/label_H3
+- Real/train/label_H4
+- Real/train/label_H5
+- Real/train/label_F1
+- Real/train/label_F2
+- Real/train/label_F3
+- Real/train/label_F4
+- Real/train/label_F5
+- Real/val/label_N1
+- Real/val/label_N2
+- Real/val/label_N3
+- Real/val/label_N4
+- Real/val/label_N5
+- Real/val/label_H1
+- Real/val/label_H2
+- Real/val/label_H3
+- Real/val/label_H4
+- Real/val/label_H5
+- Real/val/label_F1
+- Real/val/label_F2
+- Real/val/label_F3
+- Real/val/label_F4
+- Real/val/label_F5
+- Real/test/label_N1
+- Real/test/label_N2
+- Real/test/label_N3
+- Real/test/label_N4
+- Real/test/label_N5
+- Real/test/label_H1
+- Real/test/label_H2
+- Real/test/label_H3
+- Real/test/label_H4
+- Real/test/label_H5
+- Real/test/label_F1
+- Real/test/label_F2
+- Real/test/label_F3
+- Real/test/label_F4
+- Real/test/label_F5
+near_duplicate_candidates: []
+near_duplicate_policy: review_before_training; perceptual hashes alone do not prove
+  leakage
+pending:
+- review original PDF textures and all prototype contact sheets
+- measured D435/D435i intrinsics
+- independent real validation/test coverage of 15 classes
+- review Sim/Real distribution differences and near duplicates
+review_status: pending
+same_split_domain_histogram_L1: {}
+schema: robot1-label15-full-rgb-v1
+session_split_overlap: 0
+statistics:
+  Simulation/train:
+    images: 93
+    mean_normalized_histograms:
+      B:
+      - 0.009474091341845878
+      - 0.0648651713709677
+      - 0.12016419550851254
+      - 0.14519268733198926
+      - 0.15853900649641575
+      - 0.09599626876120067
+      - 0.08687671510976702
+      - 0.06285075744847671
+      - 0.0432867453517025
+      - 0.03852969590053763
+      - 0.044163201444892476
+      - 0.0477992691532258
+      - 0.02481665826612903
+      - 0.018295320900537638
+      - 0.01585030941980287
+      - 0.01149792086693548
+      - 0.004832514280913979
+      - 0.0027112385192652336
+      - 0.001456863239247312
+      - 0.00047750056003584225
+      - 0.00032982610887096766
+      - 0.00030339941756272397
+      - 0.00022324428763440866
+      - 0.00019937275985663084
+      - 0.00025723146281362
+      - 0.0001870869735663083
+      - 0.00026304183467741935
+      - 0.00011225218413978492
+      - 0.00016335545474910397
+      - 0.000134443604390681
+      - 5.435847894265233e-05
+      - 9.625616039426523e-05
+      G:
+      - 0.004709271393369177
+      - 0.07832157258064518
+      - 0.1264523479502688
+      - 0.19095794130824378
+      - 0.12011260220654124
+      - 0.09777025229614697
+      - 0.06685098846326164
+      - 0.05767455617159499
+      - 0.04197727654569893
+      - 0.04535009240591398
+      - 0.048059790826612915
+      - 0.04109350498431901
+      - 0.021514126904121862
+      - 0.015731021785394268
+      - 0.01710426467293906
+      - 0.013569458445340497
+      - 0.004057389672939069
+      - 0.00443600890456989
+      - 0.0016175935259856633
+      - 0.00027305247535842295
+      - 0.00033738659274193546
+      - 0.00028964353718638
+      - 0.0002517011088709678
+      - 0.00020157790098566307
+      - 0.0002151937724014337
+      - 0.0001750112007168459
+      - 0.0003092447916666667
+      - 9.93713597670251e-05
+      - 0.00019254732302867382
+      - 0.00013468862007168459
+      - 7.427475358422939e-05
+      - 8.624551971326164e-05
+      H:
+      - 0.09178528925851255
+      - 0.007785303259408598
+      - 0.0036198616711469516
+      - 0.0027760626680107523
+      - 0.006684692820340499
+      - 0.007064922155017917
+      - 0.00010486671146953405
+      - 0.0008094968077956986
+      - 0.00432981210797491
+      - 0.0013600470430107526
+      - 0.016396344366039428
+      - 0.0013095388104838708
+      - 0.009636851758512545
+      - 0.01613141241039427
+      - 0.01997889364919355
+      - 0.0038523815524193544
+      - 0.3906081289202508
+      - 0.13565604698700715
+      - 0.08674255152329752
+      - 0.04783045614919355
+      - 0.019562366991487452
+      - 0.04138755880376346
+      - 0.0036073658714157715
+      - 0.0035548275089605738
+      - 0.007005033322132614
+      - 0.0005701514896953405
+      - 0.009219240031362007
+      - 3.2447076612903226e-05
+      - 0.0005010220654121865
+      - 0.0013468161962365591
+      - 0.007375567036290324
+      - 0.051374642977150546
+      R:
+      - 0.1934745673723118
+      - 0.2084140484991039
+      - 0.06221291162634408
+      - 0.059671188956093205
+      - 0.006155913978494626
+      - 0.029907559083781367
+      - 0.02983951472894267
+      - 0.05144104222670252
+      - 0.03665235075044803
+      - 0.04616599462365591
+      - 0.05304347978270609
+      - 0.0374286654345878
+      - 0.021576780913978497
+      - 0.018295460909498216
+      - 0.019644482246863798
+      - 0.010854019657258063
+      - 0.010570536514336914
+      - 0.006989632336469535
+      - 0.002426425291218639
+      - 0.0056610523073476705
+      - 0.015896932403673836
+      - 0.009417527721774193
+      - 0.008858856966845878
+      - 0.015305394545250898
+      - 0.005074799787186381
+      - 0.009862616207437277
+      - 0.003264588933691756
+      - 0.012513755880376344
+      - 0.004342902945788531
+      - 0.0005011270721326165
+      - 0.003615381384408602
+      - 0.0009204889112903225
+      S:
+      - 0.08295026881720428
+      - 0.13582101254480286
+      - 0.14249198448700717
+      - 0.03014714941756273
+      - 0.042374551971326155
+      - 0.04285975302419356
+      - 0.034232575884856634
+      - 0.012932487679211473
+      - 0.008238582269265233
+      - 0.002123970934139785
+      - 0.0016114681339605738
+      - 0.0005366543458781365
+      - 0.0005666512656810034
+      - 0.0005499551971326166
+      - 0.00047484038978494616
+      - 0.0011921412970430111
+      - 0.0014403421818996412
+      - 0.0008459691420250892
+      - 0.0006461063508064515
+      - 0.000714570732526882
+      - 0.0007604586693548385
+      - 0.0029973118279569876
+      - 0.027048716117831557
+      - 0.047292156698028665
+      - 0.051051572300627214
+      - 0.07934293794802863
+      - 0.09736440132168463
+      - 0.06508803063396061
+      - 0.03116847978270609
+      - 0.013543766801075273
+      - 0.02139025397625448
+      - 0.020200877856182797
+      V:
+      - 0.002916316644265233
+      - 0.05530651461693548
+      - 0.09817095794130824
+      - 0.1229478886648745
+      - 0.13321002044130817
+      - 0.0751936323924731
+      - 0.07224259352598571
+      - 0.05711882560483872
+      - 0.04399165546594984
+      - 0.03802671370967741
+      - 0.04561715949820788
+      - 0.05317606826836919
+      - 0.02778421818996417
+      - 0.022966019825268823
+      - 0.01729716201836918
+      - 0.016482519881272396
+      - 0.010163950492831541
+      - 0.0089189208109319
+      - 0.002949603774641577
+      - 0.005723251288082436
+      - 0.015890982022849467
+      - 0.00944657958109319
+      - 0.008866627464157706
+      - 0.01528127800179211
+      - 0.005124082941308244
+      - 0.009898248487903221
+      - 0.0033154471886200723
+      - 0.012474378360215053
+      - 0.0043331023185483875
+      - 0.0005755768369175628
+      - 0.0036095360103046595
+      - 0.000980167730734767
+      brightness:
+      - 0.0036404079861111108
+      - 0.10312853522625448
+      - 0.1723354894713262
+      - 0.16461592041890685
+      - 0.07959628416218638
+      - 0.04541127632168459
+      - 0.030577396953405014
+      - 0.05966145833333335
+      - 0.05390001960125448
+      - 0.06256863939292116
+      - 0.06843883008512544
+      - 0.06257854502688176
+      - 0.025698644713261644
+      - 0.021618468581989243
+      - 0.018284820228494623
+      - 0.015550025201612895
+      - 0.0054498137880824365
+      - 0.0028286010304659505
+      - 0.0014836049507168459
+      - 0.00029146365367383506
+      - 0.0003562878024193547
+      - 0.00027977290546594985
+      - 0.0002916736671146953
+      - 0.00014980958781361998
+      - 0.0002254144265232974
+      - 0.0001868419578853047
+      - 0.00028446320564516126
+      - 8.967573924731181e-05
+      - 0.0002081583221326165
+      - 0.00012541302643369174
+      - 8.204525089605734e-05
+      - 6.219898073476703e-05
+    per_image:
+      B:
+        count: 93
+        quantiles:
+          max: 85.58875
+          median: 45.522145182291666
+          min: 20.315130208333333
+          p05: 25.235742838541668
+          p95: 78.54728255208332
+      G:
+        count: 93
+        quantiles:
+          max: 85.00198567708334
+          median: 45.206787109375
+          min: 17.48509765625
+          p05: 25.402100911458334
+          p95: 79.514798828125
+      H_opencv_0_179:
+        count: 93
+        quantiles:
+          max: 138.59509765625
+          median: 95.83541015625
+          min: 39.69724283854167
+          p05: 52.6386796875
+          p95: 115.05425651041664
+      R:
+        count: 93
+        quantiles:
+          max: 139.35355794270833
+          median: 52.88307942708333
+          min: 12.368251953125
+          p05: 17.316996744791666
+          p95: 110.22815885416664
+      S:
+        count: 93
+        quantiles:
+          max: 212.32177734375
+          median: 132.23971028645835
+          min: 15.623834635416667
+          p05: 20.931536458333333
+          p95: 178.72493424479165
+      V:
+        count: 93
+        quantiles:
+          max: 140.88122721354168
+          median: 63.63160807291667
+          min: 26.288082682291666
+          p05: 33.994094401041664
+          p95: 115.4682376302083
+      brightness:
+        count: 93
+        quantiles:
+          max: 98.24621744791666
+          median: 46.31101888020833
+          min: 18.586357421875
+          p05: 23.65876041666667
+          p95: 82.94328841145834
+      contrast_gray_std:
+        count: 93
+        quantiles:
+          max: 45.33398207033834
+          median: 25.581550052652158
+          min: 6.102103322518306
+          p05: 18.052404358677133
+          p95: 37.042621176088275
+      edge_fraction:
+        count: 93
+        quantiles:
+          max: 0.021243489583333334
+          median: 0.010403645833333332
+          min: 0.0
+          p05: 0.0056861979166666675
+          p95: 0.015157552083333317
+      sharpness_laplacian_variance:
+        count: 93
+        quantiles:
+          max: 141.47828785701327
+          median: 21.171445300250582
+          min: 1.022932858774397
+          p05: 8.124531917699176
+          p95: 97.83829166166512
+    sticker_sizes:
+      area_px:
+        count: 76
+        quantiles:
+          max: 48510.0
+          median: 3623.0
+          min: 609.0
+          p05: 799.5
+          p95: 38762.0
+      height_px:
+        count: 76
+        quantiles:
+          max: 231.0
+          median: 63.5
+          min: 26.0
+          p05: 29.0
+          p95: 202.75
+      short_side_at_imgsz640_px:
+        count: 76
+        quantiles:
+          max: 210.0
+          median: 58.5
+          min: 21.0
+          p05: 26.5
+          p95: 185.5
+      width_px:
+        count: 76
+        quantiles:
+          max: 210.0
+          median: 59.0
+          min: 21.0
+          p05: 26.5
+          p95: 187.5
+status: audited_not_training_approved
+training_ready: false

@@ -1,0 +1,115 @@
+body_colors:
+  black: 45
+  white: 39
+camera_source: example
+camera_target_distance_m:
+- 0.10346798375329119
+- 0.8183492253013895
+class_counts:
+  label_F1: 3
+  label_F2: 4
+  label_F3: 5
+  label_F4: 5
+  label_F5: 7
+  label_H1: 9
+  label_H2: 3
+  label_H3: 6
+  label_H4: 4
+  label_H5: 6
+  label_N1: 3
+  label_N2: 4
+  label_N3: 5
+  label_N4: 3
+  label_N5: 9
+combined:
+  data_sha256: 660cf22e4b1957597594c5157e6cdd2692cc4c2a1480b029b0d53b6540ba2065
+  export_sha256: 9853338216a37e227f5b8fe10957cc10a375466537d57af8fb374f295873be79
+  full_prior_records_preserved: 759
+  input: output/datasets/prepared/label15-mixed-side-20261216/data.yaml
+  label_current_changed: false
+  loader:
+    executed: true
+    model_loaded: false
+    splits:
+      test:
+        images: 0
+        status: missing_not_fabricated
+      train:
+        images: 799
+        instances: 1696
+        sample_tensor_shape:
+        - 3
+        - 640
+        - 640
+        status: loaded
+      val:
+        images: 53
+        instances: 96
+        sample_tensor_shape:
+        - 3
+        - 640
+        - 640
+        status: loaded
+    training_started: false
+  matching_session_pixels: 0
+  near_duplicate_candidates: 0
+  prior_inspection_session_images_excluded: 300
+  qa_sha256: 2a38bb152b4a037c081e7b88a2e216c3259c7df666bd5bc16c3adc4b7cc41586
+  synthetic_test_in_mixed: 0
+  training_images_added: 93
+  training_started: false
+  unchanged_validation_images: 53
+frames: 93
+held: 0
+max_side_px:
+- 26
+- 231
+min_visible_fraction: 0.9723832956591035
+negative:
+  bare_black: 2
+  bare_white: 6
+  empty_turntable: 9
+positive: 76
+positive_assets:
+  B1: 5
+  B2: 5
+  B3: 8
+  B4: 7
+  B5: 7
+  B6: 3
+  C1: 7
+  C2: 3
+  C3: 7
+  C4: 8
+  H1: 7
+  H2: 4
+  H3: 5
+raw_manifest_sha256: 13c3dfac028fff83434831cf59d12178caa1cdf1a01bd5d9525a3c3fe49d22f4
+raw_splits:
+  test: 10
+  train: 93
+  val: 17
+roll_near_90: 14
+scope: Synthetic side-view pilot only, no real image augmentation or training
+seed: 20261227
+surface_types:
+  planar_source_STL_face: 44
+  wrapped_source_STL_cylinder_perimeter: 25
+  wrapped_source_STL_prism_perimeter: 7
+tilt_from_vertical_deg:
+- 74.02742622912474
+- 89.62004605808181
+training_export_sha256: ee4af295829bcc6a622ce95c1d904ea10749761f6d4223bacf19292c9aee87df
+view_comparison:
+  prior_real_diagnostic_only:
+    images: 46
+    instances: 42
+    median_box_gray_0_255: 115.55828184192137
+    median_gray_0_255: 88.151728515625
+    median_short_side_pixels: 56.0
+  simulation_training:
+    images: 93
+    instances: 76
+    median_box_gray_0_255: 72.38957457609911
+    median_gray_0_255: 46.31101888020833
+    median_short_side_pixels: 58.5

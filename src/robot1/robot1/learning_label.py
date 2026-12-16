@@ -1,6 +1,7 @@
 """Label 15종 full-RGB 검출. --dry-run은 검사만, dataset 하위 명령은 데이터 구축.
 
-Label15: YOLO26n 구조 무작위 초기화 → 프로젝트 Sim+Real 공동 사전학습(COCO 미사용).
+Label15 검사대 측면 연구 학습은 프로젝트 완료 가중치로 미세조정한다.
+기존 기본 사전학습은 YOLO26n 무작위 초기화로 유지한다.
 실측 K·독립 실물 평가가 없는 연구 학습은 --experimental로 구분한다.
 기존 실물 crop: prepare-real → --target handling --real-data --dry-run
 기존 N/H/F crop은 --target handling 및 prepare-real 경로로 보존한다.
@@ -9,6 +10,10 @@ Label15: YOLO26n 구조 무작위 초기화 → 프로젝트 Sim+Real 공동 사
 
 # ==================== 사용자 라벨 학습 설정 ====================
 AUTO_UPDATE_BEST = True
+
+# 측면 카메라로 생성한 inspection_side 학습 장면이 있는 --experimental 입력 전용.
+# 기존 실행의 optimizer와 epoch를 이어받지 않는다. YAML과 CLI 명시값이 우선한다.
+INSPECTION_SIDE_WEIGHTS = "output/runs/label/train-wsl-label15-l1/weights/best.pt"
 
 # Label15 전용 항목. 학습 길이, 배치, 캐시, 최적화와 증강은 Shape 설정을 따른다.
 LABEL_TRAIN_PARAMS = {
@@ -148,6 +153,12 @@ if not __package__:
 def main(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     root = Path(__file__).resolve().parents[3]
+    if arguments and arguments[0] == "gui":
+        from .label_gui import main as show_monitor
+        return show_monitor(arguments[1:])
+    if arguments and arguments[0] == "wsp":
+        from .label_wsp import main as edit_classifier
+        return edit_classifier(arguments[1:], root)
     if arguments and arguments[0] == "dataset":
         from .label_data import main as dataset_main
         dataset_main(arguments[1:])
@@ -171,7 +182,8 @@ def main(argv=None):
     parser.add_argument("--prepare", type=Path, help="Prepare a committed simulation collection before label training")
     parser.add_argument("--prepare-only", action="store_true", help="Prepare accumulated synthetic label inputs, never train")
     parser.add_argument("--dry-run", action="store_true", help="Validate data and initialization settings; never train")
-    parser.add_argument("--experimental", action="store_true", help="Explicit mixed-data research run; no production approval or best publication")
+    parser.add_argument("--experimental", action="store_true",
+                        help="Research run. Inspection-side train frames select project fine-tuning by default. No best publication.")
     parser.add_argument("--threads", type=int, help="Bound CPU intra-op threads for this run")
     parser.add_argument("overrides", nargs="*", help="key=value overrides for the selected target's training settings")
     args = parser.parse_args(arguments)

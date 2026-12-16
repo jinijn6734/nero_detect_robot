@@ -1,0 +1,460 @@
+utc: '2026-12-16T13:42:50.599461+00:00'
+scope: Verified ROS RGB subscription, exploratory detections only. No ground truth
+  or object count. Reader left the original camera owner running.
+camera:
+  device_name: realsense_d435i
+  firmware_version: 5.15.1.55
+  physical_port: /sys/devices/pci0000:00/0000:00:08.1/0000:36:00.3/usb2/2-2/2-2:1.0/video4linux/video4
+  publisher_gid: 010f2430839ee37800000000000014030000000000000000
+  serial_number: '263822078177'
+  service: /camera/camera/device_info
+  topic: /camera/camera/color/image_raw
+device: '0'
+models:
+  label:
+    path: /home/polar/nero_system/nero_detect_robot/output/runs/label/finetune-label15-inspection-side/weights/best.pt
+    sha256: 429aa588739d33c8ae6392fefce148809334130cc1912cf77f22b2e9558ed9ea
+    diagnostic_only: true
+    training_status: interrupted
+    training_receipt_sha256: c558e5c4e82d3fd7acb4891eda64972eb10012fb90926009891303bacb154dd5
+    checkpoint_epoch_one_based: 145
+  shape:
+    path: /home/polar/nero_system/nero_detect_robot/output/runs/perception/archive/shape-train5-2dab8e2e5b36/weights/best.pt
+    sha256: 2dab8e2e5b360cf6feb90692ada1d85f8d43630f2bd2f6b7b2ba41acde6a5665
+thresholds:
+  label: 0.6
+  shape: 0.7
+grid_wh:
+- 640
+- 480
+frames: 60
+span_seconds: 5.971010498
+frames_with_detection:
+  label: 0
+  shape: 20
+prediction_counts:
+  shape.B: 20
+samples:
+- stamp_ns: 1797428564357787354
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 31.47
+  detections: []
+- stamp_ns: 1797428564457858887
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 30.23
+  detections: []
+- stamp_ns: 1797428564591287842
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 27.0
+  detections: []
+- stamp_ns: 1797428564691359619
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 26.2
+  detections: []
+- stamp_ns: 1797428564791431152
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 81.42
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7040097117424011
+    bbox_xyxy:
+    - 248.47186279296875
+    - 274.2928466796875
+    - 294.18096923828125
+    - 313.14849853515625
+- stamp_ns: 1797428564891502930
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 27.72
+  detections: []
+- stamp_ns: 1797428564991574707
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 22.47
+  detections: []
+- stamp_ns: 1797428565091646240
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 25.15
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7359811067581177
+    bbox_xyxy:
+    - 248.49696350097656
+    - 274.13189697265625
+    - 294.1839599609375
+    - 313.16802978515625
+- stamp_ns: 1797428565191718018
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 24.56
+  detections: []
+- stamp_ns: 1797428565291789551
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 30.74
+  detections: []
+- stamp_ns: 1797428565391861084
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 32.56
+  detections: []
+- stamp_ns: 1797428565491932617
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 67.87
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7304933071136475
+    bbox_xyxy:
+    - 248.32876586914062
+    - 274.11676025390625
+    - 294.0904846191406
+    - 313.06610107421875
+- stamp_ns: 1797428565592003906
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 21.72
+  detections: []
+- stamp_ns: 1797428565692075439
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 24.74
+  detections: []
+- stamp_ns: 1797428565792146729
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 21.87
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7053953409194946
+    bbox_xyxy:
+    - 247.91757202148438
+    - 274.026123046875
+    - 294.1171569824219
+    - 313.2657470703125
+- stamp_ns: 1797428565892218018
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 20.44
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7299399375915527
+    bbox_xyxy:
+    - 514.7593383789062
+    - 19.165176391601562
+    - 559.1976928710938
+    - 66.96588134765625
+- stamp_ns: 1797428565992289307
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 22.6
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7473403811454773
+    bbox_xyxy:
+    - 248.28717041015625
+    - 274.15313720703125
+    - 294.17901611328125
+    - 313.21795654296875
+- stamp_ns: 1797428566092362549
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 19.39
+  detections: []
+- stamp_ns: 1797428566192437012
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.49
+  detections: []
+- stamp_ns: 1797428566292511475
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.49
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7288858890533447
+    bbox_xyxy:
+    - 248.3321075439453
+    - 274.11065673828125
+    - 294.15655517578125
+    - 313.17724609375
+- stamp_ns: 1797428566392585693
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 19.46
+  detections: []
+- stamp_ns: 1797428566492660400
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 24.69
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7292430400848389
+    bbox_xyxy:
+    - 514.5164794921875
+    - 19.358505249023438
+    - 559.248046875
+    - 67.16647338867188
+- stamp_ns: 1797428566592734863
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 19.82
+  detections: []
+- stamp_ns: 1797428566692809326
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.09
+  detections: []
+- stamp_ns: 1797428566792883789
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 20.57
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7045086622238159
+    bbox_xyxy:
+    - 248.17715454101562
+    - 274.03472900390625
+    - 294.1397399902344
+    - 313.10552978515625
+- stamp_ns: 1797428566892958496
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 17.91
+  detections: []
+- stamp_ns: 1797428566993033203
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.48
+  detections: []
+- stamp_ns: 1797428567093110352
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.57
+  detections: []
+- stamp_ns: 1797428567193189209
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.49
+  detections: []
+- stamp_ns: 1797428567293268066
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 22.66
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7181185483932495
+    bbox_xyxy:
+    - 248.2344970703125
+    - 274.10906982421875
+    - 294.1473388671875
+    - 313.19000244140625
+- stamp_ns: 1797428567393347168
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.42
+  detections: []
+- stamp_ns: 1797428567493426270
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.15
+  detections: []
+- stamp_ns: 1797428567593505371
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 19.49
+  detections: []
+- stamp_ns: 1797428567693584717
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 20.19
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7112292051315308
+    bbox_xyxy:
+    - 247.87405395507812
+    - 273.9892578125
+    - 294.0768127441406
+    - 313.1260986328125
+- stamp_ns: 1797428567793664063
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.31
+  detections: []
+- stamp_ns: 1797428567893743408
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 20.04
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7102604508399963
+    bbox_xyxy:
+    - 248.23106384277344
+    - 274.037353515625
+    - 294.13623046875
+    - 313.24951171875
+- stamp_ns: 1797428567993822998
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 19.01
+  detections: []
+- stamp_ns: 1797428568093894775
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.61
+  detections: []
+- stamp_ns: 1797428568193962646
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.41
+  detections: []
+- stamp_ns: 1797428568294030518
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.39
+  detections: []
+- stamp_ns: 1797428568394098145
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.0
+  detections: []
+- stamp_ns: 1797428568494165771
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 19.99
+  detections: []
+- stamp_ns: 1797428568594233154
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 20.51
+  detections: []
+- stamp_ns: 1797428568694300293
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.1
+  detections: []
+- stamp_ns: 1797428568794367676
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 20.78
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7251763343811035
+    bbox_xyxy:
+    - 248.11404418945312
+    - 274.05609130859375
+    - 294.1633605957031
+    - 313.26507568359375
+- stamp_ns: 1797428568894434814
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 19.89
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.758783221244812
+    bbox_xyxy:
+    - 248.19564819335938
+    - 273.939453125
+    - 294.1971740722656
+    - 313.4254150390625
+- stamp_ns: 1797428569027857422
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 22.16
+  detections: []
+- stamp_ns: 1797428569127929443
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 16.26
+  detections: []
+- stamp_ns: 1797428569228001465
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 21.07
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7312687039375305
+    bbox_xyxy:
+    - 248.3873291015625
+    - 274.07208251953125
+    - 294.11328125
+    - 313.24481201171875
+- stamp_ns: 1797428569328073486
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 17.43
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7018924951553345
+    bbox_xyxy:
+    - 248.53475952148438
+    - 274.2347717285156
+    - 294.2123718261719
+    - 313.1979675292969
+- stamp_ns: 1797428569428145508
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 19.73
+  detections: []
+- stamp_ns: 1797428569528217285
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 19.66
+  detections: []
+- stamp_ns: 1797428569628289307
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 19.0
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7108522057533264
+    bbox_xyxy:
+    - 248.52935791015625
+    - 273.98980712890625
+    - 294.11688232421875
+    - 313.24945068359375
+- stamp_ns: 1797428569728361084
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.77
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7435146570205688
+    bbox_xyxy:
+    - 247.9019012451172
+    - 274.03765869140625
+    - 294.11383056640625
+    - 313.12872314453125
+- stamp_ns: 1797428569828432861
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 18.66
+  detections: []
+- stamp_ns: 1797428569928504883
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 20.45
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7208641767501831
+    bbox_xyxy:
+    - 248.52825927734375
+    - 274.02752685546875
+    - 294.1690673828125
+    - 313.30584716796875
+- stamp_ns: 1797428570028576660
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 16.09
+  detections: []
+- stamp_ns: 1797428570128650391
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 21.85
+  detections:
+  - model: shape
+    code: B
+    class_name: B
+    confidence: 0.7567436695098877
+    bbox_xyxy:
+    - 513.995849609375
+    - 19.146652221679688
+    - 559.201416015625
+    - 67.47673034667969
+- stamp_ns: 1797428570228724121
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 21.24
+  detections: []
+- stamp_ns: 1797428570328797852
+  frame_id: camera_color_optical_frame
+  arrival_to_result_ms: 19.95
+  detections: []
+selected_image: output/runs/perception/monitor-20261216-223733-921494/best-live.png
+selected_stamp_ns: 1797428568894434814
+selection: most label predictions, then most total predictions, then confidence sum
